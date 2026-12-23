@@ -1,0 +1,53 @@
+<?php
+
+namespace LoyalAxisTheme\Sections;
+
+use LoyalAxisTheme\Icons;
+
+defined( 'ABSPATH' ) || exit;
+
+final class Banners extends Section {
+
+	public function id(): string {
+		return 'banners';
+	}
+
+	public function title(): string {
+		return __( 'Banners', 'loyalaxis' );
+	}
+
+	public function icon(): string {
+		return 'eicon-gallery-grid';
+	}
+
+	public function fields(): array {
+		return array(
+			'title' => array( 'text', __( 'Title', 'loyalaxis' ), '' ),
+			'text'  => array( 'textarea', __( 'Text', 'loyalaxis' ), '' ),
+			'items' => array( 'repeater', __( 'Banners', 'loyalaxis' ), array(), array(
+				'title' => array( 'text', __( 'Title', 'loyalaxis' ) ),
+				'text'  => array( 'textarea', __( 'Text', 'loyalaxis' ) ),
+				'button' => array( 'text', __( 'Button text', 'loyalaxis' ) ),
+				'url'   => array( 'url', __( 'Link', 'loyalaxis' ) ),
+				'image' => array( 'image', __( 'Image', 'loyalaxis' ) ),
+				'color' => array( 'color', __( 'Background color', 'loyalaxis' ) ),
+			) ),
+			'tint'  => array( 'toggle', __( 'Tinted background', 'loyalaxis' ), false ),
+		);
+	}
+
+	protected function render( array $s ): void {
+		$this->open( '', $s );
+		$this->head( $s );
+		echo '<div class="la-banners la-n' . count( (array) $s['items'] ) . '">';
+		foreach ( (array) $s['items'] as $item ) {
+			$item += array_fill_keys( array( 'title', 'text', 'button', 'url', 'image', 'color' ), '' );
+			$color = sanitize_hex_color( $item['color'] );
+			echo '<a class="la-banner" href="' . esc_url( self::url( $item['url'] ) ) . '"' . ( $color ? ' style="--hero:' . esc_attr( $color ) . ';--hero-ink:' . esc_attr( \LoyalAxisTheme\Settings\Css::ink( $color ) ) . '"' : '' ) . '><span class="la-banner-text"><strong>' . esc_html( $item['title'] ) . '</strong><span>' . esc_html( $item['text'] ) . '</span>' . ( $item['button'] !== '' ? '<em>' . esc_html( $item['button'] ) . Icons::get( 'chevron', 16 ) . '</em>' : '' ) . '</span>'; // phpcs:ignore WordPress.Security.EscapeOutput
+			$this->image( $item['image'], '', 'medium_large' );
+			echo '</a>';
+		}
+		echo '</div>';
+		$this->close();
+	}
+}

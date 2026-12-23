@@ -1,0 +1,116 @@
+<?php
+
+namespace LoyalAxisTheme\Elementor;
+
+use LoyalAxisTheme\Sections\Library;
+
+defined( 'ABSPATH' ) || exit;
+
+/** Theme Builder locations and the theme's Elementor widgets. */
+final class Integration {
+
+	const CATEGORY = 'loyalaxis';
+
+	/** Section id => widget class. Sections added by a filter bring their own widget class. */
+	const SECTIONS = array(
+		'hero'         => Widgets\Hero::class,
+		'features'     => Widgets\Features::class,
+		'banners'      => Widgets\Banners::class,
+		'services'     => Widgets\Services::class,
+		'steps'        => Widgets\Steps::class,
+		'stats'        => Widgets\Stats::class,
+		'team'         => Widgets\Team::class,
+		'testimonials' => Widgets\Testimonials::class,
+		'faq'          => Widgets\Faq::class,
+		'cta'          => Widgets\Cta::class,
+		'posts'        => Widgets\Posts::class,
+		'contact'      => Widgets\Contact::class,
+		'categories'   => Widgets\Categories::class,
+		'products'     => Widgets\Products::class,
+	);
+
+	public static function boot(): void {
+		add_action( 'elementor/theme/register_locations', static function ( $manager ) {
+			$manager->register_all_core_location();
+		} );
+		add_action( 'elementor/elements/categories_registered', static function ( $manager ) {
+			$manager->add_category( self::CATEGORY, array( 'title' => __( 'LoyalAxis', 'loyalaxis' ), 'icon' => 'eicon-site-identity' ) );
+		} );
+		add_action( 'elementor/widgets/register', array( __CLASS__, 'widgets' ) );
+	}
+
+	public static function widgets( $manager ): void {
+		// Several small widget classes share these two files, so they are not autoloaded.
+		require_once __DIR__ . '/section-widgets.php';
+		require_once __DIR__ . '/part-widgets.php';
+
+		foreach ( apply_filters( 'loyalaxis_section_widgets', self::SECTIONS ) as $id => $class ) {
+			if ( Library::get( $id ) && class_exists( $class ) ) {
+				$manager->register( new $class() );
+			}
+		}
+		foreach ( Widgets\Part::classes() as $class ) {
+			$manager->register( new $class() );
+		}
+	}
+
+	/** Theme sections as Elementor page data: one container and one widget per section. */
+	public static function page_data( array $sections ): array {
+		$data = array();
+		foreach ( $sections as $row ) {
+			$section = Library::get( (string) $row[0] );
+			if ( $section ) {
+				$data[] = self::container( array( self::widget( 'loyalaxis-' . $row[0], self::to_controls( $section->fields(), (array) ( $row[1] ?? array() ) ) ) ) );
+			}
+		}
+
+		return $data;
+	}
+
+	public static function widget( string $type, array $settings = array() ): array {
+		return array( 'id' => self::id(), 'elType' => 'widget', 'widgetType' => $type, 'settings' => $settings, 'elements' => array() );
+	}
+
+	public static function container( array $elements, array $settings = array(), bool $inner = false ): array {
+		return array(
+			'id'       => self::id(),
+			'elType'   => 'container',
+			'isInner'  => $inner,
+			'settings' => $settings + array(
+				'content_width' => 'full',
+				'padding'       => array( 'unit' => 'px', 'top' => '0', 'right' => '0', 'bottom' => '0', 'left' => '0', 'isLinked' => true ),
+			),
+			'elements' => $elements,
+		);
+	}
+
+	private static function id(): string {
+		return substr( md5( uniqid( '', true ) ), 0, 7 );
+	}
+
+	/** Section settings in the shape Elementor stores its controls. */
+	private static function to_controls( array $fields, array $values ): array {
+		$out = array();
+		foreach ( $values as $key => $value ) {
+			$type = $fields[ $key ][0] ?? '';
+			if ( $type === 'image' ) {
+				$value = is_array( $value ) ? $value : array( 'url' => $value, 'id' => '' );
+			} elseif ( $type === 'url' ) {
+				$value = array( 'url' => $value, 'is_external' => '', 'nofollow' => '' );
+			} elseif ( $type === 'toggle' ) {
+				$value = $value ? 'yes' : '';
+			} elseif ( $type === 'categories' ) {
+				$value = array_map( 'strval', (array) $value );
+			} elseif ( $type === 'repeater' ) {
+				$rows = array();
+				foreach ( (array) $value as $row ) {
+					$rows[] = array( '_id' => self::id() ) + self::to_controls( $fields[ $key ][3], (array) $row );
+				}
+				$value = $rows;
+			}
+			$out[ $key ] = $value;
+		}
+
+		return $out;
+	}
+}

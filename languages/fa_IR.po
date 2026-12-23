@@ -1,0 +1,1848 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: LoyalAxis\n"
+"Language: fa_IR\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Domain: loyalaxis\n"
+
+msgid "LoyalAxis"
+msgstr "LoyalAxis"
+
+msgid "Lightweight theme for service businesses and WooCommerce stores. Works with Elementor and has ready-made website templates, header and footer designs, a multi-step checkout and full RTL support."
+msgstr "پوسته‌ای سبک برای کسب‌وکارهای خدماتی و فروشگاه‌های ووکامرس. با المنتور کار می‌کند و قالب آمادهٔ وب‌سایت، چند طرح سربرگ و پابرگ، تسویه‌حساب چندمرحله‌ای و پشتیبانی کامل از راست‌چین دارد."
+
+msgid "This page does not exist"
+msgstr "این صفحه وجود ندارد"
+
+msgid "It may have been moved or removed. Search for what you need, or go back to the home page."
+msgstr "شاید جابه‌جا یا حذف شده باشد. آنچه را لازم دارید جست‌وجو کنید یا به صفحهٔ اصلی برگردید."
+
+msgid "Home page"
+msgstr "صفحهٔ اصلی"
+
+msgid "%s comment"
+msgid_plural "%s comments"
+msgstr[0] "%s دیدگاه"
+msgstr[1] ""
+
+msgid "Skip to content"
+msgstr "رفتن به محتوا"
+
+msgid "Nothing found"
+msgstr "چیزی پیدا نشد"
+
+msgid "Products"
+msgstr "محصولات"
+
+msgid "Categories and options"
+msgstr "دسته‌ها و گزینه‌ها"
+
+msgid "Articles"
+msgstr "نوشته‌ها"
+
+msgid "See all results"
+msgstr "دیدن همهٔ نتیجه‌ها"
+
+msgid "Design"
+msgstr "طرح"
+
+msgid "Ready-made header"
+msgstr "سربرگ آماده"
+
+msgid "Ready-made footer"
+msgstr "پابرگ آماده"
+
+msgid "Site logo"
+msgstr "لوگوی سایت"
+
+msgid "Use the footer logo"
+msgstr "استفاده از لوگوی پابرگ"
+
+msgid "Logo width"
+msgstr "عرض لوگو"
+
+msgid "Site menu"
+msgstr "منوی سایت"
+
+msgid "Menu"
+msgstr "منو"
+
+msgid "One item per line"
+msgstr "هر مورد در یک خط"
+
+msgid "Search with suggestions"
+msgstr "جست‌وجو با پیشنهاد"
+
+msgid "Account link"
+msgstr "پیوند حساب کاربری"
+
+msgid "Phone number"
+msgstr "شمارهٔ تلفن"
+
+msgid "Empty: the number from the theme settings."
+msgstr "اگر خالی باشد، شمارهٔ تنظیمات پوسته نمایش داده می‌شود."
+
+msgid "Contact details"
+msgstr "اطلاعات تماس"
+
+msgid "Social links"
+msgstr "شبکه‌های اجتماعی"
+
+msgid "Breadcrumbs"
+msgstr "مسیر صفحه"
+
+msgid "Cart with side panel"
+msgstr "سبد خرید با پنل کناری"
+
+msgid "Product list with filters"
+msgstr "فهرست محصولات با فیلتر"
+
+msgid "The products of the shop or category appear here."
+msgstr "محصولات فروشگاه یا دسته اینجا نمایش داده می‌شوند."
+
+msgid "Installment plan"
+msgstr "برنامهٔ اقساط"
+
+msgid "Style"
+msgstr "ظاهر"
+
+msgid "Main color"
+msgstr "رنگ اصلی"
+
+msgid "Text"
+msgstr "متن"
+
+msgid "Tinted areas"
+msgstr "بخش‌های رنگی"
+
+msgid "Heading"
+msgstr "عنوان"
+
+msgid "Space above and below"
+msgstr "فاصلهٔ بالا و پایین"
+
+msgid "Search"
+msgstr "جست‌وجو"
+
+msgid "Search products, brands and categories"
+msgstr "جست‌وجوی محصول، برند و دسته"
+
+msgid "Cart"
+msgstr "سبد خرید"
+
+msgid "Account"
+msgstr "حساب کاربری"
+
+msgid "Instagram"
+msgstr "اینستاگرام"
+
+msgid "Telegram"
+msgstr "تلگرام"
+
+msgid "WhatsApp"
+msgstr "واتساپ"
+
+msgid "LinkedIn"
+msgstr "لینکدین"
+
+msgid "X"
+msgstr "ایکس"
+
+msgid "Home"
+msgstr "خانه"
+
+msgid "Categories"
+msgstr "دسته‌ها"
+
+msgid "Orders"
+msgstr "سفارش‌ها"
+
+msgid "Call"
+msgstr "تماس"
+
+msgid "Quick navigation"
+msgstr "دسترسی سریع"
+
+msgid "Close"
+msgstr "بستن"
+
+msgid "Choose options"
+msgstr "انتخاب گزینه‌ها"
+
+msgid "Banners"
+msgstr "بنرها"
+
+msgid "Title"
+msgstr "عنوان"
+
+msgid "Button text"
+msgstr "متن دکمه"
+
+msgid "Link"
+msgstr "پیوند"
+
+msgid "Image"
+msgstr "تصویر"
+
+msgid "Background color"
+msgstr "رنگ پس‌زمینه"
+
+msgid "Tinted background"
+msgstr "پس‌زمینهٔ رنگی"
+
+msgid "Product categories"
+msgstr "دسته‌های محصول"
+
+msgid "Circles in a row"
+msgstr "دایره‌ها در یک ردیف"
+
+msgid "Tiles"
+msgstr "کاشی"
+
+msgid "Small buttons"
+msgstr "دکمه‌های کوچک"
+
+msgid "Number, when none are chosen"
+msgstr "تعداد، وقتی دسته‌ای انتخاب نشده"
+
+msgid "All products"
+msgstr "همهٔ محصولات"
+
+msgid "Contact details and hours"
+msgstr "اطلاعات تماس و ساعت کار"
+
+msgid "Address"
+msgstr "آدرس"
+
+msgid "Email"
+msgstr "ایمیل"
+
+msgid "Opening hours, one per line"
+msgstr "ساعت کار، هر روز در یک خط"
+
+msgid "Form shortcode"
+msgstr "کد کوتاه فرم"
+
+msgid "Call to action"
+msgstr "دعوت به اقدام"
+
+msgid "Button link"
+msgstr "پیوند دکمه"
+
+msgid "Questions and answers"
+msgstr "پرسش و پاسخ"
+
+msgid "Questions"
+msgstr "پرسش‌ها"
+
+msgid "Question"
+msgstr "پرسش"
+
+msgid "Answer"
+msgstr "پاسخ"
+
+msgid "Advantages"
+msgstr "مزیت‌ها"
+
+msgid "Items"
+msgstr "موارد"
+
+msgid "Icon"
+msgstr "آیکن"
+
+msgid "Opening banner"
+msgstr "بنر آغازین"
+
+msgid "Text beside image"
+msgstr "متن کنار تصویر"
+
+msgid "Banner slides"
+msgstr "اسلاید بنر"
+
+msgid "Centered text"
+msgstr "متن وسط‌چین"
+
+msgid "Slides"
+msgstr "اسلایدها"
+
+msgid "Second button"
+msgstr "دکمهٔ دوم"
+
+msgid "Second button link"
+msgstr "پیوند دکمهٔ دوم"
+
+msgid "Short points, one per line"
+msgstr "نکته‌های کوتاه، هر کدام در یک خط"
+
+msgid "Latest articles"
+msgstr "تازه‌ترین نوشته‌ها"
+
+msgid "Number of articles"
+msgstr "تعداد نوشته‌ها"
+
+msgid "All articles"
+msgstr "همهٔ نوشته‌ها"
+
+msgid "Show"
+msgstr "نمایش"
+
+msgid "Newest"
+msgstr "تازه‌ترین"
+
+msgid "On sale"
+msgstr "تخفیف‌دار"
+
+msgid "Best selling"
+msgstr "پرفروش‌ترین"
+
+msgid "Featured"
+msgstr "ویژه"
+
+msgid "Best rated"
+msgstr "بالاترین امتیاز"
+
+msgid "From these categories"
+msgstr "از این دسته‌ها"
+
+msgid "Row to scroll"
+msgstr "ردیف پیمایشی"
+
+msgid "Grid"
+msgstr "شبکه‌ای"
+
+msgid "Colored offer strip"
+msgstr "نوار رنگی پیشنهادها"
+
+msgid "Number of products"
+msgstr "تعداد محصولات"
+
+msgid "See all"
+msgstr "دیدن همه"
+
+msgid "Services"
+msgstr "خدمات"
+
+msgid "Figures"
+msgstr "آمار"
+
+msgid "Figure"
+msgstr "عدد"
+
+msgid "Label"
+msgstr "برچسب"
+
+msgid "How it works"
+msgstr "روند کار"
+
+msgid "Steps"
+msgstr "مرحله‌ها"
+
+msgid "Team"
+msgstr "تیم"
+
+msgid "People"
+msgstr "افراد"
+
+msgid "Name"
+msgstr "نام"
+
+msgid "Role"
+msgstr "سمت"
+
+msgid "Customer comments"
+msgstr "نظر مشتریان"
+
+msgid "Comments"
+msgstr "نظرها"
+
+msgid "Comment"
+msgstr "نظر"
+
+msgid "Role or city"
+msgstr "سمت یا شهر"
+
+msgid "Breadcrumb"
+msgstr "مسیر صفحه"
+
+msgid "Search: %s"
+msgstr "جست‌وجو: %s"
+
+msgid "Blog"
+msgstr "وبلاگ"
+
+msgid "Page not found"
+msgstr "صفحه پیدا نشد"
+
+msgid "Logo and identity"
+msgstr "لوگو و هویت"
+
+msgid "Logo"
+msgstr "لوگو"
+
+msgid "Without a logo, the site title is shown."
+msgstr "اگر لوگو نباشد، عنوان سایت نمایش داده می‌شود."
+
+msgid "Footer logo"
+msgstr "لوگوی پابرگ"
+
+msgid "For a footer whose background needs another version of the logo."
+msgstr "برای پابرگی که رنگ پس‌زمینه‌اش نسخهٔ دیگری از لوگو می‌خواهد."
+
+msgid "Colors"
+msgstr "رنگ‌ها"
+
+msgid "Buttons, links and the selected item in menus."
+msgstr "دکمه‌ها، پیوندها و مورد انتخاب‌شده در منوها."
+
+msgid "Accent color"
+msgstr "رنگ تأکید"
+
+msgid "Sale labels and the number on the cart."
+msgstr "برچسب تخفیف و عدد روی سبد خرید."
+
+msgid "Secondary text"
+msgstr "متن فرعی"
+
+msgid "Page background"
+msgstr "پس‌زمینهٔ صفحه"
+
+msgid "Search box, product image background and alternating sections."
+msgstr "کادر جست‌وجو، پس‌زمینهٔ تصویر محصول و بخش‌های یک‌درمیان."
+
+msgid "Lines"
+msgstr "خط‌ها"
+
+msgid "Header background"
+msgstr "پس‌زمینهٔ سربرگ"
+
+msgid "Footer background"
+msgstr "پس‌زمینهٔ پابرگ"
+
+msgid "Fonts"
+msgstr "فونت‌ها"
+
+msgid "Persian font"
+msgstr "فونت فارسی"
+
+msgid "Vazirmatn"
+msgstr "وزیرمتن"
+
+msgid "IRANSans"
+msgstr "ایران‌سنس"
+
+msgid "Device font"
+msgstr "فونت دستگاه"
+
+msgid "Used while the site language is Persian."
+msgstr "وقتی زبان سایت فارسی است به کار می‌رود."
+
+msgid "Font for other languages"
+msgstr "فونت زبان‌های دیگر"
+
+msgid "Device font (no download)"
+msgstr "فونت دستگاه (بدون دانلود)"
+
+msgid "Serif (no download)"
+msgstr "سریف (بدون دانلود)"
+
+msgid "Your own font file"
+msgstr "فایل فونت خودتان"
+
+msgid "Font file address (WOFF2)"
+msgstr "آدرس فایل فونت (WOFF2)"
+
+msgid "Text size"
+msgstr "اندازهٔ متن"
+
+msgid "Heading weight"
+msgstr "ضخامت عنوان‌ها"
+
+msgid "Layout"
+msgstr "چیدمان"
+
+msgid "Content width"
+msgstr "عرض محتوا"
+
+msgid "Corner rounding"
+msgstr "گردی گوشه‌ها"
+
+msgid "Button shape"
+msgstr "شکل دکمه‌ها"
+
+msgid "Square"
+msgstr "گوشه‌تیز"
+
+msgid "Rounded"
+msgstr "گوشه‌گرد"
+
+msgid "Pill"
+msgstr "کپسولی"
+
+msgid "Header and menu"
+msgstr "سربرگ و منو"
+
+msgid "Header design"
+msgstr "طرح سربرگ"
+
+msgid "Standard"
+msgstr "استاندارد"
+
+msgid "Store with large search"
+msgstr "فروشگاهی با جست‌وجوی بزرگ"
+
+msgid "Centered logo"
+msgstr "لوگو در وسط"
+
+msgid "Contact bar on top"
+msgstr "نوار تماس در بالا"
+
+msgid "Minimal"
+msgstr "ساده"
+
+msgid "Keep the header visible while scrolling"
+msgstr "سربرگ هنگام پیمایش بماند"
+
+msgid "For example \"Book an appointment\". Leave empty for no button."
+msgstr "مثلاً «گرفتن نوبت». اگر خالی باشد، دکمه‌ای نمایش داده نمی‌شود."
+
+msgid "Announcement above the header"
+msgstr "اطلاعیهٔ بالای سربرگ"
+
+msgid "Leave empty to hide the bar."
+msgstr "اگر خالی باشد، نوار نمایش داده نمی‌شود."
+
+msgid "Mobile navigation"
+msgstr "ناوبری موبایل"
+
+msgid "Navigation bar at the bottom of the screen"
+msgstr "نوار ناوبری پایین صفحه"
+
+msgid "Bar items"
+msgstr "موارد نوار"
+
+msgid "Search box under the mobile header"
+msgstr "کادر جست‌وجو زیر سربرگ موبایل"
+
+msgid "Footer"
+msgstr "پابرگ"
+
+msgid "Footer design"
+msgstr "طرح پابرگ"
+
+msgid "Columns"
+msgstr "ستونی"
+
+msgid "Store with trust badges"
+msgstr "فروشگاهی با نماد اعتماد"
+
+msgid "Centered"
+msgstr "وسط‌چین"
+
+msgid "One line"
+msgstr "یک‌خطی"
+
+msgid "About text"
+msgstr "متن دربارهٔ ما"
+
+msgid "Trust badges (HTML)"
+msgstr "نمادهای اعتماد (HTML)"
+
+msgid "Paste the image and link code of your trust seals."
+msgstr "کد تصویر و پیوند نمادهای اعتماد را اینجا بچسبانید."
+
+msgid "Copyright line"
+msgstr "خط حق نشر"
+
+msgid "Empty: the year and the site title."
+msgstr "اگر خالی باشد، سال و عنوان سایت نمایش داده می‌شود."
+
+msgid "Show results while typing"
+msgstr "نمایش نتیجه هنگام تایپ"
+
+msgid "Also search product codes, variations and attributes"
+msgstr "جست‌وجو در کد محصول، متغیرها و ویژگی‌ها"
+
+msgid "A search for \"red\" also finds products that have a red variation."
+msgstr "مثلاً جست‌وجوی «قرمز» محصولاتی را هم که متغیر قرمز دارند پیدا می‌کند."
+
+msgid "Search in"
+msgstr "جست‌وجو در"
+
+msgid "The whole site"
+msgstr "کل سایت"
+
+msgid "List design"
+msgstr "طرح فهرست"
+
+msgid "List"
+msgstr "فهرستی"
+
+msgid "Sidebar"
+msgstr "ستون کناری"
+
+msgid "No sidebar"
+msgstr "بدون ستون کناری"
+
+msgid "At the start"
+msgstr "در ابتدای سطر"
+
+msgid "At the end"
+msgstr "در انتهای سطر"
+
+msgid "Author name"
+msgstr "نام نویسنده"
+
+msgid "Related articles"
+msgstr "نوشته‌های مرتبط"
+
+msgid "SEO"
+msgstr "سئو"
+
+msgid "Structured data for search engines"
+msgstr "دادهٔ ساختاریافته برای موتورهای جست‌وجو"
+
+msgid "Switches itself off while an SEO plugin provides this data."
+msgstr "اگر افزونهٔ سئو این داده را بسازد، این گزینه خودکار خاموش می‌شود."
+
+msgid "Speed"
+msgstr "سرعت"
+
+msgid "Load the main font first"
+msgstr "بارگذاری فونت اصلی پیش از بقیه"
+
+msgid "Remove the WordPress emoji script"
+msgstr "حذف اسکریپت ایموجی وردپرس"
+
+msgid "Load block editor styles only on pages with blocks"
+msgstr "بارگذاری استایل ویرایشگر بلوکی فقط در صفحه‌های بلوک‌دار"
+
+msgid "Load WooCommerce scripts only where they are used"
+msgstr "بارگذاری اسکریپت‌های ووکامرس فقط در صفحه‌هایی که لازم است"
+
+msgid "Turn this off if a plugin that extends the product list stops working."
+msgstr "اگر افزونه‌ای که فهرست محصولات را گسترش می‌دهد از کار افتاد، این گزینه را خاموش کنید."
+
+msgid "App (PWA)"
+msgstr "اپلیکیشن (PWA)"
+
+msgid "Let visitors install the website as an app"
+msgstr "بازدیدکننده بتواند وب‌سایت را مثل اپلیکیشن نصب کند"
+
+msgid "Needs the LoyalAxis PWA module. The app name and icons are set in that module."
+msgstr "به ماژول PWA لویال اکسیس نیاز دارد. نام و آیکن اپلیکیشن در همان ماژول تنظیم می‌شود."
+
+msgid "Show the install banner"
+msgstr "نمایش بنر نصب"
+
+msgid "Custom CSS"
+msgstr "CSS سفارشی"
+
+msgid "CSS"
+msgstr "CSS"
+
+msgid "Shop and categories"
+msgstr "فروشگاه و دسته‌ها"
+
+msgid "Page design"
+msgstr "طرح صفحه"
+
+msgid "Filters at the start"
+msgstr "فیلترها در ابتدای سطر"
+
+msgid "Filters at the end"
+msgstr "فیلترها در انتهای سطر"
+
+msgid "Filters in a drawer"
+msgstr "فیلترها در پنل کشویی"
+
+msgid "Product card"
+msgstr "کارت محصول"
+
+msgid "Compact with add button"
+msgstr "جمع‌وجور با دکمهٔ افزودن"
+
+msgid "Framed with full button"
+msgstr "قاب‌دار با دکمهٔ کامل"
+
+msgid "Large image, no frame"
+msgstr "تصویر بزرگ، بدون قاب"
+
+msgid "Columns on desktop"
+msgstr "تعداد ستون در دسکتاپ"
+
+msgid "Columns on mobile"
+msgstr "تعداد ستون در موبایل"
+
+msgid "Products per page"
+msgstr "تعداد محصول در هر صفحه"
+
+msgid "Image shape"
+msgstr "شکل تصویر"
+
+msgid "Portrait"
+msgstr "عمودی"
+
+msgid "Landscape"
+msgstr "افقی"
+
+msgid "Rating on the card"
+msgstr "امتیاز روی کارت"
+
+msgid "Show how many are left when stock is low"
+msgstr "نمایش تعداد باقی‌مانده وقتی موجودی کم است"
+
+msgid "Filters"
+msgstr "فیلترها"
+
+msgid "Price"
+msgstr "قیمت"
+
+msgid "Attributes"
+msgstr "ویژگی‌ها"
+
+msgid "Rating"
+msgstr "امتیاز"
+
+msgid "In stock"
+msgstr "موجود"
+
+msgid "Product page"
+msgstr "صفحهٔ محصول"
+
+msgid "Image beside details"
+msgstr "تصویر کنار مشخصات"
+
+msgid "Separate purchase box"
+msgstr "کادر خرید جدا"
+
+msgid "Wide image"
+msgstr "تصویر پهن"
+
+msgid "Description and reviews"
+msgstr "توضیحات و نظرها"
+
+msgid "One after another"
+msgstr "زیر هم"
+
+msgid "Tabs"
+msgstr "زبانه‌ای"
+
+msgid "Purchase bar at the bottom on mobile"
+msgstr "نوار خرید پایین صفحه در موبایل"
+
+msgid "Open images full screen"
+msgstr "بازشدن تصویر به‌صورت تمام‌صفحه"
+
+msgid "Related products"
+msgstr "محصولات مرتبط"
+
+msgid "Cart and checkout"
+msgstr "سبد خرید و تسویه‌حساب"
+
+msgid "Checkout in steps"
+msgstr "تسویه‌حساب مرحله‌ای"
+
+msgid "Address, delivery and payment on separate steps. Replaces the block versions of the cart and checkout."
+msgstr "آدرس، ارسال و پرداخت هر کدام در یک مرحله. جای نسخهٔ بلوکی سبد خرید و تسویه‌حساب را می‌گیرد."
+
+msgid "Hide menus during checkout"
+msgstr "پنهان‌کردن منوها هنگام تسویه‌حساب"
+
+msgid "Choose from saved addresses"
+msgstr "انتخاب از آدرس‌های ذخیره‌شده"
+
+msgid "Choose the address on a map"
+msgstr "انتخاب آدرس روی نقشه"
+
+msgid "The cart icon opens"
+msgstr "آیکن سبد خرید باز کند"
+
+msgid "A side panel"
+msgstr "پنل کناری"
+
+msgid "The cart page"
+msgstr "صفحهٔ سبد خرید"
+
+msgid "Show the amount left until free shipping"
+msgstr "نمایش مبلغ باقی‌مانده تا ارسال رایگان"
+
+msgid "Installment payment"
+msgstr "پرداخت اقساطی"
+
+msgid "Show installments on product pages"
+msgstr "نمایش اقساط در صفحهٔ محصول"
+
+msgid "Only services whose payment gateway is active in WooCommerce are shown."
+msgstr "فقط سرویس‌هایی نمایش داده می‌شوند که درگاهشان در ووکامرس فعال است."
+
+msgid "Show the installment amount on product cards"
+msgstr "نمایش مبلغ قسط روی کارت محصول"
+
+msgid "Number of installments"
+msgstr "تعداد قسط"
+
+msgid "Lowest price (toman)"
+msgstr "کمترین قیمت (تومان)"
+
+msgid "Highest price (toman)"
+msgstr "بیشترین قیمت (تومان)"
+
+msgid "This website template does not exist."
+msgstr "این قالب وب‌سایت وجود ندارد."
+
+msgid "This template needs WooCommerce. Activate it first."
+msgstr "این قالب به ووکامرس نیاز دارد. اول آن را فعال کنید."
+
+msgid "There is no applied template to undo."
+msgstr "قالبی اعمال نشده که برگردانده شود."
+
+msgid "Theme Builder is part of Elementor Pro. Activate it first."
+msgstr "سازندهٔ پوسته بخشی از المنتور پرو است. اول آن را فعال کنید."
+
+msgid "This design does not exist."
+msgstr "این طرح وجود ندارد."
+
+msgid "LoyalAxis header"
+msgstr "سربرگ لویال اکسیس"
+
+msgid "LoyalAxis footer"
+msgstr "پابرگ لویال اکسیس"
+
+msgid "Main menu"
+msgstr "منوی اصلی"
+
+msgid "Shop categories"
+msgstr "دسته‌های فروشگاه"
+
+msgid "Mobile menu"
+msgstr "منوی موبایل"
+
+msgid "Footer, first column"
+msgstr "پابرگ، ستون اول"
+
+msgid "Footer, second column"
+msgstr "پابرگ، ستون دوم"
+
+msgid "Blog sidebar"
+msgstr "ستون کناری وبلاگ"
+
+msgid "Shop sidebar, below the filters"
+msgstr "ستون کناری فروشگاه، زیر فیلترها"
+
+msgid "Show products"
+msgstr "نمایش محصولات"
+
+msgid "Rated %s out of 5"
+msgstr "امتیاز %s از ۵"
+
+msgid "From %s"
+msgstr "از %s"
+
+msgid "%s%%"
+msgstr "%s٪"
+
+msgid "Sale"
+msgstr "تخفیف"
+
+msgid "Out of stock"
+msgstr "ناموجود"
+
+msgid "%s left"
+msgid_plural "%s left"
+msgstr[0] "%s عدد مانده"
+msgstr[1] ""
+
+msgid "Fill in this field"
+msgstr "این قسمت را پر کنید"
+
+msgid "Enter a valid email address"
+msgstr "یک ایمیل درست وارد کنید"
+
+msgid "Finding your location…"
+msgstr "در حال یافتن موقعیت شما…"
+
+msgid "The browser did not share your location. Place the pin yourself."
+msgstr "مرورگر موقعیت شما را اعلام نکرد. نشانگر را خودتان جابه‌جا کنید."
+
+msgid "Reading the address…"
+msgstr "در حال خواندن آدرس…"
+
+msgid "No address was found here. You can still use this point and type the address."
+msgstr "آدرس این نقطه پیدا نشد. می‌توانید همین نقطه را انتخاب کنید و آدرس را بنویسید."
+
+msgid "The map could not be loaded. Type the address instead."
+msgstr "نقشه بارگذاری نشد. آدرس را بنویسید."
+
+msgid "Searching…"
+msgstr "در حال جست‌وجو…"
+
+msgid "Change address"
+msgstr "تغییر آدرس"
+
+msgid "Loading the map…"
+msgstr "در حال بارگذاری نقشه…"
+
+msgid "Delete this address?"
+msgstr "این آدرس حذف شود؟"
+
+msgid "Delivery"
+msgstr "ارسال"
+
+msgid "Payment"
+msgstr "پرداخت"
+
+msgid "Deliver to"
+msgstr "ارسال به"
+
+msgid "Delete %s"
+msgstr "حذف %s"
+
+msgid "New address"
+msgstr "آدرس جدید"
+
+msgid "Choose on the map"
+msgstr "انتخاب روی نقشه"
+
+msgid "Save this address for my next orders"
+msgstr "این آدرس برای سفارش‌های بعدی ذخیره شود"
+
+msgid "Name of the address"
+msgstr "نام آدرس"
+
+msgid "Home, office…"
+msgstr "خانه، محل کار…"
+
+msgid "Search for a street or neighborhood"
+msgstr "جست‌وجوی خیابان یا محله"
+
+msgid "Move the pin to the delivery address."
+msgstr "نشانگر را روی محل تحویل بگذارید."
+
+msgid "My location"
+msgstr "موقعیت من"
+
+msgid "Use this address"
+msgstr "استفاده از این آدرس"
+
+msgid "Enter your address to see the delivery options."
+msgstr "آدرس را وارد کنید تا روش‌های ارسال نمایش داده شود."
+
+msgid "This order does not need delivery."
+msgstr "این سفارش به ارسال نیاز ندارد."
+
+msgid "%s stars"
+msgstr "%s ستاره"
+
+msgid "Remove filter: %s"
+msgstr "حذف فیلتر: %s"
+
+msgid "Clear all"
+msgstr "پاک‌کردن همه"
+
+msgid "Only products in stock"
+msgstr "فقط محصولات موجود"
+
+msgid "Only products on sale"
+msgstr "فقط محصولات تخفیف‌دار"
+
+msgid "All categories"
+msgstr "همهٔ دسته‌ها"
+
+msgid "From"
+msgstr "از"
+
+msgid "To"
+msgstr "تا"
+
+msgid "Apply"
+msgstr "اعمال"
+
+msgid "SnappPay"
+msgstr "اسنپ‌پی"
+
+msgid "Torob Pay"
+msgstr "ترب‌پی"
+
+msgid "Pay in installments"
+msgstr "پرداخت اقساطی"
+
+msgid "%1$s installments of %2$s"
+msgstr "%1$s قسط %2$s"
+
+msgid "Payment schedule"
+msgstr "زمان‌بندی پرداخت"
+
+msgid "First installment, when you order"
+msgstr "قسط اول، هنگام سفارش"
+
+msgid "%s month later"
+msgid_plural "%s months later"
+msgstr[0] "%s ماه بعد"
+msgstr[1] ""
+
+msgid "Choose the service on the payment step. Approval and final terms are up to that service."
+msgstr "سرویس را در مرحلهٔ پرداخت انتخاب کنید. تأیید اعتبار و شرایط نهایی با همان سرویس است."
+
+msgid "Your cart is empty"
+msgstr "سبد خرید شما خالی است"
+
+msgid "Go to the shop"
+msgstr "رفتن به فروشگاه"
+
+msgid "Total"
+msgstr "جمع کل"
+
+msgid "View cart"
+msgstr "دیدن سبد خرید"
+
+msgid "Checkout"
+msgstr "تسویه‌حساب"
+
+msgid "Add to cart"
+msgstr "افزودن به سبد خرید"
+
+msgid "Remove"
+msgstr "حذف"
+
+msgid "One more"
+msgstr "یکی بیشتر"
+
+msgid "One less"
+msgstr "یکی کمتر"
+
+msgid "Added to your cart"
+msgstr "به سبد خرید اضافه شد"
+
+msgid "Choose all options first"
+msgstr "اول همهٔ گزینه‌ها را انتخاب کنید"
+
+msgid "That did not work. Please try again."
+msgstr "انجام نشد. دوباره امتحان کنید."
+
+msgid "%s left until free shipping"
+msgstr "%s تا ارسال رایگان"
+
+msgid "Shipping is free for this order"
+msgstr "ارسال این سفارش رایگان است"
+
+msgid "Search results for “%s”"
+msgstr "نتیجهٔ جست‌وجوی «%s»"
+
+msgid "Previous"
+msgstr "قبلی"
+
+msgid "Next"
+msgstr "بعدی"
+
+msgid "Nothing was found. Try another word."
+msgstr "چیزی پیدا نشد. واژهٔ دیگری را امتحان کنید."
+
+msgid "Footer, more links"
+msgstr "پابرگ، پیوندهای بیشتر"
+
+msgid "Back to cart"
+msgstr "بازگشت به سبد خرید"
+
+msgid "Auto parts"
+msgstr "قطعات خودرو"
+
+msgid "A parts shop where customers search by car, part name or part number."
+msgstr "فروشگاه قطعه که مشتری در آن با نام خودرو، نام قطعه یا شمارهٔ فنی جست‌وجو می‌کند."
+
+msgid "Engine"
+msgstr "موتور"
+
+msgid "Spark plugs and coils"
+msgstr "شمع و کویل"
+
+msgid "Oil, air and fuel filters"
+msgstr "فیلتر روغن، هوا و سوخت"
+
+msgid "Belts and tensioners"
+msgstr "تسمه و تسمه‌سفت‌کن"
+
+msgid "Brakes"
+msgstr "ترمز"
+
+msgid "Brake pads"
+msgstr "لنت ترمز"
+
+msgid "Discs and drums"
+msgstr "دیسک و کاسه"
+
+msgid "Electrical"
+msgstr "برقی"
+
+msgid "Batteries"
+msgstr "باتری"
+
+msgid "Sensors"
+msgstr "سنسور"
+
+msgid "Lights"
+msgstr "چراغ"
+
+msgid "Oils and fluids"
+msgstr "روغن و مایعات"
+
+msgid "Tires and wheels"
+msgstr "لاستیک و رینگ"
+
+msgid "Body and mirrors"
+msgstr "بدنه و آینه"
+
+msgid "Tools"
+msgstr "ابزار"
+
+msgid "Front brake pads, ceramic"
+msgstr "لنت ترمز جلو، سرامیکی"
+
+msgid "Car model"
+msgstr "مدل خودرو"
+
+msgid "Peugeot 206"
+msgstr "پژو ۲۰۶"
+
+msgid "Peugeot Pars"
+msgstr "پژو پارس"
+
+msgid "Dena"
+msgstr "دنا"
+
+msgid "Oil filter"
+msgstr "فیلتر روغن"
+
+msgid "Tiba"
+msgstr "تیبا"
+
+msgid "Engine oil 10W-40, 4 liters"
+msgstr "روغن موتور 10W-40، چهار لیتری"
+
+msgid "Battery, 60 Ah"
+msgstr "باتری ۶۰ آمپر"
+
+msgid "Iridium spark plugs, set of 4"
+msgstr "شمع ایریدیوم، بستهٔ ۴ عددی"
+
+msgid "LED headlight bulb H7, pair"
+msgstr "لامپ LED چراغ جلو H7، جفت"
+
+msgid "Timing belt kit"
+msgstr "کیت تسمه تایم"
+
+msgid "Oxygen sensor"
+msgstr "سنسور اکسیژن"
+
+msgid "Tire 185/65 R15"
+msgstr "لاستیک 185/65 R15"
+
+msgid "Combination wrench set, 12 pieces"
+msgstr "ست آچار یک‌سر رینگ، ۱۲ عددی"
+
+msgid "Shop"
+msgstr "فروشگاه"
+
+msgid "Offers"
+msgstr "پیشنهادها"
+
+msgid "Repair guides"
+msgstr "راهنمای تعمیر"
+
+msgid "About us"
+msgstr "دربارهٔ ما"
+
+msgid "Contact us"
+msgstr "تماس با ما"
+
+msgid "My orders"
+msgstr "سفارش‌های من"
+
+msgid "Find the right part for your car"
+msgstr "قطعهٔ مناسب خودروی خود را پیدا کنید"
+
+msgid "Search by car model, part name or part number."
+msgstr "با مدل خودرو، نام قطعه یا شمارهٔ فنی جست‌وجو کنید."
+
+msgid "See all parts"
+msgstr "دیدن همهٔ قطعات"
+
+msgid "Ask an expert"
+msgstr "پرسش از کارشناس"
+
+msgid "Part number shown on every product\nGenuine and aftermarket parts, clearly labeled"
+msgstr "شمارهٔ فنی روی همهٔ محصولات\nبرچسب روشن برای قطعهٔ اصلی و متفرقه"
+
+msgid "Shop by system"
+msgstr "خرید بر اساس بخش خودرو"
+
+msgid "New parts"
+msgstr "قطعات تازه"
+
+msgid "Not sure which part fits?"
+msgstr "نمی‌دانید کدام قطعه می‌خورد؟"
+
+msgid "Send us the car details"
+msgstr "مشخصات خودرو را بفرستید"
+
+msgid "Model, year and engine, or the chassis number."
+msgstr "مدل، سال و نوع موتور، یا شمارهٔ شاسی."
+
+msgid "We check the part number"
+msgstr "شمارهٔ فنی را بررسی می‌کنیم"
+
+msgid "You get the exact part and its price."
+msgstr "قطعهٔ دقیق و قیمتش را به شما می‌گوییم."
+
+msgid "Order it online"
+msgstr "آنلاین سفارش دهید"
+
+msgid "Or pick it up at the shop."
+msgstr "یا از فروشگاه تحویل بگیرید."
+
+msgid "Fit checked before shipping"
+msgstr "بررسی تناسب پیش از ارسال"
+
+msgid "When you send us the car details"
+msgstr "اگر مشخصات خودرو را بفرستید"
+
+msgid "Delivery across the country"
+msgstr "ارسال به سراسر کشور"
+
+msgid "Heavy parts by freight"
+msgstr "قطعات سنگین با باربری"
+
+msgid "Returns"
+msgstr "بازگشت کالا"
+
+msgid "For parts that were not installed"
+msgstr "برای قطعه‌ای که نصب نشده باشد"
+
+msgid "Phone advice"
+msgstr "مشاورهٔ تلفنی"
+
+msgid "During working hours"
+msgstr "در ساعت کاری"
+
+msgid "Write here which car makes you cover, which brands you supply, and how long you have been in the trade."
+msgstr "اینجا بنویسید قطعات کدام خودروها را دارید، چه برندهایی عرضه می‌کنید و چند سال است در این کار هستید."
+
+msgid "Your address"
+msgstr "آدرس شما"
+
+msgid "Saturday to Wednesday, 9 to 18\nThursday, 9 to 13"
+msgstr "شنبه تا چهارشنبه، ۹ تا ۱۸\nپنجشنبه، ۹ تا ۱۳"
+
+msgid "Clinic"
+msgstr "درمانگاه"
+
+msgid "For a clinic, practice or dentist, with doctors, services and working hours."
+msgstr "برای درمانگاه، مطب یا دندان‌پزشکی، با معرفی پزشکان، خدمات و ساعت کار."
+
+msgid "Book an appointment"
+msgstr "گرفتن نوبت"
+
+msgid "Medical services"
+msgstr "خدمات درمانی"
+
+msgid "Care for you and your family, near home"
+msgstr "مراقبت از شما و خانواده، نزدیک خانه"
+
+msgid "Doctors, laboratory and dentistry in one building."
+msgstr "پزشک، آزمایشگاه و دندان‌پزشکی در یک ساختمان."
+
+msgid "See our services"
+msgstr "دیدن خدمات"
+
+msgid "Appointments by phone and online\nLaboratory on site\nInsurance accepted at reception"
+msgstr "نوبت‌دهی تلفنی و اینترنتی\nآزمایشگاه در همین ساختمان\nپذیرش بیمه"
+
+msgid "General medicine"
+msgstr "پزشکی عمومی"
+
+msgid "Examination, prescription and referral."
+msgstr "معاینه، نسخه و ارجاع."
+
+msgid "Heart and blood pressure"
+msgstr "قلب و فشار خون"
+
+msgid "ECG and regular follow-up."
+msgstr "نوار قلب و پیگیری منظم."
+
+msgid "Dentistry"
+msgstr "دندان‌پزشکی"
+
+msgid "Check-ups, fillings and restorations."
+msgstr "معاینه، پرکردن و ترمیم."
+
+msgid "Laboratory"
+msgstr "آزمایشگاه"
+
+msgid "Blood and urine tests with online results."
+msgstr "آزمایش خون و ادرار با جواب اینترنتی."
+
+msgid "Child health"
+msgstr "سلامت کودک"
+
+msgid "Growth checks and vaccination."
+msgstr "پایش رشد و واکسیناسیون."
+
+msgid "Yearly check-up"
+msgstr "چکاپ سالانه"
+
+msgid "A complete package by age."
+msgstr "بستهٔ کامل متناسب با سن."
+
+msgid "Our doctors"
+msgstr "پزشکان ما"
+
+msgid "Doctor’s name"
+msgstr "نام پزشک"
+
+msgid "General practitioner"
+msgstr "پزشک عمومی"
+
+msgid "Cardiologist"
+msgstr "متخصص قلب"
+
+msgid "Dentist"
+msgstr "دندان‌پزشک"
+
+msgid "Pediatrician"
+msgstr "متخصص کودکان"
+
+msgid "Your visit"
+msgstr "مراجعهٔ شما"
+
+msgid "Book a time"
+msgstr "نوبت بگیرید"
+
+msgid "Call us or send the form."
+msgstr "تماس بگیرید یا فرم را بفرستید."
+
+msgid "Bring your records"
+msgstr "مدارک را همراه بیاورید"
+
+msgid "Insurance booklet, earlier tests and your list of medicines."
+msgstr "دفترچهٔ بیمه، آزمایش‌های قبلی و فهرست داروها."
+
+msgid "Come ten minutes early"
+msgstr "ده دقیقه زودتر بیایید"
+
+msgid "Reception opens your file."
+msgstr "پذیرش پروندهٔ شما را باز می‌کند."
+
+msgid "Before you come"
+msgstr "پیش از مراجعه"
+
+msgid "Do I need an appointment?"
+msgstr "باید نوبت بگیرم؟"
+
+msgid "Yes, except in an emergency. Call reception for a time on the same day."
+msgstr "بله، مگر در موارد اورژانسی. برای نوبت همان روز با پذیرش تماس بگیرید."
+
+msgid "Which insurance do you accept?"
+msgstr "چه بیمه‌ای را قبول می‌کنید؟"
+
+msgid "List the insurers you work with here."
+msgstr "بیمه‌های طرف قرارداد را اینجا بنویسید."
+
+msgid "How do I get my test results?"
+msgstr "جواب آزمایش را چطور بگیرم؟"
+
+msgid "Describe here how patients receive their results."
+msgstr "اینجا بنویسید بیمار جواب را چطور دریافت می‌کند."
+
+msgid "Address and hours"
+msgstr "آدرس و ساعت کار"
+
+msgid "Saturday to Wednesday, 8 to 20\nThursday, 8 to 14"
+msgstr "شنبه تا چهارشنبه، ۸ تا ۲۰\nپنجشنبه، ۸ تا ۱۴"
+
+msgid "Tell us the service and the days that suit you."
+msgstr "خدمت موردنظر و روزهای مناسب خود را بنویسید."
+
+msgid "Write here when the clinic opened, who leads it, and which licenses and equipment it has."
+msgstr "اینجا بنویسید درمانگاه از چه سالی باز شده، مدیر آن کیست و چه مجوزها و تجهیزاتی دارد."
+
+msgid "Pet shop"
+msgstr "پت‌شاپ"
+
+msgid "Food, toys and care products, sorted by animal."
+msgstr "غذا، اسباب‌بازی و لوازم مراقبت، به تفکیک حیوان."
+
+msgid "Dogs"
+msgstr "سگ"
+
+msgid "Dry dog food"
+msgstr "غذای خشک سگ"
+
+msgid "Canned dog food"
+msgstr "کنسرو سگ"
+
+msgid "Dog treats"
+msgstr "تشویقی سگ"
+
+msgid "Collars and leashes"
+msgstr "قلاده و بند"
+
+msgid "Dog beds"
+msgstr "تشک سگ"
+
+msgid "Cats"
+msgstr "گربه"
+
+msgid "Dry cat food"
+msgstr "غذای خشک گربه"
+
+msgid "Cat pouches and cans"
+msgstr "پوچ و کنسرو گربه"
+
+msgid "Litter and trays"
+msgstr "خاک و ظرف خاک"
+
+msgid "Scratching posts"
+msgstr "اسکرچر"
+
+msgid "Birds"
+msgstr "پرنده"
+
+msgid "Seed and pellets"
+msgstr "دانه و پلت"
+
+msgid "Cages"
+msgstr "قفس"
+
+msgid "Fish and aquariums"
+msgstr "ماهی و آکواریوم"
+
+msgid "Fish food"
+msgstr "غذای ماهی"
+
+msgid "Tanks and filters"
+msgstr "آکواریوم و فیلتر"
+
+msgid "Rabbits and hamsters"
+msgstr "خرگوش و همستر"
+
+msgid "Toys"
+msgstr "اسباب‌بازی"
+
+msgid "Bowls and feeders"
+msgstr "ظرف غذا و آب"
+
+msgid "Health and grooming"
+msgstr "بهداشت و آرایش"
+
+msgid "Vitamins and supplements"
+msgstr "ویتامین و مکمل"
+
+msgid "Shampoo and brushes"
+msgstr "شامپو و برس"
+
+msgid "Dry food for adult dogs, chicken"
+msgstr "غذای خشک سگ بالغ، مرغ"
+
+msgid "Pack size"
+msgstr "وزن بسته"
+
+msgid "3 kg"
+msgstr "۳ کیلوگرم"
+
+msgid "10 kg"
+msgstr "۱۰ کیلوگرم"
+
+msgid "Dry food for kittens, salmon"
+msgstr "غذای خشک بچه‌گربه، سالمون"
+
+msgid "1.5 kg"
+msgstr "۱٫۵ کیلوگرم"
+
+msgid "Clumping cat litter, 10 kg"
+msgstr "خاک گربهٔ کلوخه‌شونده، ۱۰ کیلوگرم"
+
+msgid "Cat pouch, tuna in jelly, 85 g"
+msgstr "پوچ گربه، تن در ژله، ۸۵ گرم"
+
+msgid "Beef jerky strips for dogs"
+msgstr "تشویقی گوشت گاو برای سگ"
+
+msgid "Nylon collar with leash"
+msgstr "قلادهٔ نایلونی با بند"
+
+msgid "Animal size"
+msgstr "جثهٔ حیوان"
+
+msgid "Small"
+msgstr "کوچک"
+
+msgid "Medium"
+msgstr "متوسط"
+
+msgid "Large"
+msgstr "بزرگ"
+
+msgid "Two-level scratching post"
+msgstr "اسکرچر دوطبقه"
+
+msgid "Rubber chew ball"
+msgstr "توپ دندانی لاستیکی"
+
+msgid "Steel bowl with non-slip base"
+msgstr "ظرف استیل با کف ضدلغزش"
+
+msgid "Seed mix for budgies, 1 kg"
+msgstr "مخلوط دانهٔ مرغ عشق، ۱ کیلوگرم"
+
+msgid "Flakes for tropical fish"
+msgstr "غذای پولکی ماهی گرمسیری"
+
+msgid "Multivitamin paste for cats"
+msgstr "خمیر مولتی‌ویتامین گربه"
+
+msgid "Care guides"
+msgstr "راهنمای نگهداری"
+
+msgid "Food and supplies for every pet"
+msgstr "غذا و لوازم برای همهٔ حیوانات خانگی"
+
+msgid "Choose your animal and find what it needs."
+msgstr "حیوان خود را انتخاب کنید و وسایلش را ببینید."
+
+msgid "Everything for a new kitten"
+msgstr "وسایل لازم برای بچه‌گربهٔ تازه‌وارد"
+
+msgid "Food, litter, a scratching post and the first toys."
+msgstr "غذا، خاک، اسکرچر و اولین اسباب‌بازی‌ها."
+
+msgid "See cat products"
+msgstr "دیدن محصولات گربه"
+
+msgid "Which pet do you have?"
+msgstr "چه حیوانی دارید؟"
+
+msgid "This week’s offers"
+msgstr "پیشنهادهای این هفته"
+
+msgid "For cats"
+msgstr "برای گربه"
+
+msgid "Dry food in large packs"
+msgstr "غذای خشک در بستهٔ بزرگ"
+
+msgid "A lower price per kilo"
+msgstr "قیمت کمتر برای هر کیلو"
+
+msgid "See products"
+msgstr "دیدن محصولات"
+
+msgid "Toys and treats"
+msgstr "اسباب‌بازی و تشویقی"
+
+msgid "For days at home"
+msgstr "برای روزهایی که خانه‌اید"
+
+msgid "For dogs"
+msgstr "برای سگ"
+
+msgid "Delivery to your door"
+msgstr "تحویل دم در"
+
+msgid "Heavy bags of food and litter too"
+msgstr "حتی کیسهٔ سنگین غذا و خاک"
+
+msgid "Original products"
+msgstr "کالای اصل"
+
+msgid "With the expiry date checked"
+msgstr "با بررسی تاریخ انقضا"
+
+msgid "For unopened packs"
+msgstr "برای بستهٔ بازنشده"
+
+msgid "Advice before you buy"
+msgstr "مشاوره پیش از خرید"
+
+msgid "Ask us about food and size"
+msgstr "دربارهٔ غذا و اندازه بپرسید"
+
+msgid "Write here who runs the shop, which animals you know best, and where customers can visit you."
+msgstr "اینجا بنویسید فروشگاه را چه کسی اداره می‌کند، کدام حیوانات را بهتر می‌شناسید و مشتری کجا می‌تواند حضوری بیاید."
+
+msgid "Professional services"
+msgstr "خدمات تخصصی"
+
+msgid "For consultants, lawyers, accountants and agencies."
+msgstr "برای مشاوران، وکلا، حسابداران و شرکت‌های خدماتی."
+
+msgid "Request a consultation"
+msgstr "درخواست مشاوره"
+
+msgid "Clear answers for your business questions"
+msgstr "پاسخ روشن به پرسش‌های کسب‌وکار شما"
+
+msgid "Contracts, tax and company matters, handled by one team."
+msgstr "قرارداد، مالیات و امور شرکت با یک تیم."
+
+msgid "What we do"
+msgstr "کار ما"
+
+msgid "Contracts"
+msgstr "قراردادها"
+
+msgid "Drafting and review before you sign."
+msgstr "تنظیم و بررسی پیش از امضا."
+
+msgid "Tax and accounts"
+msgstr "مالیات و حسابداری"
+
+msgid "Monthly books and yearly returns."
+msgstr "دفاتر ماهانه و اظهارنامهٔ سالانه."
+
+msgid "Company registration"
+msgstr "ثبت شرکت"
+
+msgid "Founding, changes and dissolution."
+msgstr "تأسیس، تغییرات و انحلال."
+
+msgid "Employment"
+msgstr "امور کارکنان"
+
+msgid "Contracts, payroll and social insurance."
+msgstr "قرارداد، حقوق و بیمهٔ تأمین اجتماعی."
+
+msgid "How we work"
+msgstr "روش کار ما"
+
+msgid "First meeting"
+msgstr "جلسهٔ اول"
+
+msgid "You explain the matter; we tell you what is possible and what it costs."
+msgstr "موضوع را توضیح می‌دهید؛ ما می‌گوییم چه کاری ممکن است و چقدر هزینه دارد."
+
+msgid "Written offer"
+msgstr "پیشنهاد کتبی"
+
+msgid "Scope, price and dates on one page."
+msgstr "محدودهٔ کار، قیمت و زمان‌بندی در یک صفحه."
+
+msgid "Work and reports"
+msgstr "اجرا و گزارش"
+
+msgid "One contact person keeps you informed."
+msgstr "یک نفر رابط شماست و شما را در جریان می‌گذارد."
+
+msgid "The team"
+msgstr "تیم ما"
+
+msgid "Managing partner"
+msgstr "شریک مدیر"
+
+msgid "Tax adviser"
+msgstr "مشاور مالیاتی"
+
+msgid "Lawyer"
+msgstr "وکیل"
+
+msgid "Tell us about your matter"
+msgstr "موضوع خود را با ما در میان بگذارید"
+
+msgid "We reply within one working day."
+msgstr "تا یک روز کاری پاسخ می‌دهیم."
+
+msgid "Common questions"
+msgstr "پرسش‌های رایج"
+
+msgid "What does the first meeting cost?"
+msgstr "جلسهٔ اول چقدر هزینه دارد؟"
+
+msgid "Write your price here, or that it is free."
+msgstr "قیمت را اینجا بنویسید، یا بنویسید رایگان است."
+
+msgid "Do you work with companies outside this city?"
+msgstr "با شرکت‌های شهرهای دیگر هم کار می‌کنید؟"
+
+msgid "Describe here how you work with clients who are further away."
+msgstr "اینجا بنویسید با مشتریان شهرهای دیگر چطور کار می‌کنید."
+
+msgid "Write here what the firm specializes in, who the partners are, and which kinds of clients you work with."
+msgstr "اینجا بنویسید تخصص شرکت چیست، شرکا چه کسانی هستند و با چه مشتریانی کار می‌کنید."
+
+msgid "General store"
+msgstr "فروشگاه عمومی"
+
+msgid "Many kinds of products in one shop, with offers on the front page."
+msgstr "انواع کالا در یک فروشگاه، با پیشنهادها در صفحهٔ اول."
+
+msgid "Digital devices"
+msgstr "کالای دیجیتال"
+
+msgid "Phones"
+msgstr "گوشی موبایل"
+
+msgid "Headphones and speakers"
+msgstr "هدفون و اسپیکر"
+
+msgid "Home and kitchen"
+msgstr "خانه و آشپزخانه"
+
+msgid "Kitchenware"
+msgstr "لوازم آشپزخانه"
+
+msgid "Lighting"
+msgstr "روشنایی"
+
+msgid "Clothing"
+msgstr "پوشاک"
+
+msgid "Women"
+msgstr "زنانه"
+
+msgid "Men"
+msgstr "مردانه"
+
+msgid "Beauty and care"
+msgstr "آرایشی و بهداشتی"
+
+msgid "Toys and children"
+msgstr "اسباب‌بازی و کودک"
+
+msgid "Books and stationery"
+msgstr "کتاب و لوازم تحریر"
+
+msgid "Gifts"
+msgstr "هدیه"
+
+msgid "Wireless headphones"
+msgstr "هدفون بی‌سیم"
+
+msgid "Color"
+msgstr "رنگ"
+
+msgid "Black"
+msgstr "مشکی"
+
+msgid "White"
+msgstr "سفید"
+
+msgid "Cotton T-shirt"
+msgstr "تی‌شرت نخی"
+
+msgid "Size"
+msgstr "سایز"
+
+msgid "M"
+msgstr "M"
+
+msgid "L"
+msgstr "L"
+
+msgid "XL"
+msgstr "XL"
+
+msgid "Ceramic pan, 28 cm"
+msgstr "تابهٔ سرامیکی، ۲۸ سانتی‌متر"
+
+msgid "Reading lamp"
+msgstr "چراغ مطالعه"
+
+msgid "Hand cream, 75 ml"
+msgstr "کرم دست، ۷۵ میلی‌لیتر"
+
+msgid "Wooden building blocks"
+msgstr "مکعب‌های چوبی"
+
+msgid "Hardcover notebook"
+msgstr "دفتر جلد سخت"
+
+msgid "Scented candle in glass"
+msgstr "شمع معطر شیشه‌ای"
+
+msgid "Portable speaker"
+msgstr "اسپیکر قابل‌حمل"
+
+msgid "Linen shirt"
+msgstr "پیراهن لینن"
+
+msgid "New season, new things for your home"
+msgstr "فصل تازه، وسایل تازه برای خانه"
+
+msgid "See what arrived this week."
+msgstr "تازه‌های این هفته را ببینید."
+
+msgid "See new products"
+msgstr "دیدن محصولات تازه"
+
+msgid "Offers of the week"
+msgstr "پیشنهادهای هفته"
+
+msgid "Prices are valid until Friday night."
+msgstr "قیمت‌ها تا جمعه شب اعتبار دارد."
+
+msgid "See offers"
+msgstr "دیدن پیشنهادها"
+
+msgid "New products"
+msgstr "محصولات تازه"
+
+msgid "For your home"
+msgstr "برای خانه"
+
+msgid "Kitchen, light and textiles"
+msgstr "آشپزخانه، روشنایی و منسوجات"
+
+msgid "Gift ideas"
+msgstr "ایده برای هدیه"
+
+msgid "Sorted by budget"
+msgstr "بر اساس بودجه"
+
+msgid "Best sellers"
+msgstr "پرفروش‌ها"
+
+msgid "Fast delivery"
+msgstr "ارسال سریع"
+
+msgid "See the delivery options at checkout"
+msgstr "روش‌های ارسال را هنگام تسویه‌حساب ببینید"
+
+msgid "Secure payment"
+msgstr "پرداخت امن"
+
+msgid "Through the bank gateway"
+msgstr "از درگاه بانکی"
+
+msgid "For unused products"
+msgstr "برای کالای استفاده‌نشده"
+
+msgid "Support"
+msgstr "پشتیبانی"
+
+msgid "By phone and message"
+msgstr "با تلفن و پیام"
+
+msgid "Write here what the shop sells, where the products come from, and who answers when a customer calls."
+msgstr "اینجا بنویسید فروشگاه چه می‌فروشد، کالاها از کجا تأمین می‌شوند و چه کسی پاسخ تماس مشتری را می‌دهد."
+
+msgid "You must be logged in to checkout."
+msgstr "برای تسویه‌حساب باید وارد حساب خود شوید."
+
+msgid "Continue to delivery"
+msgstr "ادامه به ارسال"
+
+msgid "Back"
+msgstr "بازگشت"
+
+msgid "Continue to payment"
+msgstr "ادامه به پرداخت"
+
+msgid "Your order"
+msgstr "سفارش شما"
+
+msgid "Product"
+msgstr "محصول"
+
+msgid "Subtotal"
+msgstr "جمع جزء"
