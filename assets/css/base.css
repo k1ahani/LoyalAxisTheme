@@ -159,6 +159,12 @@ body:has(dialog[open]){overflow:hidden}
 .is-open>.la-expand .la-icon{transform:rotate(-90deg)}
 
 /* Footer */
+.la-header-builder,.la-footer-builder{--container-max-width:calc(var(--la-container) + 32px);--row-gap:0px}
+.la-header-builder .e-con>.e-con-inner{flex-wrap:nowrap;gap:12px 24px}
+.la-header-builder .elementor-element[class*="elementor-widget-loyalaxis"]{flex:none;width:auto;max-width:100%}
+.la-header-builder .elementor-element.elementor-widget-loyalaxis-menu{flex:0 1 auto;margin-inline-end:auto}
+.la-header-builder .elementor-element.elementor-widget-loyalaxis-search{flex:0 99999 480px;min-width:160px}
+.la-header-builder .elementor-element:empty,.la-footer-builder .elementor-element:empty{display:none}
 .la-footer{background:var(--la-footer-bg);color:var(--la-footer-bg-ink);padding-block:44px 24px;font-size:.95rem}
 .la-footer a{color:inherit;text-decoration:none}
 .la-footer a:hover{text-decoration:underline}
@@ -254,13 +260,18 @@ body:has(dialog[open]){overflow:hidden}
 
 @media (max-width:1024px){
 	.la-act-label,.la-header .la-nav,.la-header .la-side .la-phone,.la-header>.la-bar>.la-phone,.la-topbar,.la-header .la-actions .la-cta{display:none}
-	.la-header:not(.la-header-minimal,.la-header-builder) .la-burger,.la-header-centered .la-burger{display:inline-flex}
+	.la-header:not(.la-header-minimal) .la-burger,.la-header-centered .la-burger{display:inline-flex}
 	.la-header-centered>.la-bar{display:flex}
 	.la-header-centered .la-side{order:3;margin-inline-start:auto}
 	.la-header-centered .la-actions{order:4;margin:0}
 	.la-header .la-logo{margin-inline-end:auto}
 	.la-header-centered .la-logo{margin:0}
 	.la-header-focus .la-phone{display:inline-flex!important}
+	.la-header-builder .elementor-element.elementor-widget-loyalaxis-menu{order:-1;margin:0}
+	.la-header-builder .elementor-element.elementor-widget-loyalaxis-logo{margin-inline-end:auto}
+	.la-header-builder .e-con>.e-con-inner{flex-wrap:wrap}
+	.la-header-builder .e-con:has(>.e-con-inner>.elementor-widget-loyalaxis-menu:only-child){position:absolute;inset-block-start:0;inset-inline-end:0;width:auto}
+	.la-header-builder .elementor-element.elementor-widget-loyalaxis-search{order:9;flex:1 1 100%}
 	.la-footer-cols{grid-template-columns:1fr 1fr}
 	.la-page[class*="has-sidebar"]{grid-template-columns:1fr}
 	.la-page .la-sidebar{order:2!important}

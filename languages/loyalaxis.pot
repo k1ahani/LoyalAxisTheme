@@ -203,6 +203,42 @@ msgstr ""
 msgid "Space above and below"
 msgstr ""
 
+#: inc/Elementor/section-widgets.php:132
+#: website-templates/auto-parts/template.php:121
+#: website-templates/auto-parts/template.php:131
+#: website-templates/auto-parts/template.php:166
+#: website-templates/auto-parts/template.php:167
+#: website-templates/medical/template.php:45
+#: website-templates/medical/template.php:53
+#: website-templates/medical/template.php:117
+#: website-templates/medical/template.php:121
+#: website-templates/medical/template.php:122
+#: website-templates/pet-shop/template.php:91
+#: website-templates/pet-shop/template.php:101
+#: website-templates/pet-shop/template.php:128
+#: website-templates/pet-shop/template.php:128
+#: website-templates/services/template.php:45
+#: website-templates/services/template.php:53
+#: website-templates/services/template.php:90
+#: website-templates/services/template.php:113
+#: website-templates/services/template.php:114
+#: website-templates/store/template.php:118
+#: website-templates/store/template.php:128
+#: website-templates/store/template.php:161
+#: website-templates/store/template.php:162
+msgid "Contact us"
+msgstr ""
+
+#: inc/Elementor/section-widgets.php:133
+#: website-templates/auto-parts/template.php:167
+#: website-templates/medical/template.php:102
+#: website-templates/medical/template.php:122
+#: website-templates/pet-shop/template.php:128
+#: website-templates/services/template.php:114
+#: website-templates/store/template.php:162
+msgid "Your address"
+msgstr ""
+
 #: inc/Elements.php:103
 #: inc/Elements.php:105
 #: inc/Elements.php:161
@@ -1750,31 +1786,6 @@ msgstr ""
 msgid "About us"
 msgstr ""
 
-#: website-templates/auto-parts/template.php:121
-#: website-templates/auto-parts/template.php:131
-#: website-templates/auto-parts/template.php:166
-#: website-templates/auto-parts/template.php:167
-#: website-templates/medical/template.php:45
-#: website-templates/medical/template.php:53
-#: website-templates/medical/template.php:117
-#: website-templates/medical/template.php:121
-#: website-templates/medical/template.php:122
-#: website-templates/pet-shop/template.php:91
-#: website-templates/pet-shop/template.php:101
-#: website-templates/pet-shop/template.php:128
-#: website-templates/pet-shop/template.php:128
-#: website-templates/services/template.php:45
-#: website-templates/services/template.php:53
-#: website-templates/services/template.php:90
-#: website-templates/services/template.php:113
-#: website-templates/services/template.php:114
-#: website-templates/store/template.php:118
-#: website-templates/store/template.php:128
-#: website-templates/store/template.php:161
-#: website-templates/store/template.php:162
-msgid "Contact us"
-msgstr ""
-
 #: website-templates/auto-parts/template.php:129
 #: website-templates/pet-shop/template.php:99
 #: website-templates/store/template.php:126
@@ -1873,15 +1884,6 @@ msgstr ""
 
 #: website-templates/auto-parts/template.php:165
 msgid "Write here which car makes you cover, which brands you supply, and how long you have been in the trade."
-msgstr ""
-
-#: website-templates/auto-parts/template.php:167
-#: website-templates/medical/template.php:102
-#: website-templates/medical/template.php:122
-#: website-templates/pet-shop/template.php:128
-#: website-templates/services/template.php:114
-#: website-templates/store/template.php:162
-msgid "Your address"
 msgstr ""
 
 #: website-templates/auto-parts/template.php:167

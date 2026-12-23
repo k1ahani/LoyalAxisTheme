@@ -60,7 +60,15 @@ final class Integration {
 		foreach ( $sections as $row ) {
 			$section = Library::get( (string) $row[0] );
 			if ( $section ) {
-				$data[] = self::container( array( self::widget( 'loyalaxis-' . $row[0], self::to_controls( $section->fields(), (array) ( $row[1] ?? array() ) ) ) ) );
+				$fields = $section->fields();
+				$values = (array) ( $row[1] ?? array() );
+				// Fields the template leaves out stay empty instead of taking the widget's starter text.
+				foreach ( $fields as $key => $field ) {
+					if ( ! isset( $values[ $key ] ) && in_array( $field[0], array( 'text', 'textarea', 'repeater' ), true ) ) {
+						$values[ $key ] = $field[2] ?? '';
+					}
+				}
+				$data[] = self::container( array( self::widget( 'loyalaxis-' . $row[0], self::to_controls( $fields, $values ) ) ) );
 			}
 		}
 

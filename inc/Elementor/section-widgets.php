@@ -105,8 +105,35 @@ abstract class Section_Widget extends Widget_Base {
 			if ( isset( $field[2] ) && $field[2] !== '' && ! is_bool( $field[2] ) ) {
 				$control['default'] = $field[2];
 			}
+			$starter = $target === $this && empty( $control['default'] ) ? $this->starter( $key, $field ) : '';
+			if ( $starter !== '' ) {
+				$control['default'] = $starter;
+			}
 			$target->add_control( $key, $control );
 		}
+	}
+
+	/** What a newly added widget shows, so there is something to edit. */
+	private function starter( string $key, array $field ) {
+		if ( $field[0] === 'repeater' ) {
+			$row = array();
+			foreach ( $field[3] as $name => $column ) {
+				if ( in_array( $column[0], array( 'text', 'textarea' ), true ) && $name !== 'button2' ) {
+					$row[ $name ] = $column[1];
+				} elseif ( $column[0] === 'icon' ) {
+					$row[ $name ] = 'check';
+				}
+			}
+
+			return array_fill( 0, $key === 'slides' ? 1 : 3, $row );
+		}
+		$starters = array(
+			'title'   => $this->get_title(),
+			'button'  => __( 'Contact us', 'loyalaxis' ),
+			'address' => __( 'Your address', 'loyalaxis' ),
+		);
+
+		return $starters[ $key ] ?? '';
 	}
 
 	private static function category_choices(): array {

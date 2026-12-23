@@ -399,7 +399,7 @@ final class Importer {
 		foreach ( $parts[ $type ][ $design ] as $row ) {
 			$widgets = array();
 			foreach ( $row as $name ) {
-				if ( $name === 'cart' && ! class_exists( 'WooCommerce' ) ) {
+				if ( ( $name === 'cart' && ( ! class_exists( 'WooCommerce' ) || ! Options::get( 'header_cart' ) ) ) || ( $name === 'account' && ! Options::get( 'header_account' ) ) ) {
 					continue;
 				}
 				$widgets[] = strpos( $name, 'footer-' ) === 0
@@ -411,7 +411,7 @@ final class Importer {
 				'flex_direction'       => 'row',
 				'flex_align_items'     => $type === 'header' ? 'center' : 'flex-start',
 				'flex_justify_content' => count( $widgets ) > 1 ? 'space-between' : 'center',
-				'padding'              => array( 'unit' => 'px', 'top' => '14', 'right' => '16', 'bottom' => '14', 'left' => '16', 'isLinked' => false ),
+				'padding'              => array( 'unit' => 'px', 'top' => '10', 'right' => '16', 'bottom' => '10', 'left' => '16', 'isLinked' => false ),
 			), true );
 		}
 		$names   = array( 'header' => __( 'LoyalAxis header', 'loyalaxis' ), 'footer' => __( 'LoyalAxis footer', 'loyalaxis' ) );
@@ -419,7 +419,7 @@ final class Importer {
 		if ( is_wp_error( $post_id ) ) {
 			return $post_id;
 		}
-		self::elementor_meta( $post_id, array( Elementor::container( $rows, array( 'html_tag' => $type, 'css_classes' => 'la-' . $type . '-builder' ) ) ), $type );
+		self::elementor_meta( $post_id, array( Elementor::container( $rows, array( 'html_tag' => $type, 'css_classes' => 'la-' . $type . ' la-' . $type . '-builder' ) ) ), $type );
 		wp_set_object_terms( $post_id, $type, 'elementor_library_type' );
 		update_post_meta( $post_id, '_elementor_conditions', array( 'include/general' ) );
 		if ( class_exists( '\ElementorPro\Modules\ThemeBuilder\Module' ) ) {

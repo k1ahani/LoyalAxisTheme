@@ -303,7 +303,7 @@
 	const note = ( message ) => {
 		dialog.querySelector( '[data-la-map-note]' ).textContent = message;
 	};
-	let leaflet, marker, found = null, lookups = 0;
+	let leaflet, marker, found = null, lookups = 0, lookup = null;
 	const library = () => window.L ? Promise.resolve() : new Promise( ( resolve, reject ) => {
 		document.head.append( el( 'link', { rel: 'stylesheet', href: map.css } ) );
 		document.head.append( el( 'script', { src: map.js, onload: resolve, onerror: reject } ) );
@@ -317,7 +317,8 @@
 		}
 		return response.json();
 	};
-	const place = async ( lat, lng, zoom ) => {
+	const place = ( ...args ) => ( lookup = locate( ...args ) );
+	const locate = async ( lat, lng, zoom ) => {
 		marker.setLatLng( [ lat, lng ] );
 		leaflet.setView( [ lat, lng ], zoom || leaflet.getZoom() );
 		found = null;
@@ -387,11 +388,16 @@
 		}
 		navigator.geolocation.getCurrentPosition( ( position ) => place( position.coords.latitude, position.coords.longitude, 17 ), () => note( text.denied ), { enableHighAccuracy: true, timeout: 12000 } );
 	} );
-	dialog?.querySelector( '[data-la-map-use]' ).addEventListener( 'click', async () => {
+	dialog?.querySelector( '[data-la-map-use]' ).addEventListener( 'click', async ( event ) => {
 		if ( ! marker ) {
 			dialog.close();
 			return;
 		}
+		// The address may still be on its way; a slow service must not hold up the checkout.
+		const button = event.currentTarget;
+		button.disabled = true;
+		await Promise.race( [ lookup, new Promise( ( resolve ) => setTimeout( resolve, 5000 ) ) ] );
+		button.disabled = false;
 		const at = marker.getLatLng();
 		const fresh = form.querySelector( '[name="la_address"][value="new"]' );
 		if ( fresh && ! fresh.checked ) {
@@ -412,7 +418,7 @@
 			country: ( a.country_code || '' ).toUpperCase(),
 			state: states.length ? state?.value || '' : a.state || '',
 			city: a.city || a.town || a.village || a.county || '',
-			address_1: [ a.suburb || a.neighbourhood, a.road, a.house_number ].filter( Boolean ).join( config.lang === 'fa' ? '، ' : ' ' ),
+			address_1: [ a.neighbourhood || a.suburb, a.road, a.house_number ].filter( Boolean ).join( config.lang === 'fa' ? '، ' : ' ' ),
 			postcode: ( a.postcode || '' ).replace( /\D/g, '' ),
 		} );
 	} );

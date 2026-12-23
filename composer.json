@@ -1,0 +1,22 @@
+{
+    "name": "loyalaxis/loyalaxis-theme",
+    "description": "LoyalAxis WordPress theme",
+    "type": "wordpress-theme",
+    "license": "GPL-3.0-or-later",
+    "require": {
+        "php": ">=7.4"
+    },
+    "scripts": {
+        "release": "@php tools/release.php",
+        "check": "@php tools/release.php check",
+        "i18n": [
+            "@php tools/make-pot.php",
+            "@php tools/make-mo.php"
+        ]
+    },
+    "scripts-descriptions": {
+        "release": "Build info/themes/loyalaxis.zip and publish its version in the update manifests",
+        "check": "Compare the update manifests with the built package",
+        "i18n": "Collect the strings and compile the translations"
+    }
+}
