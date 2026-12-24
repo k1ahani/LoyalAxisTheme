@@ -6,45 +6,73 @@ use LoyalAxisTheme\Theme;
 
 defined( 'ABSPATH' ) || exit;
 
-/** Settings as CSS custom properties, plus the @font-face rules of the one chosen family. */
+/** Settings as CSS custom properties, plus the @font-face rules of the one chosen family and of local digits. */
 final class Css {
 
 	public static function build(): string {
 		$font  = self::font();
 		$rules = '';
 		foreach ( Schema::css_vars() as $key => $var ) {
-			$value  = Options::get( $key );
-			$rules .= $var['name'] . ':' . $value . $var['unit'] . ';';
-			if ( ! empty( $var['contrast'] ) ) {
-				$rules .= $var['name'] . '-ink:' . self::ink( (string) $value ) . ';';
-			}
+			$rules .= $var['name'] . ':' . Options::get( $key ) . $var['unit'] . ';';
 		}
 
 		$shapes = array( 'square' => '0', 'pill' => '99px' );
 		$rules .= '--la-btn-r:' . ( $shapes[ Options::get( 'btn_shape' ) ] ?? 'min(var(--la-radius),14px)' ) . ';';
 
-		return $font['face'] . ':root{' . $rules . '--la-font:' . $font['stack'] . '}' . trim( (string) Options::get( 'custom_css' ) );
+		$digits = self::digits();
+		$stack  = ( $digits !== '' ? '"LA Digits",' : '' ) . $font['stack'];
+
+		return $digits . $font['face'] . ':root{' . $rules . '--la-font:' . $stack . '}' . Palettes::css() . self::elementor() . trim( (string) Options::get( 'custom_css' ) );
 	}
 
-	/** Black or white, whichever is easier to read on the colour (WCAG relative luminance). */
-	public static function ink( string $hex ): string {
-		$hex = ltrim( $hex, '#' );
-		if ( strlen( $hex ) === 3 ) {
-			$hex = $hex[0] . $hex[0] . $hex[1] . $hex[1] . $hex[2] . $hex[2];
+	/**
+	 * A 2 KB font that draws 0-9 in their Persian or Arabic shape. The text itself keeps ordinary
+	 * digits, so prices, quantities and form values stay what scripts and gateways expect.
+	 */
+	private static function digits(): string {
+		$script = Theme::digits();
+		if ( $script === '' || Options::get( 'digits' ) !== 'local' ) {
+			return '';
 		}
-		$light = 0;
-		foreach ( array( 0.2126, 0.7152, 0.0722 ) as $i => $weight ) {
-			$c      = hexdec( substr( $hex, $i * 2, 2 ) ) / 255;
-			$light += $weight * ( $c <= 0.03928 ? $c / 12.92 : pow( ( $c + 0.055 ) / 1.055, 2.4 ) );
+		$data = file_get_contents( LOYALAXIS_DIR . '/assets/fonts/digits-' . $script . '.woff' );
+
+		return $data ? '@font-face{font-family:"LA Digits";src:url(data:font/woff;base64,' . base64_encode( $data ) . ') format("woff");font-weight:100 900;unicode-range:U+30-39}' : '';
+	}
+
+	/**
+	 * Elementor's global colors and fonts follow the theme until someone changes them in
+	 * Elementor's Site Settings.
+	 */
+	private static function elementor(): string {
+		if ( ! did_action( 'elementor/loaded' ) ) {
+			return '';
+		}
+		$kit      = (array) get_post_meta( (int) get_option( 'elementor_active_kit' ), '_elementor_page_settings', true );
+		$colors   = array_map( 'strtoupper', array_column( (array) ( $kit['system_colors'] ?? array() ), 'color', '_id' ) );
+		$defaults = array( 'primary' => '#6EC1E4', 'secondary' => '#54595F', 'text' => '#7A7A7A', 'accent' => '#61CE70' );
+		$fonts    = array_unique( array_filter( array_column( (array) ( $kit['system_typography'] ?? array() ), 'typography_font_family' ) ) );
+		$rules    = '';
+		if ( ! array_diff_assoc( $colors, $defaults ) ) {
+			$rules .= '--e-global-color-primary:var(--la-primary);--e-global-color-secondary:var(--la-secondary);--e-global-color-text:var(--la-text);--e-global-color-accent:var(--la-btn);';
+		}
+		if ( ! array_diff( $fonts, array( 'Roboto', 'Roboto Slab' ) ) ) {
+			foreach ( array_keys( $defaults ) as $name ) {
+				$rules .= '--e-global-typography-' . $name . '-font-family:var(--la-font);';
+			}
 		}
 
-		return $light > 0.36 ? '#14181f' : '#ffffff';
+		return $rules === '' ? '' : 'body[class*="elementor-kit-"]{' . $rules . '}';
+	}
+
+	/** Black or white, whichever is readable on the color. */
+	public static function ink( string $hex ): string {
+		return Palettes::ink( $hex );
 	}
 
 	/** @return array{face:string,stack:string,preload:string} */
 	public static function font(): array {
 		$system = 'system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",Tahoma,sans-serif';
-		$choice = Options::get( Theme::is_persian() ? 'font_fa' : 'font_latin' );
+		$choice = Options::get( Theme::digits() !== '' ? 'font_fa' : 'font_latin' );
 		$dir    = LOYALAXIS_URI . '/assets/fonts/';
 		$face   = static function ( $family, $url, $weight ) {
 			return '@font-face{font-family:"' . $family . '";src:url("' . esc_url_raw( $url ) . '") format("woff2");font-weight:' . $weight . ';font-style:normal;font-display:swap}';

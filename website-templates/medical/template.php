@@ -13,7 +13,9 @@ return array(
 	'name' => __( 'Clinic', 'loyalaxis' ),
 	'description' => __( 'For a clinic, practice or dentist, with doctors, services and working hours.', 'loyalaxis' ),
 	'type' => 'service',
+	'about' => __( 'Write here when the clinic opened, who leads it, and which licenses and equipment it has.', 'loyalaxis' ),
 	'settings' => array(
+		'palette_dark' => 'ocean',
 		'topbar_text' => '',
 		'header_cta_text' => __( 'Book an appointment', 'loyalaxis' ),
 		'header_cta_url' => '',
@@ -117,7 +119,6 @@ return array(
 			array( 'cta', array( 'title' => __( 'Book an appointment', 'loyalaxis' ), 'text' => __( 'Tell us the service and the days that suit you.', 'loyalaxis' ), 'button' => __( 'Contact us', 'loyalaxis' ), 'url' => '@page:contact' ) ),
 		) ),
 		'blog' => array( 'title' => __( 'Blog', 'loyalaxis' ) ),
-		'about' => array( 'title' => __( 'About us', 'loyalaxis' ), 'content' => '<!-- wp:paragraph --><p>' . esc_html__( 'Write here when the clinic opened, who leads it, and which licenses and equipment it has.', 'loyalaxis' ) . '</p><!-- /wp:paragraph -->' ),
 		'contact' => array( 'title' => __( 'Contact us', 'loyalaxis' ), 'sections' => array(
 			array( 'contact', array( 'title' => __( 'Contact us', 'loyalaxis' ), 'address' => __( 'Your address', 'loyalaxis' ), 'phone' => '021-00000000', 'hours' => __( "Saturday to Wednesday, 9 to 18\nThursday, 9 to 13", 'loyalaxis' ) ) ),
 		) ),

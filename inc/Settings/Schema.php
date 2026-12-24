@@ -9,9 +9,11 @@ defined( 'ABSPATH' ) || exit;
  * an entry here (or on the `loyalaxis_settings_schema` filter) and code that reads it.
  *
  * Field keys:
- *   type     toggle|range|number|color|select|visual|list|image|url|text|textarea|html|css
+ *   type     toggle|range|number|color|select|visual|list|image|url|text|textarea|html|css,
+ *            rows (a table; see columns), palette and palettes (colors section only)
  *   target   CSS selector of the page area the setting changes; the preview outlines it
  *   css      custom property to set, applied in the preview without a reload
+ *   columns  columns of a rows field: key => type (text|number|select|url|image), label, default
  *   show_if  array( other field, value ): shown only while the other field has that value
  */
 final class Schema {
@@ -52,7 +54,6 @@ final class Schema {
 				$vars[ $key ] = array(
 					'name'     => $field['css'],
 					'unit'     => $field['unit'] ?? '',
-					'contrast' => ! empty( $field['contrast'] ),
 				);
 			}
 		}
@@ -67,11 +68,18 @@ final class Schema {
 			$fields = array();
 			foreach ( $section['fields'] as $key => $field ) {
 				if ( isset( $field['choices'] ) ) {
-					$choices = array();
-					foreach ( $field['choices'] as $value => $label ) {
-						$choices[] = array( 'value' => (string) $value, 'label' => $label );
+					$field['choices'] = self::choice_list( $field['choices'] );
+				}
+				if ( isset( $field['columns'] ) ) {
+					$columns = array();
+					foreach ( $field['columns'] as $name => $column ) {
+						if ( isset( $column['choices'] ) ) {
+							// A callback, because the list is not known until plugins have loaded.
+							$column['choices'] = self::choice_list( is_callable( $column['choices'] ) ? $column['choices']() : $column['choices'] );
+						}
+						$columns[] = array( 'key' => $name ) + $column;
 					}
-					$field['choices'] = $choices;
+					$field['columns'] = $columns;
 				}
 				$fields[] = array( 'key' => $key ) + $field;
 			}
@@ -79,6 +87,32 @@ final class Schema {
 		}
 
 		return $sections;
+	}
+
+	private static function choice_list( array $choices ): array {
+		$list = array();
+		foreach ( $choices as $value => $label ) {
+			$list[] = array( 'value' => (string) $value, 'label' => $label );
+		}
+
+		return $list;
+	}
+
+	private static function color_fields(): array {
+		$fields = array(
+			'scheme_default'  => array( 'type' => 'visual', 'label' => __( 'Appearance', 'loyalaxis' ), 'default' => 'light', 'choices' => array( 'light' => __( 'Light', 'loyalaxis' ), 'dark' => __( 'Dark', 'loyalaxis' ), 'system' => __( 'Same as the device', 'loyalaxis' ) ) ),
+			'scheme_toggle'   => array( 'type' => 'toggle', 'label' => __( 'Let visitors switch between light and dark', 'loyalaxis' ), 'default' => true, 'target' => '.la-scheme', 'desc' => __( 'Adds a button to the header and remembers the choice on that device.', 'loyalaxis' ) ),
+			'palette_light'   => array( 'type' => 'palette', 'label' => __( 'Light palette', 'loyalaxis' ), 'default' => Palettes::FALLBACK, 'scheme' => 'light' ),
+			'palette_dark'    => array( 'type' => 'palette', 'label' => __( 'Dark palette', 'loyalaxis' ), 'default' => Palettes::FALLBACK, 'scheme' => 'dark' ),
+			'palettes_custom' => array( 'type' => 'palettes', 'label' => __( 'Your palettes', 'loyalaxis' ), 'default' => array() ),
+		);
+		foreach ( Palettes::SCHEMES as $scheme => $prefix ) {
+			foreach ( Palettes::labels() as $token => $label ) {
+				$fields[ $prefix . $token ] = array( 'type' => 'color', 'label' => $label, 'default' => '', 'scheme' => $scheme, 'token' => $token );
+			}
+		}
+
+		return $fields;
 	}
 
 	private static function build(): array {
@@ -96,25 +130,16 @@ final class Schema {
 			'colors'      => array(
 				'title'  => __( 'Colors', 'loyalaxis' ),
 				'icon'   => 'palette',
-				'fields' => array(
-					'color_primary'   => array( 'type' => 'color', 'label' => __( 'Main color', 'loyalaxis' ), 'default' => '#0f5f57', 'css' => '--la-primary', 'contrast' => true, 'target' => '.la-btn, .button', 'desc' => __( 'Buttons, links and the selected item in menus.', 'loyalaxis' ) ),
-					'color_accent'    => array( 'type' => 'color', 'label' => __( 'Accent color', 'loyalaxis' ), 'default' => '#e4572e', 'css' => '--la-accent', 'contrast' => true, 'target' => '.la-badge, .la-count', 'desc' => __( 'Sale labels and the number on the cart.', 'loyalaxis' ) ),
-					'color_text'      => array( 'type' => 'color', 'label' => __( 'Text', 'loyalaxis' ), 'default' => '#1c2326', 'css' => '--la-text' ),
-					'color_muted'     => array( 'type' => 'color', 'label' => __( 'Secondary text', 'loyalaxis' ), 'default' => '#5d6a6e', 'css' => '--la-muted' ),
-					'color_bg'        => array( 'type' => 'color', 'label' => __( 'Page background', 'loyalaxis' ), 'default' => '#ffffff', 'css' => '--la-bg' ),
-					'color_surface'   => array( 'type' => 'color', 'label' => __( 'Tinted areas', 'loyalaxis' ), 'default' => '#f1f5f4', 'css' => '--la-surface', 'desc' => __( 'Search box, product image background and alternating sections.', 'loyalaxis' ) ),
-					'color_border'    => array( 'type' => 'color', 'label' => __( 'Lines', 'loyalaxis' ), 'default' => '#dde4e2', 'css' => '--la-line' ),
-					'color_header_bg' => array( 'type' => 'color', 'label' => __( 'Header background', 'loyalaxis' ), 'default' => '#ffffff', 'css' => '--la-header-bg', 'contrast' => true, 'target' => '.la-header' ),
-					'color_footer_bg' => array( 'type' => 'color', 'label' => __( 'Footer background', 'loyalaxis' ), 'default' => '#12302d', 'css' => '--la-footer-bg', 'contrast' => true, 'target' => '.la-footer' ),
-				),
+				'fields' => self::color_fields(),
 			),
 			'typography'  => array(
 				'title'  => __( 'Fonts', 'loyalaxis' ),
 				'icon'   => 'type',
 				'fields' => array(
-					'font_fa'         => array( 'type' => 'visual', 'label' => __( 'Persian font', 'loyalaxis' ), 'default' => 'vazirmatn', 'choices' => array( 'vazirmatn' => __( 'Vazirmatn', 'loyalaxis' ), 'iransans' => __( 'IRANSans', 'loyalaxis' ), 'system' => __( 'Device font', 'loyalaxis' ) ), 'desc' => __( 'Used while the site language is Persian.', 'loyalaxis' ) ),
+					'font_fa'         => array( 'type' => 'visual', 'label' => __( 'Persian and Arabic font', 'loyalaxis' ), 'default' => 'vazirmatn', 'choices' => array( 'vazirmatn' => __( 'Vazirmatn', 'loyalaxis' ), 'iransans' => __( 'IRANSans', 'loyalaxis' ), 'system' => __( 'Device font', 'loyalaxis' ) ), 'desc' => __( 'Used while the site language is Persian or Arabic.', 'loyalaxis' ) ),
 					'font_latin'      => array( 'type' => 'select', 'label' => __( 'Font for other languages', 'loyalaxis' ), 'default' => 'system', 'choices' => array( 'system' => __( 'Device font (no download)', 'loyalaxis' ), 'serif' => __( 'Serif (no download)', 'loyalaxis' ), 'vazirmatn' => __( 'Vazirmatn', 'loyalaxis' ), 'custom' => __( 'Your own font file', 'loyalaxis' ) ) ),
 					'font_custom_url' => array( 'type' => 'url', 'label' => __( 'Font file address (WOFF2)', 'loyalaxis' ), 'default' => '', 'show_if' => array( 'font_latin', 'custom' ) ),
+					'digits'          => array( 'type' => 'select', 'label' => __( 'Digits on Persian and Arabic pages', 'loyalaxis' ), 'default' => 'local', 'choices' => array( 'local' => __( 'Persian or Arabic, by language', 'loyalaxis' ), 'latin' => __( 'Latin (0-9)', 'loyalaxis' ) ), 'desc' => __( 'Changes how prices, quantities and other numbers look. The stored values stay the same.', 'loyalaxis' ) ),
 					'font_size'       => array( 'type' => 'range', 'label' => __( 'Text size', 'loyalaxis' ), 'default' => 16, 'min' => 14, 'max' => 20, 'unit' => 'px', 'css' => '--la-size' ),
 					'heading_weight'  => array( 'type' => 'range', 'label' => __( 'Heading weight', 'loyalaxis' ), 'default' => 700, 'min' => 400, 'max' => 900, 'step' => 100, 'css' => '--la-h-weight', 'target' => 'h1, h2, h3' ),
 				),
@@ -136,6 +161,7 @@ final class Schema {
 					'header_sticky'   => array( 'type' => 'toggle', 'label' => __( 'Keep the header visible while scrolling', 'loyalaxis' ), 'default' => true, 'target' => '.la-header' ),
 					'header_search'   => array( 'type' => 'toggle', 'label' => __( 'Search', 'loyalaxis' ), 'default' => true, 'target' => '.la-header .la-search, .la-header [data-la-open="la-search-dialog"]' ),
 					'header_account'  => array( 'type' => 'toggle', 'label' => __( 'Account link', 'loyalaxis' ), 'default' => true, 'target' => '.la-header .la-account' ),
+					'header_account_menu' => array( 'type' => 'toggle', 'label' => __( 'Open a menu with login from the account link', 'loyalaxis' ), 'default' => $woo, 'target' => '.la-header .la-account', 'show_if' => array( 'header_account', true ), 'desc' => __( 'Guests can log in there with the methods that are on in the LoyalAxis login settings.', 'loyalaxis' ) ),
 					'header_cart'     => array( 'type' => 'toggle', 'label' => __( 'Cart', 'loyalaxis' ), 'default' => true, 'target' => '.la-header .la-cart' ),
 					'header_cta_text' => array( 'type' => 'text', 'label' => __( 'Button text', 'loyalaxis' ), 'default' => '', 'target' => '.la-header .la-cta', 'desc' => __( 'For example "Book an appointment". Leave empty for no button.', 'loyalaxis' ) ),
 					'header_cta_url'  => array( 'type' => 'url', 'label' => __( 'Button link', 'loyalaxis' ), 'default' => '', 'target' => '.la-header .la-cta' ),
@@ -167,7 +193,10 @@ final class Schema {
 					'social_whatsapp'  => array( 'type' => 'url', 'label' => __( 'WhatsApp', 'loyalaxis' ), 'default' => '', 'target' => '.la-social' ),
 					'social_linkedin'  => array( 'type' => 'url', 'label' => __( 'LinkedIn', 'loyalaxis' ), 'default' => '', 'target' => '.la-social' ),
 					'social_x'         => array( 'type' => 'url', 'label' => __( 'X', 'loyalaxis' ), 'default' => '', 'target' => '.la-social' ),
-					'footer_badges'    => array( 'type' => 'html', 'label' => __( 'Trust badges (HTML)', 'loyalaxis' ), 'default' => '', 'target' => '.la-badges', 'desc' => __( 'Paste the image and link code of your trust seals.', 'loyalaxis' ), 'show_if' => array( 'footer_layout', 'store' ) ),
+					'footer_badges'    => array( 'type' => 'html', 'label' => __( 'Trust badges (HTML)', 'loyalaxis' ), 'default' => '', 'target' => '.la-badges', 'desc' => __( 'Paste the image and link code of your trust seals.', 'loyalaxis' ) ),
+					'footer_seals'     => array( 'type' => 'rows', 'label' => __( 'Trust badge images', 'loyalaxis' ), 'default' => array(), 'max_items' => 8, 'target' => '.la-badges', 'columns' => array( 'image' => array( 'type' => 'image', 'label' => __( 'Image', 'loyalaxis' ), 'default' => '' ), 'name' => array( 'type' => 'text', 'label' => __( 'Name', 'loyalaxis' ), 'default' => '' ), 'url' => array( 'type' => 'url', 'label' => __( 'Link', 'loyalaxis' ), 'default' => '' ) ) ),
+					'footer_newsletter_title' => array( 'type' => 'text', 'label' => __( 'Newsletter title', 'loyalaxis' ), 'default' => '', 'target' => '.la-newsletter' ),
+					'footer_newsletter' => array( 'type' => 'html', 'label' => __( 'Newsletter form (shortcode)', 'loyalaxis' ), 'default' => '', 'target' => '.la-newsletter', 'desc' => __( 'Shortcode of the form from your newsletter or form plugin. The theme does not store email addresses itself.', 'loyalaxis' ) ),
 					'footer_copyright' => array( 'type' => 'text', 'label' => __( 'Copyright line', 'loyalaxis' ), 'default' => '', 'target' => '.la-copyright', 'desc' => __( 'Empty: the year and the site title.', 'loyalaxis' ) ),
 				),
 			),
@@ -186,6 +215,7 @@ final class Schema {
 				'page'   => 'blog',
 				'fields' => array(
 					'blog_layout'  => array( 'type' => 'visual', 'label' => __( 'List design', 'loyalaxis' ), 'default' => 'grid', 'choices' => array( 'grid' => __( 'Grid', 'loyalaxis' ), 'list' => __( 'List', 'loyalaxis' ) ), 'target' => '.la-posts' ),
+					'post_layout'  => array( 'type' => 'visual', 'label' => __( 'Article design', 'loyalaxis' ), 'default' => 'classic', 'choices' => array( 'classic' => __( 'Title above the image', 'loyalaxis' ), 'cover' => __( 'Title on the image', 'loyalaxis' ), 'sidebar' => __( 'With sidebar', 'loyalaxis' ) ), 'target' => '.la-article' ),
 					'blog_sidebar' => array( 'type' => 'visual', 'label' => __( 'Sidebar', 'loyalaxis' ), 'default' => 'none', 'choices' => array( 'none' => __( 'No sidebar', 'loyalaxis' ), 'start' => __( 'At the start', 'loyalaxis' ), 'end' => __( 'At the end', 'loyalaxis' ) ), 'target' => '.la-sidebar' ),
 					'blog_author'  => array( 'type' => 'toggle', 'label' => __( 'Author name', 'loyalaxis' ), 'default' => true, 'target' => '.la-meta' ),
 					'blog_related' => array( 'type' => 'toggle', 'label' => __( 'Related articles', 'loyalaxis' ), 'default' => true, 'target' => '.la-related' ),
@@ -249,7 +279,9 @@ final class Schema {
 					'shop_ratio'       => array( 'type' => 'select', 'label' => __( 'Image shape', 'loyalaxis' ), 'default' => '1', 'css' => '--la-ratio', 'choices' => array( '1' => __( 'Square', 'loyalaxis' ), '3/4' => __( 'Portrait', 'loyalaxis' ), '4/3' => __( 'Landscape', 'loyalaxis' ) ), 'target' => '.la-card-media' ),
 					'card_rating'      => array( 'type' => 'toggle', 'label' => __( 'Rating on the card', 'loyalaxis' ), 'default' => true, 'target' => '.la-card' ),
 					'card_low_stock'   => array( 'type' => 'toggle', 'label' => __( 'Show how many are left when stock is low', 'loyalaxis' ), 'default' => true, 'target' => '.la-card' ),
-					'shop_filters'     => array( 'type' => 'list', 'label' => __( 'Filters', 'loyalaxis' ), 'default' => array( 'categories', 'price', 'attributes', 'stock', 'sale' ), 'choices' => array( 'categories' => __( 'Categories', 'loyalaxis' ), 'price' => __( 'Price', 'loyalaxis' ), 'attributes' => __( 'Attributes', 'loyalaxis' ), 'rating' => __( 'Rating', 'loyalaxis' ), 'stock' => __( 'In stock', 'loyalaxis' ), 'sale' => __( 'On sale', 'loyalaxis' ) ), 'target' => '.la-filters' ),
+					'card_options'     => array( 'type' => 'toggle', 'label' => __( 'Show the options of variable products on the card', 'loyalaxis' ), 'default' => true, 'target' => '.la-card-options', 'desc' => __( 'For example sizes or colors. A click opens the option chooser.', 'loyalaxis' ) ),
+					'shop_strip'       => array( 'type' => 'toggle', 'label' => __( 'Category row above the products', 'loyalaxis' ), 'default' => true, 'target' => '.la-strip' ),
+					'shop_filters'     => array( 'type' => 'list', 'label' => __( 'Filters', 'loyalaxis' ), 'default' => array( 'categories', 'price', 'attributes', 'rating', 'stock', 'sale' ), 'choices' => array( 'categories' => __( 'Categories', 'loyalaxis' ), 'price' => __( 'Price', 'loyalaxis' ), 'attributes' => __( 'Attributes', 'loyalaxis' ), 'rating' => __( 'Rating', 'loyalaxis' ), 'stock' => __( 'In stock', 'loyalaxis' ), 'sale' => __( 'On sale', 'loyalaxis' ) ), 'target' => '.la-filters' ),
 				),
 			),
 			'product'  => array(
@@ -261,6 +293,9 @@ final class Schema {
 					'product_tabs'    => array( 'type' => 'visual', 'label' => __( 'Description and reviews', 'loyalaxis' ), 'default' => 'stacked', 'target' => '.woocommerce-tabs', 'choices' => array( 'stacked' => __( 'One after another', 'loyalaxis' ), 'tabs' => __( 'Tabs', 'loyalaxis' ) ) ),
 					'product_sticky'  => array( 'type' => 'toggle', 'label' => __( 'Purchase bar at the bottom on mobile', 'loyalaxis' ), 'default' => true, 'target' => 'form.cart' ),
 					'product_zoom'    => array( 'type' => 'toggle', 'label' => __( 'Open images full screen', 'loyalaxis' ), 'default' => true, 'target' => '.woocommerce-product-gallery' ),
+					'product_hover_zoom' => array( 'type' => 'toggle', 'label' => __( 'Enlarge the image under the mouse', 'loyalaxis' ), 'default' => true, 'target' => '.woocommerce-product-gallery' ),
+					'product_gallery_sticky' => array( 'type' => 'toggle', 'label' => __( 'Keep the image visible while the details scroll', 'loyalaxis' ), 'default' => false, 'target' => '.woocommerce-product-gallery', 'desc' => __( 'Applies on desktop, when the whole gallery fits on the screen.', 'loyalaxis' ) ),
+					'product_specs'   => array( 'type' => 'toggle', 'label' => __( 'Main specifications next to the image', 'loyalaxis' ), 'default' => true, 'target' => '.la-specs' ),
 					'product_related' => array( 'type' => 'number', 'label' => __( 'Related products', 'loyalaxis' ), 'default' => 8, 'min' => 0, 'max' => 24, 'target' => '.related' ),
 				),
 			),
@@ -273,7 +308,8 @@ final class Schema {
 					'checkout_focus'     => array( 'type' => 'toggle', 'label' => __( 'Hide menus during checkout', 'loyalaxis' ), 'default' => true, 'target' => '.la-header' ),
 					'checkout_addresses' => array( 'type' => 'toggle', 'label' => __( 'Choose from saved addresses', 'loyalaxis' ), 'default' => true, 'target' => '.la-addresses' ),
 					'checkout_map'       => array( 'type' => 'toggle', 'label' => __( 'Choose the address on a map', 'loyalaxis' ), 'default' => true, 'target' => '.la-map-open' ),
-					'cart_action'        => array( 'type' => 'select', 'label' => __( 'The cart icon opens', 'loyalaxis' ), 'default' => 'drawer', 'choices' => array( 'drawer' => __( 'A side panel', 'loyalaxis' ), 'page' => __( 'The cart page', 'loyalaxis' ) ), 'target' => '.la-header .la-cart' ),
+					'cart_action'        => array( 'type' => 'select', 'label' => __( 'The cart icon opens', 'loyalaxis' ), 'default' => 'dropdown', 'choices' => array( 'dropdown' => __( 'A panel below the icon', 'loyalaxis' ), 'drawer' => __( 'A side panel', 'loyalaxis' ), 'page' => __( 'The cart page', 'loyalaxis' ) ), 'target' => '.la-header .la-cart' ),
+					'cart_after_add'     => array( 'type' => 'select', 'label' => __( 'After a product is added', 'loyalaxis' ), 'default' => 'panel', 'choices' => array( 'panel' => __( 'Open the cart panel', 'loyalaxis' ), 'stay' => __( 'Show a short message', 'loyalaxis' ), 'cart' => __( 'Go to the cart page', 'loyalaxis' ), 'checkout' => __( 'Go to checkout', 'loyalaxis' ) ) ),
 					'free_shipping_bar'  => array( 'type' => 'toggle', 'label' => __( 'Show the amount left until free shipping', 'loyalaxis' ), 'default' => true, 'target' => '.la-free-shipping' ),
 				),
 			),
@@ -288,6 +324,14 @@ final class Schema {
 				'fields' => array(
 					'inst_enabled' => array( 'type' => 'toggle', 'label' => __( 'Show installments on product pages', 'loyalaxis' ), 'default' => true, 'target' => '.la-installments', 'desc' => __( 'Only services whose payment gateway is active in WooCommerce are shown.', 'loyalaxis' ) ),
 					'inst_card'    => array( 'type' => 'toggle', 'label' => __( 'Show the installment amount on product cards', 'loyalaxis' ), 'default' => false, 'target' => '.la-card-inst', 'show_if' => array( 'inst_enabled', true ) ),
+					'inst_methods' => array( 'type' => 'rows', 'label' => __( 'Payment services', 'loyalaxis' ), 'default' => array(), 'max_items' => 10, 'target' => '.la-installments', 'show_if' => array( 'inst_enabled', true ), 'desc' => __( 'Leave the table empty to detect Torob Pay and SnappPay and use the values below. The discount is taken off the order when the customer pays with that service; a product can have its own number of installments and discount.', 'loyalaxis' ), 'columns' => array(
+						'gateway'  => array( 'type' => 'select', 'label' => __( 'Payment gateway', 'loyalaxis' ), 'default' => '', 'choices' => array( \LoyalAxisTheme\Woo\Installments::class, 'gateway_choices' ) ),
+						'name'     => array( 'type' => 'text', 'label' => __( 'Name', 'loyalaxis' ), 'default' => '' ),
+						'count'    => array( 'type' => 'number', 'label' => __( 'Installments', 'loyalaxis' ), 'default' => 4, 'min' => 2, 'max' => 36 ),
+						'discount' => array( 'type' => 'number', 'label' => __( 'Discount (%)', 'loyalaxis' ), 'default' => 0, 'min' => 0, 'max' => 90 ),
+						'min'      => array( 'type' => 'number', 'label' => __( 'Lowest price (toman)', 'loyalaxis' ), 'default' => 50000, 'min' => 0, 'max' => 10000000000 ),
+						'max'      => array( 'type' => 'number', 'label' => __( 'Highest price (toman)', 'loyalaxis' ), 'default' => 100000000, 'min' => 0, 'max' => 10000000000 ),
+					) ),
 					'inst_count'   => array( 'type' => 'number', 'label' => __( 'Number of installments', 'loyalaxis' ), 'default' => 4, 'min' => 2, 'max' => 12, 'target' => '.la-installments', 'show_if' => array( 'inst_enabled', true ) ),
 					'inst_min'     => array( 'type' => 'number', 'label' => __( 'Lowest price (toman)', 'loyalaxis' ), 'default' => 50000, 'min' => 0, 'max' => 10000000000, 'show_if' => array( 'inst_enabled', true ) ),
 					'inst_max'     => array( 'type' => 'number', 'label' => __( 'Highest price (toman)', 'loyalaxis' ), 'default' => 100000000, 'min' => 0, 'max' => 10000000000, 'show_if' => array( 'inst_enabled', true ) ),

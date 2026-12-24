@@ -20,7 +20,7 @@ final class Library {
 	/** @return array<string,Section> */
 	public static function all(): array {
 		if ( self::$sections === null ) {
-			$classes = array( Hero::class, Features::class, Banners::class, Services::class, Steps::class, Stats::class, Team::class, Testimonials::class, Faq::class, Cta::class, Posts::class, Contact::class );
+			$classes = array( Hero::class, Features::class, Banners::class, Services::class, Steps::class, Stats::class, Team::class, Testimonials::class, Faq::class, Cta::class, Posts::class, Contact::class, Pricing::class, Text::class );
 			if ( class_exists( 'WooCommerce' ) ) {
 				$classes = array_merge( $classes, array( Categories::class, Products::class ) );
 			}
@@ -40,8 +40,11 @@ final class Library {
 		return self::all()[ $id ] ?? null;
 	}
 
-	/** @param array $list Rows of array( section id, settings ). */
+	/** @param array $list Rows of array( section id, settings, hidden ). */
 	public static function render_all( array $list ): void {
+		$list = array_values( array_filter( $list, static function ( $row ) {
+			return empty( $row[2] );
+		} ) );
 		foreach ( $list as $i => $row ) {
 			$section = self::get( (string) ( $row[0] ?? '' ) );
 			if ( $section ) {

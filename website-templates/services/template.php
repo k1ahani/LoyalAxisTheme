@@ -13,7 +13,9 @@ return array(
 	'name' => __( 'Professional services', 'loyalaxis' ),
 	'description' => __( 'For consultants, lawyers, accountants and agencies.', 'loyalaxis' ),
 	'type' => 'service',
+	'about' => __( 'Write here what the firm specializes in, who the partners are, and which kinds of clients you work with.', 'loyalaxis' ),
 	'settings' => array(
+		'palette_dark' => 'neutral',
 		'topbar_text' => '',
 		'header_cta_text' => __( 'Request a consultation', 'loyalaxis' ),
 		'header_cta_url' => '',
@@ -109,7 +111,6 @@ return array(
 			) ),
 		) ),
 		'blog' => array( 'title' => __( 'Blog', 'loyalaxis' ) ),
-		'about' => array( 'title' => __( 'About us', 'loyalaxis' ), 'content' => '<!-- wp:paragraph --><p>' . esc_html__( 'Write here what the firm specializes in, who the partners are, and which kinds of clients you work with.', 'loyalaxis' ) . '</p><!-- /wp:paragraph -->' ),
 		'contact' => array( 'title' => __( 'Contact us', 'loyalaxis' ), 'sections' => array(
 			array( 'contact', array( 'title' => __( 'Contact us', 'loyalaxis' ), 'address' => __( 'Your address', 'loyalaxis' ), 'phone' => '021-00000000', 'hours' => __( "Saturday to Wednesday, 9 to 18\nThursday, 9 to 13", 'loyalaxis' ) ) ),
 		) ),

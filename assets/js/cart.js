@@ -63,7 +63,17 @@
 		const parts = number.toFixed( totals.currency_minor_unit ).split( '.' );
 		parts[ 0 ] = parts[ 0 ].replace( /\B(?=(\d{3})+(?!\d))/g, totals.currency_thousand_separator );
 		const amount = parts.join( totals.currency_decimal_separator );
-		return config.price.format.replace( '%1$s', config.price.symbol ).replace( '%2$s', config.price.fa ? amount.replace( /\d/g, ( digit ) => '۰۱۲۳۴۵۶۷۸۹'[ digit ] ) : amount );
+		// Isolated from the text around it, so sign and number keep the order the shop has set.
+		return `\u2066${ config.price.format.replace( '%1$s', config.price.symbol ).replace( '%2$s', config.price.fa ? amount.replace( /\d/g, ( digit ) => '۰۱۲۳۴۵۶۷۸۹'[ digit ] ) : amount ) }\u2069`;
+	};
+
+	/* What follows an added product is a setting of the shop. */
+	const added = () => {
+		if ( config.after === 'cart' || config.after === 'checkout' ) {
+			location.href = config[ config.after ];
+		} else if ( config.after !== 'panel' || ! open( 'la-cart-drawer' ) ) {
+			toast( text.added );
+		}
 	};
 
 	const lines = ( productId ) => ( cart?.items || [] ).filter( ( item ) => item.id === productId );
@@ -121,7 +131,8 @@
 			el( 'ul', { className: 'la-mini-items' }, ...items ),
 			el( 'div', { className: 'la-mini-foot' },
 				el( 'p', {}, el( 'span', { textContent: text.total } ), el( 'span', { textContent: money( Number( totals.total_items ) - Number( totals.total_discount ), totals ) } ) ),
-				el( 'div', {}, el( 'a', { className: 'la-btn is-outline', href: config.cart, textContent: text.viewCart } ), el( 'a', { className: 'la-btn', href: config.checkout, textContent: text.checkout } ) ) ),
+				el( 'div', {}, el( 'button', { type: 'button', className: 'la-btn is-outline', 'data-la-close': '', textContent: text.goOn } ), el( 'a', { className: 'la-btn', href: config.checkout, textContent: text.checkout } ) ),
+				el( 'a', { className: 'la-mini-link', href: config.cart, textContent: text.viewCart } ) ),
 		].filter( Boolean ) );
 	};
 
@@ -148,7 +159,7 @@
 	}
 
 	/* Options of a variable product, without leaving the list */
-	const choose = async ( id ) => {
+	const choose = async ( id, first ) => {
 		const box = document.querySelector( '[data-la-options]' );
 		box.replaceChildren( el( 'div', { className: 'la-loading', role: 'status' } ) );
 		open( 'la-options-dialog' );
@@ -208,6 +219,10 @@
 					chosen[ attribute.name ] = term.slug;
 				}
 			} );
+			// The option clicked on the card. Options typed on the product have their name as value.
+			if ( first && attribute === attributes[ 0 ] ) {
+				chosen[ attribute.name ] = attribute.terms.find( ( term ) => term.slug === first || term.name === first )?.slug || chosen[ attribute.name ];
+			}
 			return el( 'div', { className: 'la-choose-row' }, el( 'span', { textContent: attribute.name } ), group );
 		} );
 
@@ -220,7 +235,7 @@
 			try {
 				await change( 'cart/add-item', { id: current.id, quantity: 1, variation: attributes.map( ( attribute ) => ( { attribute: attribute.taxonomy || attribute.name, value: chosen[ attribute.name ] } ) ) } );
 				document.getElementById( 'la-options-dialog' ).close();
-				toast( text.added );
+				added();
 			} catch ( error ) {
 				button.disabled = false;
 				toast( error.message );
@@ -242,13 +257,13 @@
 		const variable = event.target.closest( '[data-la-choose]' );
 		if ( variable ) {
 			event.preventDefault();
-			choose( Number( variable.dataset.laChoose ) );
+			choose( Number( variable.dataset.laChoose ), variable.dataset.laValue );
 		} else if ( add ) {
 			event.preventDefault();
 			add.setAttribute( 'aria-busy', 'true' );
 			try {
 				await change( 'cart/add-item', { id: Number( add.dataset.laAdd ), quantity: 1 } );
-				toast( text.added );
+				added();
 			} catch ( error ) {
 				toast( error.message );
 			}
@@ -262,6 +277,61 @@
 		}
 	} );
 	document.addEventListener( 'la:list', cards );
+
+	// The first add needs a security token. Asking for it when a visitor reaches for the button saves
+	// that wait, and pages that are only read cause no request.
+	const prepare = ( event ) => {
+		if ( event.target.closest?.( 'form.cart, .la-add, [data-la-choose]' ) ) {
+			removeEventListener( 'pointerover', prepare );
+			removeEventListener( 'focusin', prepare );
+			if ( ! nonce ) {
+				load().catch( () => {} );
+			}
+		}
+	};
+	addEventListener( 'pointerover', prepare );
+	addEventListener( 'focusin', prepare );
+
+	/* Product page: the form is sent in the background */
+	document.addEventListener( 'submit', async ( event ) => {
+		const form = event.target;
+		const button = event.submitter;
+		if ( ! form.matches( 'form.cart' ) || form.method !== 'post' || event.defaultPrevented || ! button?.matches( '.single_add_to_cart_button' ) ) {
+			return;
+		}
+		const data = new FormData( form, button );
+		const variation = Number( data.get( 'variation_id' ) || 0 );
+		if ( form.matches( '.variations_form' ) && ! variation ) {
+			return;
+		}
+		event.preventDefault();
+		button.disabled = true;
+		button.setAttribute( 'aria-busy', 'true' );
+		const names = [ ...new Set( data.keys() ) ];
+		try {
+			// Fields of other plugins (gift text, booking dates) need WooCommerce's own handler.
+			if ( names.every( ( name ) => /^(add-to-cart|quantity|product_id|variation_id|attribute_pa_.+)$/.test( name ) ) ) {
+				await change( 'cart/add-item', {
+					id: variation || Number( data.get( 'add-to-cart' ) ),
+					quantity: Number( data.get( 'quantity' ) || 1 ),
+					variation: names.filter( ( name ) => name.startsWith( 'attribute_' ) ).map( ( name ) => ( { attribute: name.slice( 10 ), value: data.get( name ) } ) ),
+				} );
+			} else {
+				const response = await fetch( form.action, { method: 'POST', credentials: 'same-origin', body: data } );
+				const page = new DOMParser().parseFromString( await response.text(), 'text/html' );
+				const problem = page.querySelector( '.woocommerce-error' );
+				if ( problem || ! response.ok ) {
+					throw new Error( problem?.textContent.trim() );
+				}
+				await load();
+			}
+			added();
+		} catch ( error ) {
+			toast( error.message );
+		}
+		button.disabled = false;
+		button.removeAttribute( 'aria-busy' );
+	} );
 
 	// WooCommerce sets this cookie once the cart has something in it. Without it no request is
 	// needed, and cached pages stay free of per-visitor work.

@@ -31,13 +31,8 @@
 		}
 	} );
 
-	const ink = ( hex ) => {
-		const [ r, g, b ] = [ 1, 3, 5 ].map( ( i ) => {
-			const c = parseInt( hex.slice( i, i + 2 ), 16 ) / 255;
-			return c <= 0.03928 ? c / 12.92 : ( ( c + 0.055 ) / 1.055 ) ** 2.4;
-		} );
-		return 0.2126 * r + 0.7152 * g + 0.0722 * b > 0.36 ? '#14181f' : '#ffffff';
-	};
+	const sheet = document.createElement( 'style' );
+	const rules = ( colors ) => Object.entries( colors ).map( ( [ name, value ] ) => `${ name }:${ value }` ).join( ';' );
 
 	const marks = [];
 	const outline = ( selector ) => {
@@ -66,17 +61,21 @@
 		if ( event.origin !== location.origin || event.data?.source !== 'loyalaxis-settings' ) {
 			return;
 		}
-		const { type, values, selector } = event.data;
+		const { type, values, selector, colors, scheme } = event.data;
 		if ( type === 'vars' ) {
 			Object.entries( values ).forEach( ( [ key, value ] ) => {
 				const property = vars[ key ];
 				if ( property ) {
 					root.style.setProperty( property.name, value + property.unit );
-					if ( property.contrast && /^#[0-9a-f]{6}$/i.test( value ) ) {
-						root.style.setProperty( `${ property.name }-ink`, ink( value ) );
-					}
 				}
 			} );
+		} else if ( type === 'colors' ) {
+			// Custom properties of both schemes, or null for the colors the page came with.
+			sheet.textContent = colors ? `:root{${ rules( colors.light ) }}:root[data-la-scheme="dark"]{${ rules( colors.dark ) }}` : '';
+			document.head.append( sheet );
+		} else if ( type === 'scheme' ) {
+			// Only for this frame: the choice a visitor makes is stored, this one is not.
+			root.dataset.laScheme = scheme;
 		} else if ( type === 'outline' ) {
 			outline( selector );
 		} else if ( type === 'scroll' ) {

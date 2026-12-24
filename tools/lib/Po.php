@@ -22,7 +22,7 @@ class Po {
 		$paths = array();
 		foreach ( $files as $file ) {
 			$path = str_replace( '\\', '/', substr( $file->getPathname(), strlen( $root ) + 1 ) );
-			if ( substr( $path, -4 ) === '.php' && ! preg_match( '#^(tools|vendor|child-theme)/#', $path ) ) {
+			if ( substr( $path, -4 ) === '.php' && ! preg_match( '#^(tools|docs|vendor|child-theme)/#', $path ) ) {
 				$paths[] = $path;
 			}
 		}

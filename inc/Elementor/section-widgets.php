@@ -60,7 +60,7 @@ abstract class Section_Widget extends Widget_Base {
 		$this->end_controls_section();
 
 		$this->start_controls_section( 'style', array( 'label' => __( 'Style', 'loyalaxis' ), 'tab' => Controls_Manager::TAB_STYLE ) );
-		foreach ( array( '--la-primary' => __( 'Main color', 'loyalaxis' ), '--la-text' => __( 'Text', 'loyalaxis' ), '--la-surface' => __( 'Tinted areas', 'loyalaxis' ) ) as $var => $label ) {
+		foreach ( array( '--la-primary' => __( 'Main color', 'loyalaxis' ), '--la-text' => __( 'Text', 'loyalaxis' ), '--la-surface' => __( 'Tinted areas', 'loyalaxis' ), '--la-card' => __( 'Cards', 'loyalaxis' ), '--la-btn' => __( 'Buttons', 'loyalaxis' ) ) as $var => $label ) {
 			$this->add_control( 'style' . str_replace( '-', '_', $var ), array( 'label' => $label, 'type' => Controls_Manager::COLOR, 'selectors' => array( '{{WRAPPER}}' => $var . ': {{VALUE}};' ) ) );
 		}
 		$this->add_group_control( Group_Control_Typography::get_type(), array( 'name' => 'heading', 'label' => __( 'Heading', 'loyalaxis' ), 'selector' => '{{WRAPPER}} h1, {{WRAPPER}} h2' ) );
@@ -188,5 +188,7 @@ class Faq extends Section_Widget { const SECTION = 'faq'; }
 class Cta extends Section_Widget { const SECTION = 'cta'; }
 class Posts extends Section_Widget { const SECTION = 'posts'; }
 class Contact extends Section_Widget { const SECTION = 'contact'; }
+class Pricing extends Section_Widget { const SECTION = 'pricing'; }
+class Text extends Section_Widget { const SECTION = 'text'; }
 class Categories extends Section_Widget { const SECTION = 'categories'; }
 class Products extends Section_Widget { const SECTION = 'products'; }

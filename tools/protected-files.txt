@@ -1,0 +1,7 @@
+# Files whose code is encoded in the package, one per line, relative to the theme folder.
+#
+# List only files that nothing but the settings screen in la24core loads. Without the ionCube
+# Encoder the la24core encoder is used, and those files can run only while la24core is active.
+# A file the website itself needs would break the site as soon as the plugin is off.
+inc/Templates/Homepage.php
+inc/Templates/Importer.php

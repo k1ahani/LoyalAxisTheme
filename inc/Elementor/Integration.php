@@ -25,6 +25,8 @@ final class Integration {
 		'cta'          => Widgets\Cta::class,
 		'posts'        => Widgets\Posts::class,
 		'contact'      => Widgets\Contact::class,
+		'pricing'      => Widgets\Pricing::class,
+		'text'         => Widgets\Text::class,
 		'categories'   => Widgets\Categories::class,
 		'products'     => Widgets\Products::class,
 	);

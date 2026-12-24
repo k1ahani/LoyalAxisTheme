@@ -4,6 +4,7 @@
  *
  *   composer release                       builds the current version
  *   composer release -- version=1.1.0      sets a new version first
+ *   composer release -- protect=0          leaves the files in protected-files.txt readable
  *   composer check                         compares the manifests with the built package
  *
  * The package goes to <WordPress>/info/themes/loyalaxis.zip. The version, size and checksum are
@@ -19,7 +20,7 @@ const THEME_SLUG   = 'loyalaxis';
 const MANIFEST_KEY = 'loyalaxis-theme';
 
 // Not part of the package.
-const LEFT_OUT = '#^(tools|vendor|node_modules|\.git|\.idea)(/|$)|^(composer\.(json|lock)|\.gitignore)$#';
+const LEFT_OUT = '#^(tools|docs|vendor|node_modules|languages/work|\.git|\.idea)(/|$)|^(website-templates/README\.md|composer\.(json|lock)|\.gitignore)$#';
 
 $root    = dirname( __DIR__ );
 $plugin  = dirname( $root, 2 ) . '/plugins/la24core';
@@ -58,6 +59,22 @@ function package_version( $package ) {
 	return $version;
 }
 
+/** Files in the package that do not belong there. */
+function stray_files( $package ) {
+	$zip   = new ZipArchive();
+	$stray = array();
+	if ( $zip->open( $package ) === true ) {
+		for ( $i = 0; $i < $zip->numFiles; $i++ ) {
+			$name = $zip->getNameIndex( $i );
+			if ( strpos( $name, THEME_SLUG . '/' ) !== 0 || preg_match( LEFT_OUT, substr( $name, strlen( THEME_SLUG ) + 1 ) ) ) {
+				$stray[] = $name;
+			}
+		}
+		$zip->close();
+	}
+	return $stray;
+}
+
 /** Same layout as la24core's release tool: two spaces per level. */
 function write_manifest( $file, $data ) {
 	$json = json_encode( $data, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES );
@@ -87,6 +104,9 @@ if ( isset( $args['check'] ) ) {
 	}
 	if ( $wrong ) {
 		fail( 'Does not match the package: ' . implode( ', ', $wrong ) );
+	}
+	if ( $stray = stray_files( $package ) ) {
+		fail( 'Development files in the package: ' . implode( ', ', $stray ) );
 	}
 	echo 'Both manifests match loyalaxis.zip, version ' . package_version( $package ) . ".\n";
 	exit;
@@ -126,6 +146,9 @@ foreach ( new RecursiveIteratorIterator( new RecursiveDirectoryIterator( $root, 
 	copy( $file->getPathname(), $target );
 }
 run( 'node ' . escapeshellarg( __DIR__ . '/minify.js' ) . ' ' . escapeshellarg( $work . '/assets' ) . ' ' . escapeshellarg( $plugin . '/node_modules' ) );
+if ( ( $args['protect'] ?? '' ) !== '0' ) {
+	run( escapeshellarg( PHP_BINARY ) . ' ' . escapeshellarg( __DIR__ . '/protect.php' ) . ' ' . escapeshellarg( $work ) );
+}
 
 foreach ( new RecursiveIteratorIterator( new RecursiveDirectoryIterator( $work, FilesystemIterator::SKIP_DOTS ) ) as $file ) {
 	$files[] = str_replace( '\\', '/', substr( $file->getPathname(), strlen( $work ) + 1 ) );
@@ -152,6 +175,9 @@ rmdir( $work );
 
 if ( package_version( $package ) !== $version ) {
 	fail( 'The package does not contain version ' . $version . '.' );
+}
+if ( $stray = stray_files( $package ) ) {
+	fail( 'Development files in the package: ' . implode( ', ', $stray ) );
 }
 
 require_once $plugin . '/tools/release/JalaliDate.php';

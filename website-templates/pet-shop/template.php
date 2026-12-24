@@ -22,7 +22,9 @@ return array(
 	'name'        => __( 'Pet shop', 'loyalaxis' ),
 	'description' => __( 'Food, toys and care products, sorted by animal.', 'loyalaxis' ),
 	'type'        => 'shop',
+	'about' => __( 'Write here who runs the shop, which animals you know best, and where customers can visit you.', 'loyalaxis' ),
 	'settings'    => array(
+		'palette_dark' => 'green',
 		'color_primary'    => '#1f5c4d',
 		'color_accent'     => '#f2704b',
 		'color_text'       => '#20302b',
@@ -44,7 +46,7 @@ return array(
 		'card_style'       => 'market',
 		'shop_columns'     => 4,
 		'shop_ratio'       => '1',
-		'shop_filters'     => array( 'categories', 'attributes', 'price', 'stock', 'sale' ),
+		'shop_filters'     => array( 'categories', 'attributes', 'price', 'rating', 'stock', 'sale' ),
 		'product_layout'   => 'buybox',
 		'search_scope'     => 'product',
 	),
@@ -124,7 +126,6 @@ return array(
 	),
 	'pages'       => array(
 		'blog'    => array( 'title' => __( 'Care guides', 'loyalaxis' ) ),
-		'about'   => array( 'title' => __( 'About us', 'loyalaxis' ), 'content' => '<!-- wp:paragraph --><p>' . esc_html__( 'Write here who runs the shop, which animals you know best, and where customers can visit you.', 'loyalaxis' ) . '</p><!-- /wp:paragraph -->' ),
 		'contact' => array( 'title' => __( 'Contact us', 'loyalaxis' ), 'sections' => array( array( 'contact', array( 'title' => __( 'Contact us', 'loyalaxis' ), 'address' => __( 'Your address', 'loyalaxis' ), 'phone' => '021-00000000', 'hours' => __( "Saturday to Wednesday, 9 to 18\nThursday, 9 to 13", 'loyalaxis' ) ) ) ) ),
 	),
 );

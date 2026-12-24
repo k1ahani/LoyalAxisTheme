@@ -52,8 +52,10 @@ final class Assets {
 
 		self::script( 'theme' );
 		wp_localize_script( 'loyalaxis-theme', 'loyalaxis', array(
-			'search' => Options::get( 'search_live' ) ? rest_url( 'loyalaxis/v1/search' ) : '',
-			'i18n'   => array(
+			'ajax'    => admin_url( 'admin-ajax.php' ),
+			'account' => AccountMenu::enabled() ? add_query_arg( 'ver', LOYALAXIS_VERSION, self::url( 'js/account.js' ) ) : '',
+			'search'  => Options::get( 'search_live' ) ? rest_url( 'loyalaxis/v1/search' ) : '',
+			'i18n'    => array(
 				'noResults' => __( 'Nothing found', 'loyalaxis' ),
 				'products'  => __( 'Products', 'loyalaxis' ),
 				'terms'     => __( 'Categories and options', 'loyalaxis' ),

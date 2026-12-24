@@ -23,7 +23,7 @@ abstract class Section {
 
 	/**
 	 * Key => array( type, label, default, choices|fields ).
-	 * Types: text, textarea, image, url, icon, number, toggle, select, categories, repeater.
+	 * Types: text, textarea, image, url, icon, number, color, toggle, select, categories, repeater.
 	 */
 	abstract public function fields(): array;
 

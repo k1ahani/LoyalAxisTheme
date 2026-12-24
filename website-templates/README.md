@@ -19,6 +19,7 @@ add_filter( 'loyalaxis_template_dirs', function ( $dirs ) {
 |---|---|
 | `name`, `description` | Shown in the settings screen |
 | `type` | `service` or `shop`. A `shop` template needs WooCommerce |
+| `about` | First paragraph of the About us page, when `pages` has no `about` of its own |
 | `settings` | Theme settings, by the keys in `inc/Settings/Schema.php`. Missing keys go back to their defaults |
 | `home` | Sections of the home page |
 | `pages` | Page key => `title` with `sections` or `content`. The key `blog` becomes the posts page |
@@ -44,3 +45,9 @@ A price is `array( price in toman, price in other currencies )`.
 
 Open **Settings → Website Theme Management → Website templates** and select the template. The
 preview shows it with its sample content. Nothing is saved until you apply it.
+
+## Pages every template has
+
+`inc/Templates/CommonPages.php` adds About us, Contact us, Terms and conditions and Privacy policy
+to a template that does not define them (keys `about`, `contact`, `terms`, `privacy`), and links the
+last two in the menu `footer-2`. A template that defines one of these keys keeps its own page.

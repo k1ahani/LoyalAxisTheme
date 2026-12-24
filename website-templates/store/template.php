@@ -13,7 +13,9 @@ return array(
 	'name' => __( 'General store', 'loyalaxis' ),
 	'description' => __( 'Many kinds of products in one shop, with offers on the front page.', 'loyalaxis' ),
 	'type' => 'shop',
+	'about' => __( 'Write here what the shop sells, where the products come from, and who answers when a customer calls.', 'loyalaxis' ),
 	'settings' => array(
+		'palette_dark' => 'blue',
 		'topbar_text' => '',
 		'header_cta_text' => '',
 		'header_cta_url' => '',
@@ -36,7 +38,7 @@ return array(
 		'card_style' => 'market',
 		'shop_columns' => 5,
 		'shop_ratio' => '1',
-		'shop_filters' => array( 'categories', 'price', 'attributes', 'stock', 'sale' ),
+		'shop_filters' => array( 'categories', 'price', 'attributes', 'rating', 'stock', 'sale' ),
 		'product_layout' => 'buybox',
 		'search_scope' => 'product',
 	),
@@ -157,7 +159,6 @@ return array(
 	),
 	'pages' => array(
 		'blog' => array( 'title' => __( 'Blog', 'loyalaxis' ) ),
-		'about' => array( 'title' => __( 'About us', 'loyalaxis' ), 'content' => '<!-- wp:paragraph --><p>' . esc_html__( 'Write here what the shop sells, where the products come from, and who answers when a customer calls.', 'loyalaxis' ) . '</p><!-- /wp:paragraph -->' ),
 		'contact' => array( 'title' => __( 'Contact us', 'loyalaxis' ), 'sections' => array(
 			array( 'contact', array( 'title' => __( 'Contact us', 'loyalaxis' ), 'address' => __( 'Your address', 'loyalaxis' ), 'phone' => '021-00000000', 'hours' => __( "Saturday to Wednesday, 9 to 18\nThursday, 9 to 13", 'loyalaxis' ) ) ),
 		) ),

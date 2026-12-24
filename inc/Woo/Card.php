@@ -32,10 +32,40 @@ final class Card {
 			echo '<span class="la-rating" role="img" aria-label="' . esc_attr( sprintf( __( 'Rated %s out of 5', 'loyalaxis' ), $product->get_average_rating() ) ) . '">' . Icons::get( 'star', 14 ) . esc_html( number_format_i18n( (float) $product->get_average_rating(), 1 ) ) . '</span>'; // phpcs:ignore WordPress.Security.EscapeOutput
 		}
 		do_action( 'woocommerce_after_shop_loop_item_title' );
+		echo self::options( $product ); // phpcs:ignore WordPress.Security.EscapeOutput
 		echo '<div class="la-price">' . self::price( $product ) . '</div>'; // phpcs:ignore WordPress.Security.EscapeOutput
 		echo Installments::card( $product ); // phpcs:ignore WordPress.Security.EscapeOutput
 		do_action( 'woocommerce_after_shop_loop_item' );
 		echo '</div></div>';
+	}
+
+	/** The choices of the first option, as buttons that open the option chooser with that choice made. */
+	private static function options( \WC_Product $product ): string {
+		if ( ! Options::get( 'card_options' ) || ! $product->is_type( 'variable' ) || ! $product->is_in_stock() ) {
+			return '';
+		}
+		foreach ( $product->get_attributes() as $attribute ) {
+			if ( ! $attribute->get_variation() ) {
+				continue;
+			}
+			$choices = array();
+			if ( $attribute->is_taxonomy() ) {
+				foreach ( (array) $attribute->get_terms() as $term ) {
+					$choices[ $term->slug ] = $term->name;
+				}
+			} else {
+				$choices = array_combine( $attribute->get_options(), $attribute->get_options() );
+			}
+			$html = '';
+			foreach ( array_slice( $choices, 0, 4, true ) as $value => $label ) {
+				$html .= '<button type="button" data-la-choose="' . $product->get_id() . '" data-la-value="' . esc_attr( $value ) . '">' . esc_html( $label ) . '</button>';
+			}
+			$more = count( $choices ) - 4;
+
+			return '<div class="la-card-options" role="group" aria-label="' . esc_attr( wc_attribute_label( $attribute->get_name(), $product ) ) . '">' . $html . ( $more > 0 ? '<span>+' . esc_html( number_format_i18n( $more ) ) . '</span>' : '' ) . '</div>';
+		}
+
+		return '';
 	}
 
 	/** A variable product shows its lowest price: a full range does not fit on a card. */

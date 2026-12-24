@@ -3,7 +3,7 @@
 namespace LoyalAxisTheme\Templates;
 
 use LoyalAxisTheme\Preview;
-use LoyalAxisTheme\Settings\Options;
+use LoyalAxisTheme\Settings\Palettes;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -30,7 +30,7 @@ final class Registry {
 				$template = include $file;
 				if ( is_array( $template ) && ! empty( $template['name'] ) ) {
 					$id                      = sanitize_key( basename( dirname( $file ) ) );
-					self::$templates[ $id ] = array_merge( array( 'description' => '', 'type' => 'service', 'settings' => array(), 'home' => array(), 'pages' => array(), 'menus' => array(), 'categories' => array(), 'attributes' => array(), 'products' => array() ), $template, array( 'id' => $id ) );
+					self::$templates[ $id ] = CommonPages::add( array_merge( array( 'description' => '', 'type' => 'service', 'settings' => array(), 'home' => array(), 'pages' => array(), 'menus' => array(), 'categories' => array(), 'attributes' => array(), 'products' => array() ), $template, array( 'id' => $id ) ) );
 				}
 			}
 		}
@@ -47,14 +47,21 @@ final class Registry {
 		$woo     = class_exists( 'WooCommerce' );
 		$list    = array();
 		foreach ( self::all() as $id => $template ) {
-			$colors = array_merge( Options::all(), $template['settings'] );
+			$colors = Palettes::colors( 'light', $template['settings'] );
+			$pages  = array( array( 'key' => 'home', 'title' => __( 'Home', 'loyalaxis' ), 'nav' => 'none' ) );
+			foreach ( $template['pages'] as $key => $page ) {
+				$pages[] = array( 'key' => $key, 'title' => $page['title'], 'nav' => Importer::default_place( $template, $key ) );
+			}
 			$list[] = array(
 				'id'          => $id,
 				'name'        => $template['name'],
 				'description' => $template['description'],
 				'type'        => $template['type'],
 				'preview'     => Preview::url( '', $id ),
-				'colors'      => array( $colors['color_primary'], $colors['color_accent'], $colors['color_surface'], $colors['color_footer_bg'] ),
+				'colors'      => array( $colors['primary'], $colors['accent'], $colors['surface'], $colors['footer_bg'] ),
+				'pages'       => $pages,
+				'header'      => $template['settings']['header_layout'] ?? '',
+				'footer'      => $template['settings']['footer_layout'] ?? '',
 				'applied'     => $id === $applied,
 				'available'   => $template['type'] !== 'shop' || $woo,
 				'counts'      => array(

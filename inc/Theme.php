@@ -22,6 +22,8 @@ final class Theme {
 
 		Preview::boot();
 		Assets::boot();
+		Scheme::boot();
+		AccountMenu::boot();
 		Seo::boot();
 		Pwa::boot();
 		Rest::boot();
@@ -74,6 +76,17 @@ final class Theme {
 
 	public static function is_persian(): bool {
 		return strpos( determine_locale(), 'fa' ) === 0;
+	}
+
+	/** Digit shapes of the site language: persian, arabic, or '' for languages with 0-9. */
+	public static function digits(): string {
+		$locale = determine_locale();
+		if ( preg_match( '/^(fa|ps|ckb|azb|haz|ur)(_|$)/', $locale ) ) {
+			return 'persian';
+		}
+
+		// Morocco, Algeria and Tunisia write 0-9 in Arabic text.
+		return preg_match( '/^(ar|arq)(_|$)/', $locale ) && ! preg_match( '/_(MA|DZ|TN)$/', $locale ) ? 'arabic' : '';
 	}
 
 	/** Whether the page was built with Elementor, which then controls its own width. */

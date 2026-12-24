@@ -14,6 +14,11 @@ final class Layout {
 		return ! Preview::template() && function_exists( 'elementor_theme_do_location' ) && elementor_theme_do_location( $location );
 	}
 
+	/** Whether a Theme Builder template will be used for the location, without printing it. */
+	public static function has_builder( string $location ): bool {
+		return ! Preview::template() && class_exists( '\ElementorPro\Modules\ThemeBuilder\Module' ) && \ElementorPro\Modules\ThemeBuilder\Module::instance()->get_conditions_manager()->get_documents_for_location( $location );
+	}
+
 	public static function header( string $design = '' ): void {
 		if ( $design === '' && self::builder( 'header' ) ) {
 			return;

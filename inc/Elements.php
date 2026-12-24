@@ -118,7 +118,7 @@ final class Elements {
 		if ( ! class_exists( 'WooCommerce' ) ) {
 			return;
 		}
-		$drawer = Options::get( 'cart_action' ) === 'drawer' && ! is_cart() && ! is_checkout();
+		$drawer = Options::get( 'cart_action' ) !== 'page' && ! is_cart() && ! is_checkout();
 		echo '<a class="la-act la-cart" href="' . esc_url( wc_get_cart_url() ) . '"' . ( $drawer ? ' data-la-open="la-cart-drawer"' : '' ) . '>' . Icons::get( 'cart' ) . '<span class="la-count" data-la-count hidden></span><span class="la-act-label">' . esc_html__( 'Cart', 'loyalaxis' ) . '</span></a>'; // phpcs:ignore WordPress.Security.EscapeOutput
 	}
 
@@ -128,7 +128,12 @@ final class Elements {
 
 	/** The label is the same for everyone, so a page cache can serve one copy to all visitors. */
 	public static function account(): void {
+		$menu = AccountMenu::enabled() && ! is_account_page();
+		echo $menu ? '<div class="la-account-wrap" data-la-account>' : '';
 		echo '<a class="la-act la-account" href="' . esc_url( self::account_url() ) . '">' . Icons::get( 'user' ) . '<span class="la-act-label">' . esc_html__( 'Account', 'loyalaxis' ) . '</span></a>'; // phpcs:ignore WordPress.Security.EscapeOutput
+		if ( $menu ) {
+			echo '<div class="la-account-panel" role="group" aria-label="' . esc_attr__( 'Account', 'loyalaxis' ) . '" hidden><div class="la-loading" role="status"></div></div></div>';
+		}
 	}
 
 	public static function phone( string $number = '' ): void {
@@ -161,9 +166,10 @@ final class Elements {
 		echo '<button type="button" class="la-act la-search-open" data-la-open="la-search-dialog" aria-label="' . esc_attr__( 'Search', 'loyalaxis' ) . '">' . Icons::get( 'search' ) . '</button>'; // phpcs:ignore WordPress.Security.EscapeOutput
 	}
 
-	/** Account and cart, in the order every header design uses. */
+	/** Appearance switch, account and cart, in the order every header design uses. */
 	public static function actions(): void {
 		echo '<div class="la-actions">';
+		Scheme::toggle();
 		if ( Options::get( 'header_account' ) ) {
 			self::account();
 		}
@@ -203,6 +209,27 @@ final class Elements {
 			echo '<li>' . Icons::get( $icon, 20 ) . '<span>' . $html . '</span></li>'; // phpcs:ignore WordPress.Security.EscapeOutput
 		}
 		echo '</ul>';
+	}
+
+	/** Trust seals: pasted code (Enamad and similar) and images. */
+	public static function badges(): void {
+		$html = wp_kses_post( Options::get( 'footer_badges' ) );
+		foreach ( (array) Options::get( 'footer_seals' ) as $seal ) {
+			$image = '<img src="' . esc_url( $seal['image'] ) . '" alt="' . esc_attr( $seal['name'] ) . '" loading="lazy" width="90" height="90">';
+			$html .= $seal['url'] !== '' ? '<a href="' . esc_url( $seal['url'] ) . '" target="_blank" rel="noopener">' . $image . '</a>' : $image;
+		}
+		if ( trim( $html ) !== '' ) {
+			echo '<div class="la-badges">' . $html . '</div>'; // phpcs:ignore WordPress.Security.EscapeOutput
+		}
+	}
+
+	/** Form of the shop's newsletter plugin. */
+	public static function newsletter( string $title = '', string $form = '' ): void {
+		$title = $title !== '' ? $title : (string) Options::get( 'footer_newsletter_title' );
+		$form  = $form !== '' ? $form : (string) Options::get( 'footer_newsletter' );
+		if ( trim( $form ) !== '' ) {
+			echo '<div class="la-newsletter">' . ( $title !== '' ? '<h2>' . esc_html( $title ) . '</h2>' : '' ) . do_shortcode( wp_kses_post( $form ) ) . '</div>'; // phpcs:ignore WordPress.Security.EscapeOutput
+		}
 	}
 
 	public static function copyright(): void {
@@ -250,6 +277,11 @@ final class Elements {
 		self::menu( 'mobile', 'la-menu-tree' );
 		self::phone();
 		self::cta();
+		if ( Options::get( 'scheme_toggle' ) ) {
+			echo '<div class="la-scheme-row"><span>' . esc_html__( 'Dark appearance', 'loyalaxis' ) . '</span>';
+			Scheme::toggle();
+			echo '</div>';
+		}
 		self::dialog_close();
 
 		self::dialog_open( 'la-search-dialog', __( 'Search', 'loyalaxis' ), 'la-drawer la-drawer-top' );
@@ -263,7 +295,7 @@ final class Elements {
 		self::menu( 'categories', 'la-menu-tree' );
 		self::dialog_close();
 
-		self::dialog_open( 'la-cart-drawer', __( 'Cart', 'loyalaxis' ), 'la-drawer la-drawer-end' );
+		self::dialog_open( 'la-cart-drawer', __( 'Cart', 'loyalaxis' ), Options::get( 'cart_action' ) === 'drawer' ? 'la-drawer la-drawer-end' : 'la-drawer la-drawer-end la-drop' );
 		echo '<div data-la-minicart></div>';
 		self::dialog_close();
 

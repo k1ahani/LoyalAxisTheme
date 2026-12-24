@@ -8,10 +8,12 @@
 namespace LoyalAxisTheme\Elementor\Widgets;
 
 use Elementor\Controls_Manager;
+use Elementor\Group_Control_Typography;
 use Elementor\Widget_Base;
 use LoyalAxisTheme\Elementor\Integration;
 use LoyalAxisTheme\Elements;
 use LoyalAxisTheme\Layout;
+use LoyalAxisTheme\Scheme;
 use LoyalAxisTheme\Seo;
 use LoyalAxisTheme\Settings\Schema;
 use LoyalAxisTheme\Woo\Archive;
@@ -26,9 +28,9 @@ abstract class Part extends Widget_Base {
 
 	/** @return string[] */
 	public static function classes(): array {
-		$classes = array( Header_Design::class, Footer_Design::class, Logo::class, Menu::class, Search_Box::class, Account_Link::class, Phone_Link::class, Contact_List::class, Social_Links::class, Breadcrumb::class );
+		$classes = array( Header_Design::class, Footer_Design::class, Logo::class, Menu::class, Search_Box::class, Account_Link::class, Phone_Link::class, Contact_List::class, Social_Links::class, Breadcrumb::class, Scheme_Switch::class, Newsletter::class, Trust_Badges::class, Copyright_Line::class, Post_List::class, Post_Page::class );
 		if ( class_exists( 'WooCommerce' ) ) {
-			$classes = array_merge( $classes, array( Cart_Link::class, Product_Archive::class, Product_Installments::class ) );
+			$classes = array_merge( $classes, array( Cart_Link::class, Product_Archive::class, Product_Page::class, Product_Installments::class ) );
 		}
 
 		return $classes;
@@ -56,13 +58,17 @@ abstract class Part extends Widget_Base {
 
 	protected function register_controls() {
 		$controls = $this->options();
-		if ( ! $controls ) {
-			return;
+		if ( $controls ) {
+			$this->start_controls_section( 'content', array( 'label' => $this->get_title() ) );
+			foreach ( $controls as $key => $control ) {
+				$this->add_control( $key, $control );
+			}
+			$this->end_controls_section();
 		}
-		$this->start_controls_section( 'content', array( 'label' => $this->get_title() ) );
-		foreach ( $controls as $key => $control ) {
-			$this->add_control( $key, $control );
-		}
+		$this->start_controls_section( 'style', array( 'label' => __( 'Style', 'loyalaxis' ), 'tab' => Controls_Manager::TAB_STYLE ) );
+		$this->add_control( 'color', array( 'label' => __( 'Text', 'loyalaxis' ), 'type' => Controls_Manager::COLOR, 'selectors' => array( '{{WRAPPER}}' => 'color: {{VALUE}};' ) ) );
+		$this->add_control( 'main_color', array( 'label' => __( 'Main color', 'loyalaxis' ), 'type' => Controls_Manager::COLOR, 'selectors' => array( '{{WRAPPER}}' => '--la-primary: {{VALUE}};' ) ) );
+		$this->add_group_control( Group_Control_Typography::get_type(), array( 'name' => 'text', 'selector' => '{{WRAPPER}}, {{WRAPPER}} a, {{WRAPPER}} p' ) );
 		$this->end_controls_section();
 	}
 
@@ -241,12 +247,137 @@ class Breadcrumb extends Part {
 	}
 }
 
+class Scheme_Switch extends Part {
+	const NAME = 'scheme';
+	const ICON = 'eicon-adjust';
+
+	public function get_title() {
+		return __( 'Light and dark switch', 'loyalaxis' );
+	}
+
+	protected function render() {
+		Scheme::toggle();
+	}
+}
+
+class Newsletter extends Part {
+	const NAME = 'newsletter';
+	const ICON = 'eicon-email-field';
+
+	public function get_title() {
+		return __( 'Newsletter form', 'loyalaxis' );
+	}
+
+	protected function options(): array {
+		return array(
+			'title' => array( 'label' => __( 'Title', 'loyalaxis' ), 'type' => Controls_Manager::TEXT ),
+			'form'  => array( 'label' => __( 'Form shortcode', 'loyalaxis' ), 'type' => Controls_Manager::TEXTAREA, 'description' => __( 'Empty: the form from the theme settings.', 'loyalaxis' ) ),
+		);
+	}
+
+	protected function render() {
+		Elements::newsletter( (string) $this->get_settings_for_display( 'title' ), (string) $this->get_settings_for_display( 'form' ) );
+	}
+}
+
+class Trust_Badges extends Part {
+	const NAME = 'badges';
+	const ICON = 'eicon-lock-user';
+
+	public function get_title() {
+		return __( 'Trust badges', 'loyalaxis' );
+	}
+
+	protected function render() {
+		Elements::badges();
+	}
+}
+
+class Copyright_Line extends Part {
+	const NAME = 'copyright';
+	const ICON = 'eicon-footer';
+
+	public function get_title() {
+		return __( 'Copyright line', 'loyalaxis' );
+	}
+
+	protected function render() {
+		Elements::copyright();
+	}
+}
+
+class Post_List extends Part {
+	const NAME = 'post-list';
+	const ICON = 'eicon-archive-posts';
+
+	public function get_title() {
+		return __( 'Blog list', 'loyalaxis' );
+	}
+
+	protected function options(): array {
+		return array( 'design' => self::designs( 'blog_layout' ) );
+	}
+
+	protected function render() {
+		get_template_part( 'template-parts/post-list', null, array( 'design' => (string) $this->get_settings_for_display( 'design' ) ) );
+	}
+}
+
+class Post_Page extends Part {
+	const NAME = 'post';
+	const ICON = 'eicon-post-content';
+
+	public function get_title() {
+		return __( 'Article', 'loyalaxis' );
+	}
+
+	protected function options(): array {
+		return array( 'design' => self::designs( 'post_layout' ) );
+	}
+
+	protected function render() {
+		global $post;
+		if ( ! $post instanceof \WP_Post || $post->post_type === 'elementor_library' ) {
+			echo '<p>' . esc_html__( 'The article being viewed appears here.', 'loyalaxis' ) . '</p>';
+
+			return;
+		}
+		get_template_part( 'template-parts/post-single', null, array( 'design' => (string) $this->get_settings_for_display( 'design' ) ) );
+	}
+}
+
+class Product_Page extends Part {
+	const NAME = 'product';
+	const ICON = 'eicon-product-info';
+
+	public function get_title() {
+		return __( 'Product page', 'loyalaxis' );
+	}
+
+	protected function options(): array {
+		return array( 'design' => self::designs( 'product_layout' ) );
+	}
+
+	protected function render() {
+		global $product;
+		$product = wc_get_product();
+		if ( ! $product ) {
+			echo '<p>' . esc_html__( 'The product being viewed appears here.', 'loyalaxis' ) . '</p>';
+
+			return;
+		}
+		echo '<div class="la-product-' . esc_attr( $this->get_settings_for_display( 'design' ) ) . '"><div class="la-product-page">';
+		wc_get_template_part( 'content', 'single-product' );
+		echo '</div></div>';
+	}
+}
+
 class Cart_Link extends Part {
 	const NAME = 'cart';
 	const ICON = 'eicon-cart';
 
 	public function get_title() {
-		return __( 'Cart with side panel', 'loyalaxis' );
+		return __( 'Cart with panel', 'loyalaxis' );
 	}
 
 	protected function render() {
@@ -263,7 +394,10 @@ class Product_Archive extends Part {
 	}
 
 	protected function options(): array {
-		return array( 'design' => self::designs( 'shop_layout' ) );
+		return array(
+			'design'  => self::designs( 'shop_layout' ),
+			'heading' => array( 'label' => __( 'Show the title and description', 'loyalaxis' ), 'type' => Controls_Manager::SWITCHER ),
+		);
 	}
 
 	protected function render() {
@@ -274,6 +408,9 @@ class Product_Archive extends Part {
 			}
 
 			return;
+		}
+		if ( $this->get_settings_for_display( 'heading' ) === 'yes' ) {
+			do_action( 'woocommerce_shop_loop_header' );
 		}
 		Archive::render( (string) $this->get_settings_for_display( 'design' ) );
 	}

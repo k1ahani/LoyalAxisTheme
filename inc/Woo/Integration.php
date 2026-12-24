@@ -3,6 +3,7 @@
 namespace LoyalAxisTheme\Woo;
 
 use LoyalAxisTheme\Assets;
+use LoyalAxisTheme\Layout;
 use LoyalAxisTheme\Seo;
 use LoyalAxisTheme\Settings\Options;
 use LoyalAxisTheme\Theme;
@@ -14,6 +15,8 @@ final class Integration {
 
 	public static function boot(): void {
 		add_action( 'after_setup_theme', array( __CLASS__, 'hooks' ), 20 );
+		// The Elementor editor loads WooCommerce's default hooks again on init, priority 5.
+		add_action( 'init', array( __CLASS__, 'replace_defaults' ), 6 );
 		add_filter( 'woocommerce_enqueue_styles', array( __CLASS__, 'core_styles' ) );
 		add_action( 'wp_enqueue_scripts', array( __CLASS__, 'enqueue' ), 20 );
 		add_action( 'wp_enqueue_scripts', array( __CLASS__, 'trim' ), 100 );
@@ -29,10 +32,11 @@ final class Integration {
 		Search::boot();
 		Checkout::boot();
 		Installments::boot();
+		Reviews::boot();
 	}
 
-	public static function hooks(): void {
-		// The theme's own archive template and product card take over these parts.
+	/** The theme's own templates, product card and purchase box take over these parts. */
+	public static function replace_defaults(): void {
 		remove_action( 'woocommerce_before_main_content', 'woocommerce_output_content_wrapper', 10 );
 		remove_action( 'woocommerce_before_main_content', 'woocommerce_breadcrumb', 20 );
 		remove_action( 'woocommerce_after_main_content', 'woocommerce_output_content_wrapper_end', 10 );
@@ -47,21 +51,32 @@ final class Integration {
 		remove_action( 'woocommerce_after_shop_loop_item', 'woocommerce_template_loop_add_to_cart', 10 );
 		remove_action( 'woocommerce_before_shop_loop', 'woocommerce_result_count', 20 );
 		remove_action( 'woocommerce_before_shop_loop', 'woocommerce_catalog_ordering', 30 );
+		remove_action( 'woocommerce_single_product_summary', 'woocommerce_template_single_price', 10 );
+		remove_action( 'woocommerce_single_product_summary', 'woocommerce_template_single_add_to_cart', 30 );
+	}
 
+	public static function hooks(): void {
+		self::replace_defaults();
 		add_action( 'woocommerce_before_main_content', array( __CLASS__, 'open' ), 10 );
 		add_action( 'woocommerce_after_main_content', array( __CLASS__, 'close' ), 10 );
 
+		// Keeps a sticky gallery beside the summary: without a wrapper it would follow the page down.
+		add_action( 'woocommerce_before_single_product_summary', static function () {
+			echo '<div class="la-media">';
+		}, 15 );
+		add_action( 'woocommerce_before_single_product_summary', static function () {
+			echo '</div>';
+		}, 25 );
 		// Product page: the price sits next to the button, in a box the design can move.
-		remove_action( 'woocommerce_single_product_summary', 'woocommerce_template_single_price', 10 );
 		add_action( 'woocommerce_single_product_summary', static function () {
 			echo '<div class="la-buybox">';
 		}, 21 );
 		add_action( 'woocommerce_single_product_summary', 'woocommerce_template_single_price', 22 );
-		remove_action( 'woocommerce_single_product_summary', 'woocommerce_template_single_add_to_cart', 30 );
 		add_action( 'woocommerce_single_product_summary', 'woocommerce_template_single_add_to_cart', 23 );
 		add_action( 'woocommerce_single_product_summary', static function () {
 			echo '</div>';
 		}, 24 );
+		add_action( 'woocommerce_single_product_summary', array( Product::class, 'specs' ), 26 );
 		add_filter( 'woocommerce_gallery_image_size', static function () {
 			return 'woocommerce_single';
 		} );
@@ -97,6 +112,7 @@ final class Integration {
 			'cart'     => wc_get_cart_url(),
 			'checkout' => wc_get_checkout_url(),
 			'shop'     => wc_get_page_permalink( 'shop' ),
+			'after'    => (string) Options::get( 'cart_after_add' ),
 			'freeBar'  => (bool) Options::get( 'free_shipping_bar' ),
 			'freeFrom' => self::free_shipping_from(),
 			// Amounts look the same as those PHP prints, including digits a plugin translates.
@@ -111,6 +127,7 @@ final class Integration {
 				'total'     => __( 'Total', 'loyalaxis' ),
 				'viewCart'  => __( 'View cart', 'loyalaxis' ),
 				'checkout'  => __( 'Checkout', 'loyalaxis' ),
+				'goOn'      => __( 'Continue shopping', 'loyalaxis' ),
 				'add'       => __( 'Add to cart', 'loyalaxis' ),
 				'remove'    => __( 'Remove', 'loyalaxis' ),
 				'more'      => __( 'One more', 'loyalaxis' ),
@@ -126,8 +143,13 @@ final class Integration {
 		) );
 
 		if ( is_product() ) {
-			Assets::script( 'product', array( 'loyalaxis-theme' ) );
-			wp_localize_script( 'loyalaxis-product', 'loyalaxisProduct', array( 'zoom' => (bool) Options::get( 'product_zoom' ) ) );
+			Assets::script( 'product', array( 'loyalaxis-cart' ) );
+			wp_localize_script( 'loyalaxis-product', 'loyalaxisProduct', array(
+				'zoom'   => (bool) Options::get( 'product_zoom' ),
+				'hover'  => (bool) Options::get( 'product_hover_zoom' ),
+				'sticky' => (bool) Options::get( 'product_gallery_sticky' ),
+				'i18n'   => array( 'next' => __( 'Next image', 'loyalaxis' ), 'prev' => __( 'Previous image', 'loyalaxis' ), 'close' => __( 'Close', 'loyalaxis' ) ),
+			) );
 		} elseif ( is_shop() || is_product_taxonomy() ) {
 			Assets::script( 'shop', array( 'loyalaxis-theme' ) );
 		}
@@ -176,7 +198,10 @@ final class Integration {
 	public static function body_class( array $classes ): array {
 		$classes[] = 'la-cards-' . sanitize_html_class( Options::get( 'card_style' ) );
 		if ( is_product() ) {
-			$classes[] = 'la-product-' . sanitize_html_class( Options::get( 'product_layout' ) );
+			// A Theme Builder template carries its own design.
+			if ( ! Layout::has_builder( 'single' ) ) {
+				$classes[] = 'la-product-' . sanitize_html_class( Options::get( 'product_layout' ) );
+			}
 			$classes[] = 'la-tabs-' . sanitize_html_class( Options::get( 'product_tabs' ) );
 			if ( Options::get( 'product_sticky' ) ) {
 				$classes[] = 'la-sticky-buy';

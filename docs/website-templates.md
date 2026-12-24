@@ -1,0 +1,89 @@
+# Website templates and pages
+
+The format of a template is in `website-templates/README.md`. This page shows the steps.
+
+## A new template
+
+1. Create `website-templates/<id>/template.php` in the theme, the child theme or a folder added with
+   `loyalaxis_template_dirs`. The id uses lowercase letters, digits and hyphens.
+2. Return the array:
+
+```php
+<?php
+defined( 'ABSPATH' ) || exit;
+
+return array(
+	'name'        => __( 'Bakery', 'loyalaxis' ),
+	'description' => __( 'For bakeries and cafes.', 'loyalaxis' ),
+	'type'        => 'service',
+	'about'       => __( 'Write here who bakes and since when.', 'loyalaxis' ),
+	'settings'    => array(
+		'palette'       => 'earth',
+		'palette_dark'  => 'earth',
+		'header_layout' => 'centered',
+		'footer_layout' => 'simple',
+	),
+	'home'        => array(
+		array( 'hero', array( 'title' => __( 'Fresh bread at seven', 'loyalaxis' ), 'button' => __( 'Contact us', 'loyalaxis' ), 'url' => '@page:contact' ) ),
+		array( 'features', array( 'items' => array(
+			array( 'icon' => 'check', 'title' => __( 'Baked here', 'loyalaxis' ), 'text' => __( 'Every morning.', 'loyalaxis' ) ),
+		) ) ),
+	),
+	'pages'       => array(),
+	'menus'       => array(
+		'primary' => array(
+			array( 'title' => __( 'About us', 'loyalaxis' ), 'page' => 'about' ),
+			array( 'title' => __( 'Contact us', 'loyalaxis' ), 'page' => 'contact' ),
+		),
+	),
+);
+```
+
+3. Open **Settings → Website Theme Management → Website templates** and select it. The preview draws
+   it without saving anything.
+
+`services` is a complete example for a company, `store` for a shop. A template with `type` `shop` can be
+applied only while WooCommerce is active.
+
+Sample texts must not claim something about the business that uses them. Write "Write here how long
+delivery takes", not "Delivery in 24 hours". Do not include invented customer quotes or numbers.
+
+## A new page in a template
+
+Add a key under `pages`:
+
+```php
+'pages' => array(
+	'prices' => array(
+		'title'    => __( 'Prices', 'loyalaxis' ),
+		'sections' => array(
+			array( 'text', array( 'title' => __( 'Prices', 'loyalaxis' ), 'main' => true ) ),
+			array( 'pricing', array( 'items' => array( array( 'title' => __( 'Small', 'loyalaxis' ), 'price' => '10' ) ) ) ),
+		),
+	),
+),
+```
+
+Use `content` with HTML instead of `sections` for a plain page. The first section carries the `<h1>`:
+`hero`, or `text` with `main`. Link to the page with `@page:prices` in a section or
+`'page' => 'prices'` in a menu.
+
+A page that every template should have goes into `inc/Templates/CommonPages.php`.
+
+## What the import does
+
+`Importer::import( $id, $parts, $pages )` works on the chosen parts only: `settings`, `header`,
+`footer`, `blog`, `pages`, `menus`, `categories`, `products`. `$pages` sets the menu of each page:
+`primary`, `footer`, `both` or `none`.
+
+- A page is recognized by the meta `_loyalaxis_template_page` and is not created twice.
+- With Elementor active, sections are saved as Elementor data, one widget per section. Without it they
+  are saved in the meta `_loyalaxis_sections`, and `template-parts/sections-page.php` prints them.
+- What was created and replaced is recorded, so **Undo** can put it back. Pages and products that were
+  edited since then are kept.
+
+## Copy a design from Elementor
+
+Build the page in Elementor with the theme's widgets, then write their values into a template. The
+control names of a widget are the field keys of its section. Export files of Elementor are not read by
+the importer.

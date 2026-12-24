@@ -14,7 +14,9 @@ final class Archive {
 		$layout  = $layout !== '' ? $layout : (string) Options::get( 'shop_layout' );
 		$filters = (bool) Options::get( 'shop_filters' );
 		?>
-		<div class="la-shop la-shop-<?php echo esc_attr( $layout ); ?>" data-la-shop>
+		<div data-la-shop>
+		<div data-la-part="strip"><?php CategoryStrip::render(); ?></div>
+		<div class="la-shop la-shop-<?php echo esc_attr( $layout ); ?>">
 			<?php if ( $filters ) : ?>
 				<dialog class="la-filters la-drawer" id="la-filters" aria-labelledby="la-filters-title">
 					<div class="la-dialog-head">
@@ -57,6 +59,7 @@ final class Archive {
 				}
 				?>
 			</div>
+		</div>
 		</div>
 		<?php
 	}

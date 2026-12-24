@@ -19,12 +19,25 @@
 	};
 	const icon = ( path, size = 20 ) => `<svg class="la-icon" width="${ size }" height="${ size }" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ path }</svg>`;
 
+	/* The cart opens below its icon. While the header is scrolled away it opens at the top edge. */
+	const drop = ( dialog ) => {
+		const anchor = [ ...document.querySelectorAll( '.la-header .la-cart' ) ].find( ( node ) => node.getClientRects().length );
+		const box = anchor?.getBoundingClientRect();
+		const width = document.documentElement.clientWidth;
+		const side = ! box ? 16 : getComputedStyle( dialog ).direction === 'rtl' ? box.left : width - box.right;
+		dialog.style.setProperty( '--top', `${ Math.max( 12, box ? box.bottom + 8 : 0 ) }px` );
+		dialog.style.setProperty( '--side', `${ Math.max( 12, Math.min( side, width - 412 ) ) }px` );
+	};
+
 	const open = ( id ) => {
 		const dialog = document.getElementById( id );
 		if ( ! dialog || dialog.open ) {
 			return !! dialog;
 		}
 		document.querySelectorAll( 'dialog[open]' ).forEach( ( other ) => other.close() );
+		if ( dialog.classList.contains( 'la-drop' ) ) {
+			drop( dialog );
+		}
 		dialog.showModal();
 		$( 'input[type="search"]', dialog )?.focus();
 		dialog.dispatchEvent( new CustomEvent( 'la:open', { bubbles: true } ) );
@@ -69,6 +82,78 @@
 
 	document.querySelectorAll( '.la-menu-tree .menu-item-has-children > a' ).forEach( ( link ) => {
 		link.after( el( 'button', { type: 'button', className: 'la-expand', 'aria-expanded': 'false', 'aria-label': link.textContent, html: icon( '<path d="M9 6l6 6-6 6"/>', 18 ) } ) );
+	} );
+
+	/* Room a sticky header takes, for everything that sticks below it */
+	const header = $( '.la-header.is-sticky' );
+	if ( header ) {
+		new ResizeObserver( () => document.documentElement.style.setProperty( '--la-sticky', `${ header.offsetHeight }px` ) ).observe( header );
+	}
+
+	/* Light and dark */
+	const scheme = window.loyalaxisScheme;
+	const switches = document.querySelectorAll( '[data-la-scheme-switch]' );
+	const mark = () => switches.forEach( ( button ) => button.setAttribute( 'aria-pressed', String( scheme.now() === 'dark' ) ) );
+	if ( scheme && switches.length ) {
+		mark();
+		new MutationObserver( mark ).observe( document.documentElement, { attributeFilter: [ 'data-la-scheme' ] } );
+		switches.forEach( ( button ) => button.addEventListener( 'click', () => scheme.set( scheme.now() === 'dark' ? 'light' : 'dark' ) ) );
+	}
+
+	/* Account panel: opens on hover, on keyboard focus with the arrow key, and on the first tap */
+	document.querySelectorAll( '[data-la-account]' ).forEach( ( wrap ) => {
+		const link = $( '.la-account', wrap );
+		const panel = $( '.la-account-panel', wrap );
+		if ( ! config.account ) {
+			return;
+		}
+		let timer;
+		let ready;
+		link.setAttribute( 'aria-haspopup', 'true' );
+		const toggle = ( show ) => {
+			clearTimeout( timer );
+			panel.hidden = ! show;
+			link.setAttribute( 'aria-expanded', String( show ) );
+			if ( show && ! ready ) {
+				ready = ( window.loyalaxisAccount ? Promise.resolve() : new Promise( ( resolve, reject ) => {
+					document.head.append( el( 'script', { src: config.account, onload: resolve, onerror: reject } ) );
+				} ) ).then( () => window.loyalaxisAccount( panel ) ).catch( () => {
+					// Without the panel the link still opens the account page.
+					ready = null;
+					panel.hidden = true;
+				} );
+			}
+		};
+		toggle( false );
+		wrap.addEventListener( 'pointerenter', ( event ) => event.pointerType === 'mouse' && ( clearTimeout( timer ), timer = setTimeout( toggle, 120, true ) ) );
+		wrap.addEventListener( 'pointerleave', ( event ) => {
+			clearTimeout( timer );
+			// A half-filled login form must not disappear when the pointer slips off it.
+			if ( event.pointerType === 'mouse' && ! panel.contains( document.activeElement ) ) {
+				timer = setTimeout( toggle, 250, false );
+			}
+		} );
+		link.addEventListener( 'click', ( event ) => {
+			if ( panel.hidden && event.pointerType && event.pointerType !== 'mouse' ) {
+				event.preventDefault();
+				toggle( true );
+			}
+		} );
+		link.addEventListener( 'keydown', ( event ) => {
+			if ( event.key === 'ArrowDown' ) {
+				event.preventDefault();
+				toggle( true );
+				ready?.then( () => $( 'a, input:not([type="hidden"]), button', panel )?.focus() );
+			}
+		} );
+		wrap.addEventListener( 'keydown', ( event ) => {
+			if ( event.key === 'Escape' && ! panel.hidden ) {
+				toggle( false );
+				link.focus();
+			}
+		} );
+		document.addEventListener( 'click', ( event ) => ! wrap.contains( event.target ) && toggle( false ) );
+		wrap.addEventListener( 'focusout', ( event ) => event.relatedTarget && ! wrap.contains( event.relatedTarget ) && toggle( false ) );
 	} );
 
 	/* Search suggestions */

@@ -13,7 +13,9 @@ return array(
 	'name' => __( 'Auto parts', 'loyalaxis' ),
 	'description' => __( 'A parts shop where customers search by car, part name or part number.', 'loyalaxis' ),
 	'type' => 'shop',
+	'about' => __( 'Write here which car makes you cover, which brands you supply, and how long you have been in the trade.', 'loyalaxis' ),
 	'settings' => array(
+		'palette_dark' => 'corporate',
 		'topbar_text' => '',
 		'header_cta_text' => '',
 		'header_cta_url' => '',
@@ -36,7 +38,7 @@ return array(
 		'card_style' => 'classic',
 		'shop_columns' => 4,
 		'shop_ratio' => '4/3',
-		'shop_filters' => array( 'categories', 'attributes', 'price', 'stock' ),
+		'shop_filters' => array( 'categories', 'attributes', 'price', 'rating', 'stock' ),
 		'product_layout' => 'split',
 		'search_scope' => 'product',
 	),
@@ -162,7 +164,6 @@ return array(
 	),
 	'pages' => array(
 		'blog' => array( 'title' => __( 'Repair guides', 'loyalaxis' ) ),
-		'about' => array( 'title' => __( 'About us', 'loyalaxis' ), 'content' => '<!-- wp:paragraph --><p>' . esc_html__( 'Write here which car makes you cover, which brands you supply, and how long you have been in the trade.', 'loyalaxis' ) . '</p><!-- /wp:paragraph -->' ),
 		'contact' => array( 'title' => __( 'Contact us', 'loyalaxis' ), 'sections' => array(
 			array( 'contact', array( 'title' => __( 'Contact us', 'loyalaxis' ), 'address' => __( 'Your address', 'loyalaxis' ), 'phone' => '021-00000000', 'hours' => __( "Saturday to Wednesday, 9 to 18\nThursday, 9 to 13", 'loyalaxis' ) ) ),
 		) ),

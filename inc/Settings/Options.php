@@ -89,6 +89,16 @@ final class Options {
 				case 'color':
 					$clean[ $key ] = sanitize_hex_color( (string) $value ) ?: $field['default'];
 					break;
+				case 'palettes':
+					$clean[ $key ] = Palettes::sanitize_custom( $value );
+					break;
+				case 'palette':
+					$custom        = isset( $values['palettes_custom'] ) ? Palettes::sanitize_custom( $values['palettes_custom'] ) : null;
+					$clean[ $key ] = isset( Palettes::all( $custom )[ $value ] ) ? (string) $value : $field['default'];
+					break;
+				case 'rows':
+					$clean[ $key ] = self::sanitize_rows( $field, $value );
+					break;
 				case 'select':
 				case 'visual':
 					$clean[ $key ] = isset( $field['choices'][ $value ] ) ? (string) $value : $field['default'];
@@ -109,6 +119,33 @@ final class Options {
 					break;
 				default:
 					$clean[ $key ] = sanitize_textarea_field( (string) $value );
+			}
+		}
+
+		return $clean;
+	}
+
+	/** Rows of a table field. A row without a value in the first column is dropped. */
+	private static function sanitize_rows( array $field, $rows ): array {
+		$clean = array();
+		$first = key( $field['columns'] );
+		foreach ( array_slice( is_array( $rows ) ? array_values( $rows ) : array(), 0, $field['max_items'] ?? 20 ) as $row ) {
+			$item = array();
+			foreach ( $field['columns'] as $key => $column ) {
+				$value = is_array( $row ) ? ( $row[ $key ] ?? $column['default'] ) : $column['default'];
+				if ( $column['type'] === 'number' ) {
+					$item[ $key ] = is_numeric( $value ) ? min( $column['max'], max( $column['min'], $value + 0 ) ) : $column['default'];
+				} elseif ( $column['type'] === 'select' ) {
+					// Choices from a callback stay valid while their plugin is switched off.
+					$item[ $key ] = is_callable( $column['choices'] ) ? sanitize_text_field( (string) $value ) : ( isset( $column['choices'][ $value ] ) ? (string) $value : $column['default'] );
+				} elseif ( $column['type'] === 'url' || $column['type'] === 'image' ) {
+					$item[ $key ] = esc_url_raw( (string) $value );
+				} else {
+					$item[ $key ] = sanitize_text_field( (string) $value );
+				}
+			}
+			if ( (string) $item[ $first ] !== '' ) {
+				$clean[] = $item;
 			}
 		}
 
