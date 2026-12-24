@@ -17,7 +17,7 @@ final class InstallmentsProduct {
 
 	public static function tab( array $tabs ): array {
 		if ( Installments::enabled() && Installments::plans() ) {
-			$tabs['loyalaxis_installments'] = array( 'label' => __( 'Installments', 'loyalaxis' ), 'target' => 'loyalaxis_installments', 'class' => array( 'show_if_simple', 'show_if_variable' ), 'priority' => 25 );
+			$tabs['loyalaxis_installments'] = array( 'label' => _x( 'Installments', 'product tab', 'loyalaxis' ), 'target' => 'loyalaxis_installments', 'class' => array( 'show_if_simple', 'show_if_variable' ), 'priority' => 25 );
 		}
 
 		return $tabs;
@@ -61,7 +61,7 @@ final class InstallmentsProduct {
 			return;
 		}
 		$own = (array) get_post_meta( $post->ID, Installments::META, true );
-		echo '<div class="form-row form-row-full"><strong>' . esc_html__( 'Installments', 'loyalaxis' ) . '</strong></div>';
+		echo '<div class="form-row form-row-full"><strong>' . esc_html_x( 'Installments', 'product tab', 'loyalaxis' ) . '</strong></div>';
 		foreach ( Installments::plans() as $key => $plan ) {
 			$change = self::change( $own, $plan );
 			$name   = 'la_inst_variation[' . (int) $loop . '][plans][' . $key . ']';

@@ -933,6 +933,10 @@ msgstr ""
 msgid "Square"
 msgstr ""
 
+msgctxt "image shape"
+msgid "Square"
+msgstr ""
+
 msgid "Rounded"
 msgstr ""
 
@@ -1380,6 +1384,10 @@ msgstr ""
 msgid "Down payment, then monthly parts"
 msgstr ""
 
+msgid "Installments"
+msgstr ""
+
+msgctxt "product tab"
 msgid "Installments"
 msgstr ""
 
