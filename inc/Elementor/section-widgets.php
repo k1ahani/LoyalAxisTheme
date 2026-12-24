@@ -204,3 +204,6 @@ class Story extends Section_Widget { const SECTION = 'story'; }
 class Timeline extends Section_Widget { const SECTION = 'timeline'; }
 class Channels extends Section_Widget { const SECTION = 'channels'; }
 class Locations extends Section_Widget { const SECTION = 'locations'; }
+class PolicyHead extends Section_Widget { const SECTION = 'policy-head'; }
+class Policy extends Section_Widget { const SECTION = 'policy'; }
+class DataUse extends Section_Widget { const SECTION = 'data-use'; }

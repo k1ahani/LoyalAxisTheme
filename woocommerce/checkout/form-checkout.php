@@ -8,6 +8,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
+use LoyalAxisTheme\Icons;
 use LoyalAxisTheme\Woo\Checkout;
 
 if ( ! Checkout::enabled() ) {
@@ -44,7 +45,7 @@ remove_action( 'woocommerce_checkout_order_review', 'woocommerce_checkout_paymen
 			<div class="la-panel-nav"><button type="button" class="la-btn" data-la-next="delivery"><?php esc_html_e( 'Continue to delivery', 'loyalaxis' ); ?></button></div>
 		</section>
 		<section class="la-panel" data-la-panel="delivery">
-			<h2><?php esc_html_e( 'Delivery', 'loyalaxis' ); ?></h2>
+			<h2><?php echo Icons::get( 'truck', 24 ); // phpcs:ignore WordPress.Security.EscapeOutput ?><?php esc_html_e( 'Delivery', 'loyalaxis' ); ?></h2>
 			<div class="la-ship-to" data-la-ship-to></div>
 			<?php echo Checkout::shipping(); // phpcs:ignore WordPress.Security.EscapeOutput ?>
 			<div class="la-panel-nav">
@@ -53,17 +54,21 @@ remove_action( 'woocommerce_checkout_order_review', 'woocommerce_checkout_paymen
 			</div>
 		</section>
 		<section class="la-panel" data-la-panel="payment">
-			<h2><?php esc_html_e( 'Payment', 'loyalaxis' ); ?></h2>
+			<h2><?php echo Icons::get( 'card', 24 ); // phpcs:ignore WordPress.Security.EscapeOutput ?><?php esc_html_e( 'Payment', 'loyalaxis' ); ?></h2>
 			<?php woocommerce_checkout_payment(); ?>
 			<div class="la-panel-nav"><button type="button" class="la-btn is-outline" data-la-go="delivery"><?php esc_html_e( 'Back', 'loyalaxis' ); ?></button></div>
 		</section>
 	</div>
 	<aside class="la-summary">
+		<button type="button" class="la-summary-toggle" data-la-summary aria-expanded="false" aria-controls="la-summary-body"><?php echo Icons::get( 'cart', 22 ); // phpcs:ignore WordPress.Security.EscapeOutput ?><span><?php esc_html_e( 'Your order', 'loyalaxis' ); ?></span><b><?php echo wp_kses_post( WC()->cart->get_total() ); ?></b><?php echo Icons::get( 'chevron', 18 ); // phpcs:ignore WordPress.Security.EscapeOutput ?></button>
+		<div id="la-summary-body">
 		<?php do_action( 'woocommerce_checkout_before_order_review_heading' ); ?>
-		<h2 id="order_review_heading"><?php esc_html_e( 'Your order', 'loyalaxis' ); ?></h2>
+		<div class="la-summary-head"><h2 id="order_review_heading"><?php esc_html_e( 'Your order', 'loyalaxis' ); ?></h2><a href="<?php echo esc_url( wc_get_cart_url() ); ?>"><?php esc_html_e( 'Edit cart', 'loyalaxis' ); ?></a></div>
 		<?php do_action( 'woocommerce_checkout_before_order_review' ); ?>
 		<div id="order_review" class="woocommerce-checkout-review-order"><?php do_action( 'woocommerce_checkout_order_review' ); ?></div>
+		<?php Checkout::coupon(); ?>
 		<?php do_action( 'woocommerce_checkout_after_order_review' ); ?>
+		</div>
 	</aside>
 </form>
 <?php

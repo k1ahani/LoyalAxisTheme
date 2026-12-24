@@ -31,6 +31,7 @@ final class Integration {
 		Filters::boot();
 		Search::boot();
 		Checkout::boot();
+		CartPage::boot();
 		Installments::boot();
 		Product::boot();
 		ProductInfo::boot();

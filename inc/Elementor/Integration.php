@@ -34,6 +34,9 @@ final class Integration {
 		'timeline'     => Widgets\Timeline::class,
 		'channels'     => Widgets\Channels::class,
 		'locations'    => Widgets\Locations::class,
+		'policy-head'  => Widgets\PolicyHead::class,
+		'policy'       => Widgets\Policy::class,
+		'data-use'     => Widgets\DataUse::class,
 	);
 
 	public static function boot(): void {

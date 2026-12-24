@@ -74,6 +74,7 @@ final class Checkout {
 				'nonce'     => wp_create_nonce( 'wp_rest' ),
 				'lang'      => substr( determine_locale(), 0, 2 ),
 				'i18n'      => array(
+					'failed'    => __( 'That did not work. Please try again.', 'loyalaxis' ),
 					'required'  => __( 'Fill in this field', 'loyalaxis' ),
 					'email'     => __( 'Enter a valid email address', 'loyalaxis' ),
 					'locating'  => __( 'Finding your location…', 'loyalaxis' ),
@@ -189,6 +190,13 @@ final class Checkout {
 		</div>
 		<?php
 		\LoyalAxisTheme\Elements::dialog_close();
+	}
+
+	/** Coupon field in the summary. WooCommerce's own form stays above the steps for visitors without JavaScript. */
+	public static function coupon(): void {
+		if ( wc_coupons_enabled() ) {
+			echo '<div class="la-coupon" data-la-coupon hidden><label for="la-coupon-code">' . esc_html__( 'Discount code', 'loyalaxis' ) . '</label><div><input type="text" id="la-coupon-code" autocomplete="off"><button type="button" class="la-btn is-outline">' . esc_html__( 'Apply', 'loyalaxis' ) . '</button></div><p role="status"></p></div>';
+		}
 	}
 
 	/** Shipping methods on the delivery step, refreshed together with the order summary. */

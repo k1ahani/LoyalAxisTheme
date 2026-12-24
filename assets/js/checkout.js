@@ -26,6 +26,25 @@
 			input.after( add( -1, '<path d="M5 12h14"/>' ) );
 		} );
 		dress();
+		const bar = document.querySelector( '[data-la-cart-bar]' );
+		if ( bar ) {
+			let watcher;
+			const follow = () => {
+				const total = document.querySelector( '.cart_totals .order-total .amount' );
+				const button = document.querySelector( '.wc-proceed-to-checkout' );
+				if ( total ) {
+					bar.querySelector( 'b' ).replaceChildren( total.cloneNode( true ) );
+				}
+				watcher?.disconnect();
+				bar.hidden = ! button;
+				if ( button ) {
+					watcher = new IntersectionObserver( ( [ entry ] ) => bar.classList.toggle( 'is-away', entry.isIntersecting ) );
+					watcher.observe( button );
+				}
+			};
+			follow();
+			$( document.body ).on( 'updated_wc_div updated_cart_totals', follow );
+		}
 		let timer;
 		$( document.body ).on( 'updated_wc_div', dress ).on( 'change', '.woocommerce-cart-form input.qty', () => {
 			clearTimeout( timer );
@@ -159,6 +178,62 @@
 			go( 'address', false );
 		}
 	} );
+
+	/* Summary: folded on small screens, with its own coupon field */
+	const toggle = form.querySelector( '[data-la-summary]' );
+	toggle?.addEventListener( 'click', () => toggle.setAttribute( 'aria-expanded', String( toggle.getAttribute( 'aria-expanded' ) !== 'true' ) ) );
+	$( document.body ).on( 'updated_checkout', () => {
+		const total = form.querySelector( '.order-total .amount' );
+		if ( toggle && total ) {
+			toggle.querySelector( 'b' ).replaceChildren( total.cloneNode( true ) );
+		}
+	} );
+	const coupon = form.querySelector( '[data-la-coupon]' );
+	const shop = window.wc_checkout_params;
+	if ( coupon && shop?.apply_coupon_nonce ) {
+		const input = coupon.querySelector( 'input' );
+		const button = coupon.querySelector( 'button' );
+		const answer = coupon.querySelector( '[role="status"]' );
+		const use = async () => {
+			const code = input.value.trim();
+			if ( ! code || button.disabled ) {
+				return;
+			}
+			button.disabled = true;
+			button.setAttribute( 'aria-busy', 'true' );
+			answer.textContent = '';
+			try {
+				const body = new URLSearchParams( { security: shop.apply_coupon_nonce, coupon_code: code, billing_email: field( 'billing_email' )?.value || '' } );
+				const response = await fetch( shop.wc_ajax_url.toString().replace( '%%endpoint%%', 'apply_coupon' ), { method: 'POST', credentials: 'same-origin', body } );
+				if ( ! response.ok ) {
+					throw new Error( response.status );
+				}
+				const reply = new DOMParser().parseFromString( await response.text(), 'text/html' );
+				const failed = !! reply.querySelector( '.woocommerce-error, .is-error' );
+				answer.textContent = reply.body.textContent.trim();
+				answer.className = failed ? 'is-error' : '';
+				if ( ! failed ) {
+					input.value = '';
+					$( document.body ).trigger( 'applied_coupon_in_checkout', [ code ] ).trigger( 'update_checkout', { update_shipping_method: false } );
+				}
+			} catch ( error ) {
+				answer.textContent = text.failed;
+				answer.className = 'is-error';
+			}
+			button.disabled = false;
+			button.removeAttribute( 'aria-busy' );
+		};
+		coupon.hidden = false;
+		document.body.classList.add( 'la-has-coupon' );
+		button.addEventListener( 'click', use );
+		input.addEventListener( 'keydown', ( event ) => {
+			if ( event.key === 'Enter' ) {
+				event.preventDefault();
+				event.stopPropagation();
+				use();
+			}
+		} );
+	}
 
 	const line = ( prefix ) => {
 		const label = ( name ) => {

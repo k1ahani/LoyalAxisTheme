@@ -190,8 +190,54 @@
 		shown.observe( node );
 	} );
 
+	/* Legal pages: marks the part being read in the table of contents. */
+	const contents = ( nav ) => {
+		const links = [ ...nav.querySelectorAll( 'a[href^="#"]' ) ];
+		const parts = links.map( ( link ) => document.getElementById( link.hash.slice( 1 ) ) );
+		if ( nav.dataset.ready || parts.includes( null ) ) {
+			return;
+		}
+		nav.dataset.ready = '1';
+		let now = -1, waiting = false;
+		const mark = () => {
+			waiting = false;
+			const line = innerHeight * 0.35;
+			const end = scrollY + innerHeight >= document.documentElement.scrollHeight - 4;
+			const next = end ? parts.length - 1 : Math.max( 0, parts.findLastIndex( ( part ) => part.getBoundingClientRect().top <= line ) );
+			if ( next === now ) {
+				return;
+			}
+			links[ now ]?.removeAttribute( 'aria-current' );
+			links[ now = next ].setAttribute( 'aria-current', 'true' );
+			const row = links[ now ].closest( 'ol' );
+			if ( row.scrollWidth > row.clientWidth ) {
+				const a = links[ now ].getBoundingClientRect(), b = row.getBoundingClientRect();
+				row.scrollBy( { left: a.left + a.width / 2 - b.left - b.width / 2, behavior: still.matches ? 'instant' : 'smooth' } );
+			}
+		};
+		addEventListener( 'scroll', () => {
+			if ( ! waiting ) {
+				waiting = true;
+				requestAnimationFrame( mark );
+			}
+		}, { passive: true } );
+		mark();
+	};
+	const unfold = () => {
+		const part = location.hash.length > 1 && document.getElementById( decodeURIComponent( location.hash.slice( 1 ) ) );
+		if ( part && part.matches( '.la-policy details' ) ) {
+			part.open = true;
+		}
+	};
+	addEventListener( 'hashchange', unfold );
+	unfold();
+
 	const start = ( root ) => {
 		root.querySelectorAll( '.la-hero-track, .la-rail' ).forEach( slider );
+		root.querySelectorAll( '[data-la-contents]' ).forEach( contents );
+		root.querySelectorAll( '[data-la-print]' ).forEach( ( button ) => {
+			button.hidden = false;
+		} );
 		reveal( root );
 	};
 	start( document );
@@ -199,6 +245,15 @@
 	if ( window.jQuery ) {
 		window.jQuery( window ).on( 'elementor/frontend/init', () => window.elementorFrontend.hooks.addAction( 'frontend/element_ready/global', ( scope ) => start( scope[ 0 ] ) ) );
 	}
+
+	document.addEventListener( 'click', ( event ) => {
+		if ( event.target.closest( '[data-la-print]' ) ) {
+			document.querySelectorAll( '.la-policy details' ).forEach( ( part ) => {
+				part.open = true;
+			} );
+			print();
+		}
+	} );
 
 	/* A map loads from another website, so it waits until the visitor asks for it. */
 	document.addEventListener( 'click', ( event ) => {

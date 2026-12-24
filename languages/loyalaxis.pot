@@ -8,7 +8,7 @@ msgstr ""
 
 #. Theme Name of the theme
 #: style.css
-#: inc/Elementor/Integration.php:44
+#: inc/Elementor/Integration.php:47
 #: inc/Settings/palette-colors.php:19
 msgid "LoyalAxis"
 msgstr ""
@@ -55,7 +55,8 @@ msgid "Send the code again"
 msgstr ""
 
 #: inc/AccountMenu.php:43
-#: inc/Woo/Integration.php:143
+#: inc/Woo/Checkout.php:77
+#: inc/Woo/Integration.php:144
 msgid "That did not work. Please try again."
 msgstr ""
 
@@ -74,13 +75,13 @@ msgstr ""
 
 #: inc/Assets.php:70
 #: inc/Woo/Card.php:137
-#: inc/Woo/Integration.php:142
+#: inc/Woo/Integration.php:143
 #: inc/Woo/Product.php:93
 msgid "Out of stock"
 msgstr ""
 
 #: inc/Assets.php:71
-#: inc/Woo/Checkout.php:84
+#: inc/Woo/Checkout.php:85
 msgid "Searching…"
 msgstr ""
 
@@ -122,6 +123,7 @@ msgstr ""
 #: inc/Assets.php:81
 #: inc/Sections/Products.php:14
 #: inc/Settings/Schema.php:210
+#: inc/Woo/CartPage.php:68
 msgid "Products"
 msgstr ""
 
@@ -156,11 +158,14 @@ msgstr ""
 #: inc/Sections/Channels.php:31
 #: inc/Sections/Contact.php:26
 #: inc/Sections/Cta.php:24
+#: inc/Sections/DataUse.php:27
 #: inc/Sections/Faq.php:26
 #: inc/Sections/Features.php:26
 #: inc/Sections/Features.php:31
 #: inc/Sections/Hero.php:28
 #: inc/Sections/Locations.php:27
+#: inc/Sections/PolicyHead.php:29
+#: inc/Sections/PolicyHead.php:35
 #: inc/Sections/Posts.php:24
 #: inc/Sections/Pricing.php:27
 #: inc/Sections/Products.php:24
@@ -191,6 +196,7 @@ msgstr ""
 #: inc/Sections/Contact.php:27
 #: inc/Sections/Features.php:27
 #: inc/Sections/Hero.php:25
+#: inc/Sections/Policy.php:26
 #: inc/Sections/Products.php:27
 #: inc/Sections/Timeline.php:25
 msgid "Design"
@@ -287,11 +293,16 @@ msgstr ""
 #: inc/Sections/Channels.php:30
 #: inc/Sections/Contact.php:25
 #: inc/Sections/Cta.php:23
+#: inc/Sections/DataUse.php:26
 #: inc/Sections/Faq.php:25
 #: inc/Sections/Features.php:25
 #: inc/Sections/Features.php:30
 #: inc/Sections/Hero.php:27
 #: inc/Sections/Locations.php:26
+#: inc/Sections/Policy.php:31
+#: inc/Sections/PolicyHead.php:28
+#: inc/Sections/PolicyHead.php:34
+#: inc/Sections/PolicyHead.php:38
 #: inc/Sections/Posts.php:23
 #: inc/Sections/Pricing.php:26
 #: inc/Sections/Products.php:23
@@ -393,10 +404,11 @@ msgstr ""
 msgid "Space above and below"
 msgstr ""
 
-#: inc/Elementor/section-widgets.php:136
+#: inc/Elementor/section-widgets.php:139
 #: inc/Templates/CommonPages.php:14
 #: inc/Templates/CommonPages.php:15
-#: inc/Templates/CommonPages.php:52
+#: inc/Templates/CommonPages.php:48
+#: inc/Templates/CommonPages.php:68
 #: website-templates/auto-parts/template.php:123
 #: website-templates/auto-parts/template.php:133
 #: website-templates/auto-parts/template.php:167
@@ -430,7 +442,7 @@ msgstr ""
 msgid "Contact us"
 msgstr ""
 
-#: inc/Elementor/section-widgets.php:137
+#: inc/Elementor/section-widgets.php:140
 #: inc/Templates/CommonPages.php:15
 #: website-templates/auto-parts/template.php:168
 #: website-templates/medical/template.php:104
@@ -462,7 +474,7 @@ msgstr ""
 #: inc/Elements.php:298
 #: inc/Settings/Schema.php:166
 #: inc/Settings/Schema.php:179
-#: inc/Woo/Checkout.php:116
+#: inc/Woo/Checkout.php:117
 msgid "Cart"
 msgstr ""
 
@@ -480,13 +492,13 @@ msgstr ""
 
 #: inc/Elements.php:184
 #: inc/Settings/Schema.php:193
-#: inc/Woo/ProductInfo.php:99
+#: inc/Woo/ProductInfo.php:103
 msgid "Telegram"
 msgstr ""
 
 #: inc/Elements.php:184
 #: inc/Settings/Schema.php:194
-#: inc/Woo/ProductInfo.php:99
+#: inc/Woo/ProductInfo.php:103
 msgid "WhatsApp"
 msgstr ""
 
@@ -524,7 +536,8 @@ msgstr ""
 
 #: inc/Elements.php:250
 #: inc/Settings/Schema.php:179
-#: inc/Templates/CommonPages.php:59
+#: inc/Templates/CommonPages.php:89
+#: inc/Templates/CommonPages.php:112
 msgid "Orders"
 msgstr ""
 
@@ -539,8 +552,8 @@ msgstr ""
 
 #: inc/Elements.php:267
 #: inc/Woo/Archive.php:24
-#: inc/Woo/Integration.php:157
-#: inc/Woo/ProductInfo.php:38
+#: inc/Woo/Integration.php:158
+#: inc/Woo/ProductInfo.php:42
 msgid "Close"
 msgstr ""
 
@@ -562,6 +575,7 @@ msgstr ""
 #: inc/Sections/Banners.php:30
 #: inc/Sections/Cta.php:25
 #: inc/Sections/Hero.php:29
+#: inc/Sections/Policy.php:37
 #: inc/Sections/Pricing.php:33
 #: inc/Sections/Spotlight.php:34
 #: inc/Sections/Story.php:30
@@ -570,6 +584,7 @@ msgid "Button text"
 msgstr ""
 
 #: inc/Sections/Banners.php:31
+#: inc/Sections/PolicyHead.php:39
 #: inc/Sections/Services.php:32
 #: inc/Sections/Team.php:31
 #: inc/Settings/Schema.php:198
@@ -591,6 +606,7 @@ msgstr ""
 #: inc/Sections/Banners.php:34
 #: inc/Sections/Contact.php:33
 #: inc/Sections/Hero.php:35
+#: inc/Sections/PolicyHead.php:31
 #: inc/Sections/Spotlight.php:33
 msgid "Background pattern"
 msgstr ""
@@ -606,6 +622,7 @@ msgstr ""
 #: inc/Sections/Channels.php:35
 #: inc/Sections/Contact.php:36
 #: inc/Sections/Cta.php:28
+#: inc/Sections/DataUse.php:35
 #: inc/Sections/Faq.php:31
 #: inc/Sections/Features.php:33
 #: inc/Sections/Locations.php:37
@@ -659,7 +676,11 @@ msgid "Ways to contact us"
 msgstr ""
 
 #: inc/Sections/Channels.php:29
+#: inc/Sections/DataUse.php:29
 #: inc/Sections/Features.php:29
+#: inc/Sections/Policy.php:30
+#: inc/Sections/PolicyHead.php:27
+#: inc/Sections/PolicyHead.php:33
 #: inc/Sections/Services.php:28
 msgid "Icon"
 msgstr ""
@@ -687,7 +708,8 @@ msgstr ""
 #: inc/Sections/Contact.php:28
 #: inc/Sections/Locations.php:30
 #: inc/Settings/Schema.php:189
-#: inc/Woo/Checkout.php:117
+#: inc/Templates/CommonPages.php:111
+#: inc/Woo/Checkout.php:118
 msgid "Address"
 msgstr ""
 
@@ -717,10 +739,40 @@ msgstr ""
 
 #: inc/Sections/Cta.php:26
 #: inc/Sections/Hero.php:30
+#: inc/Sections/Policy.php:38
 #: inc/Sections/Pricing.php:34
 #: inc/Sections/Story.php:31
 #: inc/Settings/Schema.php:168
 msgid "Button link"
+msgstr ""
+
+#: inc/Sections/DataUse.php:17
+msgid "Privacy: stored information"
+msgstr ""
+
+#: inc/Sections/DataUse.php:28
+msgid "Rows"
+msgstr ""
+
+#: inc/Sections/DataUse.php:30
+#: inc/Sections/DataUse.php:50
+msgid "Information"
+msgstr ""
+
+#: inc/Sections/DataUse.php:31
+#: inc/Sections/DataUse.php:43
+msgid "Used for"
+msgstr ""
+
+#: inc/Sections/DataUse.php:32
+#: inc/Sections/DataUse.php:43
+#: inc/Templates/CommonPages.php:121
+msgid "Who sees it"
+msgstr ""
+
+#: inc/Sections/DataUse.php:33
+#: inc/Sections/DataUse.php:43
+msgid "Kept for"
 msgstr ""
 
 #: inc/Sections/Faq.php:16
@@ -844,6 +896,84 @@ msgstr ""
 msgid "Directions"
 msgstr ""
 
+#: inc/Sections/Policy.php:17
+msgid "Legal page: text with contents"
+msgstr ""
+
+#: inc/Sections/Policy.php:26
+msgid "Table of contents beside the text"
+msgstr ""
+
+#: inc/Sections/Policy.php:26
+msgid "Text only"
+msgstr ""
+
+#: inc/Sections/Policy.php:26
+msgid "Parts that open on click"
+msgstr ""
+
+#: inc/Sections/Policy.php:27
+msgid "Number the parts"
+msgstr ""
+
+#: inc/Sections/Policy.php:28
+msgid "Show a print button"
+msgstr ""
+
+#: inc/Sections/Policy.php:29
+msgid "Parts"
+msgstr ""
+
+#: inc/Sections/Policy.php:32
+msgid "Text. Lines that start with a hyphen become a list."
+msgstr ""
+
+#: inc/Sections/Policy.php:33
+msgid "Highlighted note"
+msgstr ""
+
+#: inc/Sections/Policy.php:35
+msgid "Title of the contact box"
+msgstr ""
+
+#: inc/Sections/Policy.php:36
+msgid "Text of the contact box"
+msgstr ""
+
+#: inc/Sections/Policy.php:58
+#: inc/Sections/Policy.php:58
+msgid "On this page"
+msgstr ""
+
+#: inc/Sections/Policy.php:92
+msgid "Print this page"
+msgstr ""
+
+#: inc/Sections/PolicyHead.php:18
+msgid "Legal page: header"
+msgstr ""
+
+#: inc/Sections/PolicyHead.php:30
+msgid "Show when the page was last changed"
+msgstr ""
+
+#: inc/Sections/PolicyHead.php:32
+msgid "Main points"
+msgstr ""
+
+#: inc/Sections/PolicyHead.php:37
+msgid "Links to the legal pages"
+msgstr ""
+
+#: inc/Sections/PolicyHead.php:54
+msgid "Legal pages"
+msgstr ""
+
+#. translators: %s: date
+#: inc/Sections/PolicyHead.php:71
+msgid "Last changed on %s"
+msgstr ""
+
 #: inc/Sections/Posts.php:14
 #: inc/Templates/Homepage.php:20
 msgid "Latest articles"
@@ -925,6 +1055,7 @@ msgid "On sale"
 msgstr ""
 
 #: inc/Sections/Products.php:38
+#: woocommerce/cart/cart-empty.php:27
 msgid "Best selling"
 msgstr ""
 
@@ -1779,7 +1910,7 @@ msgid "Text: shipping"
 msgstr ""
 
 #: inc/Settings/Schema.php:308
-#: inc/Woo/ProductInfo.php:27
+#: inc/Woo/ProductInfo.php:31
 msgid "Customer support"
 msgstr ""
 
@@ -2023,7 +2154,7 @@ msgid "Professional Corporate"
 msgstr ""
 
 #: inc/Templates/CommonPages.php:13
-#: inc/Templates/CommonPages.php:46
+#: inc/Templates/CommonPages.php:42
 #: website-templates/auto-parts/template.php:122
 #: website-templates/auto-parts/template.php:132
 #: website-templates/corporate/template.php:34
@@ -2052,157 +2183,249 @@ msgid "Saturday to Wednesday, 9 to 18\nThursday, 9 to 13"
 msgstr ""
 
 #: inc/Templates/CommonPages.php:17
-#: inc/Templates/CommonPages.php:58
-#: inc/Templates/CommonPages.php:68
+#: inc/Templates/CommonPages.php:60
+#: inc/Templates/CommonPages.php:84
+#: inc/Templates/CommonPages.php:99
 msgid "Terms and conditions"
 msgstr ""
 
 #: inc/Templates/CommonPages.php:18
-#: inc/Templates/CommonPages.php:78
+#: inc/Templates/CommonPages.php:61
+#: inc/Templates/CommonPages.php:120
 msgid "Privacy policy"
 msgstr ""
 
-#: inc/Templates/CommonPages.php:37
-msgid "Sample text. Replace it with the rules of your own business, and have it checked before you rely on it."
-msgstr ""
-
-#: inc/Templates/CommonPages.php:42
+#: inc/Templates/CommonPages.php:38
 #: website-templates/store/template.php:16
 msgid "Write here what the shop sells, where the products come from, and who answers when a customer calls."
 msgstr ""
 
-#: inc/Templates/CommonPages.php:43
+#: inc/Templates/CommonPages.php:39
 msgid "Write here what you do, who leads the team, and which kinds of clients you work with."
 msgstr ""
 
-#: inc/Templates/CommonPages.php:48
+#: inc/Templates/CommonPages.php:44
 #: website-templates/corporate/template.php:66
 msgid "Years in business"
 msgstr ""
 
-#: inc/Templates/CommonPages.php:49
+#: inc/Templates/CommonPages.php:45
 msgid "Products in stock"
 msgstr ""
 
-#: inc/Templates/CommonPages.php:49
+#: inc/Templates/CommonPages.php:45
 #: website-templates/corporate/template.php:67
 msgid "Finished projects"
 msgstr ""
 
-#: inc/Templates/CommonPages.php:50
+#: inc/Templates/CommonPages.php:46
 #: website-templates/corporate/template.php:69
 msgid "People on the team"
 msgstr ""
 
-#: inc/Templates/CommonPages.php:52
+#: inc/Templates/CommonPages.php:48
+#: inc/Templates/CommonPages.php:66
 #: website-templates/pet-shop/template.php:142
 msgid "Do you have a question?"
 msgstr ""
 
-#: inc/Templates/CommonPages.php:59
-msgid "An order is final once payment is confirmed.\n\nIf a product is out of stock after you have paid, we call you and return the full amount or send another product, as you prefer."
+#: inc/Templates/CommonPages.php:56
+msgid "Sample text. Replace it with the rules of your own business, and have it checked before you rely on it."
 msgstr ""
 
-#: inc/Templates/CommonPages.php:60
-msgid "Prices and payment"
+#: inc/Templates/CommonPages.php:67
+msgid "Ask us about anything on this page that is not clear."
 msgstr ""
 
-#: inc/Templates/CommonPages.php:60
-msgid "The price shown when you place the order applies. Shipping is calculated separately and shown before payment."
+#: inc/Templates/CommonPages.php:85
+#: inc/Templates/CommonPages.php:113
+#: inc/Woo/Checkout.php:120
+#: woocommerce/checkout/form-checkout.php:57
+msgid "Payment"
 msgstr ""
 
-#: inc/Templates/CommonPages.php:61
-#: inc/Woo/Checkout.php:118
-#: woocommerce/checkout/form-checkout.php:47
-#: woocommerce/checkout/review-order.php:87
+#: inc/Templates/CommonPages.php:85
+msgid "The price shown when you place the order applies."
+msgstr ""
+
+#: inc/Templates/CommonPages.php:86
+#: inc/Templates/CommonPages.php:91
+#: inc/Woo/Checkout.php:119
+#: woocommerce/checkout/form-checkout.php:48
+#: woocommerce/checkout/review-order.php:91
 msgid "Delivery"
 msgstr ""
 
-#: inc/Templates/CommonPages.php:61
-msgid "Write here how long delivery takes, which cities you deliver to, and what it costs."
+#: inc/Templates/CommonPages.php:86
+msgid "Write the delivery time in one sentence."
 msgstr ""
 
-#: inc/Templates/CommonPages.php:62
+#: inc/Templates/CommonPages.php:87
+#: inc/Templates/CommonPages.php:92
 #: website-templates/auto-parts/template.php:160
 #: website-templates/pet-shop/template.php:123
 #: website-templates/store/template.php:155
 msgid "Returns"
 msgstr ""
 
-#: inc/Templates/CommonPages.php:62
+#: inc/Templates/CommonPages.php:87
+msgid "Write the time limit for returns in one sentence."
+msgstr ""
+
+#: inc/Templates/CommonPages.php:89
+msgid "An order is final once payment is confirmed.\n\nIf a product is out of stock after you have paid, we call you and return the full amount or send another product, as you prefer."
+msgstr ""
+
+#: inc/Templates/CommonPages.php:90
+msgid "Prices and payment"
+msgstr ""
+
+#: inc/Templates/CommonPages.php:90
+msgid "The price shown when you place the order applies. Shipping is calculated separately and shown before payment."
+msgstr ""
+
+#: inc/Templates/CommonPages.php:91
+msgid "Write here how long delivery takes, which cities you deliver to, and what it costs."
+msgstr ""
+
+#: inc/Templates/CommonPages.php:92
 msgid "Write here how many days a customer has to return a product, in what condition it must be, and who pays for sending it back."
 msgstr ""
 
-#: inc/Templates/CommonPages.php:69
+#: inc/Templates/CommonPages.php:93
+msgid "Your account"
+msgstr ""
+
+#: inc/Templates/CommonPages.php:93
+msgid "Write here who can open an account, and what a customer has to do when somebody else has used it."
+msgstr ""
+
+#: inc/Templates/CommonPages.php:94
+msgid "Changes to these terms"
+msgstr ""
+
+#: inc/Templates/CommonPages.php:94
+msgid "Write here how you announce a change, and from when it applies to new orders."
+msgstr ""
+
+#: inc/Templates/CommonPages.php:100
 msgid "Scope of the service"
 msgstr ""
 
-#: inc/Templates/CommonPages.php:69
+#: inc/Templates/CommonPages.php:100
 msgid "Write here what your service covers and what is agreed separately."
 msgstr ""
 
-#: inc/Templates/CommonPages.php:70
+#: inc/Templates/CommonPages.php:101
 msgid "Appointments"
 msgstr ""
 
-#: inc/Templates/CommonPages.php:70
+#: inc/Templates/CommonPages.php:101
 msgid "Write here how an appointment is booked, and until when it can be changed or cancelled free of charge."
 msgstr ""
 
-#: inc/Templates/CommonPages.php:71
+#: inc/Templates/CommonPages.php:102
 msgid "Fees and payment"
 msgstr ""
 
-#: inc/Templates/CommonPages.php:71
+#: inc/Templates/CommonPages.php:102
 msgid "Write here how fees are calculated and when they are due."
 msgstr ""
 
-#: inc/Templates/CommonPages.php:72
+#: inc/Templates/CommonPages.php:103
 msgid "Content of this website"
 msgstr ""
 
-#: inc/Templates/CommonPages.php:72
+#: inc/Templates/CommonPages.php:103
 msgid "The articles on this website give general information. They do not replace advice about your own case."
 msgstr ""
 
-#: inc/Templates/CommonPages.php:79
-msgid "What we store"
+#: inc/Templates/CommonPages.php:108
+msgid "Write the period"
 msgstr ""
 
-#: inc/Templates/CommonPages.php:80
-msgid "Your name, phone number, address and orders, so that we can deliver what you buy and answer your questions."
+#: inc/Templates/CommonPages.php:110
+#: inc/Templates/CommonPages.php:115
+msgid "Name and phone number"
 msgstr ""
 
-#: inc/Templates/CommonPages.php:81
-msgid "Your name, phone number and the message you send us, so that we can answer you."
+#: inc/Templates/CommonPages.php:110
+msgid "Delivery and questions about the order"
 msgstr ""
 
-#: inc/Templates/CommonPages.php:82
-msgid "Who sees it"
+#: inc/Templates/CommonPages.php:110
+#: inc/Templates/CommonPages.php:111
+msgid "Our staff and the delivery company"
 msgstr ""
 
-#: inc/Templates/CommonPages.php:83
-msgid "Our staff, the delivery company and the payment service, each only as far as the order needs it."
+#: inc/Templates/CommonPages.php:111
+msgid "Sending the order"
 msgstr ""
 
-#: inc/Templates/CommonPages.php:84
+#: inc/Templates/CommonPages.php:112
+msgid "Invoices, returns and support"
+msgstr ""
+
+#: inc/Templates/CommonPages.php:112
+msgid "Our staff"
+msgstr ""
+
+#: inc/Templates/CommonPages.php:113
+msgid "Confirming that the order is paid"
+msgstr ""
+
+#: inc/Templates/CommonPages.php:113
+msgid "The payment service"
+msgstr ""
+
+#: inc/Templates/CommonPages.php:115
+msgid "Answering your message"
+msgstr ""
+
+#: inc/Templates/CommonPages.php:115
+#: inc/Templates/CommonPages.php:116
+#: inc/Templates/CommonPages.php:123
 msgid "Only the staff who work on your request."
 msgstr ""
 
-#: inc/Templates/CommonPages.php:85
+#: inc/Templates/CommonPages.php:116
+msgid "Your message"
+msgstr ""
+
+#: inc/Templates/CommonPages.php:116
+msgid "Working on your request"
+msgstr ""
+
+#: inc/Templates/CommonPages.php:118
+msgid "What we store"
+msgstr ""
+
+#: inc/Templates/CommonPages.php:122
+msgid "Our staff, the delivery company and the payment service, each only as far as the order needs it."
+msgstr ""
+
+#: inc/Templates/CommonPages.php:124
 msgid "Cookies"
 msgstr ""
 
-#: inc/Templates/CommonPages.php:85
+#: inc/Templates/CommonPages.php:124
 msgid "The website stores small files in your browser, for example to keep you logged in. You can delete them in the browser settings."
 msgstr ""
 
-#: inc/Templates/CommonPages.php:86
+#: inc/Templates/CommonPages.php:125
 msgid "Your data"
 msgstr ""
 
-#: inc/Templates/CommonPages.php:86
+#: inc/Templates/CommonPages.php:125
 msgid "Contact us if you want to see, correct or delete the information we hold about you."
+msgstr ""
+
+#: inc/Templates/CommonPages.php:126
+msgid "Changes to this page"
+msgstr ""
+
+#: inc/Templates/CommonPages.php:126
+msgid "Write here how you tell customers about a change."
 msgstr ""
 
 #: inc/Templates/Homepage.php:55
@@ -2329,108 +2552,143 @@ msgid_plural "%s left"
 msgstr[0] ""
 msgstr[1] ""
 
+#. translators: %s: number of pieces in the cart
+#: inc/Woo/CartPage.php:67
+msgid "%s item"
+msgid_plural "%s items"
+msgstr[0] ""
+msgstr[1] ""
+
+#: inc/Woo/CartPage.php:68
+#: inc/Woo/Integration.php:135
+msgid "Continue shopping"
+msgstr ""
+
+#: inc/Woo/CartPage.php:79
+#: inc/Woo/CartPage.php:79
+msgid "You save"
+msgstr ""
+
+#: inc/Woo/CartPage.php:89
+#: inc/Woo/Installments.php:388
+#: inc/Woo/Installments.php:405
+#: inc/Woo/Integration.php:132
+#: woocommerce/checkout/review-order.php:123
+msgid "Total"
+msgstr ""
+
+#: inc/Woo/CartPage.php:89
+#: inc/Woo/Integration.php:134
+#: woocommerce/checkout/form-checkout.php:32
+msgid "Checkout"
+msgstr ""
+
 #. translators: %s: name of a category
 #: inc/Woo/CategoryStrip.php:37
 msgid "All of %s"
 msgstr ""
 
-#: inc/Woo/Checkout.php:77
+#: inc/Woo/Checkout.php:78
 msgid "Fill in this field"
 msgstr ""
 
-#: inc/Woo/Checkout.php:78
+#: inc/Woo/Checkout.php:79
 msgid "Enter a valid email address"
 msgstr ""
 
-#: inc/Woo/Checkout.php:79
+#: inc/Woo/Checkout.php:80
 msgid "Finding your location…"
 msgstr ""
 
-#: inc/Woo/Checkout.php:80
+#: inc/Woo/Checkout.php:81
 msgid "The browser did not share your location. Place the pin yourself."
 msgstr ""
 
-#: inc/Woo/Checkout.php:81
+#: inc/Woo/Checkout.php:82
 msgid "Reading the address…"
 msgstr ""
 
-#: inc/Woo/Checkout.php:82
+#: inc/Woo/Checkout.php:83
 msgid "No address was found here. You can still use this point and type the address."
 msgstr ""
 
-#: inc/Woo/Checkout.php:83
+#: inc/Woo/Checkout.php:84
 msgid "The map could not be loaded. Type the address instead."
 msgstr ""
 
-#: inc/Woo/Checkout.php:85
+#: inc/Woo/Checkout.php:86
 msgid "Change address"
 msgstr ""
 
-#: inc/Woo/Checkout.php:86
+#: inc/Woo/Checkout.php:87
 msgid "Loading the map…"
 msgstr ""
 
-#: inc/Woo/Checkout.php:87
+#: inc/Woo/Checkout.php:88
 msgid "Delete this address?"
 msgstr ""
 
-#: inc/Woo/Checkout.php:119
-#: woocommerce/checkout/form-checkout.php:56
-msgid "Payment"
-msgstr ""
-
-#: inc/Woo/Checkout.php:148
+#: inc/Woo/Checkout.php:149
 msgid "Deliver to"
 msgstr ""
 
 #. translators: %s: name of a saved address
-#: inc/Woo/Checkout.php:157
+#: inc/Woo/Checkout.php:158
 msgid "Delete %s"
 msgstr ""
 
-#: inc/Woo/Checkout.php:160
+#: inc/Woo/Checkout.php:161
 msgid "New address"
 msgstr ""
 
-#: inc/Woo/Checkout.php:163
-#: inc/Woo/Checkout.php:178
+#: inc/Woo/Checkout.php:164
+#: inc/Woo/Checkout.php:179
 msgid "Choose on the map"
 msgstr ""
 
-#: inc/Woo/Checkout.php:170
+#: inc/Woo/Checkout.php:171
 msgid "Save this address for my next orders"
 msgstr ""
 
-#: inc/Woo/Checkout.php:170
+#: inc/Woo/Checkout.php:171
 msgid "Name of the address"
 msgstr ""
 
-#: inc/Woo/Checkout.php:170
+#: inc/Woo/Checkout.php:171
 msgid "Home, office…"
 msgstr ""
 
-#: inc/Woo/Checkout.php:182
-#: inc/Woo/Checkout.php:182
+#: inc/Woo/Checkout.php:183
+#: inc/Woo/Checkout.php:183
 msgid "Search for a street or neighborhood"
 msgstr ""
 
-#: inc/Woo/Checkout.php:185
+#: inc/Woo/Checkout.php:186
 msgid "Move the pin to the delivery address."
 msgstr ""
 
-#: inc/Woo/Checkout.php:187
+#: inc/Woo/Checkout.php:188
 msgid "My location"
 msgstr ""
 
-#: inc/Woo/Checkout.php:188
+#: inc/Woo/Checkout.php:189
 msgid "Use this address"
 msgstr ""
 
-#: inc/Woo/Checkout.php:205
+#: inc/Woo/Checkout.php:198
+msgid "Discount code"
+msgstr ""
+
+#: inc/Woo/Checkout.php:198
+#: inc/Woo/Filters.php:245
+msgid "Apply"
+msgstr ""
+
+#: inc/Woo/Checkout.php:213
 msgid "Enter your address to see the delivery options."
 msgstr ""
 
-#: inc/Woo/Checkout.php:207
+#: inc/Woo/Checkout.php:215
 msgid "This order does not need delivery."
 msgstr ""
 
@@ -2468,10 +2726,6 @@ msgstr ""
 
 #: inc/Woo/Filters.php:242
 msgid "To"
-msgstr ""
-
-#: inc/Woo/Filters.php:245
-msgid "Apply"
 msgstr ""
 
 #: inc/Woo/Installments.php:59
@@ -2537,13 +2791,6 @@ msgid "%s month later"
 msgid_plural "%s months later"
 msgstr[0] ""
 msgstr[1] ""
-
-#: inc/Woo/Installments.php:388
-#: inc/Woo/Installments.php:405
-#: inc/Woo/Integration.php:131
-#: woocommerce/checkout/review-order.php:119
-msgid "Total"
-msgstr ""
 
 #. translators: %s: discount in percent
 #: inc/Woo/Installments.php:392
@@ -2620,84 +2867,76 @@ msgstr ""
 msgid "%1$s: amount of each (%2$s)"
 msgstr ""
 
-#: inc/Woo/Integration.php:129
+#: inc/Woo/Integration.php:130
 msgid "Your cart is empty"
 msgstr ""
 
-#: inc/Woo/Integration.php:130
+#: inc/Woo/Integration.php:131
 #: website-templates/pet-shop/template.php:108
 #: website-templates/pet-shop/template.php:131
 #: website-templates/specialty/template.php:72
+#: woocommerce/cart/cart-empty.php:19
 msgid "Go to the shop"
 msgstr ""
 
-#: inc/Woo/Integration.php:132
+#: inc/Woo/Integration.php:133
 msgid "View cart"
 msgstr ""
 
-#: inc/Woo/Integration.php:133
-#: woocommerce/checkout/form-checkout.php:31
-msgid "Checkout"
-msgstr ""
-
-#: inc/Woo/Integration.php:134
-msgid "Continue shopping"
-msgstr ""
-
-#: inc/Woo/Integration.php:135
+#: inc/Woo/Integration.php:136
 msgid "Add to cart"
 msgstr ""
 
-#: inc/Woo/Integration.php:136
+#: inc/Woo/Integration.php:137
 msgid "Remove"
 msgstr ""
 
-#: inc/Woo/Integration.php:137
+#: inc/Woo/Integration.php:138
 msgid "One more"
 msgstr ""
 
-#: inc/Woo/Integration.php:138
+#: inc/Woo/Integration.php:139
 msgid "One less"
 msgstr ""
 
-#: inc/Woo/Integration.php:139
+#: inc/Woo/Integration.php:140
 msgid "Adding to your cart…"
 msgstr ""
 
-#: inc/Woo/Integration.php:140
+#: inc/Woo/Integration.php:141
 msgid "Added to your cart"
 msgstr ""
 
-#: inc/Woo/Integration.php:141
+#: inc/Woo/Integration.php:142
 msgid "Choose all options first"
 msgstr ""
 
 #. translators: %s: amount of money
-#: inc/Woo/Integration.php:145
+#: inc/Woo/Integration.php:146
 msgid "%s left until free shipping"
 msgstr ""
 
-#: inc/Woo/Integration.php:146
+#: inc/Woo/Integration.php:147
 msgid "Shipping is free for this order"
 msgstr ""
 
-#: inc/Woo/Integration.php:157
+#: inc/Woo/Integration.php:158
 msgid "Next image"
 msgstr ""
 
-#: inc/Woo/Integration.php:157
+#: inc/Woo/Integration.php:158
 msgid "Previous image"
 msgstr ""
 
-#: inc/Woo/Integration.php:157
+#: inc/Woo/Integration.php:158
 msgid "View full size"
 msgstr ""
 
-#: inc/Woo/Integration.php:157
+#: inc/Woo/Integration.php:158
 msgid "Show more"
 msgstr ""
 
-#: inc/Woo/Integration.php:157
+#: inc/Woo/Integration.php:158
 msgid "Show less"
 msgstr ""
 
@@ -2718,36 +2957,36 @@ msgstr ""
 msgid "Specifications"
 msgstr ""
 
-#: inc/Woo/ProductInfo.php:25
+#: inc/Woo/ProductInfo.php:29
 msgid "Returns and refunds"
 msgstr ""
 
-#: inc/Woo/ProductInfo.php:25
+#: inc/Woo/ProductInfo.php:29
 msgid "Terms and time limit"
 msgstr ""
 
-#: inc/Woo/ProductInfo.php:26
+#: inc/Woo/ProductInfo.php:30
 msgid "Shipping and delivery"
 msgstr ""
 
-#: inc/Woo/ProductInfo.php:26
+#: inc/Woo/ProductInfo.php:30
 msgid "Methods and costs"
 msgstr ""
 
-#: inc/Woo/ProductInfo.php:27
+#: inc/Woo/ProductInfo.php:31
 msgid "Ask before you buy"
 msgstr ""
 
 #. translators: %s: amount of money
-#: inc/Woo/ProductInfo.php:75
+#: inc/Woo/ProductInfo.php:79
 msgid "Free from %s"
 msgstr ""
 
-#: inc/Woo/ProductInfo.php:76
+#: inc/Woo/ProductInfo.php:80
 msgid "Free"
 msgstr ""
 
-#: inc/Woo/ProductInfo.php:81
+#: inc/Woo/ProductInfo.php:85
 msgid "Other places"
 msgstr ""
 
@@ -4451,25 +4690,30 @@ msgstr ""
 msgid "By phone and message"
 msgstr ""
 
-#: woocommerce/checkout/form-checkout.php:23
+#: woocommerce/checkout/form-checkout.php:24
 msgid "You must be logged in to checkout."
 msgstr ""
 
-#: woocommerce/checkout/form-checkout.php:44
+#: woocommerce/checkout/form-checkout.php:45
 msgid "Continue to delivery"
 msgstr ""
 
-#: woocommerce/checkout/form-checkout.php:51
-#: woocommerce/checkout/form-checkout.php:58
+#: woocommerce/checkout/form-checkout.php:52
+#: woocommerce/checkout/form-checkout.php:59
 msgid "Back"
 msgstr ""
 
-#: woocommerce/checkout/form-checkout.php:52
+#: woocommerce/checkout/form-checkout.php:53
 msgid "Continue to payment"
 msgstr ""
 
 #: woocommerce/checkout/form-checkout.php:63
+#: woocommerce/checkout/form-checkout.php:66
 msgid "Your order"
+msgstr ""
+
+#: woocommerce/checkout/form-checkout.php:66
+msgid "Edit cart"
 msgstr ""
 
 #: woocommerce/checkout/review-order.php:21
@@ -4477,6 +4721,6 @@ msgid "Product"
 msgstr ""
 
 #: woocommerce/checkout/review-order.php:22
-#: woocommerce/checkout/review-order.php:73
+#: woocommerce/checkout/review-order.php:77
 msgid "Subtotal"
 msgstr ""

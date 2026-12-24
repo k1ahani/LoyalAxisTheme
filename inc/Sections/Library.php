@@ -20,7 +20,7 @@ final class Library {
 	/** @return array<string,Section> */
 	public static function all(): array {
 		if ( self::$sections === null ) {
-			$classes = array( Hero::class, Features::class, Banners::class, Services::class, Steps::class, Stats::class, Team::class, Testimonials::class, Faq::class, Cta::class, Posts::class, Contact::class, Pricing::class, Text::class, Story::class, Timeline::class, Channels::class, Locations::class );
+			$classes = array( Hero::class, Features::class, Banners::class, Services::class, Steps::class, Stats::class, Team::class, Testimonials::class, Faq::class, Cta::class, Posts::class, Contact::class, Pricing::class, Text::class, Story::class, Timeline::class, Channels::class, Locations::class, PolicyHead::class, Policy::class, DataUse::class );
 			if ( class_exists( 'WooCommerce' ) ) {
 				$classes = array_merge( $classes, array( Categories::class, Products::class, Spotlight::class ) );
 			}

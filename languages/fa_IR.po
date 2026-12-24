@@ -358,6 +358,24 @@ msgstr "دعوت به اقدام"
 msgid "Button link"
 msgstr "پیوند دکمه"
 
+msgid "Privacy: stored information"
+msgstr "حریم خصوصی: اطلاعات ذخیره‌شده"
+
+msgid "Rows"
+msgstr "ردیف‌ها"
+
+msgid "Information"
+msgstr "اطلاعات"
+
+msgid "Used for"
+msgstr "کاربرد"
+
+msgid "Who sees it"
+msgstr "چه کسی آن را می‌بیند"
+
+msgid "Kept for"
+msgstr "مدت نگهداری"
+
 msgid "Questions and answers"
 msgstr "پرسش و پاسخ"
 
@@ -441,6 +459,63 @@ msgstr "نمایش نقشه"
 
 msgid "Directions"
 msgstr "مسیریابی"
+
+msgid "Legal page: text with contents"
+msgstr "صفحه حقوقی: متن با فهرست"
+
+msgid "Table of contents beside the text"
+msgstr "فهرست کنار متن"
+
+msgid "Text only"
+msgstr "فقط متن"
+
+msgid "Parts that open on click"
+msgstr "بخش‌هایی که با کلیک باز می‌شوند"
+
+msgid "Number the parts"
+msgstr "شماره‌گذاری بخش‌ها"
+
+msgid "Show a print button"
+msgstr "نمایش دکمه چاپ"
+
+msgid "Parts"
+msgstr "بخش‌ها"
+
+msgid "Text. Lines that start with a hyphen become a list."
+msgstr "متن. خط‌هایی که با خط تیره شروع شوند به فهرست تبدیل می‌شوند."
+
+msgid "Highlighted note"
+msgstr "نکته برجسته"
+
+msgid "Title of the contact box"
+msgstr "عنوان کادر تماس"
+
+msgid "Text of the contact box"
+msgstr "متن کادر تماس"
+
+msgid "On this page"
+msgstr "در این صفحه"
+
+msgid "Print this page"
+msgstr "چاپ این صفحه"
+
+msgid "Legal page: header"
+msgstr "صفحه حقوقی: سربرگ"
+
+msgid "Show when the page was last changed"
+msgstr "نمایش تاریخ آخرین تغییر صفحه"
+
+msgid "Main points"
+msgstr "نکات اصلی"
+
+msgid "Links to the legal pages"
+msgstr "لینک صفحه‌های حقوقی"
+
+msgid "Legal pages"
+msgstr "صفحه‌های حقوقی"
+
+msgid "Last changed on %s"
+msgstr "آخرین تغییر: %s"
 
 msgid "Latest articles"
 msgstr "تازه‌ترین نوشته‌ها"
@@ -1303,9 +1378,6 @@ msgstr "قوانین و مقررات"
 msgid "Privacy policy"
 msgstr "حریم خصوصی"
 
-msgid "Sample text. Replace it with the rules of your own business, and have it checked before you rely on it."
-msgstr "این متن نمونه است. قوانین کسب‌وکار خودتان را جای آن بنویسید و پیش از استناد به آن، از کارشناس بخواهید بررسی‌اش کند."
-
 msgid "Write here what the shop sells, where the products come from, and who answers when a customer calls."
 msgstr "اینجا بنویسید فروشگاه چه می‌فروشد، کالاها از کجا تأمین می‌شوند و چه کسی پاسخ تماس مشتری را می‌دهد."
 
@@ -1327,6 +1399,30 @@ msgstr "نفر همکار"
 msgid "Do you have a question?"
 msgstr "سؤالی دارید؟"
 
+msgid "Sample text. Replace it with the rules of your own business, and have it checked before you rely on it."
+msgstr "این متن نمونه است. قوانین کسب‌وکار خودتان را جای آن بنویسید و پیش از استناد به آن، از کارشناس بخواهید بررسی‌اش کند."
+
+msgid "Ask us about anything on this page that is not clear."
+msgstr "اگر بخشی از این صفحه روشن نیست، از ما بپرسید."
+
+msgid "Payment"
+msgstr "پرداخت"
+
+msgid "The price shown when you place the order applies."
+msgstr "قیمت همان است که هنگام ثبت سفارش می‌بینید."
+
+msgid "Delivery"
+msgstr "ارسال"
+
+msgid "Write the delivery time in one sentence."
+msgstr "زمان تحویل را در یک جمله بنویسید."
+
+msgid "Returns"
+msgstr "بازگشت کالا"
+
+msgid "Write the time limit for returns in one sentence."
+msgstr "مهلت مرجوعی را در یک جمله بنویسید."
+
 msgid "An order is final once payment is confirmed.\n\nIf a product is out of stock after you have paid, we call you and return the full amount or send another product, as you prefer."
 msgstr "سفارش بعد از تأیید پرداخت قطعی می‌شود.\n\nاگر بعد از پرداخت معلوم شود کالایی موجود نیست، با شما تماس می‌گیریم و به انتخاب خودتان کل مبلغ را برمی‌گردانیم یا کالای دیگری می‌فرستیم."
 
@@ -1336,17 +1432,23 @@ msgstr "قیمت و پرداخت"
 msgid "The price shown when you place the order applies. Shipping is calculated separately and shown before payment."
 msgstr "قیمت سفارش همان است که هنگام ثبت می‌بینید. هزینه ارسال جدا حساب می‌شود و پیش از پرداخت نمایش داده می‌شود."
 
-msgid "Delivery"
-msgstr "ارسال"
-
 msgid "Write here how long delivery takes, which cities you deliver to, and what it costs."
 msgstr "اینجا بنویسید ارسال چند روز طول می‌کشد، به کدام شهرها می‌فرستید و هزینه‌اش چقدر است."
 
-msgid "Returns"
-msgstr "بازگشت کالا"
-
 msgid "Write here how many days a customer has to return a product, in what condition it must be, and who pays for sending it back."
 msgstr "اینجا بنویسید مشتری چند روز برای برگرداندن کالا فرصت دارد، کالا باید چه وضعی داشته باشد و هزینه برگشت با کیست."
+
+msgid "Your account"
+msgstr "حساب کاربری شما"
+
+msgid "Write here who can open an account, and what a customer has to do when somebody else has used it."
+msgstr "اینجا بنویسید چه کسی می‌تواند حساب بسازد و اگر شخص دیگری از حساب مشتری استفاده کرد، مشتری باید چه کند."
+
+msgid "Changes to these terms"
+msgstr "تغییر این قوانین"
+
+msgid "Write here how you announce a change, and from when it applies to new orders."
+msgstr "اینجا بنویسید تغییرات را چطور اعلام می‌کنید و از چه زمانی شامل سفارش‌های جدید می‌شود."
 
 msgid "Scope of the service"
 msgstr "محدوده خدمات"
@@ -1372,23 +1474,50 @@ msgstr "محتوای این سایت"
 msgid "The articles on this website give general information. They do not replace advice about your own case."
 msgstr "مقاله‌های این سایت اطلاعات عمومی می‌دهند و جای مشاوره درباره شرایط شما را نمی‌گیرند."
 
-msgid "What we store"
-msgstr "چه چیزی نگه می‌داریم"
+msgid "Write the period"
+msgstr "مدت را بنویسید"
 
-msgid "Your name, phone number, address and orders, so that we can deliver what you buy and answer your questions."
-msgstr "نام، شماره تلفن، آدرس و سفارش‌های شما، برای اینکه خریدتان را بفرستیم و به پرسش‌هایتان پاسخ دهیم."
+msgid "Name and phone number"
+msgstr "نام و شماره تلفن"
 
-msgid "Your name, phone number and the message you send us, so that we can answer you."
-msgstr "نام، شماره تلفن و پیامی که می‌فرستید، برای اینکه به شما پاسخ دهیم."
+msgid "Delivery and questions about the order"
+msgstr "ارسال و پیگیری سفارش"
 
-msgid "Who sees it"
-msgstr "چه کسی آن را می‌بیند"
+msgid "Our staff and the delivery company"
+msgstr "همکاران ما و شرکت پست"
 
-msgid "Our staff, the delivery company and the payment service, each only as far as the order needs it."
-msgstr "همکاران ما، شرکت پست و سرویس پرداخت، هر کدام فقط در حدی که سفارش لازم دارد."
+msgid "Sending the order"
+msgstr "ارسال سفارش"
+
+msgid "Invoices, returns and support"
+msgstr "صدور فاکتور، مرجوعی و پشتیبانی"
+
+msgid "Our staff"
+msgstr "همکاران ما"
+
+msgid "Confirming that the order is paid"
+msgstr "تأیید پرداخت سفارش"
+
+msgid "The payment service"
+msgstr "سرویس پرداخت"
+
+msgid "Answering your message"
+msgstr "پاسخ به پیام شما"
 
 msgid "Only the staff who work on your request."
 msgstr "فقط همکارانی که درخواست شما را پیگیری می‌کنند."
+
+msgid "Your message"
+msgstr "پیام شما"
+
+msgid "Working on your request"
+msgstr "رسیدگی به درخواست شما"
+
+msgid "What we store"
+msgstr "چه چیزی نگه می‌داریم"
+
+msgid "Our staff, the delivery company and the payment service, each only as far as the order needs it."
+msgstr "همکاران ما، شرکت پست و سرویس پرداخت، هر کدام فقط در حدی که سفارش لازم دارد."
 
 msgid "Cookies"
 msgstr "کوکی‌ها"
@@ -1401,6 +1530,12 @@ msgstr "اطلاعات شما"
 
 msgid "Contact us if you want to see, correct or delete the information we hold about you."
 msgstr "اگر می‌خواهید اطلاعاتی را که از شما داریم ببینید، اصلاح کنید یا پاک کنید، با ما تماس بگیرید."
+
+msgid "Changes to this page"
+msgstr "تغییر این صفحه"
+
+msgid "Write here how you tell customers about a change."
+msgstr "اینجا بنویسید تغییرات را چطور به مشتریان خبر می‌دهید."
 
 msgid "This page does not exist or is not published."
 msgstr "این برگه وجود ندارد یا منتشر نشده است."
@@ -1488,6 +1623,23 @@ msgid_plural "%s left"
 msgstr[0] "%s عدد مانده"
 msgstr[1] ""
 
+msgid "%s item"
+msgid_plural "%s items"
+msgstr[0] "%s کالا"
+msgstr[1] ""
+
+msgid "Continue shopping"
+msgstr "ادامه خرید"
+
+msgid "You save"
+msgstr "سود شما از این خرید"
+
+msgid "Total"
+msgstr "جمع کل"
+
+msgid "Checkout"
+msgstr "تسویه‌حساب"
+
 msgid "All of %s"
 msgstr "همه %s"
 
@@ -1520,9 +1672,6 @@ msgstr "در حال بارگذاری نقشه…"
 
 msgid "Delete this address?"
 msgstr "این آدرس حذف شود؟"
-
-msgid "Payment"
-msgstr "پرداخت"
 
 msgid "Deliver to"
 msgstr "ارسال به"
@@ -1557,6 +1706,12 @@ msgstr "موقعیت من"
 msgid "Use this address"
 msgstr "استفاده از این آدرس"
 
+msgid "Discount code"
+msgstr "کد تخفیف"
+
+msgid "Apply"
+msgstr "اعمال"
+
 msgid "Enter your address to see the delivery options."
 msgstr "آدرس را وارد کنید تا روش‌های ارسال نمایش داده شود."
 
@@ -1586,9 +1741,6 @@ msgstr "از"
 
 msgid "To"
 msgstr "تا"
-
-msgid "Apply"
-msgstr "اعمال"
 
 msgid "Torob Pay"
 msgstr "ترب‌پی"
@@ -1635,9 +1787,6 @@ msgid "%s month later"
 msgid_plural "%s months later"
 msgstr[0] "%s ماه بعد"
 msgstr[1] ""
-
-msgid "Total"
-msgstr "جمع کل"
 
 msgid "%s%% off"
 msgstr "%s٪ تخفیف"
@@ -1698,12 +1847,6 @@ msgstr "رفتن به فروشگاه"
 
 msgid "View cart"
 msgstr "دیدن سبد خرید"
-
-msgid "Checkout"
-msgstr "تسویه‌حساب"
-
-msgid "Continue shopping"
-msgstr "ادامه خرید"
 
 msgid "Add to cart"
 msgstr "افزودن به سبد خرید"
@@ -2987,6 +3130,9 @@ msgstr "ادامه به پرداخت"
 
 msgid "Your order"
 msgstr "سفارش شما"
+
+msgid "Edit cart"
+msgstr "ویرایش سبد خرید"
 
 msgid "Product"
 msgstr "محصول"

@@ -20,7 +20,11 @@ final class ProductInfo {
 		if ( ! $product instanceof \WC_Product ) {
 			return;
 		}
-		$goods = $product->needs_shipping() || $product->is_type( array( 'variable', 'grouped' ) );
+		self::buttons( $product->needs_shipping() || $product->is_type( array( 'variable', 'grouped' ) ) );
+	}
+
+	/** @param bool $goods Whether there is something to deliver. */
+	public static function buttons( bool $goods ): void {
 		$items = array(
 			'returns'  => array( 'return', __( 'Returns and refunds', 'loyalaxis' ), __( 'Terms and time limit', 'loyalaxis' ), self::text( 'returns' ) ?: self::refund_page() ),
 			'shipping' => array( 'truck', __( 'Shipping and delivery', 'loyalaxis' ), __( 'Methods and costs', 'loyalaxis' ), $goods ? self::text( 'shipping' ) . self::methods() : '' ),
