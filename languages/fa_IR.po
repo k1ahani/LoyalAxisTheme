@@ -12,7 +12,7 @@ msgid "LoyalAxis"
 msgstr "LoyalAxis"
 
 msgid "Lightweight theme for service businesses and WooCommerce stores. Works with Elementor and has ready-made website templates, header and footer designs, a multi-step checkout and full RTL support."
-msgstr "پوسته‌ای سبک برای کسب‌وکارهای خدماتی و فروشگاه‌های ووکامرس. با المنتور کار می‌کند و قالب آماده سایت، طرح‌های سربرگ و پابرگ، تسویه‌حساب چندمرحله‌ای و پشتیبانی کامل از راست‌به‌چپ دارد."
+msgstr ""
 
 msgid "This page does not exist"
 msgstr "این صفحه وجود ندارد"
