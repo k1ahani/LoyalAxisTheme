@@ -22,7 +22,7 @@ final class Products extends Section {
 		return array(
 			'title'  => array( 'text', __( 'Title', 'loyalaxis' ), '' ),
 			'text'   => array( 'textarea', __( 'Text', 'loyalaxis' ), '' ),
-			'source' => array( 'select', __( 'Show', 'loyalaxis' ), 'latest', array( 'latest' => __( 'Newest', 'loyalaxis' ), 'sale' => __( 'On sale', 'loyalaxis' ), 'popular' => __( 'Best selling', 'loyalaxis' ), 'featured' => __( 'Featured', 'loyalaxis' ), 'rated' => __( 'Best rated', 'loyalaxis' ) ) ),
+			'source' => self::source_field(),
 			'ids'    => array( 'categories', __( 'From these categories', 'loyalaxis' ), array() ),
 			'layout' => array( 'select', __( 'Design', 'loyalaxis' ), 'rail', array( 'rail' => __( 'Row to scroll', 'loyalaxis' ), 'grid' => __( 'Grid', 'loyalaxis' ), 'deal' => __( 'Colored offer strip', 'loyalaxis' ) ) ),
 			'count'  => array( 'number', __( 'Number of products', 'loyalaxis' ), 12 ),
@@ -34,8 +34,12 @@ final class Products extends Section {
 		return false;
 	}
 
+	public static function source_field(): array {
+		return array( 'select', __( 'Show', 'loyalaxis' ), 'latest', array( 'latest' => __( 'Newest', 'loyalaxis' ), 'sale' => __( 'On sale', 'loyalaxis' ), 'popular' => __( 'Best selling', 'loyalaxis' ), 'featured' => __( 'Featured', 'loyalaxis' ), 'rated' => __( 'Best rated', 'loyalaxis' ) ) );
+	}
+
 	/** Matching product ids, cached until a product changes. */
-	private function ids( array $s ): array {
+	private static function ids( array $s ): array {
 		$args = array(
 			'status'     => 'publish',
 			'visibility' => 'catalog',
@@ -77,11 +81,40 @@ final class Products extends Section {
 		return $ids;
 	}
 
-	protected function render( array $s ): void {
+	/** The products a section shows: samples in a template preview, products of the shop otherwise. */
+	private static function find( array $s ): array {
 		$template = \LoyalAxisTheme\Preview::template();
 		$samples  = $template ? \LoyalAxisTheme\Templates\Samples::for_section( $template, $s ) : array();
-		$ids      = $samples ? array() : $this->ids( $s );
-		if ( ! $ids && ! $samples ) {
+		if ( $samples ) {
+			return $samples;
+		}
+		$ids = self::ids( $s );
+		_prime_post_caches( $ids );
+
+		return array_filter( array_map( 'wc_get_product', $ids ), static function ( $product ) {
+			return $product && $product->is_visible();
+		} );
+	}
+
+	/** Prints the cards of a section as a list. */
+	public static function cards( array $s, string $class ): void {
+		$products = self::find( $s );
+		if ( ! $products ) {
+			return;
+		}
+		echo '<ul class="products ' . esc_attr( $class ) . '">';
+		foreach ( $products as $product ) {
+			$GLOBALS['product'] = $product;
+			echo '<li class="' . esc_attr( implode( ' ', wc_get_product_class( '', $product ) ) ) . '">';
+			\LoyalAxisTheme\Woo\Card::render( $product );
+			echo '</li>';
+		}
+		echo '</ul>';
+		unset( $GLOBALS['product'] );
+	}
+
+	protected function render( array $s ): void {
+		if ( ! self::find( $s ) ) {
 			return;
 		}
 		$cats = array_values( array_filter( array_map( 'intval', (array) $s['ids'] ) ) );
@@ -92,18 +125,7 @@ final class Products extends Section {
 
 		$this->open( 'is-' . $s['layout'], $s );
 		$this->head( $s, __( 'See all', 'loyalaxis' ), is_string( $link ) ? $link : '' );
-		_prime_post_caches( $ids );
-		echo '<ul class="products ' . ( $s['layout'] === 'grid' ? 'la-product-grid' : 'la-rail' ) . '">';
-		foreach ( $samples ?: array_map( 'wc_get_product', $ids ) as $product ) {
-			if ( $product && ( $samples || $product->is_visible() ) ) {
-				$GLOBALS['product'] = $product;
-				echo '<li class="' . esc_attr( implode( ' ', wc_get_product_class( '', $product ) ) ) . '">';
-				\LoyalAxisTheme\Woo\Card::render( $product );
-				echo '</li>';
-			}
-		}
-		echo '</ul>';
+		self::cards( $s, $s['layout'] === 'grid' ? 'la-product-grid' : 'la-rail' );
 		$this->close();
-		unset( $GLOBALS['product'] );
 	}
 }

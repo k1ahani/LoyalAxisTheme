@@ -78,6 +78,11 @@ final class Theme {
 		return strpos( determine_locale(), 'fa' ) === 0;
 	}
 
+	/** The language of the website, also where an administrator uses another language in the panel. */
+	public static function site_is_persian(): bool {
+		return strpos( get_locale(), 'fa' ) === 0;
+	}
+
 	/** Digit shapes of the site language: persian, arabic, or '' for languages with 0-9. */
 	public static function digits(): string {
 		$locale = determine_locale();

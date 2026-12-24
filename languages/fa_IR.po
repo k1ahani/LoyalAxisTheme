@@ -46,8 +46,41 @@ msgstr "انجام نشد. دوباره امتحان کنید."
 msgid "Enter a valid phone number."
 msgstr "شماره تلفن معتبر وارد کنید."
 
-msgid "Nothing found"
-msgstr "چیزی پیدا نشد"
+msgid "Nothing found for “%s”"
+msgstr "نتیجه‌ای برای «%s» پیدا نشد"
+
+msgid "Check the spelling or try a shorter word."
+msgstr "املای کلمه را بررسی کنید یا کلمه کوتاه‌تری بنویسید."
+
+msgid "Out of stock"
+msgstr "ناموجود"
+
+msgid "Searching…"
+msgstr "در حال جستجو…"
+
+msgid "The search did not answer."
+msgstr "جستجو پاسخ نداد."
+
+msgid "Try again"
+msgstr "تلاش دوباره"
+
+msgid "Clear"
+msgstr "پاک کردن"
+
+msgid "Next"
+msgstr "بعدی"
+
+msgid "Previous"
+msgstr "قبلی"
+
+msgid "Stop the slides"
+msgstr "توقف اسلایدها"
+
+msgid "Play the slides"
+msgstr "پخش اسلایدها"
+
+msgid "Slide %s"
+msgstr "اسلاید %s"
 
 msgid "Products"
 msgstr "محصولات"
@@ -253,6 +286,9 @@ msgstr "پیوند"
 msgid "Image"
 msgstr "تصویر"
 
+msgid "Background pattern"
+msgstr "نقش پس‌زمینه"
+
 msgid "Background color"
 msgstr "رنگ پس‌زمینه"
 
@@ -271,14 +307,35 @@ msgstr "کاشی"
 msgid "Small buttons"
 msgstr "دکمه‌های کوچک"
 
+msgid "Photo mosaic"
+msgstr "موزاییک عکس"
+
 msgid "Number, when none are chosen"
 msgstr "تعداد، وقتی دسته‌ای انتخاب نشده"
 
 msgid "All products"
 msgstr "همه محصولات"
 
+msgid "Ways to contact us"
+msgstr "راه‌های تماس با ما"
+
+msgid "Icon"
+msgstr "آیکن"
+
+msgid "Phone number, email or link text"
+msgstr "شماره تلفن، ایمیل یا متن لینک"
+
+msgid "Link, when the text above is not a phone number or an email"
+msgstr "لینک، وقتی متن بالا شماره تلفن یا ایمیل نیست"
+
 msgid "Contact details and hours"
 msgstr "اطلاعات تماس و ساعت کار"
+
+msgid "Details beside the form"
+msgstr "اطلاعات کنار فرم"
+
+msgid "Colored panel with photo or form"
+msgstr "کادر رنگی با عکس یا فرم"
 
 msgid "Address"
 msgstr "آدرس"
@@ -288,6 +345,12 @@ msgstr "ایمیل"
 
 msgid "Opening hours, one per line"
 msgstr "ساعت کار، هر روز در یک خط"
+
+msgid "Photo, when there is no form"
+msgstr "عکس، وقتی فرم ندارد"
+
+msgid "Main heading of the page"
+msgstr "عنوان اصلی صفحه"
 
 msgid "Call to action"
 msgstr "دعوت به اقدام"
@@ -310,11 +373,11 @@ msgstr "پاسخ"
 msgid "Advantages"
 msgstr "مزیت‌ها"
 
+msgid "Icons and text"
+msgstr "آیکون و متن"
+
 msgid "Items"
 msgstr "موارد"
-
-msgid "Icon"
-msgstr "آیکن"
 
 msgid "Opening banner"
 msgstr "بنر آغازین"
@@ -337,8 +400,47 @@ msgstr "دکمه دوم"
 msgid "Second button link"
 msgstr "پیوند دکمه دوم"
 
+msgid "Seconds per slide (0: visitors turn them)"
+msgstr "زمان هر اسلاید به ثانیه (۰: بدون پخش خودکار)"
+
 msgid "Short points, one per line"
 msgstr "نکته‌های کوتاه، هر کدام در یک خط"
+
+msgid "Photo"
+msgstr "عکس"
+
+msgid "As it is"
+msgstr "به همان شکل"
+
+msgid "Transparent background, on the lower edge"
+msgstr "پس‌زمینه شفاف، چسبیده به لبه پایین"
+
+msgid "In an arch"
+msgstr "در قاب طاقی"
+
+msgid "In a rounded shape"
+msgstr "در قاب گرد نامنظم"
+
+msgid "Branches and map"
+msgstr "شعبه‌ها و نقشه"
+
+msgid "Branches"
+msgstr "شعبه‌ها"
+
+msgid "Name"
+msgstr "نام"
+
+msgid "Embed address of the map"
+msgstr "آدرس جاسازی نقشه (Embed)"
+
+msgid "Link for directions"
+msgstr "لینک مسیریابی"
+
+msgid "Show the map"
+msgstr "نمایش نقشه"
+
+msgid "Directions"
+msgstr "مسیریابی"
 
 msgid "Latest articles"
 msgstr "تازه‌ترین نوشته‌ها"
@@ -355,9 +457,6 @@ msgstr "جدول قیمت"
 msgid "Plans"
 msgstr "پلن‌ها"
 
-msgid "Name"
-msgstr "نام"
-
 msgid "Price"
 msgstr "قیمت"
 
@@ -372,6 +471,21 @@ msgstr "برجسته کردن این پلن"
 
 msgid "Label on the plan"
 msgstr "برچسب روی پلن"
+
+msgid "From these categories"
+msgstr "از این دسته‌ها"
+
+msgid "Row to scroll"
+msgstr "ردیف پیمایشی"
+
+msgid "Grid"
+msgstr "شبکه‌ای"
+
+msgid "Colored offer strip"
+msgstr "نوار رنگی پیشنهادها"
+
+msgid "Number of products"
+msgstr "تعداد محصولات"
 
 msgid "Show"
 msgstr "نمایش"
@@ -391,26 +505,29 @@ msgstr "ویژه"
 msgid "Best rated"
 msgstr "بالاترین امتیاز"
 
-msgid "From these categories"
-msgstr "از این دسته‌ها"
-
-msgid "Row to scroll"
-msgstr "ردیف پیمایشی"
-
-msgid "Grid"
-msgstr "شبکه‌ای"
-
-msgid "Colored offer strip"
-msgstr "نوار رنگی پیشنهادها"
-
-msgid "Number of products"
-msgstr "تعداد محصولات"
-
 msgid "See all"
 msgstr "دیدن همه"
 
 msgid "Services"
 msgstr "خدمات"
+
+msgid "Category showcase"
+msgstr "معرفی دسته"
+
+msgid "Position of the image panel"
+msgstr "جای کادر تصویر"
+
+msgid "Before the products"
+msgstr "قبل از محصولات"
+
+msgid "After the products"
+msgstr "بعد از محصولات"
+
+msgid "Above the products"
+msgstr "بالای محصولات"
+
+msgid "Links to the subcategories"
+msgstr "لینک زیردسته‌ها"
 
 msgid "Figures"
 msgstr "آمار"
@@ -426,6 +543,36 @@ msgstr "روند کار"
 
 msgid "Steps"
 msgstr "مرحله‌ها"
+
+msgid "Our story with photos"
+msgstr "داستان ما با عکس"
+
+msgid "Small text above the title"
+msgstr "متن کوچک بالای عنوان"
+
+msgid "Large photo"
+msgstr "عکس بزرگ"
+
+msgid "Second photo"
+msgstr "عکس دوم"
+
+msgid "Third photo"
+msgstr "عکس سوم"
+
+msgid "Text on the photo"
+msgstr "متن روی عکس"
+
+msgid "Icon on the photo"
+msgstr "آیکون روی عکس"
+
+msgid "Position of the photos"
+msgstr "جای عکس‌ها"
+
+msgid "After the text"
+msgstr "بعد از متن"
+
+msgid "Before the text"
+msgstr "قبل از متن"
 
 msgid "Team"
 msgstr "تیم"
@@ -453,6 +600,24 @@ msgstr "این عنوان اصلی صفحه است (H1)"
 
 msgid "Text. An empty line starts a new paragraph."
 msgstr "متن. خط خالی، پاراگراف تازه می‌سازد."
+
+msgid "Timeline"
+msgstr "خط زمان"
+
+msgid "On both sides of a line"
+msgstr "دو طرف یک خط"
+
+msgid "One below the other"
+msgstr "زیر هم"
+
+msgid "Side by side"
+msgstr "کنار هم"
+
+msgid "Events"
+msgstr "رویدادها"
+
+msgid "Date"
+msgstr "تاریخ"
 
 msgid "Breadcrumb"
 msgstr "مسیر صفحه"
@@ -919,6 +1084,45 @@ msgstr "مشخصات اصلی کنار تصویر"
 msgid "Related products"
 msgstr "محصولات مرتبط"
 
+msgid "Show when the price and stock last changed"
+msgstr "نمایش تاریخ آخرین تغییر قیمت و موجودی"
+
+msgid "Return and refund policy"
+msgstr "شرایط مرجوعی و بازگشت وجه"
+
+msgid "A button on the product page that opens the text in a window. Without a text here, the refund page chosen in WooCommerce is used."
+msgstr "دکمه‌ای در صفحه محصول که متن را در یک پنجره باز می‌کند. اگر متنی ننویسید، صفحه بازگشت وجه انتخاب‌شده در ووکامرس نمایش داده می‌شود."
+
+msgid "Title: returns"
+msgstr "عنوان: مرجوعی"
+
+msgid "Text: returns"
+msgstr "متن: مرجوعی"
+
+msgid "Shipping and delivery methods"
+msgstr "روش‌های ارسال و تحویل"
+
+msgid "The shipping methods of WooCommerce are listed below your text."
+msgstr "روش‌های ارسال ووکامرس زیر متن شما فهرست می‌شوند."
+
+msgid "Title: shipping"
+msgstr "عنوان: ارسال"
+
+msgid "Text: shipping"
+msgstr "متن: ارسال"
+
+msgid "Customer support"
+msgstr "پشتیبانی مشتریان"
+
+msgid "The phone numbers, email, address and social links of the header and footer settings are listed below your text."
+msgstr "شماره‌های تلفن، ایمیل، آدرس و شبکه‌های اجتماعی از تنظیمات سربرگ و پابرگ زیر متن شما فهرست می‌شوند."
+
+msgid "Title: support"
+msgstr "عنوان: پشتیبانی"
+
+msgid "Text: support"
+msgstr "متن: پشتیبانی"
+
 msgid "Cart and checkout"
 msgstr "سبد خرید و تسویه‌حساب"
 
@@ -973,8 +1177,8 @@ msgstr "پرداخت اقساطی"
 msgid "Show installments on product pages"
 msgstr "نمایش اقساط در صفحه محصول"
 
-msgid "Only services whose payment gateway is active in WooCommerce are shown."
-msgstr "فقط سرویس‌هایی نمایش داده می‌شوند که درگاهشان در ووکامرس فعال است."
+msgid "Also shows the terms of the LoyalAxis installment module while it sells in the online store."
+msgstr "اگر فروش اقساطی LoyalAxis در فروشگاه آنلاین فعال باشد، شرایط آن هم نمایش داده می‌شود."
 
 msgid "Show the installment amount on product cards"
 msgstr "نمایش مبلغ قسط روی کارت محصول"
@@ -982,26 +1186,80 @@ msgstr "نمایش مبلغ قسط روی کارت محصول"
 msgid "Payment services"
 msgstr "سرویس‌های پرداخت"
 
-msgid "Leave the table empty to detect Torob Pay and SnappPay and use the values below. The discount is taken off the order when the customer pays with that service; a product can have its own number of installments and discount."
-msgstr "اگر جدول خالی باشد، ترب‌پی و اسنپ‌پی خودکار شناسایی می‌شوند و مقدارهای پایین به کار می‌روند. تخفیف وقتی از سفارش کم می‌شود که مشتری با همان سرویس پرداخت کند. هر محصول می‌تواند تعداد قسط و تخفیف خودش را داشته باشد."
+msgid "Each product can have its own number of installments, amount and discount: see the Installments tab of the product. The discount is taken off the order when the customer pays with the gateway of that service."
+msgstr "تعداد اقساط، مبلغ هر قسط و تخفیف را می‌توانید برای هر محصول جداگانه تعیین کنید: زبانه «اقساط» در صفحه ویرایش محصول. وقتی مشتری با درگاه همان سرویس پرداخت کند، تخفیف از سفارش کم می‌شود."
+
+msgid "Status"
+msgstr "وضعیت"
+
+msgid "On"
+msgstr "روشن"
+
+msgid "On while its gateway is active"
+msgstr "روشن، وقتی درگاه آن فعال است"
+
+msgid "Off"
+msgstr "خاموش"
+
+msgid "Service"
+msgstr "سرویس"
 
 msgid "Payment gateway"
 msgstr "درگاه پرداخت"
 
+msgid "Calculation"
+msgstr "روش محاسبه"
+
+msgid "Equal parts, the first when ordering"
+msgstr "قسط‌های برابر، قسط اول هنگام سفارش"
+
+msgid "Equal parts, the first after a month"
+msgstr "قسط‌های برابر، قسط اول یک ماه بعد"
+
+msgid "Down payment, then monthly parts"
+msgstr "پیش‌پرداخت، سپس قسط ماهانه"
+
 msgid "Installments"
 msgstr "تعداد قسط"
+
+msgid "Down payment (%)"
+msgstr "پیش‌پرداخت (٪)"
+
+msgid "Service fee (%)"
+msgstr "کارمزد (٪)"
+
+msgid "Fee applies"
+msgstr "محاسبه کارمزد"
+
+msgid "Once"
+msgstr "یک بار"
+
+msgid "Per installment"
+msgstr "به ازای هر قسط"
 
 msgid "Discount (%)"
 msgstr "تخفیف (٪)"
 
+msgid "Round up to (toman)"
+msgstr "گرد کردن رو به بالا (تومان)"
+
+msgid "Round up to"
+msgstr "گرد کردن رو به بالا"
+
 msgid "Lowest price (toman)"
 msgstr "کمترین قیمت (تومان)"
+
+msgid "Lowest price"
+msgstr "کمترین قیمت"
 
 msgid "Highest price (toman)"
 msgstr "بیشترین قیمت (تومان)"
 
-msgid "Number of installments"
-msgstr "تعداد قسط"
+msgid "Highest price (0: no limit)"
+msgstr "بیشترین قیمت (۰: بدون سقف)"
+
+msgid "Note for the customer"
+msgstr "توضیح برای مشتری"
 
 msgid "Modern Minimal"
 msgstr "مینیمال مدرن"
@@ -1225,9 +1483,6 @@ msgstr "%s٪"
 msgid "Sale"
 msgstr "تخفیف"
 
-msgid "Out of stock"
-msgstr "ناموجود"
-
 msgid "%s left"
 msgid_plural "%s left"
 msgstr[0] "%s عدد مانده"
@@ -1256,9 +1511,6 @@ msgstr "آدرس این نقطه پیدا نشد. می‌توانید همین �
 
 msgid "The map could not be loaded. Type the address instead."
 msgstr "نقشه بارگذاری نشد. آدرس را بنویسید."
-
-msgid "Searching…"
-msgstr "در حال جستجو…"
 
 msgid "Change address"
 msgstr "تغییر آدرس"
@@ -1338,34 +1590,72 @@ msgstr "تا"
 msgid "Apply"
 msgstr "اعمال"
 
+msgid "Torob Pay"
+msgstr "ترب‌پی"
+
+msgid "DigiPay"
+msgstr "دیجی‌پی"
+
 msgid "SnappPay"
 msgstr "اسنپ‌پی"
 
-msgid "Torob Pay"
-msgstr "ترب‌پی"
+msgid "Found by service, or none"
+msgstr "تشخیص از روی سرویس، یا بدون درگاه"
+
+msgid "Other service"
+msgstr "سرویس دیگر"
 
 msgid "Pay in installments"
 msgstr "پرداخت اقساطی"
 
-msgid "%1$s installments of %2$s"
-msgstr "%1$s قسط %2$s"
+msgid "Approval and final terms are up to the payment service."
+msgstr "تأیید اعتبار و شرایط نهایی با سرویس پرداخت است."
 
-msgid "%s%% off"
-msgstr "%s٪ تخفیف"
+msgid "%s installment"
+msgid_plural "%s installments"
+msgstr[0] "%s قسط"
+msgstr[1] ""
+
+msgid "%1$s, %2$s down"
+msgstr "%1$s، پیش‌پرداخت %2$s"
+
+msgid "Each installment"
+msgstr "هر قسط"
+
+msgid "Down payment, when you order"
+msgstr "پیش‌پرداخت، هنگام سفارش"
 
 msgid "First installment, when you order"
 msgstr "قسط اول، هنگام سفارش"
+
+msgid "Monthly, from month %1$s to %2$s after the order"
+msgstr "ماهانه، از ماه %1$s تا %2$s پس از سفارش"
 
 msgid "%s month later"
 msgid_plural "%s months later"
 msgstr[0] "%s ماه بعد"
 msgstr[1] ""
 
-msgid "Left after the first installment"
-msgstr "باقی‌مانده پس از قسط اول"
+msgid "Total"
+msgstr "جمع کل"
 
-msgid "Choose the service on the payment step. Approval and final terms are up to that service."
-msgstr "سرویس را در مرحله پرداخت انتخاب کنید. تأیید اعتبار و شرایط نهایی با همان سرویس است."
+msgid "%s%% off"
+msgstr "%s٪ تخفیف"
+
+msgid "%1$s installments of %2$s"
+msgstr "%1$s قسط %2$s"
+
+msgid "Down payment"
+msgstr "پیش‌پرداخت"
+
+msgid "Required guarantees"
+msgstr "ضمانت لازم:"
+
+msgid "Documents"
+msgstr "مدارک:"
+
+msgid "Installments from the shop"
+msgstr "خرید اقساطی از فروشگاه"
 
 msgid "Installment discount, %s"
 msgstr "تخفیف خرید قسطی، %s"
@@ -1373,23 +1663,38 @@ msgstr "تخفیف خرید قسطی، %s"
 msgid "No installments"
 msgstr "بدون قسط"
 
-msgid "Do not offer installments for this product."
-msgstr "این محصول قسطی فروخته نشود."
+msgid "Do not show installments for this product."
+msgstr "اقساط برای این محصول نمایش داده نشود."
 
 msgid "Not available"
 msgstr "موجود نیست"
 
+msgid "Number of installments"
+msgstr "تعداد قسط"
+
+msgid "Amount of each (%s)"
+msgstr "مبلغ هر قسط (%s)"
+
+msgid "Empty: calculated from the price by the rules in the theme settings."
+msgstr "خالی: از روی قیمت و با قواعد تنظیمات قالب محاسبه می‌شود."
+
 msgid "Taken off this product when the customer pays with this service. Empty: the value from the theme settings."
 msgstr "وقتی مشتری با این سرویس پرداخت کند از قیمت این محصول کم می‌شود. خالی: مقدار تنظیمات پوسته."
+
+msgid "The amount of each installment is set in the variations, because their prices differ."
+msgstr "مبلغ هر قسط را در متغیرها تعیین کنید، چون قیمت آنها فرق دارد."
+
+msgid "%s: number of installments"
+msgstr "%s: تعداد اقساط"
+
+msgid "%1$s: amount of each (%2$s)"
+msgstr "%1$s: مبلغ هر قسط (%2$s)"
 
 msgid "Your cart is empty"
 msgstr "سبد خرید شما خالی است"
 
 msgid "Go to the shop"
 msgstr "رفتن به فروشگاه"
-
-msgid "Total"
-msgstr "جمع کل"
 
 msgid "View cart"
 msgstr "دیدن سبد خرید"
@@ -1412,6 +1717,9 @@ msgstr "یکی بیشتر"
 msgid "One less"
 msgstr "یکی کمتر"
 
+msgid "Adding to your cart…"
+msgstr "در حال افزودن به سبد خرید…"
+
 msgid "Added to your cart"
 msgstr "به سبد خرید اضافه شد"
 
@@ -1430,8 +1738,50 @@ msgstr "تصویر بعدی"
 msgid "Previous image"
 msgstr "تصویر قبلی"
 
+msgid "View full size"
+msgstr "نمایش بزرگ"
+
+msgid "Show more"
+msgstr "نمایش بیشتر"
+
+msgid "Show less"
+msgstr "نمایش کمتر"
+
+msgid "You save %s"
+msgstr "%s کمتر می‌پردازید"
+
+msgid "Color of the option button"
+msgstr "رنگ دکمه انتخاب"
+
+msgid "A code such as #d33a2c. Leave it empty for a text button."
+msgstr "کدی مانند #d33a2c. برای دکمه متنی خالی بگذارید."
+
 msgid "Specifications"
 msgstr "مشخصات"
+
+msgid "Returns and refunds"
+msgstr "مرجوعی و بازگشت وجه"
+
+msgid "Terms and time limit"
+msgstr "شرایط و مهلت"
+
+msgid "Shipping and delivery"
+msgstr "ارسال و تحویل"
+
+msgid "Methods and costs"
+msgstr "روش‌ها و هزینه‌ها"
+
+msgid "Ask before you buy"
+msgstr "پرسش پیش از خرید"
+
+msgid "Free from %s"
+msgstr "رایگان از %s"
+
+msgid "Free"
+msgstr "رایگان"
+
+msgid "Other places"
+msgstr "مناطق دیگر"
 
 msgid "%s rating"
 msgid_plural "%s ratings"
@@ -1443,6 +1793,9 @@ msgstr "خریدار این محصول"
 
 msgid "Your review is shown to others after we have checked it."
 msgstr "دیدگاه شما بعد از بررسی برای دیگران نمایش داده می‌شود."
+
+msgid "Price and stock last updated on %s."
+msgstr "قیمت و موجودی در %s به‌روزرسانی شده است."
 
 msgid "Email code"
 msgstr "کد ایمیلی"
@@ -1500,12 +1853,6 @@ msgstr "بازگشت به سبد خرید"
 
 msgid "Search results for “%s”"
 msgstr "نتیجه جستجوی «%s»"
-
-msgid "Previous"
-msgstr "قبلی"
-
-msgid "Next"
-msgstr "بعدی"
 
 msgid "Nothing was found. Try another word."
 msgstr "چیزی پیدا نشد. واژه دیگری را امتحان کنید."
@@ -2134,6 +2481,9 @@ msgstr "غذا و لوازم برای همه حیوانات خانگی"
 msgid "Choose your animal and find what it needs."
 msgstr "حیوان خود را انتخاب کنید و وسایلش را ببینید."
 
+msgid "See dog products"
+msgstr "دیدن محصولات سگ"
+
 msgid "Everything for a new kitten"
 msgstr "وسایل لازم برای بچه‌گربه تازه‌وارد"
 
@@ -2143,32 +2493,47 @@ msgstr "غذا، خاک، اسکرچر و اولین اسباب‌بازی‌ه�
 msgid "See cat products"
 msgstr "دیدن محصولات گربه"
 
+msgid "A home for your fish"
+msgstr "خانه‌ای برای ماهی‌ها"
+
+msgid "Tanks, filters and food for freshwater and marine fish."
+msgstr "آکواریوم، فیلتر و غذا برای ماهی آب شیرین و آب شور."
+
+msgid "See aquarium products"
+msgstr "دیدن لوازم آکواریوم"
+
 msgid "Which pet do you have?"
 msgstr "چه حیوانی دارید؟"
 
 msgid "This week’s offers"
 msgstr "پیشنهادهای این هفته"
 
+msgid "For dogs"
+msgstr "برای سگ"
+
+msgid "Food, treats, and what you need for the daily walk."
+msgstr "غذا، تشویقی و وسایل پیاده‌روی روزانه."
+
+msgid "All dog products"
+msgstr "همه محصولات سگ"
+
 msgid "For cats"
 msgstr "برای گربه"
 
-msgid "Dry food in large packs"
-msgstr "غذای خشک در بسته بزرگ"
+msgid "Food, litter, and somewhere to scratch other than the sofa."
+msgstr "غذا، خاک بستر و جایی به‌جز مبل برای پنجه کشیدن."
 
-msgid "A lower price per kilo"
-msgstr "قیمت کمتر برای هر کیلو"
+msgid "All cat products"
+msgstr "همه محصولات گربه"
+
+msgid "Seed, pellets and cages"
+msgstr "دانه، پلت و قفس"
 
 msgid "See products"
 msgstr "دیدن محصولات"
 
-msgid "Toys and treats"
-msgstr "اسباب‌بازی و تشویقی"
-
-msgid "For days at home"
-msgstr "برای روزهایی که خانه‌اید"
-
-msgid "For dogs"
-msgstr "برای سگ"
+msgid "Hay, bedding and small houses"
+msgstr "یونجه، بستر و خانه کوچک"
 
 msgid "Delivery to your door"
 msgstr "تحویل دم در"
@@ -2190,6 +2555,90 @@ msgstr "مشاوره پیش از خرید"
 
 msgid "Ask us about food and size"
 msgstr "درباره غذا و اندازه بپرسید"
+
+msgid "Who runs this shop"
+msgstr "این فروشگاه را چه کسی می‌گرداند"
+
+msgid "For dogs, cats, birds and fish"
+msgstr "برای سگ، گربه، پرنده و ماهی"
+
+msgid "How we choose products"
+msgstr "محصولات را چطور انتخاب می‌کنیم"
+
+msgid "Ingredients first"
+msgstr "اول مواد تشکیل‌دهنده"
+
+msgid "Sample text: write what you check on a food label."
+msgstr "متن نمونه: بنویسید روی برچسب غذا چه چیزی را بررسی می‌کنید."
+
+msgid "Expiry dates"
+msgstr "تاریخ انقضا"
+
+msgid "Sample text: write how you store and check food."
+msgstr "متن نمونه: بنویسید غذا را چطور نگهداری و کنترل می‌کنید."
+
+msgid "Advice"
+msgstr "مشاوره"
+
+msgid "Sample text: write who answers questions, and when."
+msgstr "متن نمونه: بنویسید چه کسی و در چه ساعتی پاسخ می‌دهد."
+
+msgid "How the shop grew"
+msgstr "فروشگاه چطور بزرگ شد"
+
+msgid "Sample events. Replace them with your own."
+msgstr "این رویدادها نمونه است. رویدادهای خودتان را جایگزین کنید."
+
+msgid "Year"
+msgstr "سال"
+
+msgid "The shop opens"
+msgstr "شروع کار فروشگاه"
+
+msgid "Write where and how you started."
+msgstr "بنویسید کجا و چطور شروع کردید."
+
+msgid "More animals"
+msgstr "حیوانات بیشتر"
+
+msgid "Write which products you added, and why."
+msgstr "بنویسید چه محصولاتی اضافه کردید و چرا."
+
+msgid "The online shop"
+msgstr "فروشگاه آنلاین"
+
+msgid "Write what customers can order here."
+msgstr "بنویسید مشتری از اینجا چه چیزهایی می‌تواند سفارش دهد."
+
+msgid "Tell us which animal you have and what you are looking for."
+msgstr "بگویید چه حیوانی دارید و دنبال چه چیزی هستید."
+
+msgid "Other ways to reach us"
+msgstr "راه‌های دیگر تماس"
+
+msgid "Phone"
+msgstr "تلفن"
+
+msgid "For questions about an order"
+msgstr "برای پرسش درباره سفارش"
+
+msgid "See the status of an order"
+msgstr "دیدن وضعیت سفارش"
+
+msgid "Open my orders"
+msgstr "سفارش‌های من"
+
+msgid "Food, training and health"
+msgstr "تغذیه، تربیت و سلامت"
+
+msgid "Read the guides"
+msgstr "خواندن راهنماها"
+
+msgid "Visit us"
+msgstr "مراجعه حضوری"
+
+msgid "Our shop"
+msgstr "فروشگاه ما"
 
 msgid "Professional services"
 msgstr "خدمات تخصصی"

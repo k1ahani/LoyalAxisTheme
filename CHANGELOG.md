@@ -1,5 +1,21 @@
 # Changelog
 
+## Unreleased
+
+- Sliders have arrows, dots, dragging and autoplay. Before, a mouse could not move them.
+- New product page: price with discount and saved amount, color buttons, photos that follow the
+  variation, folding description, new specifications, reviews and related products.
+- Installments: every service has its own logo, calculation, fee and limits, and each product or variation
+  its own number and amount. The LoyalAxis installment module is shown too. Torob Pay, DigiPay and
+  SnappPay are available on Persian sites only.
+- Windows for returns, shipping and support on the product page, and the date of the last price or stock
+  change.
+- Search with product photos, prices, keyboard control and a message for no results or an error.
+- A loading sign on the add to cart button of product cards.
+- Five sections and Elementor widgets: category showcase, our story, timeline, ways to contact us,
+  branches and map.
+- New home, about and contact pages in the pet shop template.
+
 ## 1.1.0
 
 - Dark mode, chosen by the site owner or by each visitor, and ten more color palettes. Single colors can

@@ -31,10 +31,25 @@ final class Hero extends Section {
 				'button2'     => array( 'text', __( 'Second button', 'loyalaxis' ) ),
 				'url2'        => array( 'url', __( 'Second button link', 'loyalaxis' ) ),
 				'image'       => array( 'image', __( 'Image', 'loyalaxis' ) ),
+				'shape'       => self::shape_field(),
+				'motif'       => array( 'icon', __( 'Background pattern', 'loyalaxis' ) ),
 				'color'       => array( 'color', __( 'Background color', 'loyalaxis' ) ),
 			) ),
+			'autoplay' => array( 'number', __( 'Seconds per slide (0: visitors turn them)', 'loyalaxis' ), 6 ),
 			'points' => array( 'textarea', __( 'Short points, one per line', 'loyalaxis' ), '' ),
 		);
+	}
+
+	/** How a photo sits in its panel. Also used by other sections. */
+	public static function shape_field(): array {
+		return array( 'select', __( 'Photo', 'loyalaxis' ), '', array( '' => __( 'As it is', 'loyalaxis' ), 'cutout' => __( 'Transparent background, on the lower edge', 'loyalaxis' ), 'arch' => __( 'In an arch', 'loyalaxis' ), 'blob' => __( 'In a rounded shape', 'loyalaxis' ) ) );
+	}
+
+	/** A few large icons behind the content of a colored panel. */
+	public static function motif( string $icon ): void {
+		if ( $icon !== '' ) {
+			echo '<span class="la-motif" aria-hidden="true">' . str_repeat( Icons::get( $icon, 96 ), 5 ) . '</span>'; // phpcs:ignore WordPress.Security.EscapeOutput
+		}
 	}
 
 	protected function render( array $s ): void {
@@ -44,12 +59,13 @@ final class Hero extends Section {
 		}
 		$multi = $s['layout'] === 'slides' && count( $slides ) > 1;
 		$this->open( 'is-' . $s['layout'] );
-		echo '<div class="la-hero-track"' . ( $multi ? ' tabindex="0" role="region" aria-label="' . esc_attr__( 'Banners', 'loyalaxis' ) . '"' : '' ) . '>';
+		echo '<div class="la-hero-track"' . ( $multi ? ' data-la-autoplay="' . max( 0, (int) $s['autoplay'] ) . '" tabindex="0" role="region" aria-label="' . esc_attr__( 'Banners', 'loyalaxis' ) . '"' : '' ) . '>';
 		foreach ( $slides as $i => $slide ) {
-			$slide += array_fill_keys( array( 'title', 'text', 'button', 'url', 'button2', 'url2', 'image', 'color' ), '' );
-			$color  = sanitize_hex_color( $slide['color'] );
+			$slide += array_fill_keys( array( 'title', 'text', 'button', 'url', 'button2', 'url2', 'image', 'shape', 'motif', 'color' ), '' );
 			$tag    = $this->first && $i === 0 ? 'h1' : 'h2';
-			echo '<div class="la-hero"' . ( $color ? ' style="--hero:' . esc_attr( $color ) . ';--hero-ink:' . esc_attr( \LoyalAxisTheme\Settings\Css::ink( $color ) ) . '"' : '' ) . '><div class="la-hero-text">';
+			echo '<div class="la-hero' . ( $slide['shape'] !== '' ? ' has-' . esc_attr( $slide['shape'] ) : '' ) . '"' . \LoyalAxisTheme\Settings\Css::panel( (string) $slide['color'] ) . '>'; // phpcs:ignore WordPress.Security.EscapeOutput
+			self::motif( (string) $slide['motif'] );
+			echo '<div class="la-hero-text">';
 			echo "<$tag>" . esc_html( $slide['title'] ) . "</$tag>"; // phpcs:ignore WordPress.Security.EscapeOutput
 			if ( $slide['text'] !== '' ) {
 				echo '<p>' . esc_html( $slide['text'] ) . '</p>';

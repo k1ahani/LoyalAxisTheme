@@ -20,9 +20,9 @@ final class Library {
 	/** @return array<string,Section> */
 	public static function all(): array {
 		if ( self::$sections === null ) {
-			$classes = array( Hero::class, Features::class, Banners::class, Services::class, Steps::class, Stats::class, Team::class, Testimonials::class, Faq::class, Cta::class, Posts::class, Contact::class, Pricing::class, Text::class );
+			$classes = array( Hero::class, Features::class, Banners::class, Services::class, Steps::class, Stats::class, Team::class, Testimonials::class, Faq::class, Cta::class, Posts::class, Contact::class, Pricing::class, Text::class, Story::class, Timeline::class, Channels::class, Locations::class );
 			if ( class_exists( 'WooCommerce' ) ) {
-				$classes = array_merge( $classes, array( Categories::class, Products::class ) );
+				$classes = array_merge( $classes, array( Categories::class, Products::class, Spotlight::class ) );
 			}
 			self::$sections = array();
 			foreach ( apply_filters( 'loyalaxis_sections', $classes ) as $class ) {
@@ -55,5 +55,6 @@ final class Library {
 
 	public static function enqueue(): void {
 		Assets::style( 'sections' );
+		Assets::script( 'sections', array( 'loyalaxis-theme' ) );
 	}
 }

@@ -9,8 +9,8 @@ defined( 'ABSPATH' ) || exit;
 
 $loyalaxis_img = LOYALAXIS_URI . '/website-templates/pet-shop/';
 
-$loyalaxis_cat = static function ( $slug, $name, $icon, $children = array() ) {
-	$category = array( 'slug' => $slug, 'name' => $name, 'icon' => $icon, 'children' => array() );
+$loyalaxis_cat = static function ( $slug, $name, $icon, $children = array(), $photo = '' ) {
+	$category = array( 'slug' => $slug, 'name' => $name, 'icon' => $icon, 'photo' => $photo !== '' ? 'pet-shop/' . $photo . '.webp' : '', 'children' => array() );
 	foreach ( $children as $child_slug => $child_name ) {
 		$category['children'][] = array( 'slug' => $child_slug, 'name' => $child_name );
 	}
@@ -51,11 +51,11 @@ return array(
 		'search_scope'     => 'product',
 	),
 	'categories'  => array(
-		$loyalaxis_cat( 'dog', __( 'Dogs', 'loyalaxis' ), 'dog', array( 'dog-dry' => __( 'Dry dog food', 'loyalaxis' ), 'dog-wet' => __( 'Canned dog food', 'loyalaxis' ), 'dog-treats' => __( 'Dog treats', 'loyalaxis' ), 'dog-leash' => __( 'Collars and leashes', 'loyalaxis' ), 'dog-bed' => __( 'Dog beds', 'loyalaxis' ) ) ),
-		$loyalaxis_cat( 'cat', __( 'Cats', 'loyalaxis' ), 'cat', array( 'cat-dry' => __( 'Dry cat food', 'loyalaxis' ), 'cat-wet' => __( 'Cat pouches and cans', 'loyalaxis' ), 'cat-litter' => __( 'Litter and trays', 'loyalaxis' ), 'cat-scratch' => __( 'Scratching posts', 'loyalaxis' ) ) ),
-		$loyalaxis_cat( 'bird', __( 'Birds', 'loyalaxis' ), 'bird', array( 'bird-food' => __( 'Seed and pellets', 'loyalaxis' ), 'bird-cage' => __( 'Cages', 'loyalaxis' ) ) ),
-		$loyalaxis_cat( 'fish', __( 'Fish and aquariums', 'loyalaxis' ), 'fish', array( 'fish-food' => __( 'Fish food', 'loyalaxis' ), 'fish-tank' => __( 'Tanks and filters', 'loyalaxis' ) ) ),
-		$loyalaxis_cat( 'small-pets', __( 'Rabbits and hamsters', 'loyalaxis' ), 'paw' ),
+		$loyalaxis_cat( 'dog', __( 'Dogs', 'loyalaxis' ), 'dog', array( 'dog-dry' => __( 'Dry dog food', 'loyalaxis' ), 'dog-wet' => __( 'Canned dog food', 'loyalaxis' ), 'dog-treats' => __( 'Dog treats', 'loyalaxis' ), 'dog-leash' => __( 'Collars and leashes', 'loyalaxis' ), 'dog-bed' => __( 'Dog beds', 'loyalaxis' ) ), 'puppy' ),
+		$loyalaxis_cat( 'cat', __( 'Cats', 'loyalaxis' ), 'cat', array( 'cat-dry' => __( 'Dry cat food', 'loyalaxis' ), 'cat-wet' => __( 'Cat pouches and cans', 'loyalaxis' ), 'cat-litter' => __( 'Litter and trays', 'loyalaxis' ), 'cat-scratch' => __( 'Scratching posts', 'loyalaxis' ) ), 'cat' ),
+		$loyalaxis_cat( 'bird', __( 'Birds', 'loyalaxis' ), 'bird', array( 'bird-food' => __( 'Seed and pellets', 'loyalaxis' ), 'bird-cage' => __( 'Cages', 'loyalaxis' ) ), 'bird' ),
+		$loyalaxis_cat( 'fish', __( 'Fish and aquariums', 'loyalaxis' ), 'fish', array( 'fish-food' => __( 'Fish food', 'loyalaxis' ), 'fish-tank' => __( 'Tanks and filters', 'loyalaxis' ) ), 'fish' ),
+		$loyalaxis_cat( 'small-pets', __( 'Rabbits and hamsters', 'loyalaxis' ), 'paw', array(), 'rabbit' ),
 		$loyalaxis_cat( 'toys', __( 'Toys', 'loyalaxis' ), 'bone' ),
 		$loyalaxis_cat( 'bowls', __( 'Bowls and feeders', 'loyalaxis' ), 'bowl' ),
 		$loyalaxis_cat( 'health', __( 'Health and grooming', 'loyalaxis' ), 'pulse', array( 'supplements' => __( 'Vitamins and supplements', 'loyalaxis' ), 'grooming' => __( 'Shampoo and brushes', 'loyalaxis' ) ) ),
@@ -104,19 +104,20 @@ return array(
 		),
 	),
 	'home'        => array(
-		array( 'hero', array( 'layout' => 'slides', 'slides' => array(
-			array( 'title' => __( 'Food and supplies for every pet', 'loyalaxis' ), 'text' => __( 'Choose your animal and find what it needs.', 'loyalaxis' ), 'button' => __( 'Go to the shop', 'loyalaxis' ), 'url' => '@shop', 'image' => $loyalaxis_img . 'dog.svg', 'color' => '#ffd98a' ),
-			array( 'title' => __( 'Everything for a new kitten', 'loyalaxis' ), 'text' => __( 'Food, litter, a scratching post and the first toys.', 'loyalaxis' ), 'button' => __( 'See cat products', 'loyalaxis' ), 'url' => '@cat:cat', 'image' => $loyalaxis_img . 'cat.svg', 'color' => '#bfe0d3' ),
+		array( 'hero', array( 'layout' => 'slides', 'autoplay' => 7, 'slides' => array(
+			array( 'title' => __( 'Food and supplies for every pet', 'loyalaxis' ), 'text' => __( 'Choose your animal and find what it needs.', 'loyalaxis' ), 'button' => __( 'Go to the shop', 'loyalaxis' ), 'url' => '@shop', 'button2' => __( 'See dog products', 'loyalaxis' ), 'url2' => '@cat:dog', 'image' => $loyalaxis_img . 'dog-hero.webp', 'shape' => 'cutout', 'motif' => 'paw', 'color' => '#ffd98a' ),
+			array( 'title' => __( 'Everything for a new kitten', 'loyalaxis' ), 'text' => __( 'Food, litter, a scratching post and the first toys.', 'loyalaxis' ), 'button' => __( 'See cat products', 'loyalaxis' ), 'url' => '@cat:cat', 'image' => $loyalaxis_img . 'cat-sitting.webp', 'shape' => 'arch', 'motif' => 'cat', 'color' => '#bfe0d3' ),
+			array( 'title' => __( 'A home for your fish', 'loyalaxis' ), 'text' => __( 'Tanks, filters and food for freshwater and marine fish.', 'loyalaxis' ), 'button' => __( 'See aquarium products', 'loyalaxis' ), 'url' => '@cat:fish', 'image' => $loyalaxis_img . 'fish-reef.webp', 'shape' => 'blob', 'motif' => 'fish', 'color' => '#123f5c' ),
 		) ) ),
-		array( 'categories', array( 'title' => __( 'Which pet do you have?', 'loyalaxis' ), 'layout' => 'circles', 'ids' => array( 'dog', 'cat', 'bird', 'fish', 'small-pets', 'toys', 'bowls', 'health' ) ) ),
+		array( 'categories', array( 'title' => __( 'Which pet do you have?', 'loyalaxis' ), 'layout' => 'mosaic', 'ids' => array( 'dog', 'cat', 'bird', 'fish', 'small-pets', 'toys', 'bowls', 'health' ) ) ),
 		array( 'products', array( 'title' => __( 'This week’s offers', 'loyalaxis' ), 'source' => 'sale', 'layout' => 'deal' ) ),
-		array( 'products', array( 'title' => __( 'For cats', 'loyalaxis' ), 'ids' => array( 'cat' ), 'source' => 'latest', 'layout' => 'rail' ) ),
+		array( 'spotlight', array( 'title' => __( 'For dogs', 'loyalaxis' ), 'text' => __( 'Food, treats, and what you need for the daily walk.', 'loyalaxis' ), 'ids' => array( 'dog' ), 'image' => $loyalaxis_img . 'dog-peek.webp', 'shape' => 'cutout', 'motif' => 'bone', 'color' => '#f7b267', 'button' => __( 'All dog products', 'loyalaxis' ), 'side' => 'start' ) ),
+		array( 'spotlight', array( 'title' => __( 'For cats', 'loyalaxis' ), 'text' => __( 'Food, litter, and somewhere to scratch other than the sofa.', 'loyalaxis' ), 'ids' => array( 'cat' ), 'image' => $loyalaxis_img . 'cat.webp', 'motif' => 'cat', 'color' => '#1f5c4d', 'button' => __( 'All cat products', 'loyalaxis' ), 'side' => 'end' ) ),
 		array( 'banners', array( 'items' => array(
-			array( 'title' => __( 'Dry food in large packs', 'loyalaxis' ), 'text' => __( 'A lower price per kilo', 'loyalaxis' ), 'button' => __( 'See products', 'loyalaxis' ), 'url' => '@cat:dog', 'image' => $loyalaxis_img . 'food.svg', 'color' => '#1f5c4d' ),
-			array( 'title' => __( 'Toys and treats', 'loyalaxis' ), 'text' => __( 'For days at home', 'loyalaxis' ), 'button' => __( 'See products', 'loyalaxis' ), 'url' => '@cat:toys', 'image' => $loyalaxis_img . 'toys.svg', 'color' => '#fbd3c4' ),
+			array( 'title' => __( 'Birds', 'loyalaxis' ), 'text' => __( 'Seed, pellets and cages', 'loyalaxis' ), 'button' => __( 'See products', 'loyalaxis' ), 'url' => '@cat:bird', 'image' => $loyalaxis_img . 'bird.webp', 'shape' => 'blob', 'motif' => 'bird', 'color' => '#dcebc9' ),
+			array( 'title' => __( 'Rabbits and hamsters', 'loyalaxis' ), 'text' => __( 'Hay, bedding and small houses', 'loyalaxis' ), 'button' => __( 'See products', 'loyalaxis' ), 'url' => '@cat:small-pets', 'image' => $loyalaxis_img . 'rabbit.webp', 'shape' => 'arch', 'motif' => 'paw', 'color' => '#fbd3c4' ),
 		) ) ),
-		array( 'products', array( 'title' => __( 'For dogs', 'loyalaxis' ), 'ids' => array( 'dog' ), 'source' => 'latest', 'layout' => 'rail' ) ),
-		array( 'features', array( 'items' => array(
+		array( 'features', array( 'layout' => 'cards', 'items' => array(
 			array( 'icon' => 'truck', 'title' => __( 'Delivery to your door', 'loyalaxis' ), 'text' => __( 'Heavy bags of food and litter too', 'loyalaxis' ) ),
 			array( 'icon' => 'shield', 'title' => __( 'Original products', 'loyalaxis' ), 'text' => __( 'With the expiry date checked', 'loyalaxis' ) ),
 			array( 'icon' => 'return', 'title' => __( 'Returns', 'loyalaxis' ), 'text' => __( 'For unopened packs', 'loyalaxis' ) ),
@@ -126,6 +127,30 @@ return array(
 	),
 	'pages'       => array(
 		'blog'    => array( 'title' => __( 'Care guides', 'loyalaxis' ) ),
-		'contact' => array( 'title' => __( 'Contact us', 'loyalaxis' ), 'sections' => array( array( 'contact', array( 'title' => __( 'Contact us', 'loyalaxis' ), 'address' => __( 'Your address', 'loyalaxis' ), 'phone' => '021-00000000', 'hours' => __( "Saturday to Wednesday, 9 to 18\nThursday, 9 to 13", 'loyalaxis' ) ) ) ) ),
+		'about'   => array( 'title' => __( 'About us', 'loyalaxis' ), 'sections' => array(
+			array( 'story', array( 'kicker' => __( 'About us', 'loyalaxis' ), 'title' => __( 'Who runs this shop', 'loyalaxis' ), 'text' => __( 'Write here who runs the shop, which animals you know best, and where customers can visit you.', 'loyalaxis' ), 'button' => __( 'Go to the shop', 'loyalaxis' ), 'url' => '@shop', 'image' => $loyalaxis_img . 'walk.webp', 'image2' => $loyalaxis_img . 'cat-sitting.webp', 'image3' => $loyalaxis_img . 'puppy.webp', 'badge' => __( 'For dogs, cats, birds and fish', 'loyalaxis' ), 'icon' => 'paw', 'main' => true ) ),
+			array( 'features', array( 'title' => __( 'How we choose products', 'loyalaxis' ), 'tint' => true, 'layout' => 'cards', 'items' => array(
+				array( 'icon' => 'bowl', 'title' => __( 'Ingredients first', 'loyalaxis' ), 'text' => __( 'Sample text: write what you check on a food label.', 'loyalaxis' ) ),
+				array( 'icon' => 'calendar', 'title' => __( 'Expiry dates', 'loyalaxis' ), 'text' => __( 'Sample text: write how you store and check food.', 'loyalaxis' ) ),
+				array( 'icon' => 'support', 'title' => __( 'Advice', 'loyalaxis' ), 'text' => __( 'Sample text: write who answers questions, and when.', 'loyalaxis' ) ),
+			) ) ),
+			array( 'timeline', array( 'title' => __( 'How the shop grew', 'loyalaxis' ), 'text' => __( 'Sample events. Replace them with your own.', 'loyalaxis' ), 'items' => array(
+				array( 'date' => __( 'Year', 'loyalaxis' ), 'title' => __( 'The shop opens', 'loyalaxis' ), 'text' => __( 'Write where and how you started.', 'loyalaxis' ) ),
+				array( 'date' => __( 'Year', 'loyalaxis' ), 'title' => __( 'More animals', 'loyalaxis' ), 'text' => __( 'Write which products you added, and why.', 'loyalaxis' ) ),
+				array( 'date' => __( 'Year', 'loyalaxis' ), 'title' => __( 'The online shop', 'loyalaxis' ), 'text' => __( 'Write what customers can order here.', 'loyalaxis' ) ),
+			) ) ),
+			array( 'cta', array( 'title' => __( 'Do you have a question?', 'loyalaxis' ), 'button' => __( 'Contact us', 'loyalaxis' ), 'url' => '@page:contact' ) ),
+		) ),
+		'contact' => array( 'title' => __( 'Contact us', 'loyalaxis' ), 'sections' => array(
+			array( 'contact', array( 'layout' => 'panel', 'main' => true, 'motif' => 'paw', 'title' => __( 'Contact us', 'loyalaxis' ), 'text' => __( 'Tell us which animal you have and what you are looking for.', 'loyalaxis' ), 'address' => __( 'Your address', 'loyalaxis' ), 'phone' => '021-00000000', 'hours' => __( "Saturday to Wednesday, 9 to 18\nThursday, 9 to 13", 'loyalaxis' ), 'image' => $loyalaxis_img . 'puppy.webp' ) ),
+			array( 'channels', array( 'title' => __( 'Other ways to reach us', 'loyalaxis' ), 'items' => array(
+				array( 'icon' => 'phone', 'title' => __( 'Phone', 'loyalaxis' ), 'text' => __( 'For questions about an order', 'loyalaxis' ), 'button' => '021-00000000' ),
+				array( 'icon' => 'list', 'title' => __( 'My orders', 'loyalaxis' ), 'text' => __( 'See the status of an order', 'loyalaxis' ), 'button' => __( 'Open my orders', 'loyalaxis' ), 'url' => '@account' ),
+				array( 'icon' => 'book', 'title' => __( 'Care guides', 'loyalaxis' ), 'text' => __( 'Food, training and health', 'loyalaxis' ), 'button' => __( 'Read the guides', 'loyalaxis' ), 'url' => '@page:blog' ),
+			) ) ),
+			array( 'locations', array( 'title' => __( 'Visit us', 'loyalaxis' ), 'items' => array(
+				array( 'title' => __( 'Our shop', 'loyalaxis' ), 'address' => __( 'Your address', 'loyalaxis' ), 'phone' => '021-00000000', 'hours' => __( "Saturday to Wednesday, 9 to 18\nThursday, 9 to 13", 'loyalaxis' ) ),
+			) ) ),
+		) ),
 	),
 );

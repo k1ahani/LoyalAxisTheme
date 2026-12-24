@@ -30,6 +30,8 @@ final class Banners extends Section {
 				'button' => array( 'text', __( 'Button text', 'loyalaxis' ) ),
 				'url'   => array( 'url', __( 'Link', 'loyalaxis' ) ),
 				'image' => array( 'image', __( 'Image', 'loyalaxis' ) ),
+				'shape' => Hero::shape_field(),
+				'motif' => array( 'icon', __( 'Background pattern', 'loyalaxis' ) ),
 				'color' => array( 'color', __( 'Background color', 'loyalaxis' ) ),
 			) ),
 			'tint'  => array( 'toggle', __( 'Tinted background', 'loyalaxis' ), false ),
@@ -41,9 +43,10 @@ final class Banners extends Section {
 		$this->head( $s );
 		echo '<div class="la-banners la-n' . count( (array) $s['items'] ) . '">';
 		foreach ( (array) $s['items'] as $item ) {
-			$item += array_fill_keys( array( 'title', 'text', 'button', 'url', 'image', 'color' ), '' );
-			$color = sanitize_hex_color( $item['color'] );
-			echo '<a class="la-banner" href="' . esc_url( self::url( $item['url'] ) ) . '"' . ( $color ? ' style="--hero:' . esc_attr( $color ) . ';--hero-ink:' . esc_attr( \LoyalAxisTheme\Settings\Css::ink( $color ) ) . '"' : '' ) . '><span class="la-banner-text"><strong>' . esc_html( $item['title'] ) . '</strong><span>' . esc_html( $item['text'] ) . '</span>' . ( $item['button'] !== '' ? '<em>' . esc_html( $item['button'] ) . Icons::get( 'chevron', 16 ) . '</em>' : '' ) . '</span>'; // phpcs:ignore WordPress.Security.EscapeOutput
+			$item += array_fill_keys( array( 'title', 'text', 'button', 'url', 'image', 'shape', 'motif', 'color' ), '' );
+			echo '<a class="la-banner' . ( $item['shape'] !== '' ? ' has-' . esc_attr( $item['shape'] ) : '' ) . '" href="' . esc_url( self::url( $item['url'] ) ) . '"' . \LoyalAxisTheme\Settings\Css::panel( (string) $item['color'] ) . '>'; // phpcs:ignore WordPress.Security.EscapeOutput
+			Hero::motif( (string) $item['motif'] );
+			echo '<span class="la-banner-text"><strong>' . esc_html( $item['title'] ) . '</strong><span>' . esc_html( $item['text'] ) . '</span>' . ( $item['button'] !== '' ? '<em>' . esc_html( $item['button'] ) . Icons::get( 'chevron', 16 ) . '</em>' : '' ) . '</span>'; // phpcs:ignore WordPress.Security.EscapeOutput
 			$this->image( $item['image'], '', 'medium_large' );
 			echo '</a>';
 		}

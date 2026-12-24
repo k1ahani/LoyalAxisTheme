@@ -64,6 +64,13 @@ final class Css {
 		return $rules === '' ? '' : 'body[class*="elementor-kit-"]{' . $rules . '}';
 	}
 
+	/** Style attribute of a panel in a color of its own, with a text color that is readable on it. */
+	public static function panel( string $color ): string {
+		$color = sanitize_hex_color( $color );
+
+		return $color ? ' style="--hero:' . esc_attr( $color ) . ';--hero-ink:' . esc_attr( self::ink( $color ) ) . '"' : '';
+	}
+
 	/** Black or white, whichever is readable on the color. */
 	public static function ink( string $hex ): string {
 		return Palettes::ink( $hex );

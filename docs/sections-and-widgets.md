@@ -92,6 +92,16 @@ a line in `section-widgets.php`.
 | `categories` | list of product category ids |
 | `repeater` | list of rows |
 
+### Sliders, patterns and reveal
+
+`assets/js/sections.js` adds arrows, dots, dragging with the mouse and autoplay to the rows of the theme.
+Without JavaScript they are rows that scroll. Autoplay stops on hover, focus and in a hidden tab, and does
+not start with `prefers-reduced-motion`.
+
+Hero slides and banners have a photo shape and a background pattern. The category layout `mosaic` uses
+the picture of the category in WooCommerce, then the term meta `_loyalaxis_photo` that a template import
+stores, then an icon.
+
 ### Rules
 
 - Escape every value when you print it.

@@ -3,6 +3,7 @@
 namespace LoyalAxisTheme\Templates;
 
 use LoyalAxisTheme\Elementor\Integration as Elementor;
+use LoyalAxisTheme\Sections\Categories;
 use LoyalAxisTheme\Sections\Library;
 use LoyalAxisTheme\Settings\Options;
 use LoyalAxisTheme\Settings\Schema;
@@ -241,6 +242,9 @@ final class Importer {
 			}
 			if ( ! empty( $category['icon'] ) && ! get_term_meta( $term_id, '_loyalaxis_icon', true ) ) {
 				update_term_meta( $term_id, '_loyalaxis_icon', sanitize_key( $category['icon'] ) );
+			}
+			if ( ! empty( $category['photo'] ) && ! get_term_meta( $term_id, Categories::PHOTO, true ) ) {
+				update_term_meta( $term_id, Categories::PHOTO, sanitize_text_field( $category['photo'] ) );
 			}
 			$ids[ $category['slug'] ?? $category['name'] ] = $term_id;
 			$ids += self::categories( $category['children'] ?? array(), $created, $term_id );

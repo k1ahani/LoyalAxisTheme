@@ -35,6 +35,16 @@ final class Options {
 		return array_merge( Schema::defaults(), self::stored() );
 	}
 
+	/** Saved values for the settings screen, without what does not belong to the website language. */
+	public static function for_client(): array {
+		$values = self::saved();
+		if ( isset( $values['inst_methods'] ) ) {
+			$values['inst_methods'] = \LoyalAxisTheme\Woo\Installments::visible_rows( (array) $values['inst_methods'] );
+		}
+
+		return $values;
+	}
+
 	public static function overlay( array $values ): void {
 		self::$overlay = array_merge( self::$overlay, self::sanitize( $values ) );
 		self::$values  = null;
@@ -42,16 +52,20 @@ final class Options {
 
 	/** Changes the given settings and leaves the others as they are. */
 	public static function save( array $values ): array {
-		self::store( array_merge( self::saved(), self::sanitize( $values ) ) );
+		$values = self::sanitize( $values );
+		if ( isset( $values['inst_methods'] ) ) {
+			$values['inst_methods'] = \LoyalAxisTheme\Woo\Installments::keep_hidden_rows( $values['inst_methods'], (array) ( self::stored()['inst_methods'] ?? array() ) );
+		}
+		self::store( array_merge( self::saved(), $values ) );
 
-		return self::saved();
+		return self::for_client();
 	}
 
 	/** Back to the defaults: the given settings, or all of them for an empty list. */
 	public static function reset( array $keys = array() ): array {
 		self::store( $keys ? array_diff_key( self::saved(), array_flip( $keys ) ) : array() );
 
-		return self::saved();
+		return self::for_client();
 	}
 
 	private static function stored(): array {
@@ -125,10 +139,10 @@ final class Options {
 		return $clean;
 	}
 
-	/** Rows of a table field. A row without a value in the first column is dropped. */
+	/** Rows of a table field. A row is dropped when the columns in `required` (the first one by default) are all empty. */
 	private static function sanitize_rows( array $field, $rows ): array {
 		$clean = array();
-		$first = key( $field['columns'] );
+		$names = $field['required'] ?? array( key( $field['columns'] ) );
 		foreach ( array_slice( is_array( $rows ) ? array_values( $rows ) : array(), 0, $field['max_items'] ?? 20 ) as $row ) {
 			$item = array();
 			foreach ( $field['columns'] as $key => $column ) {
@@ -144,7 +158,7 @@ final class Options {
 					$item[ $key ] = sanitize_text_field( (string) $value );
 				}
 			}
-			if ( (string) $item[ $first ] !== '' ) {
+			if ( implode( '', array_intersect_key( $item, array_flip( $names ) ) ) !== '' ) {
 				$clean[] = $item;
 			}
 		}

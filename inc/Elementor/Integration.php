@@ -29,6 +29,11 @@ final class Integration {
 		'text'         => Widgets\Text::class,
 		'categories'   => Widgets\Categories::class,
 		'products'     => Widgets\Products::class,
+		'spotlight'    => Widgets\Spotlight::class,
+		'story'        => Widgets\Story::class,
+		'timeline'     => Widgets\Timeline::class,
+		'channels'     => Widgets\Channels::class,
+		'locations'    => Widgets\Locations::class,
 	);
 
 	public static function boot(): void {

@@ -100,6 +100,10 @@ final class Search {
 					'url'   => $product->get_permalink(),
 					'image' => (string) wp_get_attachment_image_url( $product->get_image_id(), 'woocommerce_gallery_thumbnail' ),
 					'price' => $product->get_price_html(),
+					'icon'  => \LoyalAxisTheme\Icons::get( Card::category_icon( $product ) ?: 'tag', 30 ),
+					'badge' => Card::sale_badge( $product ),
+					'stock' => $product->is_in_stock(),
+					'category' => self::category( $product ),
 				);
 			}
 		}
@@ -112,6 +116,22 @@ final class Search {
 		$result['terms'] = array_slice( array_values( $result['terms'] ), 0, 5 );
 
 		return $result;
+	}
+
+	/** The deepest category of the product: it says most about what the product is. */
+	private static function category( \WC_Product $product ): string {
+		$best  = '';
+		$depth = -1;
+		foreach ( $product->get_category_ids() as $id ) {
+			$level = count( get_ancestors( $id, 'product_cat' ) );
+			$term  = $level > $depth && $id !== (int) get_option( 'default_product_cat' ) ? get_term( $id, 'product_cat' ) : null;
+			if ( $term instanceof \WP_Term ) {
+				$best  = $term->name;
+				$depth = $level;
+			}
+		}
+
+		return $best;
 	}
 
 	/** An attribute has no page of its own unless the shop enabled one; link to the filtered shop. */

@@ -46,6 +46,10 @@ abstract class Section_Widget extends Widget_Base {
 		return array( 'loyalaxis-sections' );
 	}
 
+	public function get_script_depends(): array {
+		return array( 'loyalaxis-sections' );
+	}
+
 	protected function is_dynamic_content(): bool {
 		return ! $this->section()->is_static();
 	}
@@ -105,6 +109,9 @@ abstract class Section_Widget extends Widget_Base {
 			if ( isset( $field[2] ) && $field[2] !== '' && ! is_bool( $field[2] ) ) {
 				$control['default'] = $field[2];
 			}
+			if ( $type === 'toggle' && ! empty( $field[2] ) ) {
+				$control['default'] = 'yes';
+			}
 			$starter = $target === $this && empty( $control['default'] ) ? $this->starter( $key, $field ) : '';
 			if ( $starter !== '' ) {
 				$control['default'] = $starter;
@@ -118,9 +125,9 @@ abstract class Section_Widget extends Widget_Base {
 		if ( $field[0] === 'repeater' ) {
 			$row = array();
 			foreach ( $field[3] as $name => $column ) {
-				if ( in_array( $column[0], array( 'text', 'textarea' ), true ) && $name !== 'button2' ) {
+				if ( in_array( $column[0], array( 'text', 'textarea' ), true ) && ! in_array( $name, array( 'button2', 'map' ), true ) ) {
 					$row[ $name ] = $column[1];
-				} elseif ( $column[0] === 'icon' ) {
+				} elseif ( $column[0] === 'icon' && $name === 'icon' ) {
 					$row[ $name ] = 'check';
 				}
 			}
@@ -192,3 +199,8 @@ class Pricing extends Section_Widget { const SECTION = 'pricing'; }
 class Text extends Section_Widget { const SECTION = 'text'; }
 class Categories extends Section_Widget { const SECTION = 'categories'; }
 class Products extends Section_Widget { const SECTION = 'products'; }
+class Spotlight extends Section_Widget { const SECTION = 'spotlight'; }
+class Story extends Section_Widget { const SECTION = 'story'; }
+class Timeline extends Section_Widget { const SECTION = 'timeline'; }
+class Channels extends Section_Widget { const SECTION = 'channels'; }
+class Locations extends Section_Widget { const SECTION = 'locations'; }

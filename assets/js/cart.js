@@ -67,6 +67,10 @@
 		return `\u2066${ config.price.format.replace( '%1$s', config.price.symbol ).replace( '%2$s', config.price.fa ? amount.replace( /\d/g, ( digit ) => '۰۱۲۳۴۵۶۷۸۹'[ digit ] ) : amount ) }\u2069`;
 	};
 
+	/* For screen readers: the spinner on the button is only visible. */
+	const live = el( 'span', { className: 'screen-reader-text', role: 'status' } );
+	document.body.append( live );
+
 	/* What follows an added product is a setting of the shop. */
 	const added = () => {
 		if ( config.after === 'cart' || config.after === 'checkout' ) {
@@ -261,6 +265,7 @@
 		} else if ( add ) {
 			event.preventDefault();
 			add.setAttribute( 'aria-busy', 'true' );
+			live.textContent = text.adding;
 			try {
 				await change( 'cart/add-item', { id: Number( add.dataset.laAdd ), quantity: 1 } );
 				added();
@@ -268,6 +273,7 @@
 				toast( error.message );
 			}
 			add.removeAttribute( 'aria-busy' );
+			live.textContent = '';
 		}
 	} );
 

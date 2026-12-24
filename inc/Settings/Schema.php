@@ -14,6 +14,7 @@ defined( 'ABSPATH' ) || exit;
  *   target   CSS selector of the page area the setting changes; the preview outlines it
  *   css      custom property to set, applied in the preview without a reload
  *   columns  columns of a rows field: key => type (text|number|select|url|image), label, default
+ *   required columns of a rows field; a row in which all of them are empty is dropped. Default: the first column
  *   show_if  array( other field, value ): shown only while the other field has that value
  */
 final class Schema {
@@ -297,6 +298,16 @@ final class Schema {
 					'product_gallery_sticky' => array( 'type' => 'toggle', 'label' => __( 'Keep the image visible while the details scroll', 'loyalaxis' ), 'default' => false, 'target' => '.woocommerce-product-gallery', 'desc' => __( 'Applies on desktop, when the whole gallery fits on the screen.', 'loyalaxis' ) ),
 					'product_specs'   => array( 'type' => 'toggle', 'label' => __( 'Main specifications next to the image', 'loyalaxis' ), 'default' => true, 'target' => '.la-specs' ),
 					'product_related' => array( 'type' => 'number', 'label' => __( 'Related products', 'loyalaxis' ), 'default' => 8, 'min' => 0, 'max' => 24, 'target' => '.related' ),
+					'product_updated' => array( 'type' => 'toggle', 'label' => __( 'Show when the price and stock last changed', 'loyalaxis' ), 'default' => false, 'target' => '.la-updated' ),
+					'info_returns'        => array( 'type' => 'toggle', 'label' => __( 'Return and refund policy', 'loyalaxis' ), 'default' => true, 'target' => '.la-info', 'desc' => __( 'A button on the product page that opens the text in a window. Without a text here, the refund page chosen in WooCommerce is used.', 'loyalaxis' ) ),
+					'info_returns_title'  => array( 'type' => 'text', 'label' => __( 'Title: returns', 'loyalaxis' ), 'default' => '', 'target' => '.la-info', 'show_if' => array( 'info_returns', true ) ),
+					'info_returns_text'   => array( 'type' => 'textarea', 'label' => __( 'Text: returns', 'loyalaxis' ), 'default' => '', 'target' => '.la-info', 'show_if' => array( 'info_returns', true ) ),
+					'info_shipping'       => array( 'type' => 'toggle', 'label' => __( 'Shipping and delivery methods', 'loyalaxis' ), 'default' => true, 'target' => '.la-info', 'desc' => __( 'The shipping methods of WooCommerce are listed below your text.', 'loyalaxis' ) ),
+					'info_shipping_title' => array( 'type' => 'text', 'label' => __( 'Title: shipping', 'loyalaxis' ), 'default' => '', 'target' => '.la-info', 'show_if' => array( 'info_shipping', true ) ),
+					'info_shipping_text'  => array( 'type' => 'textarea', 'label' => __( 'Text: shipping', 'loyalaxis' ), 'default' => '', 'target' => '.la-info', 'show_if' => array( 'info_shipping', true ) ),
+					'info_support'        => array( 'type' => 'toggle', 'label' => __( 'Customer support', 'loyalaxis' ), 'default' => true, 'target' => '.la-info', 'desc' => __( 'The phone numbers, email, address and social links of the header and footer settings are listed below your text.', 'loyalaxis' ) ),
+					'info_support_title'  => array( 'type' => 'text', 'label' => __( 'Title: support', 'loyalaxis' ), 'default' => '', 'target' => '.la-info', 'show_if' => array( 'info_support', true ) ),
+					'info_support_text'   => array( 'type' => 'textarea', 'label' => __( 'Text: support', 'loyalaxis' ), 'default' => '', 'target' => '.la-info', 'show_if' => array( 'info_support', true ) ),
 				),
 			),
 			'checkout' => array(
@@ -315,29 +326,45 @@ final class Schema {
 			),
 		);
 
-		// Torob Pay and SnappPay only work in Iran.
-		if ( \LoyalAxisTheme\Theme::is_persian() ) {
-			$sections['installments'] = array(
-				'title'  => __( 'Installment payment', 'loyalaxis' ),
-				'icon'   => 'calendar',
-				'page'   => 'product',
-				'fields' => array(
-					'inst_enabled' => array( 'type' => 'toggle', 'label' => __( 'Show installments on product pages', 'loyalaxis' ), 'default' => true, 'target' => '.la-installments', 'desc' => __( 'Only services whose payment gateway is active in WooCommerce are shown.', 'loyalaxis' ) ),
-					'inst_card'    => array( 'type' => 'toggle', 'label' => __( 'Show the installment amount on product cards', 'loyalaxis' ), 'default' => false, 'target' => '.la-card-inst', 'show_if' => array( 'inst_enabled', true ) ),
-					'inst_methods' => array( 'type' => 'rows', 'label' => __( 'Payment services', 'loyalaxis' ), 'default' => array(), 'max_items' => 10, 'target' => '.la-installments', 'show_if' => array( 'inst_enabled', true ), 'desc' => __( 'Leave the table empty to detect Torob Pay and SnappPay and use the values below. The discount is taken off the order when the customer pays with that service; a product can have its own number of installments and discount.', 'loyalaxis' ), 'columns' => array(
-						'gateway'  => array( 'type' => 'select', 'label' => __( 'Payment gateway', 'loyalaxis' ), 'default' => '', 'choices' => array( \LoyalAxisTheme\Woo\Installments::class, 'gateway_choices' ) ),
+		$iran  = \LoyalAxisTheme\Theme::site_is_persian();
+		$plans = \LoyalAxisTheme\Woo\Installments::class;
+
+		$sections['installments'] = array(
+			'title'  => __( 'Installment payment', 'loyalaxis' ),
+			'icon'   => 'calendar',
+			'page'   => 'product',
+			'fields' => array(
+				'inst_enabled' => array( 'type' => 'toggle', 'label' => __( 'Show installments on product pages', 'loyalaxis' ), 'default' => true, 'target' => '.la-installments', 'desc' => __( 'Also shows the terms of the LoyalAxis installment module while it sells in the online store.', 'loyalaxis' ) ),
+				'inst_card'    => array( 'type' => 'toggle', 'label' => __( 'Show the installment amount on product cards', 'loyalaxis' ), 'default' => false, 'target' => '.la-card-inst', 'show_if' => array( 'inst_enabled', true ) ),
+				'inst_methods' => array(
+					'type'      => 'rows',
+					'label'     => __( 'Payment services', 'loyalaxis' ),
+					'default'   => $plans::default_rows(),
+					'required'  => array( 'name', 'gateway' ),
+					'max_items' => 12,
+					'target'    => '.la-installments',
+					'show_if'   => array( 'inst_enabled', true ),
+					'desc'      => __( 'Each product can have its own number of installments, amount and discount: see the Installments tab of the product. The discount is taken off the order when the customer pays with the gateway of that service.', 'loyalaxis' ),
+					'columns'   => array(
 						'name'     => array( 'type' => 'text', 'label' => __( 'Name', 'loyalaxis' ), 'default' => '' ),
-						'count'    => array( 'type' => 'number', 'label' => __( 'Installments', 'loyalaxis' ), 'default' => 4, 'min' => 2, 'max' => 36 ),
-						'discount' => array( 'type' => 'number', 'label' => __( 'Discount (%)', 'loyalaxis' ), 'default' => 0, 'min' => 0, 'max' => 90 ),
-						'min'      => array( 'type' => 'number', 'label' => __( 'Lowest price (toman)', 'loyalaxis' ), 'default' => 50000, 'min' => 0, 'max' => 10000000000 ),
-						'max'      => array( 'type' => 'number', 'label' => __( 'Highest price (toman)', 'loyalaxis' ), 'default' => 100000000, 'min' => 0, 'max' => 10000000000 ),
-					) ),
-					'inst_count'   => array( 'type' => 'number', 'label' => __( 'Number of installments', 'loyalaxis' ), 'default' => 4, 'min' => 2, 'max' => 12, 'target' => '.la-installments', 'show_if' => array( 'inst_enabled', true ) ),
-					'inst_min'     => array( 'type' => 'number', 'label' => __( 'Lowest price (toman)', 'loyalaxis' ), 'default' => 50000, 'min' => 0, 'max' => 10000000000, 'show_if' => array( 'inst_enabled', true ) ),
-					'inst_max'     => array( 'type' => 'number', 'label' => __( 'Highest price (toman)', 'loyalaxis' ), 'default' => 100000000, 'min' => 0, 'max' => 10000000000, 'show_if' => array( 'inst_enabled', true ) ),
+						'show'     => array( 'type' => 'select', 'label' => __( 'Status', 'loyalaxis' ), 'default' => 'on', 'choices' => array( 'on' => __( 'On', 'loyalaxis' ), 'auto' => __( 'On while its gateway is active', 'loyalaxis' ), 'off' => __( 'Off', 'loyalaxis' ) ) ),
+						'service'  => array( 'type' => 'select', 'label' => __( 'Service', 'loyalaxis' ), 'default' => '', 'choices' => array( $plans, 'service_choices' ) ),
+						'gateway'  => array( 'type' => 'select', 'label' => __( 'Payment gateway', 'loyalaxis' ), 'default' => '', 'choices' => array( $plans, 'gateway_choices' ) ),
+						'logo'     => array( 'type' => 'image', 'label' => __( 'Logo', 'loyalaxis' ), 'default' => '' ),
+						'method'   => array( 'type' => 'select', 'label' => __( 'Calculation', 'loyalaxis' ), 'default' => 'equal', 'choices' => array( 'equal' => __( 'Equal parts, the first when ordering', 'loyalaxis' ), 'later' => __( 'Equal parts, the first after a month', 'loyalaxis' ), 'down' => __( 'Down payment, then monthly parts', 'loyalaxis' ) ) ),
+						'count'    => array( 'type' => 'number', 'label' => __( 'Installments', 'loyalaxis' ), 'default' => 4, 'min' => 1, 'max' => 60 ),
+						'down'     => array( 'type' => 'number', 'label' => __( 'Down payment (%)', 'loyalaxis' ), 'default' => 0, 'min' => 0, 'max' => 99 ),
+						'fee'      => array( 'type' => 'number', 'label' => __( 'Service fee (%)', 'loyalaxis' ), 'default' => 0, 'min' => 0, 'max' => 100, 'step' => 0.1 ),
+						'fee_type' => array( 'type' => 'select', 'label' => __( 'Fee applies', 'loyalaxis' ), 'default' => 'total', 'choices' => array( 'total' => __( 'Once', 'loyalaxis' ), 'month' => __( 'Per installment', 'loyalaxis' ) ) ),
+						'discount' => array( 'type' => 'number', 'label' => __( 'Discount (%)', 'loyalaxis' ), 'default' => 0, 'min' => 0, 'max' => 90, 'step' => 0.1 ),
+						'round'    => array( 'type' => 'number', 'label' => $iran ? __( 'Round up to (toman)', 'loyalaxis' ) : __( 'Round up to', 'loyalaxis' ), 'default' => 0, 'min' => 0, 'max' => 1000000, 'step' => $iran ? 1 : 0.01 ),
+						'min'      => array( 'type' => 'number', 'label' => $iran ? __( 'Lowest price (toman)', 'loyalaxis' ) : __( 'Lowest price', 'loyalaxis' ), 'default' => $iran ? 50000 : 0, 'min' => 0, 'max' => 10000000000 ),
+						'max'      => array( 'type' => 'number', 'label' => $iran ? __( 'Highest price (toman)', 'loyalaxis' ) : __( 'Highest price (0: no limit)', 'loyalaxis' ), 'default' => $iran ? 100000000 : 0, 'min' => 0, 'max' => 10000000000 ),
+						'note'     => array( 'type' => 'text', 'label' => __( 'Note for the customer', 'loyalaxis' ), 'default' => '' ),
+					),
 				),
-			);
-		}
+			),
+		);
 
 		return $sections;
 	}

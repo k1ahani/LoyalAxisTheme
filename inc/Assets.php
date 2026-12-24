@@ -27,12 +27,19 @@ final class Assets {
 		return LOYALAXIS_URI . '/assets/' . $path;
 	}
 
+	/** The version of the theme. While developing also the time of the file, so browsers fetch every change. */
+	private static function version( string $path ): string {
+		$file = LOYALAXIS_DIR . '/assets/' . $path;
+
+		return LOYALAXIS_VERSION . ( defined( 'WP_DEBUG' ) && WP_DEBUG && is_file( $file ) ? '.' . filemtime( $file ) : '' );
+	}
+
 	public static function style( string $name, array $deps = array( 'loyalaxis' ) ): void {
-		wp_enqueue_style( 'loyalaxis-' . $name, self::url( "css/$name.css" ), $deps, LOYALAXIS_VERSION );
+		wp_enqueue_style( 'loyalaxis-' . $name, self::url( "css/$name.css" ), $deps, self::version( "css/$name.css" ) );
 	}
 
 	public static function script( string $name, array $deps = array() ): void {
-		wp_enqueue_script( 'loyalaxis-' . $name, self::url( "js/$name.js" ), $deps, LOYALAXIS_VERSION, array( 'strategy' => 'defer', 'in_footer' => true ) );
+		wp_enqueue_script( 'loyalaxis-' . $name, self::url( "js/$name.js" ), $deps, self::version( "js/$name.js" ), array( 'strategy' => 'defer', 'in_footer' => true ) );
 	}
 
 	public static function enqueue(): void {
@@ -40,11 +47,12 @@ final class Assets {
 			return;
 		}
 
-		wp_enqueue_style( 'loyalaxis', self::url( 'css/base.css' ), array(), LOYALAXIS_VERSION );
+		wp_enqueue_style( 'loyalaxis', self::url( 'css/base.css' ), array(), self::version( 'css/base.css' ) );
 		wp_add_inline_style( 'loyalaxis', Css::build() );
 
 		if ( self::has_sections() ) {
 			self::style( 'sections' );
+			self::script( 'sections', array( 'loyalaxis-theme' ) );
 		}
 		if ( is_child_theme() ) {
 			wp_enqueue_style( 'loyalaxis-child', get_stylesheet_uri(), array( 'loyalaxis' ), wp_get_theme()->get( 'Version' ) );
@@ -56,7 +64,20 @@ final class Assets {
 			'account' => AccountMenu::enabled() ? add_query_arg( 'ver', LOYALAXIS_VERSION, self::url( 'js/account.js' ) ) : '',
 			'search'  => Options::get( 'search_live' ) ? rest_url( 'loyalaxis/v1/search' ) : '',
 			'i18n'    => array(
-				'noResults' => __( 'Nothing found', 'loyalaxis' ),
+				/* translators: %s: what the visitor typed */
+				'noResults' => __( 'Nothing found for “%s”', 'loyalaxis' ),
+				'tryOther'  => __( 'Check the spelling or try a shorter word.', 'loyalaxis' ),
+				'noStock'   => __( 'Out of stock', 'loyalaxis' ),
+				'searching' => __( 'Searching…', 'loyalaxis' ),
+				'failed'    => __( 'The search did not answer.', 'loyalaxis' ),
+				'retry'     => __( 'Try again', 'loyalaxis' ),
+				'clear'     => __( 'Clear', 'loyalaxis' ),
+				'next'      => __( 'Next', 'loyalaxis' ),
+				'prev'      => __( 'Previous', 'loyalaxis' ),
+				'pause'     => __( 'Stop the slides', 'loyalaxis' ),
+				'play'      => __( 'Play the slides', 'loyalaxis' ),
+				/* translators: %s: number of the slide */
+				'slide'     => __( 'Slide %s', 'loyalaxis' ),
 				'products'  => __( 'Products', 'loyalaxis' ),
 				'terms'     => __( 'Categories and options', 'loyalaxis' ),
 				'posts'     => __( 'Articles', 'loyalaxis' ),

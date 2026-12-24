@@ -32,6 +32,9 @@ final class Integration {
 		Search::boot();
 		Checkout::boot();
 		Installments::boot();
+		Product::boot();
+		ProductInfo::boot();
+		Updated::boot();
 		Reviews::boot();
 	}
 
@@ -67,11 +70,12 @@ final class Integration {
 		add_action( 'woocommerce_before_single_product_summary', static function () {
 			echo '</div>';
 		}, 25 );
+		add_action( 'woocommerce_single_product_summary', array( Product::class, 'eyebrow' ), 4 );
 		// Product page: the price sits next to the button, in a box the design can move.
 		add_action( 'woocommerce_single_product_summary', static function () {
 			echo '<div class="la-buybox">';
 		}, 21 );
-		add_action( 'woocommerce_single_product_summary', 'woocommerce_template_single_price', 22 );
+		add_action( 'woocommerce_single_product_summary', array( Product::class, 'price_box' ), 22 );
 		add_action( 'woocommerce_single_product_summary', 'woocommerce_template_single_add_to_cart', 23 );
 		add_action( 'woocommerce_single_product_summary', static function () {
 			echo '</div>';
@@ -132,6 +136,7 @@ final class Integration {
 				'remove'    => __( 'Remove', 'loyalaxis' ),
 				'more'      => __( 'One more', 'loyalaxis' ),
 				'less'      => __( 'One less', 'loyalaxis' ),
+				'adding'    => __( 'Adding to your cart…', 'loyalaxis' ),
 				'added'     => __( 'Added to your cart', 'loyalaxis' ),
 				'choose'    => __( 'Choose all options first', 'loyalaxis' ),
 				'noStock'   => __( 'Out of stock', 'loyalaxis' ),
@@ -143,12 +148,13 @@ final class Integration {
 		) );
 
 		if ( is_product() ) {
+			Assets::script( 'sections', array( 'loyalaxis-theme' ) );
 			Assets::script( 'product', array( 'loyalaxis-cart' ) );
 			wp_localize_script( 'loyalaxis-product', 'loyalaxisProduct', array(
 				'zoom'   => (bool) Options::get( 'product_zoom' ),
 				'hover'  => (bool) Options::get( 'product_hover_zoom' ),
 				'sticky' => (bool) Options::get( 'product_gallery_sticky' ),
-				'i18n'   => array( 'next' => __( 'Next image', 'loyalaxis' ), 'prev' => __( 'Previous image', 'loyalaxis' ), 'close' => __( 'Close', 'loyalaxis' ) ),
+				'i18n'   => array( 'next' => __( 'Next image', 'loyalaxis' ), 'prev' => __( 'Previous image', 'loyalaxis' ), 'close' => __( 'Close', 'loyalaxis' ), 'zoom' => __( 'View full size', 'loyalaxis' ), 'more' => __( 'Show more', 'loyalaxis' ), 'less' => __( 'Show less', 'loyalaxis' ) ),
 			) );
 		} elseif ( is_shop() || is_product_taxonomy() ) {
 			Assets::script( 'shop', array( 'loyalaxis-theme' ) );

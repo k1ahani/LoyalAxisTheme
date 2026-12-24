@@ -32,7 +32,7 @@ function loyalaxis_api( string $method, array $args = array() ) {
 		case 'schema':
 			return Schema::for_client();
 		case 'values':
-			return Options::saved();
+			return Options::for_client();
 		case 'save':
 			return Options::save( (array) ( $args['values'] ?? array() ) );
 		case 'reset':

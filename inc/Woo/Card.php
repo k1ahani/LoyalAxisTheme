@@ -93,7 +93,7 @@ final class Card {
 	}
 
 	/** Icon a website template gave to the product's category, for products without a photo. */
-	private static function category_icon( \WC_Product $product ): string {
+	public static function category_icon( \WC_Product $product ): string {
 		if ( ! $product->get_id() ) {
 			return (string) $product->get_meta( '_loyalaxis_icon' );
 		}

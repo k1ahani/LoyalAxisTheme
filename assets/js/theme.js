@@ -163,77 +163,161 @@
 		if ( ! config.search || ! input ) {
 			return;
 		}
+		const text = config.i18n;
 		let timer, request, box, active = -1;
+		const status = el( 'span', { className: 'screen-reader-text', role: 'status' } );
+		const clear = el( 'button', { type: 'button', className: 'la-search-clear', 'aria-label': text.clear, hidden: ! input.value, html: icon( '<path d="M6 6l12 12M18 6L6 18"/>', 18 ) } );
+		form.append( clear, status );
+		input.setAttribute( 'role', 'combobox' );
+		input.setAttribute( 'aria-autocomplete', 'list' );
+		input.setAttribute( 'aria-expanded', 'false' );
+
+		const busy = ( on ) => form.classList.toggle( 'is-busy', on );
 		const close = () => {
 			box?.remove();
 			box = null;
 			active = -1;
 			input.removeAttribute( 'aria-activedescendant' );
+			input.removeAttribute( 'aria-controls' );
+			input.setAttribute( 'aria-expanded', 'false' );
 		};
 		const links = () => box ? [ ...box.querySelectorAll( 'a' ) ] : [];
 
-		const show = ( data ) => {
-			close();
-			box = el( 'div', { className: 'la-results', role: 'listbox', 'aria-label': input.placeholder } );
-			const group = ( title, items, row ) => {
+		/* The panel stays while its content changes, so typing does not make it flicker. */
+		const fill = ( ...content ) => {
+			if ( ! box ) {
+				box = el( 'div', { className: 'la-results', id: `${ input.id }-results`, role: 'listbox', 'aria-label': input.placeholder } );
+				form.append( box );
+				input.setAttribute( 'aria-controls', box.id );
+				input.setAttribute( 'aria-expanded', 'true' );
+			}
+			active = -1;
+			input.removeAttribute( 'aria-activedescendant' );
+			box.classList.remove( 'is-old' );
+			box.replaceChildren( ...content );
+			box.scrollTop = 0;
+		};
+
+		/* The typed words in bold. Built from text nodes: a title never becomes HTML. */
+		const marked = ( title, term ) => {
+			const words = term.split( /\s+/ ).filter( Boolean ).map( ( word ) => word.replace( /[.*+?^${}()|[\]\\]/g, '\\$&' ) );
+			const line = el( 'span', { className: 'la-hit-title' } );
+			title.split( new RegExp( `(${ words.join( '|' ) })`, 'gi' ) ).forEach( ( part, i ) => part && line.append( i % 2 ? el( 'mark', { textContent: part } ) : part ) );
+			return line;
+		};
+
+		const waiting = () => {
+			status.textContent = text.searching;
+			if ( box && ! box.querySelector( '.la-results-note' ) ) {
+				box.classList.add( 'is-old' );
+				return;
+			}
+			fill( ...Array.from( { length: 4 }, () => el( 'div', { className: 'la-hit is-empty', 'aria-hidden': 'true' }, el( 'i' ), el( 'span', {}, el( 'b' ), el( 'b' ) ) ) ) );
+		};
+
+		const note = ( path, title, more, ...rest ) => fill( el( 'div', { className: 'la-results-note' }, el( 'span', { html: icon( path, 34 ) } ), el( 'strong', { textContent: title } ), more ? el( 'p', { textContent: more } ) : null, ...rest ) );
+
+		const show = ( data, term ) => {
+			const content = [];
+			const group = ( title, items, className, row ) => {
 				if ( items?.length ) {
-					box.append( el( 'h3', { textContent: title } ), ...items.map( row ) );
+					content.push( el( 'div', { className, role: 'group', 'aria-label': title }, el( 'h3', { textContent: title } ), ...items.map( row ) ) );
 				}
 			};
-			group( config.i18n.terms, data.terms, ( item ) => el( 'a', { href: item.url, role: 'option' }, item.title, el( 'small', { textContent: item.type } ) ) );
-			group( config.i18n.products, data.products, ( item ) => el( 'a', { href: item.url, role: 'option' },
-				item.image ? el( 'img', { src: item.image, alt: '', width: 44, height: 44 } ) : el( 'span', { className: 'la-noimg' } ),
-				el( 'span', { textContent: item.title } ), el( 'small', { html: item.price } ) ) );
-			group( config.i18n.posts, data.posts, ( item ) => el( 'a', { href: item.url, role: 'option', textContent: item.title } ) );
-			if ( box.childElementCount ) {
+			group( text.terms, data.terms, 'la-hits-terms', ( item ) => el( 'a', { href: item.url, role: 'option' }, marked( item.title, term ), el( 'small', { textContent: item.type } ) ) );
+			group( text.products, data.products, 'la-hits-products', ( item ) => el( 'a', { href: item.url, role: 'option', className: 'la-hit' },
+				el( 'span', { className: 'la-hit-media' }, item.image ? el( 'img', { src: item.image, alt: '', width: 64, height: 64 } ) : el( 'span', { html: item.icon || '' } ) ),
+				el( 'span', { className: 'la-hit-text' }, item.category ? el( 'small', { textContent: item.category } ) : null, marked( item.title, term ), el( 'span', { className: 'la-hit-price' }, item.stock ? el( 'span', { className: 'la-price', html: item.price } ) : el( 'em', { textContent: text.noStock } ), el( 'span', { html: item.badge || '' } ) ) ) ) );
+			group( text.posts, data.posts, 'la-hits-posts', ( item ) => el( 'a', { href: item.url, role: 'option' }, marked( item.title, term ) ) );
+			if ( content.length ) {
 				const url = new URL( form.action );
 				new FormData( form ).forEach( ( value, key ) => url.searchParams.set( key, value ) );
-				box.append( el( 'a', { href: url.href, className: 'la-results-all', role: 'option', textContent: config.i18n.all } ) );
+				fill( ...content, el( 'a', { href: url.href, className: 'la-results-all', role: 'option' }, text.all, el( 'span', { html: icon( '<path d="M9 6l6 6-6 6"/>', 16 ) } ) ) );
 			} else {
-				box.append( el( 'p', { textContent: config.i18n.noResults, role: 'status' } ) );
+				note( '<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4M8.8 8.8l4.4 4.4M13.2 8.8l-4.4 4.4"/>', text.noResults.replace( '%s', term ), text.tryOther );
 			}
+			status.textContent = content.length ? '' : text.noResults.replace( '%s', term );
 			links().forEach( ( link, i ) => {
 				link.id = `${ input.id }-r${ i }`;
 			} );
-			form.append( box );
 		};
 
-		input.addEventListener( 'input', () => {
+		const failed = () => {
+			const again = el( 'button', { type: 'button', className: 'la-btn is-outline', textContent: text.retry } );
+			again.addEventListener( 'click', () => {
+				input.focus();
+				search( input.value.trim() );
+			} );
+			note( '<path d="M12 4 2.8 19.5h18.4zM12 10v4.5M12 17h.01"/>', text.failed, '', again );
+			status.textContent = text.failed;
+		};
+
+		async function search( term ) {
+			request?.abort();
+			const own = request = new AbortController();
+			try {
+				if ( ! cache.has( term ) ) {
+					busy( true );
+					waiting();
+					const url = new URL( config.search );
+					url.searchParams.set( 'q', term );
+					const response = await fetch( url, { signal: own.signal } );
+					if ( ! response.ok ) {
+						throw new Error( response.status );
+					}
+					cache.set( term, await response.json() );
+				}
+				if ( own === request && input.value.trim() === term ) {
+					show( cache.get( term ), term );
+				}
+			} catch ( error ) {
+				if ( own === request && error.name !== 'AbortError' ) {
+					failed();
+				}
+			}
+			if ( own === request ) {
+				busy( false );
+			}
+		}
+
+		const stop = () => {
 			clearTimeout( timer );
 			request?.abort();
+			request = null;
+			busy( false );
+			status.textContent = '';
+			close();
+		};
+		input.addEventListener( 'input', () => {
+			clearTimeout( timer );
 			const term = input.value.trim();
+			clear.hidden = ! input.value;
 			if ( term.length < 2 ) {
-				close();
+				stop();
 				return;
 			}
-			timer = setTimeout( async () => {
-				try {
-					if ( ! cache.has( term ) ) {
-						request = new AbortController();
-						const url = new URL( config.search );
-						url.searchParams.set( 'q', term );
-						const response = await fetch( url, { signal: request.signal } );
-						if ( ! response.ok ) {
-							return;
-						}
-						cache.set( term, await response.json() );
-					}
-					if ( input.value.trim() === term ) {
-						show( cache.get( term ) );
-					}
-				} catch ( error ) {
-					// An aborted or failed request leaves the form as a normal search form.
-				}
-			}, 220 );
+			timer = setTimeout( search, cache.has( term ) ? 0 : 220, term );
+		} );
+		input.addEventListener( 'focus', () => {
+			const term = input.value.trim();
+			if ( ! box && cache.has( term ) ) {
+				show( cache.get( term ), term );
+			}
+		} );
+		clear.addEventListener( 'click', () => {
+			input.value = '';
+			clear.hidden = true;
+			stop();
+			input.focus();
 		} );
 		input.addEventListener( 'keydown', ( event ) => {
 			const list = links();
 			if ( event.key === 'Escape' && box ) {
 				event.preventDefault();
-				close();
+				stop();
 			} else if ( ( event.key === 'ArrowDown' || event.key === 'ArrowUp' ) && list.length ) {
 				event.preventDefault();
-				active = ( active + ( event.key === 'ArrowDown' ? 1 : -1 ) + list.length ) % list.length;
+				active = ( active + ( event.key === 'ArrowDown' ? 1 : active < 0 ? 0 : -1 ) + list.length ) % list.length;
 				list.forEach( ( link, i ) => link.setAttribute( 'aria-selected', String( i === active ) ) );
 				list[ active ].scrollIntoView( { block: 'nearest' } );
 				input.setAttribute( 'aria-activedescendant', list[ active ].id );
@@ -243,9 +327,10 @@
 			}
 		} );
 		document.addEventListener( 'click', ( event ) => {
-			if ( ! form.contains( event.target ) ) {
-				close();
+			if ( box && ! event.composedPath().includes( form ) ) {
+				stop();
 			}
 		} );
+		form.addEventListener( 'focusout', ( event ) => event.relatedTarget && ! form.contains( event.relatedTarget ) && stop() );
 	} );
 } )();

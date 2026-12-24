@@ -43,7 +43,7 @@ final class Reviews {
 		for ( $stars = 5; $stars > 0; $stars-- ) {
 			$share = (int) round( ( $counts[ $stars ] ?? 0 ) / $count * 100 );
 			/* translators: %s: number of stars */
-			echo '<li><span>' . esc_html( sprintf( __( '%s stars', 'loyalaxis' ), number_format_i18n( $stars ) ) ) . '</span><i style="--share:' . esc_attr( $share ) . '%"></i><small>' . esc_html( number_format_i18n( $share ) ) . '%</small></li>';
+			echo '<li><span>' . esc_html( sprintf( __( '%s stars', 'loyalaxis' ), number_format_i18n( $stars ) ) ) . '</span><i style="--share:' . esc_attr( $share ) . '%"></i><small>' . esc_html( sprintf( __( '%s%%', 'loyalaxis' ), number_format_i18n( $share ) ) ) . '</small></li>';
 		}
 		echo '</ul></div>';
 	}
@@ -62,7 +62,7 @@ final class Reviews {
 					<?php if ( get_option( 'woocommerce_review_rating_verification_label' ) === 'yes' && wc_review_is_from_verified_owner( $comment->comment_ID ) ) : ?>
 						<span class="la-review-verified"><?php echo Icons::get( 'check', 14 ); // phpcs:ignore WordPress.Security.EscapeOutput ?><?php esc_html_e( 'Bought this product', 'loyalaxis' ); ?></span>
 					<?php endif; ?>
-					<time datetime="<?php echo esc_attr( get_comment_date( 'c', $comment ) ); ?>"><?php echo esc_html( get_comment_date( '', $comment ) ); ?></time>
+					<time datetime="<?php echo esc_attr( get_comment_date( 'c', $comment ) ); ?>"><?php echo esc_html( \LoyalAxisTheme\Dates::format( (int) strtotime( $comment->comment_date_gmt . ' UTC' ) ) ); ?></time>
 				</header>
 				<?php
 				if ( $rating && wc_review_ratings_enabled() ) {
