@@ -345,6 +345,6 @@
 		load().catch( () => {} );
 	}
 	if ( window.jQuery ) {
-		window.jQuery( document.body ).on( 'updated_cart_totals removed_from_cart added_to_cart', () => load() );
+		window.jQuery( document.body ).on( 'updated_wc_div updated_cart_totals wc_cart_emptied removed_from_cart added_to_cart', () => load().catch( () => {} ) );
 	}
 } )();

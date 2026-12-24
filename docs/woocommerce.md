@@ -12,6 +12,7 @@ LoyalAxis panel; do not style or replace them in the theme.
 | Returns, shipping and support windows | `inc/Woo/ProductInfo.php` |
 | Time of the last price or stock change | `inc/Woo/Updated.php`, `inc/Dates.php` |
 | Cart panel and adding without a reload | `inc/Woo/Integration.php`, `assets/js/cart.js` |
+| Cart page, saved amount, bar with the total on phones | `inc/Woo/CartPage.php`, `woocommerce/cart/cart-empty.php`, `assets/css/checkout.css` |
 | Checkout in steps, addresses, map | `woocommerce/checkout/`, `inc/Woo/Checkout.php`, `assets/js/checkout.js` |
 | Installments | `inc/Woo/Installments.php`, `InstallmentsProduct.php` |
 | Search | `inc/Woo/Search.php`, `inc/Rest.php` |
@@ -49,11 +50,25 @@ Every option is a plain link with WooCommerce's own arguments (`filter_color`, `
 `rating_filter` …) and three of the theme: `la_cats`, `la_stock` and `la_sale`. `shop.js` loads the same
 address in the background. A new filter must work as a link first.
 
+## Cart
+
+The cart keeps WooCommerce's own table; `checkout.css` turns the rows into a grid that follows the width of
+the card, not of the window. `CartPage.php` adds the rest through hooks. WooCommerce replaces the form and
+the totals after every change, so scripts must find their elements again on `updated_wc_div` and
+`updated_cart_totals`.
+
+The new layout needs the "Checkout in steps" setting. With it off, pages with the cart and checkout blocks
+show those blocks unchanged.
+
 ## Checkout
 
 The steps are one WooCommerce form that shows a part at a time. Do not split it into several requests.
 Saved addresses, cities and the map come from la24core through the filters listed at the top of
 `Checkout.php`. Without la24core the form still works, without those extras.
+
+The discount code field is outside WooCommerce's form logic: `checkout.js` sends the code to
+`apply_coupon` and then asks for new totals. Without JavaScript the original coupon form stays visible.
+Below 900px the order summary is above the form and folded.
 
 ## Installments
 

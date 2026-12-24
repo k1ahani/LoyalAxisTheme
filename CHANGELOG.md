@@ -15,6 +15,13 @@
 - Five sections and Elementor widgets: category showcase, our story, timeline, ways to contact us,
   branches and map.
 - New home, about and contact pages in the pet shop template.
+- Three sections and Elementor widgets for legal pages: header with the main points, text with a table of
+  contents, and a table of stored information. The terms and privacy pages of all templates use them.
+- New cart page: rows that fit every screen, the amount saved, a bar with the total on phones and tablets,
+  and best sellers when the cart is empty.
+- New checkout: product photos and a discount code field in the order summary, which folds on phones and
+  tablets.
+- The number on the cart icon follows changes made on the cart page.
 
 ## 1.1.0
 

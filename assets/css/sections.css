@@ -380,7 +380,7 @@ a.la-tile:hover{border-color:var(--la-primary)}
 .la-policy-nav .la-policy-print{width:100%}
 .la-policy-print:hover{border-color:var(--la-primary);color:var(--la-primary)}
 .la-policy-text{display:grid;gap:14px;counter-reset:part}
-.la-policy article,.la-policy details{scroll-margin-top:calc(var(--la-sticky,0px) + 16px);border:1px solid var(--la-line);border-radius:var(--la-radius);background:var(--la-card)}
+.la-policy article,.la-policy details{border:1px solid var(--la-line);border-radius:var(--la-radius);background:var(--la-card)}
 .la-policy article{padding:clamp(18px,2.6vw,30px)}
 .la-policy article>header,.la-policy summary{display:flex;align-items:center;gap:14px}
 .la-policy article>header{margin-bottom:12px}
