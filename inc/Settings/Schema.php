@@ -291,6 +291,7 @@ final class Schema {
 				'page'   => 'product',
 				'fields' => array(
 					'product_layout'  => array( 'type' => 'visual', 'label' => __( 'Page design', 'loyalaxis' ), 'default' => 'split', 'target' => 'div.product', 'choices' => array( 'split' => __( 'Image beside details', 'loyalaxis' ), 'buybox' => __( 'Separate purchase box', 'loyalaxis' ), 'wide' => __( 'Wide image', 'loyalaxis' ) ) ),
+					'course_page'     => array( 'type' => 'toggle', 'label' => __( 'Course page for products with an LMS course', 'loyalaxis' ), 'default' => true, 'target' => '.la-course', 'desc' => __( 'Shows the chapters and lessons registered in the LMS module of LoyalAxis, free lessons and the player downloads.', 'loyalaxis' ) ),
 					'product_tabs'    => array( 'type' => 'visual', 'label' => __( 'Description and reviews', 'loyalaxis' ), 'default' => 'stacked', 'target' => '.woocommerce-tabs', 'choices' => array( 'stacked' => __( 'One after another', 'loyalaxis' ), 'tabs' => __( 'Tabs', 'loyalaxis' ) ) ),
 					'product_sticky'  => array( 'type' => 'toggle', 'label' => __( 'Purchase bar at the bottom on mobile', 'loyalaxis' ), 'default' => true, 'target' => 'form.cart' ),
 					'product_zoom'    => array( 'type' => 'toggle', 'label' => __( 'Open images full screen', 'loyalaxis' ), 'default' => true, 'target' => '.woocommerce-product-gallery' ),

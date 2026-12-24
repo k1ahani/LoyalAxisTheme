@@ -82,7 +82,7 @@ final class Products extends Section {
 	}
 
 	/** The products a section shows: samples in a template preview, products of the shop otherwise. */
-	private static function find( array $s ): array {
+	public static function find( array $s ): array {
 		$template = \LoyalAxisTheme\Preview::template();
 		$samples  = $template ? \LoyalAxisTheme\Templates\Samples::for_section( $template, $s ) : array();
 		if ( $samples ) {

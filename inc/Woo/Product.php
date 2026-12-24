@@ -179,6 +179,10 @@ final class Product {
 				return $html;
 			}
 		}
+		$photo = Card::photo( $product );
+		if ( $photo !== '' ) {
+			return '<div class="la-nophoto"><img src="' . esc_url( $photo ) . '" alt=""></div>';
+		}
 		$icon = Card::category_icon( $product );
 
 		return $icon === '' ? $html : '<div class="la-nophoto"><span class="la-card-noimage">' . Icons::get( $icon, 120 ) . '</span></div>';

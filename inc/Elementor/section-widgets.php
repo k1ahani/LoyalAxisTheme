@@ -43,11 +43,11 @@ abstract class Section_Widget extends Widget_Base {
 	}
 
 	public function get_style_depends(): array {
-		return array( 'loyalaxis-sections' );
+		return in_array( static::SECTION, Library::COURSES, true ) ? array( 'loyalaxis-sections', 'loyalaxis-courses' ) : array( 'loyalaxis-sections' );
 	}
 
 	public function get_script_depends(): array {
-		return array( 'loyalaxis-sections' );
+		return in_array( static::SECTION, Library::COURSES, true ) ? array( 'loyalaxis-sections', 'loyalaxis-courses' ) : array( 'loyalaxis-sections' );
 	}
 
 	protected function is_dynamic_content(): bool {
@@ -178,7 +178,7 @@ abstract class Section_Widget extends Widget_Base {
 
 	protected function render() {
 		$section = $this->section();
-		$section->output( self::values( $section->fields(), $this->get_settings_for_display() ), static::SECTION === 'hero' );
+		$section->output( self::values( $section->fields(), $this->get_settings_for_display() ), in_array( static::SECTION, array( 'hero', 'course-hero' ), true ) );
 	}
 }
 
@@ -207,3 +207,8 @@ class Locations extends Section_Widget { const SECTION = 'locations'; }
 class PolicyHead extends Section_Widget { const SECTION = 'policy-head'; }
 class Policy extends Section_Widget { const SECTION = 'policy'; }
 class DataUse extends Section_Widget { const SECTION = 'data-use'; }
+class CourseHero extends Section_Widget { const SECTION = 'course-hero'; }
+class Courses extends Section_Widget { const SECTION = 'courses'; }
+class CourseFocus extends Section_Widget { const SECTION = 'course-focus'; }
+class CoursePlayer extends Section_Widget { const SECTION = 'course-player'; }
+class LearningPath extends Section_Widget { const SECTION = 'learning-path'; }

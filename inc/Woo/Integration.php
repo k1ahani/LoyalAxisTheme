@@ -37,6 +37,7 @@ final class Integration {
 		ProductInfo::boot();
 		Updated::boot();
 		Reviews::boot();
+		Course::boot();
 	}
 
 	/** The theme's own templates, product card and purchase box take over these parts. */

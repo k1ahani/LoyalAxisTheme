@@ -3,6 +3,7 @@
 namespace LoyalAxisTheme\Woo;
 
 use LoyalAxisTheme\Icons;
+use LoyalAxisTheme\Sections\Categories;
 use LoyalAxisTheme\Settings\Options;
 
 defined( 'ABSPATH' ) || exit;
@@ -31,6 +32,7 @@ final class Card {
 			/* translators: %s: average rating, 1 to 5 */
 			echo '<span class="la-rating" role="img" aria-label="' . esc_attr( sprintf( __( 'Rated %s out of 5', 'loyalaxis' ), $product->get_average_rating() ) ) . '">' . Icons::get( 'star', 14 ) . esc_html( number_format_i18n( (float) $product->get_average_rating(), 1 ) ) . '</span>'; // phpcs:ignore WordPress.Security.EscapeOutput
 		}
+		echo Course::card( $product ); // phpcs:ignore WordPress.Security.EscapeOutput
 		do_action( 'woocommerce_after_shop_loop_item_title' );
 		echo self::options( $product ); // phpcs:ignore WordPress.Security.EscapeOutput
 		echo '<div class="la-price">' . self::price( $product ) . '</div>'; // phpcs:ignore WordPress.Security.EscapeOutput
@@ -83,6 +85,10 @@ final class Card {
 
 	private static function image( \WC_Product $product ): string {
 		if ( ! $product->get_image_id() ) {
+			$photo = self::photo( $product );
+			if ( $photo !== '' ) {
+				return '<img class="la-card-photo" src="' . esc_url( $photo ) . '" alt="" loading="lazy" decoding="async">';
+			}
 			$icon = self::category_icon( $product );
 			if ( $icon !== '' ) {
 				return '<span class="la-card-noimage">' . Icons::get( $icon, 64 ) . '</span>';
@@ -90,6 +96,13 @@ final class Card {
 		}
 
 		return $product->get_image( 'woocommerce_thumbnail', self::$count <= (int) Options::get( 'shop_columns_m' ) * 2 ? array( 'loading' => 'eager' ) : array( 'loading' => 'lazy' ) );
+	}
+
+	/** Address of the photo a website template brings for a sample product; the product's own image wins. */
+	public static function photo( \WC_Product $product ): string {
+		$photo = (string) $product->get_meta( Categories::PHOTO );
+
+		return preg_match( '/^[a-z0-9-]+\/[a-z0-9-]+\.webp$/', $photo ) ? LOYALAXIS_URI . '/website-templates/' . $photo : '';
 	}
 
 	/** Icon a website template gave to the product's category, for products without a photo. */

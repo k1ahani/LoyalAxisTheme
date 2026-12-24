@@ -6,7 +6,7 @@ use LoyalAxisTheme\Settings\Options;
 
 defined( 'ABSPATH' ) || exit;
 
-/** Search suggestions, the cities of a state for the checkout, and deleting one's own saved address. */
+/** Search suggestions, the cities of a state for the checkout, free lessons of a course, and deleting one's own saved address. */
 final class Rest {
 
 	public static function boot(): void {
@@ -28,6 +28,19 @@ final class Rest {
 				'country' => array( 'required' => true, 'sanitize_callback' => 'sanitize_text_field' ),
 				'state'   => array( 'required' => true, 'sanitize_callback' => 'sanitize_text_field' ),
 			),
+		) );
+		register_rest_route( 'loyalaxis/v1', '/course-preview', array(
+			'methods'             => 'GET',
+			'callback'            => static function ( \WP_REST_Request $request ) {
+				$lesson   = (array) apply_filters( 'loyalaxis_course_preview', array(), (int) $request['lesson'] );
+				$response = new \WP_REST_Response( $lesson ?: array( 'message' => __( 'This lesson is not free.', 'loyalaxis' ) ), $lesson ? 200 : 404 );
+				// The address of a file is signed for a few hours.
+				$response->header( 'Cache-Control', 'no-store' );
+
+				return $response;
+			},
+			'permission_callback' => '__return_true',
+			'args'                => array( 'lesson' => array( 'required' => true, 'sanitize_callback' => 'absint' ) ),
 		) );
 		register_rest_route( 'loyalaxis/v1', '/address', array(
 			'methods'             => 'DELETE',

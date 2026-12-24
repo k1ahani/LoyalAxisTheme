@@ -30,6 +30,10 @@ final class CartPage {
 		if ( $parent && $parent->get_image_id() ) {
 			return $html;
 		}
+		$photo = Card::photo( $parent ?: $product );
+		if ( $photo !== '' ) {
+			return '<img src="' . esc_url( $photo ) . '" alt="" loading="lazy">';
+		}
 		$icon = Card::category_icon( $parent ?: $product );
 
 		return $icon !== '' ? '<span class="la-item-icon">' . Icons::get( $icon, 40 ) . '</span>' : $html;

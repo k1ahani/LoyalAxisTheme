@@ -44,6 +44,11 @@ when a Theme Builder template prints the product.
 `Card::render()` prints every card: shop, related products, search and the section **Products**. It calls
 the usual `woocommerce_*_shop_loop_item*` actions. Card designs differ in CSS only.
 
+A sample product without an image shows the photo of its website template (post meta `_loyalaxis_photo`), then
+the icon of its category.
+
+A product with a course from the LMS has a page of its own. See [courses.md](courses.md).
+
 ## Filters
 
 Every option is a plain link with WooCommerce's own arguments (`filter_color`, `min_price`,

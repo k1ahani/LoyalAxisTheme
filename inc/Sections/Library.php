@@ -15,6 +15,9 @@ final class Library {
 
 	const META = '_loyalaxis_sections';
 
+	/** Sections that need the course styles and script. */
+	const COURSES = array( 'course-hero', 'courses', 'course-focus', 'course-player', 'learning-path' );
+
 	private static $sections;
 
 	/** @return array<string,Section> */
@@ -22,7 +25,7 @@ final class Library {
 		if ( self::$sections === null ) {
 			$classes = array( Hero::class, Features::class, Banners::class, Services::class, Steps::class, Stats::class, Team::class, Testimonials::class, Faq::class, Cta::class, Posts::class, Contact::class, Pricing::class, Text::class, Story::class, Timeline::class, Channels::class, Locations::class, PolicyHead::class, Policy::class, DataUse::class );
 			if ( class_exists( 'WooCommerce' ) ) {
-				$classes = array_merge( $classes, array( Categories::class, Products::class, Spotlight::class ) );
+				$classes = array_merge( $classes, array( Categories::class, Products::class, Spotlight::class, CourseHero::class, Courses::class, CourseFocus::class, CoursePlayer::class, LearningPath::class ) );
 			}
 			self::$sections = array();
 			foreach ( apply_filters( 'loyalaxis_sections', $classes ) as $class ) {
@@ -38,6 +41,18 @@ final class Library {
 
 	public static function get( string $id ): ?Section {
 		return self::all()[ $id ] ?? null;
+	}
+
+	/** Whether a page shows one of the course sections, from its section list or its Elementor data. */
+	public static function has_courses( int $page_id ): bool {
+		$template = \LoyalAxisTheme\Preview::template();
+		$list     = $template ? (array) $template['home'] : (array) get_post_meta( $page_id, self::META, true );
+		if ( array_intersect( array_filter( array_column( $list, 0 ), 'is_string' ), self::COURSES ) ) {
+			return true;
+		}
+		$data = $template ? '' : get_post_meta( $page_id, '_elementor_data', true );
+
+		return is_string( $data ) && ( strpos( $data, 'loyalaxis-course' ) !== false || strpos( $data, 'loyalaxis-learning-path' ) !== false );
 	}
 
 	/** @param array $list Rows of array( section id, settings, hidden ). */

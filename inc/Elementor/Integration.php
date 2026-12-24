@@ -37,6 +37,11 @@ final class Integration {
 		'policy-head'  => Widgets\PolicyHead::class,
 		'policy'       => Widgets\Policy::class,
 		'data-use'     => Widgets\DataUse::class,
+		'course-hero'   => Widgets\CourseHero::class,
+		'courses'       => Widgets\Courses::class,
+		'course-focus'  => Widgets\CourseFocus::class,
+		'course-player' => Widgets\CoursePlayer::class,
+		'learning-path' => Widgets\LearningPath::class,
 	);
 
 	public static function boot(): void {

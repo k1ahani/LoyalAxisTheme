@@ -22,6 +22,11 @@
 - New checkout: product photos and a discount code field in the order summary, which folds on phones and
   tablets.
 - The number on the cart icon follows changes made on the cart page.
+- Website template "Online courses", with sample courses in eight categories.
+- Course page for products linked to a course in the LMS: chapters and lessons, free lessons, progress,
+  instructor and player downloads. It can be turned off in the settings.
+- Five sections and Elementor widgets for course websites: banner, courses by category, one course with its
+  chapters, course player, learning path.
 
 ## 1.1.0
 

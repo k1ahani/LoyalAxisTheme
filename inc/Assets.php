@@ -28,7 +28,7 @@ final class Assets {
 	}
 
 	/** The version of the theme. While developing also the time of the file, so browsers fetch every change. */
-	private static function version( string $path ): string {
+	public static function version( string $path ): string {
 		$file = LOYALAXIS_DIR . '/assets/' . $path;
 
 		return LOYALAXIS_VERSION . ( defined( 'WP_DEBUG' ) && WP_DEBUG && is_file( $file ) ? '.' . filemtime( $file ) : '' );

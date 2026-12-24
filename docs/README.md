@@ -7,6 +7,7 @@
 | Add a setting, a color palette or a font | [settings-and-palettes.md](settings-and-palettes.md) |
 | Add a header, a footer or a menu location | [headers-and-footers.md](headers-and-footers.md) |
 | Change shop, product, cart or checkout pages | [woocommerce.md](woocommerce.md) |
+| Course pages and the LMS | [courses.md](courses.md) |
 | Code rules, translations, release | [standards-and-release.md](standards-and-release.md) |
 
 This folder and `tools/` are not part of the package. How la24core installs the theme and hosts its

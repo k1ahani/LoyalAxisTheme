@@ -274,6 +274,9 @@ msgstr "ظاهر تیره"
 msgid "Choose options"
 msgstr "انتخاب گزینه‌ها"
 
+msgid "This lesson is not free."
+msgstr "این درس رایگان نیست."
+
 msgid "Banners"
 msgstr "بنرها"
 
@@ -352,11 +355,82 @@ msgstr "عکس، وقتی فرم ندارد"
 msgid "Main heading of the page"
 msgstr "عنوان اصلی صفحه"
 
-msgid "Call to action"
-msgstr "دعوت به اقدام"
+msgid "One course with its chapters"
+msgstr "یک دوره با فصل‌هایش"
+
+msgid "From these categories"
+msgstr "از این دسته‌ها"
+
+msgid "See the course"
+msgstr "دیدن دوره"
+
+msgid "Chapters"
+msgstr "فصل‌ها"
+
+msgid "The chapters you add to this course in the LMS are listed here."
+msgstr "فصل‌هایی که در LMS برای این دوره ثبت کنید اینجا نمایش داده می‌شوند."
+
+msgid "%s more chapter"
+msgid_plural "%s more chapters"
+msgstr[0] "%s فصل دیگر"
+msgstr[1] ""
+
+msgid "Course website banner"
+msgstr "بنر سایت آموزشی"
+
+msgid "Words of the title to highlight"
+msgstr "بخشی از عنوان که برجسته شود"
+
+msgid "Course search"
+msgstr "جستجوی دوره"
+
+msgid "Categories below the search"
+msgstr "دسته‌های زیر جستجو"
 
 msgid "Button link"
 msgstr "پیوند دکمه"
+
+msgid "Text on the paper note"
+msgstr "متن برگه یادداشت"
+
+msgid "First lessons of a featured course beside the image"
+msgstr "درس‌های اول یک دوره ویژه کنار تصویر"
+
+msgid "Search the courses"
+msgstr "جستجوی دوره‌ها"
+
+msgid "What do you want to learn?"
+msgstr "می‌خواهید چه چیزی یاد بگیرید؟"
+
+msgid "Course player"
+msgstr "پخش‌کننده دوره"
+
+msgid "Points"
+msgstr "نکته‌ها"
+
+msgid "Image on the computer"
+msgstr "تصویر روی کامپیوتر"
+
+msgid "Image on the phone"
+msgstr "تصویر روی موبایل"
+
+msgid "Download buttons"
+msgstr "دکمه‌های دانلود"
+
+msgid "Courses by category"
+msgstr "دوره‌ها بر اساس دسته"
+
+msgid "Number of courses"
+msgstr "تعداد دوره‌ها"
+
+msgid "All courses"
+msgstr "همه دوره‌ها"
+
+msgid "All"
+msgstr "همه"
+
+msgid "Call to action"
+msgstr "دعوت به اقدام"
 
 msgid "Privacy: stored information"
 msgstr "حریم خصوصی: اطلاعات ذخیره‌شده"
@@ -438,6 +512,15 @@ msgstr "در قاب طاقی"
 
 msgid "In a rounded shape"
 msgstr "در قاب گرد نامنظم"
+
+msgid "Learning path"
+msgstr "مسیر یادگیری"
+
+msgid "Stages"
+msgstr "مرحله‌ها"
+
+msgid "Link text"
+msgstr "متن پیوند"
 
 msgid "Branches and map"
 msgstr "شعبه‌ها و نقشه"
@@ -546,9 +629,6 @@ msgstr "برجسته کردن این پلن"
 
 msgid "Label on the plan"
 msgstr "برچسب روی پلن"
-
-msgid "From these categories"
-msgstr "از این دسته‌ها"
 
 msgid "Row to scroll"
 msgstr "ردیف پیمایشی"
@@ -1128,6 +1208,12 @@ msgstr "کادر خرید جدا"
 
 msgid "Wide image"
 msgstr "تصویر پهن"
+
+msgid "Course page for products with an LMS course"
+msgstr "صفحه دوره برای محصولات متصل به دوره LMS"
+
+msgid "Shows the chapters and lessons registered in the LMS module of LoyalAxis, free lessons and the player downloads."
+msgstr "فصل‌ها و درس‌های ثبت‌شده در ماژول LMS در LoyalAxis، درس‌های رایگان و دانلود پخش‌کننده را نشان می‌دهد."
 
 msgid "Description and reviews"
 msgstr "توضیحات و نظرها"
@@ -1718,6 +1804,116 @@ msgstr "آدرس را وارد کنید تا روش‌های ارسال نمای
 msgid "This order does not need delivery."
 msgstr "این سفارش به ارسال نیاز ندارد."
 
+msgid "Loading the lesson…"
+msgstr "در حال باز کردن درس…"
+
+msgid "The lesson could not be opened. Try again later."
+msgstr "درس باز نشد. کمی بعد دوباره امتحان کنید."
+
+msgid "This browser cannot play the file. The lesson also opens in the course player."
+msgstr "این مرورگر نمی‌تواند فایل را پخش کند. درس در پخش‌کننده دوره هم باز می‌شود."
+
+msgid "Open the PDF"
+msgstr "باز کردن PDF"
+
+msgid "Open all chapters"
+msgstr "باز کردن همه فصل‌ها"
+
+msgid "Close all chapters"
+msgstr "بستن همه فصل‌ها"
+
+msgid "Copied"
+msgstr "کپی شد"
+
+msgid "%s min"
+msgstr "%s دقیقه"
+
+msgid "%s hour"
+msgid_plural "%s hours"
+msgstr[0] "%s ساعت"
+msgstr[1] ""
+
+msgid "%1$s and %2$s"
+msgstr "%1$s و %2$s"
+
+msgid "%s lesson"
+msgid_plural "%s lessons"
+msgstr[0] "%s درس"
+msgstr[1] ""
+
+msgid "%s chapter"
+msgid_plural "%s chapters"
+msgstr[0] "%s فصل"
+msgstr[1] ""
+
+msgid "%s video"
+msgid_plural "%s videos"
+msgstr[0] "%s ویدیو"
+msgstr[1] ""
+
+msgid "Video"
+msgstr "ویدیو"
+
+msgid "%s audio lesson"
+msgid_plural "%s audio lessons"
+msgstr[0] "%s درس صوتی"
+msgstr[1] ""
+
+msgid "Audio"
+msgstr "صوتی"
+
+msgid "%s PDF"
+msgid_plural "%s PDFs"
+msgstr[0] "%s فایل PDF"
+msgstr[1] ""
+
+msgid "PDF"
+msgstr "PDF"
+
+msgid "%s quiz"
+msgid_plural "%s quizzes"
+msgstr[0] "%s آزمون"
+msgstr[1] ""
+
+msgid "Quiz"
+msgstr "آزمون"
+
+msgid "%s exercise"
+msgid_plural "%s exercises"
+msgstr[0] "%s تمرین"
+msgstr[1] ""
+
+msgid "Exercise"
+msgstr "تمرین"
+
+msgid "%s file"
+msgid_plural "%s files"
+msgstr[0] "%s فایل"
+msgstr[1] ""
+
+msgid "File"
+msgstr "فایل"
+
+msgid "%s written lesson"
+msgid_plural "%s written lessons"
+msgstr[0] "%s درس متنی"
+msgstr[1] ""
+
+msgid "%1$s of %2$s done"
+msgstr "%1$s از %2$s انجام شده"
+
+msgid "Done"
+msgstr "انجام شد"
+
+msgid "Free"
+msgstr "رایگان"
+
+msgid "Free in the player"
+msgstr "رایگان در پخش‌کننده"
+
+msgid "After purchase"
+msgstr "پس از خرید"
+
 msgid "%s stars"
 msgstr "%s ستاره"
 
@@ -1920,9 +2116,6 @@ msgstr "پرسش پیش از خرید"
 msgid "Free from %s"
 msgstr "رایگان از %s"
 
-msgid "Free"
-msgstr "رایگان"
-
 msgid "Other places"
 msgstr "مناطق دیگر"
 
@@ -1988,6 +2181,80 @@ msgstr "رمز عبور را فراموش کرده‌اید؟"
 msgid "Create an account"
 msgstr "ساخت حساب"
 
+msgid "Access for %s day"
+msgid_plural "Access for %s days"
+msgstr[0] "دسترسی %s روزه"
+msgstr[1] ""
+
+msgid "Access without a time limit"
+msgstr "دسترسی بدون محدودیت زمانی"
+
+msgid "Certificate at the end of the course"
+msgstr "گواهی پایان دوره"
+
+msgid "Chapters and lessons"
+msgstr "فصل‌ها و درس‌ها"
+
+msgid "Instructor"
+msgstr "مدرس"
+
+msgid "Training center"
+msgstr "مرکز آموزشی"
+
+msgid "Open a free lesson"
+msgstr "دیدن یک درس رایگان"
+
+msgid "You have this course"
+msgstr "این دوره را دارید"
+
+msgid "%s%% finished"
+msgstr "%s٪ تمام شده"
+
+msgid "Your progress"
+msgstr "پیشرفت شما"
+
+msgid "Your access ends on %s"
+msgstr "دسترسی شما تا %s است"
+
+msgid "Watch it in the player"
+msgstr "تماشا در پخش‌کننده"
+
+msgid "Buy it again"
+msgstr "خرید دوباره"
+
+msgid "What you get"
+msgstr "با این دوره چه دریافت می‌کنید"
+
+msgid "Parts of this page"
+msgstr "بخش‌های این صفحه"
+
+msgid "The lessons open in the course player."
+msgstr "درس‌ها در پخش‌کننده دوره باز می‌شوند."
+
+msgid "You can open the lessons marked as free here. The others open in the course player after you buy."
+msgstr "درس‌هایی که برچسب «رایگان» دارند همین‌جا باز می‌شوند. بقیه پس از خرید در پخش‌کننده دوره باز می‌شوند."
+
+msgid "The lessons open in the course player after you buy."
+msgstr "درس‌ها پس از خرید در پخش‌کننده دوره باز می‌شوند."
+
+msgid "Watch the lessons in the course player"
+msgstr "درس‌ها را در پخش‌کننده دوره ببینید"
+
+msgid "Install the player on your device."
+msgstr "پخش‌کننده را روی دستگاه خود نصب کنید."
+
+msgid "Enter the address of this website:"
+msgstr "آدرس این سایت را وارد کنید:"
+
+msgid "Copy"
+msgstr "کپی"
+
+msgid "Sign in with the account you buy the course with. Your courses are listed there."
+msgstr "با همان حسابی که دوره را می‌خرید وارد شوید. دوره‌های شما آنجا فهرست شده‌اند."
+
+msgid "About this course"
+msgstr "درباره این دوره"
+
 msgid "Footer, more links"
 msgstr "پابرگ، پیوندهای بیشتر"
 
@@ -1999,6 +2266,273 @@ msgstr "نتیجه جستجوی «%s»"
 
 msgid "Nothing was found. Try another word."
 msgstr "چیزی پیدا نشد. واژه دیگری را امتحان کنید."
+
+msgid "Online courses"
+msgstr "دوره‌های آنلاین"
+
+msgid "Courses with chapters and lessons from the LMS, played in the course player."
+msgstr "دوره‌هایی با فصل و درس‌های LMS که در پخش‌کننده دوره پخش می‌شوند."
+
+msgid "Write here who teaches, what your courses cover, and how students can ask questions."
+msgstr "اینجا بنویسید چه کسی تدریس می‌کند، دوره‌ها چه موضوع‌هایی دارند و دانشجو چطور می‌تواند سؤال بپرسد."
+
+msgid "Programming"
+msgstr "برنامه‌نویسی"
+
+msgid "Design and illustration"
+msgstr "طراحی و تصویرسازی"
+
+msgid "Photography and video"
+msgstr "عکاسی و ویدیو"
+
+msgid "Languages"
+msgstr "زبان"
+
+msgid "Music"
+msgstr "موسیقی"
+
+msgid "Cooking"
+msgstr "آشپزی"
+
+msgid "Business"
+msgstr "کسب‌وکار"
+
+msgid "Reading and writing"
+msgstr "خواندن و نوشتن"
+
+msgid "Build your first website"
+msgstr "ساخت اولین وب‌سایت"
+
+msgid "HTML, CSS and a little JavaScript, from an empty file to a page you can publish."
+msgstr "HTML، CSS و کمی JavaScript؛ از یک فایل خالی تا صفحه‌ای که می‌توانید منتشر کنید."
+
+msgid "Python for data work"
+msgstr "پایتون برای کار با داده"
+
+msgid "Read files, clean tables and draw charts with Python."
+msgstr "خواندن فایل، مرتب کردن جدول و رسم نمودار با پایتون."
+
+msgid "Drawing with colored pencils"
+msgstr "نقاشی با مداد رنگی"
+
+msgid "Layering, shading and mixing colors, with an exercise in each chapter."
+msgstr "لایه‌گذاری، سایه‌زدن و ترکیب رنگ، با یک تمرین در هر فصل."
+
+msgid "Color for designers"
+msgstr "رنگ برای طراحان"
+
+msgid "Choose palettes that stay readable on a screen and in print."
+msgstr "انتخاب پالتی که هم روی نمایشگر و هم در چاپ خوانا بماند."
+
+msgid "Studio photography basics"
+msgstr "مبانی عکاسی در استودیو"
+
+msgid "Camera settings, light and background for product and portrait photos."
+msgstr "تنظیم دوربین، نور و پس‌زمینه برای عکس محصول و پرتره."
+
+msgid "Better photos with your phone"
+msgstr "عکس بهتر با موبایل"
+
+msgid "Framing, light and editing with the apps already on your phone."
+msgstr "کادربندی، نور و ویرایش با برنامه‌هایی که روی موبایل دارید."
+
+msgid "English vocabulary in context"
+msgstr "واژه‌های انگلیسی در متن"
+
+msgid "Everyday words in short texts, with a quiz after each topic."
+msgstr "واژه‌های روزمره در متن‌های کوتاه، با یک آزمون پس از هر موضوع."
+
+msgid "Acoustic guitar from the first chord"
+msgstr "گیتار آکوستیک از اولین آکورد"
+
+msgid "Tuning, open chords and strumming patterns for beginners."
+msgstr "کوک کردن، آکوردهای باز و ریتم‌های ساده برای شروع."
+
+msgid "Record a podcast at home"
+msgstr "ضبط پادکست در خانه"
+
+msgid "Microphone placement, recording and editing a finished episode."
+msgstr "جای میکروفون، ضبط و ویرایش یک قسمت کامل."
+
+msgid "Fresh pasta at home"
+msgstr "پاستای تازه در خانه"
+
+msgid "Dough, shapes and four sauces."
+msgstr "خمیر، فرم‌دادن و چهار سس."
+
+msgid "Bread and pastry for beginners"
+msgstr "نان و شیرینی برای تازه‌کارها"
+
+msgid "Weighing, kneading and proofing, with recipes for a home oven."
+msgstr "وزن کردن، ورز دادن و استراحت خمیر، با دستورهایی برای فر خانگی."
+
+msgid "Run meetings that end on time"
+msgstr "جلسه‌هایی که سر وقت تمام می‌شوند"
+
+msgid "Agenda, roles and notes for teams of any size."
+msgstr "دستور جلسه، نقش‌ها و یادداشت‌برداری برای تیم‌های کوچک و بزرگ."
+
+msgid "Write a short story"
+msgstr "نوشتن داستان کوتاه"
+
+msgid "Character, scene and dialogue, with a draft to finish by the last chapter."
+msgstr "شخصیت، صحنه و گفتگو، همراه با داستانی که تا فصل آخر کامل می‌کنید."
+
+msgid "Offers"
+msgstr "پیشنهادها"
+
+msgid "My account"
+msgstr "حساب من"
+
+msgid "Learn a skill you can use this week"
+msgstr "مهارتی یاد بگیرید که همین هفته به کارتان بیاید"
+
+msgid "this week"
+msgstr "همین هفته"
+
+msgid "Short lessons in chapters, with exercises to practice what you saw. Watch on your computer or phone."
+msgstr "درس‌های کوتاه در چند فصل، با تمرین برای آنچه دیده‌اید. روی کامپیوتر یا موبایل تماشا کنید."
+
+msgid "Stop, take notes, go on later"
+msgstr "نگه دارید، یادداشت بردارید، بعد ادامه دهید"
+
+msgid "Choose a course"
+msgstr "یک دوره انتخاب کنید"
+
+msgid "Each course page lists its chapters and lessons."
+msgstr "فصل‌ها و درس‌های هر دوره در صفحه آن آمده است."
+
+msgid "Look inside a course"
+msgstr "نگاهی به داخل یک دوره"
+
+msgid "Read the table of contents before you decide."
+msgstr "پیش از تصمیم گرفتن، فهرست مطالب را بخوانید."
+
+msgid "How a course works"
+msgstr "دوره چطور پیش می‌رود"
+
+msgid "Choose"
+msgstr "انتخاب"
+
+msgid "Read the chapters and open the free lessons."
+msgstr "فصل‌ها را بخوانید و درس‌های رایگان را ببینید."
+
+msgid "See all courses"
+msgstr "دیدن همه دوره‌ها"
+
+msgid "Watch"
+msgstr "تماشا"
+
+msgid "Sign in to the player and start with the first chapter."
+msgstr "در پخش‌کننده وارد حساب شوید و از فصل اول شروع کنید."
+
+msgid "Practice"
+msgstr "تمرین"
+
+msgid "Do the exercises and quizzes your instructor added."
+msgstr "تمرین‌ها و آزمون‌هایی را که مدرس گذاشته انجام دهید."
+
+msgid "Your progress is saved in the player until the last lesson."
+msgstr "پیشرفت شما تا درس آخر در پخش‌کننده ذخیره می‌شود."
+
+msgid "Your lessons in one player"
+msgstr "همه درس‌ها در یک پخش‌کننده"
+
+msgid "Install the player, enter the address of this website, and sign in with your account."
+msgstr "پخش‌کننده را نصب کنید، آدرس این سایت را وارد کنید و با حساب خود وارد شوید."
+
+msgid "Chapters beside the video"
+msgstr "فصل‌ها کنار ویدیو"
+
+msgid "Move between lessons without leaving the player."
+msgstr "بدون بیرون رفتن از پخش‌کننده بین درس‌ها جابه‌جا شوید."
+
+msgid "Go on where you stopped"
+msgstr "ادامه از همان‌جا که ماندید"
+
+msgid "The player remembers your place in each lesson."
+msgstr "پخش‌کننده جای شما را در هر درس نگه می‌دارد."
+
+msgid "Exercises and quizzes"
+msgstr "تمرین و آزمون"
+
+msgid "Answer them next to the lesson they belong to."
+msgstr "کنار درس مربوط به هر کدام پاسخ دهید."
+
+msgid "Before you start"
+msgstr "پیش از شروع"
+
+msgid "How do I open a course after I buy it?"
+msgstr "بعد از خرید چطور دوره را باز کنم؟"
+
+msgid "Install the course player, enter the address of this website, and sign in with the account you used for the order."
+msgstr "پخش‌کننده دوره را نصب کنید، آدرس این سایت را وارد کنید و با حسابی که سفارش داده‌اید وارد شوید."
+
+msgid "Can I see a lesson before I buy?"
+msgstr "می‌توانم پیش از خرید یک درس را ببینم؟"
+
+msgid "Lessons marked as free on the course page open without an account."
+msgstr "درس‌هایی که در صفحه دوره برچسب «رایگان» دارند بدون حساب کاربری باز می‌شوند."
+
+msgid "How long can I use a course?"
+msgstr "تا چه زمانی به دوره دسترسی دارم؟"
+
+msgid "The course page shows the access time next to the price."
+msgstr "مدت دسترسی در صفحه دوره، کنار قیمت نوشته شده است."
+
+msgid "Not sure which course fits you?"
+msgstr "نمی‌دانید کدام دوره مناسب شماست؟"
+
+msgid "Tell us what you know already and what you want to make."
+msgstr "بگویید الان چه بلدید و می‌خواهید چه بسازید."
+
+msgid "Who teaches here"
+msgstr "چه کسی اینجا تدریس می‌کند"
+
+msgid "Courses in chapters and lessons"
+msgstr "دوره‌هایی با فصل و درس"
+
+msgid "How we make a course"
+msgstr "دوره را چطور می‌سازیم"
+
+msgid "Plan"
+msgstr "برنامه‌ریزی"
+
+msgid "Sample text: write how you choose the topics of a course."
+msgstr "متن نمونه: بنویسید موضوع‌های یک دوره را چطور انتخاب می‌کنید."
+
+msgid "Record"
+msgstr "ضبط"
+
+msgid "Sample text: write where and how you record the lessons."
+msgstr "متن نمونه: بنویسید درس‌ها را کجا و چطور ضبط می‌کنید."
+
+msgid "Sample text: write who answers the questions of students, and when."
+msgstr "متن نمونه: بنویسید چه کسی و چه زمانی به سؤال دانشجوها پاسخ می‌دهد."
+
+msgid "Ask about a course, your account or the player."
+msgstr "درباره دوره، حساب کاربری یا پخش‌کننده بپرسید."
+
+msgid "Other ways to reach us"
+msgstr "راه‌های دیگر تماس"
+
+msgid "Phone"
+msgstr "تلفن"
+
+msgid "For questions about an order"
+msgstr "برای پرسش درباره سفارش"
+
+msgid "See your orders and downloads"
+msgstr "دیدن سفارش‌ها و دانلودها"
+
+msgid "Open my account"
+msgstr "باز کردن حساب من"
+
+msgid "Short reads between lessons"
+msgstr "خواندنی‌های کوتاه بین درس‌ها"
+
+msgid "Read the articles"
+msgstr "خواندن نوشته‌ها"
 
 msgid "Auto parts"
 msgstr "قطعات خودرو"
@@ -2101,9 +2635,6 @@ msgstr "ست آچار یک‌سر رینگ، ۱۲ عددی"
 
 msgid "Shop"
 msgstr "فروشگاه"
-
-msgid "Offers"
-msgstr "پیشنهادها"
 
 msgid "Repair guides"
 msgstr "راهنمای تعمیر"
@@ -2755,15 +3286,6 @@ msgstr "بنویسید مشتری از اینجا چه چیزهایی می‌ت�
 
 msgid "Tell us which animal you have and what you are looking for."
 msgstr "بگویید چه حیوانی دارید و دنبال چه چیزی هستید."
-
-msgid "Other ways to reach us"
-msgstr "راه‌های دیگر تماس"
-
-msgid "Phone"
-msgstr "تلفن"
-
-msgid "For questions about an order"
-msgstr "برای پرسش درباره سفارش"
 
 msgid "See the status of an order"
 msgstr "دیدن وضعیت سفارش"

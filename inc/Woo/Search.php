@@ -98,7 +98,7 @@ final class Search {
 				$result['products'][] = array(
 					'title' => $product->get_name(),
 					'url'   => $product->get_permalink(),
-					'image' => (string) wp_get_attachment_image_url( $product->get_image_id(), 'woocommerce_gallery_thumbnail' ),
+					'image' => (string) wp_get_attachment_image_url( $product->get_image_id(), 'woocommerce_gallery_thumbnail' ) ?: Card::photo( $product ),
 					'price' => $product->get_price_html(),
 					'icon'  => \LoyalAxisTheme\Icons::get( Card::category_icon( $product ) ?: 'tag', 30 ),
 					'badge' => Card::sale_badge( $product ),

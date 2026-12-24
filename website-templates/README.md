@@ -25,7 +25,7 @@ add_filter( 'loyalaxis_template_dirs', function ( $dirs ) {
 | `pages` | Page key => `title` with `sections` or `content`. The key `blog` becomes the posts page |
 | `menus` | Menu location => items: `title` with `page` (a page key) or `link` (`shop`, `sale`, `account`) |
 | `categories` | Product categories: `slug`, `name`, `icon`, `children` |
-| `products` | Sample products: `name`, `category`, `price`, `sale`, `featured`, `options` |
+| `products` | Sample products: `name`, `category`, `price`, `sale`, `featured`, `options`, `photo` (`<template>/<file>.webp`), `text`, `virtual` |
 | `cta_page` | Page key that the header button opens |
 
 A section is `array( id, settings )`. The ids and their fields are in `inc/Sections/`. The same

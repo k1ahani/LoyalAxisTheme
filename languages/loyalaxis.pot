@@ -8,7 +8,7 @@ msgstr ""
 
 #. Theme Name of the theme
 #: style.css
-#: inc/Elementor/Integration.php:47
+#: inc/Elementor/Integration.php:52
 #: inc/Settings/palette-colors.php:19
 msgid "LoyalAxis"
 msgstr ""
@@ -56,7 +56,7 @@ msgstr ""
 
 #: inc/AccountMenu.php:43
 #: inc/Woo/Checkout.php:77
-#: inc/Woo/Integration.php:144
+#: inc/Woo/Integration.php:145
 msgid "That did not work. Please try again."
 msgstr ""
 
@@ -74,8 +74,8 @@ msgid "Check the spelling or try a shorter word."
 msgstr ""
 
 #: inc/Assets.php:70
-#: inc/Woo/Card.php:137
-#: inc/Woo/Integration.php:143
+#: inc/Woo/Card.php:150
+#: inc/Woo/Integration.php:144
 #: inc/Woo/Product.php:93
 msgid "Out of stock"
 msgstr ""
@@ -123,7 +123,7 @@ msgstr ""
 #: inc/Assets.php:81
 #: inc/Sections/Products.php:14
 #: inc/Settings/Schema.php:210
-#: inc/Woo/CartPage.php:68
+#: inc/Woo/CartPage.php:72
 msgid "Products"
 msgstr ""
 
@@ -132,6 +132,11 @@ msgid "Categories and options"
 msgstr ""
 
 #: inc/Assets.php:83
+#: website-templates/academy/template.php:86
+#: website-templates/academy/template.php:93
+#: website-templates/academy/template.php:122
+#: website-templates/academy/template.php:126
+#: website-templates/academy/template.php:141
 #: website-templates/consulting/template.php:34
 #: website-templates/consulting/template.php:39
 #: website-templates/consulting/template.php:75
@@ -157,12 +162,19 @@ msgstr ""
 #: inc/Sections/Channels.php:27
 #: inc/Sections/Channels.php:31
 #: inc/Sections/Contact.php:26
+#: inc/Sections/CourseFocus.php:31
+#: inc/Sections/CourseHero.php:29
+#: inc/Sections/CoursePlayer.php:28
+#: inc/Sections/CoursePlayer.php:32
+#: inc/Sections/Courses.php:30
 #: inc/Sections/Cta.php:24
 #: inc/Sections/DataUse.php:27
 #: inc/Sections/Faq.php:26
 #: inc/Sections/Features.php:26
 #: inc/Sections/Features.php:31
 #: inc/Sections/Hero.php:28
+#: inc/Sections/LearningPath.php:27
+#: inc/Sections/LearningPath.php:31
 #: inc/Sections/Locations.php:27
 #: inc/Sections/PolicyHead.php:29
 #: inc/Sections/PolicyHead.php:35
@@ -182,6 +194,7 @@ msgstr ""
 #: inc/Sections/Timeline.php:24
 #: inc/Sections/Timeline.php:29
 #: inc/Settings/Palettes.php:54
+#: inc/Woo/Course.php:196
 msgid "Text"
 msgstr ""
 
@@ -292,12 +305,19 @@ msgstr ""
 #: inc/Sections/Channels.php:26
 #: inc/Sections/Channels.php:30
 #: inc/Sections/Contact.php:25
+#: inc/Sections/CourseFocus.php:30
+#: inc/Sections/CourseHero.php:27
+#: inc/Sections/CoursePlayer.php:27
+#: inc/Sections/CoursePlayer.php:31
+#: inc/Sections/Courses.php:29
 #: inc/Sections/Cta.php:23
 #: inc/Sections/DataUse.php:26
 #: inc/Sections/Faq.php:25
 #: inc/Sections/Features.php:25
 #: inc/Sections/Features.php:30
 #: inc/Sections/Hero.php:27
+#: inc/Sections/LearningPath.php:26
+#: inc/Sections/LearningPath.php:30
 #: inc/Sections/Locations.php:26
 #: inc/Sections/Policy.php:31
 #: inc/Sections/PolicyHead.php:28
@@ -409,6 +429,12 @@ msgstr ""
 #: inc/Templates/CommonPages.php:15
 #: inc/Templates/CommonPages.php:48
 #: inc/Templates/CommonPages.php:68
+#: website-templates/academy/template.php:88
+#: website-templates/academy/template.php:98
+#: website-templates/academy/template.php:123
+#: website-templates/academy/template.php:134
+#: website-templates/academy/template.php:136
+#: website-templates/academy/template.php:137
 #: website-templates/auto-parts/template.php:123
 #: website-templates/auto-parts/template.php:133
 #: website-templates/auto-parts/template.php:167
@@ -444,6 +470,7 @@ msgstr ""
 
 #: inc/Elementor/section-widgets.php:140
 #: inc/Templates/CommonPages.php:15
+#: website-templates/academy/template.php:137
 #: website-templates/auto-parts/template.php:168
 #: website-templates/medical/template.php:104
 #: website-templates/medical/template.php:123
@@ -459,6 +486,7 @@ msgstr ""
 #: inc/Elements.php:166
 #: inc/Elements.php:248
 #: inc/Elements.php:287
+#: inc/Sections/CourseHero.php:64
 #: inc/Settings/Schema.php:163
 #: inc/Settings/Schema.php:179
 #: inc/Settings/Schema.php:205
@@ -525,6 +553,8 @@ msgstr ""
 #: inc/Elements.php:247
 #: inc/Elements.php:294
 #: inc/Sections/Categories.php:31
+#: inc/Sections/Courses.php:31
+#: inc/Sections/Courses.php:106
 #: inc/Sections/Spotlight.php:29
 #: inc/Settings/Schema.php:179
 #: inc/Settings/Schema.php:285
@@ -552,7 +582,8 @@ msgstr ""
 
 #: inc/Elements.php:267
 #: inc/Woo/Archive.php:24
-#: inc/Woo/Integration.php:158
+#: inc/Woo/Course.php:83
+#: inc/Woo/Integration.php:159
 #: inc/Woo/ProductInfo.php:42
 msgid "Close"
 msgstr ""
@@ -566,6 +597,10 @@ msgstr ""
 msgid "Choose options"
 msgstr ""
 
+#: inc/Rest.php:36
+msgid "This lesson is not free."
+msgstr ""
+
 #: inc/Sections/Banners.php:16
 #: inc/Sections/Banners.php:27
 #: inc/Sections/Hero.php:62
@@ -573,6 +608,8 @@ msgid "Banners"
 msgstr ""
 
 #: inc/Sections/Banners.php:30
+#: inc/Sections/CourseFocus.php:34
+#: inc/Sections/CourseHero.php:32
 #: inc/Sections/Cta.php:25
 #: inc/Sections/Hero.php:29
 #: inc/Sections/Policy.php:37
@@ -584,6 +621,7 @@ msgid "Button text"
 msgstr ""
 
 #: inc/Sections/Banners.php:31
+#: inc/Sections/LearningPath.php:33
 #: inc/Sections/PolicyHead.php:39
 #: inc/Sections/Services.php:32
 #: inc/Sections/Team.php:31
@@ -592,6 +630,7 @@ msgid "Link"
 msgstr ""
 
 #: inc/Sections/Banners.php:32
+#: inc/Sections/CourseHero.php:34
 #: inc/Sections/Hero.php:33
 #: inc/Sections/Locations.php:33
 #: inc/Sections/Services.php:29
@@ -621,10 +660,13 @@ msgstr ""
 #: inc/Sections/Categories.php:33
 #: inc/Sections/Channels.php:35
 #: inc/Sections/Contact.php:36
+#: inc/Sections/CourseFocus.php:35
+#: inc/Sections/Courses.php:34
 #: inc/Sections/Cta.php:28
 #: inc/Sections/DataUse.php:35
 #: inc/Sections/Faq.php:31
 #: inc/Sections/Features.php:33
+#: inc/Sections/LearningPath.php:35
 #: inc/Sections/Locations.php:37
 #: inc/Sections/Posts.php:26
 #: inc/Sections/Pricing.php:38
@@ -676,8 +718,10 @@ msgid "Ways to contact us"
 msgstr ""
 
 #: inc/Sections/Channels.php:29
+#: inc/Sections/CoursePlayer.php:30
 #: inc/Sections/DataUse.php:29
 #: inc/Sections/Features.php:29
+#: inc/Sections/LearningPath.php:29
 #: inc/Sections/Policy.php:30
 #: inc/Sections/PolicyHead.php:27
 #: inc/Sections/PolicyHead.php:33
@@ -733,10 +777,53 @@ msgstr ""
 msgid "Main heading of the page"
 msgstr ""
 
-#: inc/Sections/Cta.php:14
-msgid "Call to action"
+#: inc/Sections/CourseFocus.php:21
+msgid "One course with its chapters"
 msgstr ""
 
+#: inc/Sections/CourseFocus.php:33
+#: inc/Sections/Products.php:26
+msgid "From these categories"
+msgstr ""
+
+#: inc/Sections/CourseFocus.php:65
+#: website-templates/academy/template.php:105
+msgid "See the course"
+msgstr ""
+
+#: inc/Sections/CourseFocus.php:70
+#: inc/Sections/CourseFocus.php:79
+msgid "Chapters"
+msgstr ""
+
+#: inc/Sections/CourseFocus.php:70
+msgid "The chapters you add to this course in the LMS are listed here."
+msgstr ""
+
+#. translators: %s: number of chapters
+#: inc/Sections/CourseFocus.php:87
+msgid "%s more chapter"
+msgid_plural "%s more chapters"
+msgstr[0] ""
+msgstr[1] ""
+
+#: inc/Sections/CourseHero.php:18
+msgid "Course website banner"
+msgstr ""
+
+#: inc/Sections/CourseHero.php:28
+msgid "Words of the title to highlight"
+msgstr ""
+
+#: inc/Sections/CourseHero.php:30
+msgid "Course search"
+msgstr ""
+
+#: inc/Sections/CourseHero.php:31
+msgid "Categories below the search"
+msgstr ""
+
+#: inc/Sections/CourseHero.php:33
 #: inc/Sections/Cta.php:26
 #: inc/Sections/Hero.php:30
 #: inc/Sections/Policy.php:38
@@ -744,6 +831,66 @@ msgstr ""
 #: inc/Sections/Story.php:31
 #: inc/Settings/Schema.php:168
 msgid "Button link"
+msgstr ""
+
+#: inc/Sections/CourseHero.php:35
+msgid "Text on the paper note"
+msgstr ""
+
+#: inc/Sections/CourseHero.php:36
+msgid "First lessons of a featured course beside the image"
+msgstr ""
+
+#: inc/Sections/CourseHero.php:64
+msgid "Search the courses"
+msgstr ""
+
+#: inc/Sections/CourseHero.php:64
+#: website-templates/academy/template.php:103
+msgid "What do you want to learn?"
+msgstr ""
+
+#: inc/Sections/CoursePlayer.php:18
+#: template-parts/course.php:57
+msgid "Course player"
+msgstr ""
+
+#: inc/Sections/CoursePlayer.php:29
+msgid "Points"
+msgstr ""
+
+#: inc/Sections/CoursePlayer.php:34
+msgid "Image on the computer"
+msgstr ""
+
+#: inc/Sections/CoursePlayer.php:35
+msgid "Image on the phone"
+msgstr ""
+
+#: inc/Sections/CoursePlayer.php:36
+msgid "Download buttons"
+msgstr ""
+
+#: inc/Sections/Courses.php:20
+msgid "Courses by category"
+msgstr ""
+
+#: inc/Sections/Courses.php:33
+msgid "Number of courses"
+msgstr ""
+
+#: inc/Sections/Courses.php:104
+#: website-templates/academy/template.php:84
+#: website-templates/academy/template.php:91
+msgid "All courses"
+msgstr ""
+
+#: inc/Sections/Courses.php:106
+msgid "All"
+msgstr ""
+
+#: inc/Sections/Cta.php:14
+msgid "Call to action"
 msgstr ""
 
 #: inc/Sections/DataUse.php:17
@@ -788,6 +935,7 @@ msgid "Question"
 msgstr ""
 
 #: inc/Sections/Faq.php:29
+#: website-templates/academy/template.php:132
 msgid "Answer"
 msgstr ""
 
@@ -860,6 +1008,18 @@ msgstr ""
 msgid "In a rounded shape"
 msgstr ""
 
+#: inc/Sections/LearningPath.php:17
+msgid "Learning path"
+msgstr ""
+
+#: inc/Sections/LearningPath.php:28
+msgid "Stages"
+msgstr ""
+
+#: inc/Sections/LearningPath.php:32
+msgid "Link text"
+msgstr ""
+
 #: inc/Sections/Locations.php:17
 msgid "Branches and map"
 msgstr ""
@@ -873,7 +1033,7 @@ msgstr ""
 #: inc/Sections/Team.php:29
 #: inc/Sections/Testimonials.php:29
 #: inc/Settings/Schema.php:198
-#: inc/Settings/Schema.php:349
+#: inc/Settings/Schema.php:350
 #: website-templates/services/template.php:86
 #: website-templates/services/template.php:87
 #: website-templates/services/template.php:88
@@ -1016,10 +1176,6 @@ msgstr ""
 
 #: inc/Sections/Pricing.php:36
 msgid "Label on the plan"
-msgstr ""
-
-#: inc/Sections/Products.php:26
-msgid "From these categories"
 msgstr ""
 
 #: inc/Sections/Products.php:27
@@ -1344,7 +1500,7 @@ msgid "Logo and identity"
 msgstr ""
 
 #: inc/Settings/Schema.php:126
-#: inc/Settings/Schema.php:353
+#: inc/Settings/Schema.php:354
 msgid "Logo"
 msgstr ""
 
@@ -1834,282 +1990,290 @@ msgid "Wide image"
 msgstr ""
 
 #: inc/Settings/Schema.php:294
-msgid "Description and reviews"
+msgid "Course page for products with an LMS course"
 msgstr ""
 
 #: inc/Settings/Schema.php:294
-msgid "One after another"
-msgstr ""
-
-#: inc/Settings/Schema.php:294
-msgid "Tabs"
+msgid "Shows the chapters and lessons registered in the LMS module of LoyalAxis, free lessons and the player downloads."
 msgstr ""
 
 #: inc/Settings/Schema.php:295
-msgid "Purchase bar at the bottom on mobile"
+msgid "Description and reviews"
+msgstr ""
+
+#: inc/Settings/Schema.php:295
+msgid "One after another"
+msgstr ""
+
+#: inc/Settings/Schema.php:295
+msgid "Tabs"
 msgstr ""
 
 #: inc/Settings/Schema.php:296
-msgid "Open images full screen"
+msgid "Purchase bar at the bottom on mobile"
 msgstr ""
 
 #: inc/Settings/Schema.php:297
+msgid "Open images full screen"
+msgstr ""
+
+#: inc/Settings/Schema.php:298
 msgid "Enlarge the image under the mouse"
 msgstr ""
 
-#: inc/Settings/Schema.php:298
+#: inc/Settings/Schema.php:299
 msgid "Keep the image visible while the details scroll"
 msgstr ""
 
-#: inc/Settings/Schema.php:298
+#: inc/Settings/Schema.php:299
 msgid "Applies on desktop, when the whole gallery fits on the screen."
 msgstr ""
 
-#: inc/Settings/Schema.php:299
+#: inc/Settings/Schema.php:300
 msgid "Main specifications next to the image"
 msgstr ""
 
-#: inc/Settings/Schema.php:300
+#: inc/Settings/Schema.php:301
 msgid "Related products"
 msgstr ""
 
-#: inc/Settings/Schema.php:301
+#: inc/Settings/Schema.php:302
 msgid "Show when the price and stock last changed"
 msgstr ""
 
-#: inc/Settings/Schema.php:302
+#: inc/Settings/Schema.php:303
 msgid "Return and refund policy"
 msgstr ""
 
-#: inc/Settings/Schema.php:302
+#: inc/Settings/Schema.php:303
 msgid "A button on the product page that opens the text in a window. Without a text here, the refund page chosen in WooCommerce is used."
 msgstr ""
 
-#: inc/Settings/Schema.php:303
+#: inc/Settings/Schema.php:304
 msgid "Title: returns"
 msgstr ""
 
-#: inc/Settings/Schema.php:304
+#: inc/Settings/Schema.php:305
 msgid "Text: returns"
 msgstr ""
 
-#: inc/Settings/Schema.php:305
+#: inc/Settings/Schema.php:306
 msgid "Shipping and delivery methods"
 msgstr ""
 
-#: inc/Settings/Schema.php:305
+#: inc/Settings/Schema.php:306
 msgid "The shipping methods of WooCommerce are listed below your text."
 msgstr ""
 
-#: inc/Settings/Schema.php:306
+#: inc/Settings/Schema.php:307
 msgid "Title: shipping"
 msgstr ""
 
-#: inc/Settings/Schema.php:307
+#: inc/Settings/Schema.php:308
 msgid "Text: shipping"
 msgstr ""
 
-#: inc/Settings/Schema.php:308
+#: inc/Settings/Schema.php:309
 #: inc/Woo/ProductInfo.php:31
 msgid "Customer support"
 msgstr ""
 
-#: inc/Settings/Schema.php:308
+#: inc/Settings/Schema.php:309
 msgid "The phone numbers, email, address and social links of the header and footer settings are listed below your text."
 msgstr ""
 
-#: inc/Settings/Schema.php:309
+#: inc/Settings/Schema.php:310
 msgid "Title: support"
 msgstr ""
 
-#: inc/Settings/Schema.php:310
+#: inc/Settings/Schema.php:311
 msgid "Text: support"
 msgstr ""
 
-#: inc/Settings/Schema.php:314
+#: inc/Settings/Schema.php:315
 msgid "Cart and checkout"
 msgstr ""
 
-#: inc/Settings/Schema.php:318
+#: inc/Settings/Schema.php:319
 msgid "Checkout in steps"
 msgstr ""
 
-#: inc/Settings/Schema.php:318
+#: inc/Settings/Schema.php:319
 msgid "Address, delivery and payment on separate steps. Replaces the block versions of the cart and checkout."
 msgstr ""
 
-#: inc/Settings/Schema.php:319
+#: inc/Settings/Schema.php:320
 msgid "Hide menus during checkout"
 msgstr ""
 
-#: inc/Settings/Schema.php:320
+#: inc/Settings/Schema.php:321
 msgid "Choose from saved addresses"
 msgstr ""
 
-#: inc/Settings/Schema.php:321
+#: inc/Settings/Schema.php:322
 msgid "Choose the address on a map"
 msgstr ""
 
-#: inc/Settings/Schema.php:322
+#: inc/Settings/Schema.php:323
 msgid "The cart icon opens"
 msgstr ""
 
-#: inc/Settings/Schema.php:322
+#: inc/Settings/Schema.php:323
 msgid "A panel below the icon"
 msgstr ""
 
-#: inc/Settings/Schema.php:322
+#: inc/Settings/Schema.php:323
 msgid "A side panel"
 msgstr ""
 
-#: inc/Settings/Schema.php:322
+#: inc/Settings/Schema.php:323
 msgid "The cart page"
 msgstr ""
 
-#: inc/Settings/Schema.php:323
+#: inc/Settings/Schema.php:324
 msgid "After a product is added"
 msgstr ""
 
-#: inc/Settings/Schema.php:323
+#: inc/Settings/Schema.php:324
 msgid "Open the cart panel"
 msgstr ""
 
-#: inc/Settings/Schema.php:323
+#: inc/Settings/Schema.php:324
 msgid "Show a short message"
 msgstr ""
 
-#: inc/Settings/Schema.php:323
+#: inc/Settings/Schema.php:324
 msgid "Go to the cart page"
 msgstr ""
 
-#: inc/Settings/Schema.php:323
+#: inc/Settings/Schema.php:324
 msgid "Go to checkout"
 msgstr ""
 
-#: inc/Settings/Schema.php:324
+#: inc/Settings/Schema.php:325
 msgid "Show the amount left until free shipping"
 msgstr ""
 
-#: inc/Settings/Schema.php:333
+#: inc/Settings/Schema.php:334
 msgid "Installment payment"
 msgstr ""
 
-#: inc/Settings/Schema.php:337
+#: inc/Settings/Schema.php:338
 msgid "Show installments on product pages"
 msgstr ""
 
-#: inc/Settings/Schema.php:337
+#: inc/Settings/Schema.php:338
 msgid "Also shows the terms of the LoyalAxis installment module while it sells in the online store."
 msgstr ""
 
-#: inc/Settings/Schema.php:338
+#: inc/Settings/Schema.php:339
 msgid "Show the installment amount on product cards"
 msgstr ""
 
-#: inc/Settings/Schema.php:341
+#: inc/Settings/Schema.php:342
 msgid "Payment services"
 msgstr ""
 
-#: inc/Settings/Schema.php:347
+#: inc/Settings/Schema.php:348
 msgid "Each product can have its own number of installments, amount and discount: see the Installments tab of the product. The discount is taken off the order when the customer pays with the gateway of that service."
 msgstr ""
 
-#: inc/Settings/Schema.php:350
+#: inc/Settings/Schema.php:351
 msgid "Status"
 msgstr ""
 
-#: inc/Settings/Schema.php:350
+#: inc/Settings/Schema.php:351
 msgid "On"
 msgstr ""
 
-#: inc/Settings/Schema.php:350
+#: inc/Settings/Schema.php:351
 msgid "On while its gateway is active"
 msgstr ""
 
-#: inc/Settings/Schema.php:350
+#: inc/Settings/Schema.php:351
 msgid "Off"
 msgstr ""
 
-#: inc/Settings/Schema.php:351
+#: inc/Settings/Schema.php:352
 msgid "Service"
 msgstr ""
 
-#: inc/Settings/Schema.php:352
+#: inc/Settings/Schema.php:353
 msgid "Payment gateway"
 msgstr ""
 
-#: inc/Settings/Schema.php:354
+#: inc/Settings/Schema.php:355
 msgid "Calculation"
 msgstr ""
 
-#: inc/Settings/Schema.php:354
+#: inc/Settings/Schema.php:355
 msgid "Equal parts, the first when ordering"
 msgstr ""
 
-#: inc/Settings/Schema.php:354
+#: inc/Settings/Schema.php:355
 msgid "Equal parts, the first after a month"
 msgstr ""
 
-#: inc/Settings/Schema.php:354
+#: inc/Settings/Schema.php:355
 msgid "Down payment, then monthly parts"
 msgstr ""
 
-#: inc/Settings/Schema.php:355
+#: inc/Settings/Schema.php:356
 #: inc/Woo/InstallmentsProduct.php:20
 #: inc/Woo/InstallmentsProduct.php:64
 msgid "Installments"
 msgstr ""
 
-#: inc/Settings/Schema.php:356
+#: inc/Settings/Schema.php:357
 msgid "Down payment (%)"
 msgstr ""
 
-#: inc/Settings/Schema.php:357
+#: inc/Settings/Schema.php:358
 msgid "Service fee (%)"
 msgstr ""
 
-#: inc/Settings/Schema.php:358
+#: inc/Settings/Schema.php:359
 msgid "Fee applies"
 msgstr ""
 
-#: inc/Settings/Schema.php:358
+#: inc/Settings/Schema.php:359
 msgid "Once"
 msgstr ""
 
-#: inc/Settings/Schema.php:358
+#: inc/Settings/Schema.php:359
 msgid "Per installment"
 msgstr ""
 
-#: inc/Settings/Schema.php:359
+#: inc/Settings/Schema.php:360
 #: inc/Woo/InstallmentsProduct.php:53
 msgid "Discount (%)"
 msgstr ""
 
-#: inc/Settings/Schema.php:360
+#: inc/Settings/Schema.php:361
 msgid "Round up to (toman)"
 msgstr ""
 
-#: inc/Settings/Schema.php:360
+#: inc/Settings/Schema.php:361
 msgid "Round up to"
 msgstr ""
 
-#: inc/Settings/Schema.php:361
+#: inc/Settings/Schema.php:362
 msgid "Lowest price (toman)"
 msgstr ""
 
-#: inc/Settings/Schema.php:361
+#: inc/Settings/Schema.php:362
 msgid "Lowest price"
 msgstr ""
 
-#: inc/Settings/Schema.php:362
+#: inc/Settings/Schema.php:363
 msgid "Highest price (toman)"
 msgstr ""
 
-#: inc/Settings/Schema.php:362
+#: inc/Settings/Schema.php:363
 msgid "Highest price (0: no limit)"
 msgstr ""
 
-#: inc/Settings/Schema.php:363
+#: inc/Settings/Schema.php:364
 msgid "Note for the customer"
 msgstr ""
 
@@ -2155,6 +2319,10 @@ msgstr ""
 
 #: inc/Templates/CommonPages.php:13
 #: inc/Templates/CommonPages.php:42
+#: website-templates/academy/template.php:87
+#: website-templates/academy/template.php:97
+#: website-templates/academy/template.php:127
+#: website-templates/academy/template.php:128
 #: website-templates/auto-parts/template.php:122
 #: website-templates/auto-parts/template.php:132
 #: website-templates/corporate/template.php:34
@@ -2173,6 +2341,7 @@ msgid "About us"
 msgstr ""
 
 #: inc/Templates/CommonPages.php:15
+#: website-templates/academy/template.php:137
 #: website-templates/auto-parts/template.php:168
 #: website-templates/medical/template.php:123
 #: website-templates/pet-shop/template.php:145
@@ -2225,6 +2394,7 @@ msgstr ""
 
 #: inc/Templates/CommonPages.php:48
 #: inc/Templates/CommonPages.php:66
+#: website-templates/academy/template.php:134
 #: website-templates/pet-shop/template.php:142
 msgid "Do you have a question?"
 msgstr ""
@@ -2526,59 +2696,59 @@ msgid "Show products"
 msgstr ""
 
 #. translators: %s: average rating, 1 to 5
-#: inc/Woo/Card.php:32
+#: inc/Woo/Card.php:33
 msgid "Rated %s out of 5"
 msgstr ""
 
 #. translators: %s: lowest price
-#: inc/Woo/Card.php:77
+#: inc/Woo/Card.php:79
 msgid "From %s"
 msgstr ""
 
 #. translators: %s: discount in percent
-#: inc/Woo/Card.php:130
+#: inc/Woo/Card.php:143
 #: inc/Woo/Reviews.php:46
 msgid "%s%%"
 msgstr ""
 
-#: inc/Woo/Card.php:130
+#: inc/Woo/Card.php:143
 msgid "Sale"
 msgstr ""
 
 #. translators: %s: number of items
-#: inc/Woo/Card.php:143
+#: inc/Woo/Card.php:156
 msgid "%s left"
 msgid_plural "%s left"
 msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: number of pieces in the cart
-#: inc/Woo/CartPage.php:67
+#: inc/Woo/CartPage.php:71
 msgid "%s item"
 msgid_plural "%s items"
 msgstr[0] ""
 msgstr[1] ""
 
-#: inc/Woo/CartPage.php:68
-#: inc/Woo/Integration.php:135
+#: inc/Woo/CartPage.php:72
+#: inc/Woo/Integration.php:136
 msgid "Continue shopping"
 msgstr ""
 
-#: inc/Woo/CartPage.php:79
-#: inc/Woo/CartPage.php:79
+#: inc/Woo/CartPage.php:83
+#: inc/Woo/CartPage.php:83
 msgid "You save"
 msgstr ""
 
-#: inc/Woo/CartPage.php:89
+#: inc/Woo/CartPage.php:93
 #: inc/Woo/Installments.php:388
 #: inc/Woo/Installments.php:405
-#: inc/Woo/Integration.php:132
+#: inc/Woo/Integration.php:133
 #: woocommerce/checkout/review-order.php:123
 msgid "Total"
 msgstr ""
 
-#: inc/Woo/CartPage.php:89
-#: inc/Woo/Integration.php:134
+#: inc/Woo/CartPage.php:93
+#: inc/Woo/Integration.php:135
 #: woocommerce/checkout/form-checkout.php:32
 msgid "Checkout"
 msgstr ""
@@ -2690,6 +2860,161 @@ msgstr ""
 
 #: inc/Woo/Checkout.php:215
 msgid "This order does not need delivery."
+msgstr ""
+
+#: inc/Woo/Course.php:84
+msgid "Loading the lesson…"
+msgstr ""
+
+#: inc/Woo/Course.php:85
+msgid "The lesson could not be opened. Try again later."
+msgstr ""
+
+#: inc/Woo/Course.php:86
+msgid "This browser cannot play the file. The lesson also opens in the course player."
+msgstr ""
+
+#: inc/Woo/Course.php:87
+msgid "Open the PDF"
+msgstr ""
+
+#: inc/Woo/Course.php:88
+#: template-parts/course.php:176
+msgid "Open all chapters"
+msgstr ""
+
+#: inc/Woo/Course.php:89
+msgid "Close all chapters"
+msgstr ""
+
+#: inc/Woo/Course.php:90
+msgid "Copied"
+msgstr ""
+
+#. translators: %s: number of minutes
+#: inc/Woo/Course.php:151
+msgid "%s min"
+msgstr ""
+
+#. translators: %s: number of hours
+#: inc/Woo/Course.php:156
+msgid "%s hour"
+msgid_plural "%s hours"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: 1: hours, 2: minutes, for example "3 hours and 20 min"
+#: inc/Woo/Course.php:159
+msgid "%1$s and %2$s"
+msgstr ""
+
+#. translators: %s: number of lessons
+#: inc/Woo/Course.php:164
+msgid "%s lesson"
+msgid_plural "%s lessons"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: number of chapters
+#: inc/Woo/Course.php:169
+msgid "%s chapter"
+msgid_plural "%s chapters"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: number of videos
+#: inc/Woo/Course.php:178
+msgid "%s video"
+msgid_plural "%s videos"
+msgstr[0] ""
+msgstr[1] ""
+
+#: inc/Woo/Course.php:178
+msgid "Video"
+msgstr ""
+
+#. translators: %s: number of audio lessons
+#: inc/Woo/Course.php:181
+msgid "%s audio lesson"
+msgid_plural "%s audio lessons"
+msgstr[0] ""
+msgstr[1] ""
+
+#: inc/Woo/Course.php:181
+msgid "Audio"
+msgstr ""
+
+#. translators: %s: number of PDF files
+#: inc/Woo/Course.php:184
+msgid "%s PDF"
+msgid_plural "%s PDFs"
+msgstr[0] ""
+msgstr[1] ""
+
+#: inc/Woo/Course.php:184
+msgid "PDF"
+msgstr ""
+
+#. translators: %s: number of quizzes
+#: inc/Woo/Course.php:187
+msgid "%s quiz"
+msgid_plural "%s quizzes"
+msgstr[0] ""
+msgstr[1] ""
+
+#: inc/Woo/Course.php:187
+msgid "Quiz"
+msgstr ""
+
+#. translators: %s: number of exercises
+#: inc/Woo/Course.php:190
+msgid "%s exercise"
+msgid_plural "%s exercises"
+msgstr[0] ""
+msgstr[1] ""
+
+#: inc/Woo/Course.php:190
+msgid "Exercise"
+msgstr ""
+
+#. translators: %s: number of files
+#: inc/Woo/Course.php:193
+msgid "%s file"
+msgid_plural "%s files"
+msgstr[0] ""
+msgstr[1] ""
+
+#: inc/Woo/Course.php:193
+msgid "File"
+msgstr ""
+
+#. translators: %s: number of written lessons
+#: inc/Woo/Course.php:196
+msgid "%s written lesson"
+msgid_plural "%s written lessons"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: 1: finished lessons, 2: all lessons
+#: inc/Woo/Course.php:253
+msgid "%1$s of %2$s done"
+msgstr ""
+
+#: inc/Woo/Course.php:270
+msgid "Done"
+msgstr ""
+
+#: inc/Woo/Course.php:272
+#: inc/Woo/ProductInfo.php:80
+msgid "Free"
+msgstr ""
+
+#: inc/Woo/Course.php:274
+msgid "Free in the player"
+msgstr ""
+
+#: inc/Woo/Course.php:276
+msgid "After purchase"
 msgstr ""
 
 #. translators: %s: number of stars
@@ -2867,11 +3192,11 @@ msgstr ""
 msgid "%1$s: amount of each (%2$s)"
 msgstr ""
 
-#: inc/Woo/Integration.php:130
+#: inc/Woo/Integration.php:131
 msgid "Your cart is empty"
 msgstr ""
 
-#: inc/Woo/Integration.php:131
+#: inc/Woo/Integration.php:132
 #: website-templates/pet-shop/template.php:108
 #: website-templates/pet-shop/template.php:131
 #: website-templates/specialty/template.php:72
@@ -2879,64 +3204,64 @@ msgstr ""
 msgid "Go to the shop"
 msgstr ""
 
-#: inc/Woo/Integration.php:133
+#: inc/Woo/Integration.php:134
 msgid "View cart"
 msgstr ""
 
-#: inc/Woo/Integration.php:136
+#: inc/Woo/Integration.php:137
 msgid "Add to cart"
 msgstr ""
 
-#: inc/Woo/Integration.php:137
+#: inc/Woo/Integration.php:138
 msgid "Remove"
 msgstr ""
 
-#: inc/Woo/Integration.php:138
+#: inc/Woo/Integration.php:139
 msgid "One more"
 msgstr ""
 
-#: inc/Woo/Integration.php:139
+#: inc/Woo/Integration.php:140
 msgid "One less"
 msgstr ""
 
-#: inc/Woo/Integration.php:140
+#: inc/Woo/Integration.php:141
 msgid "Adding to your cart…"
 msgstr ""
 
-#: inc/Woo/Integration.php:141
+#: inc/Woo/Integration.php:142
 msgid "Added to your cart"
 msgstr ""
 
-#: inc/Woo/Integration.php:142
+#: inc/Woo/Integration.php:143
 msgid "Choose all options first"
 msgstr ""
 
 #. translators: %s: amount of money
-#: inc/Woo/Integration.php:146
+#: inc/Woo/Integration.php:147
 msgid "%s left until free shipping"
 msgstr ""
 
-#: inc/Woo/Integration.php:147
+#: inc/Woo/Integration.php:148
 msgid "Shipping is free for this order"
 msgstr ""
 
-#: inc/Woo/Integration.php:158
+#: inc/Woo/Integration.php:159
 msgid "Next image"
 msgstr ""
 
-#: inc/Woo/Integration.php:158
+#: inc/Woo/Integration.php:159
 msgid "Previous image"
 msgstr ""
 
-#: inc/Woo/Integration.php:158
+#: inc/Woo/Integration.php:159
 msgid "View full size"
 msgstr ""
 
-#: inc/Woo/Integration.php:158
+#: inc/Woo/Integration.php:159
 msgid "Show more"
 msgstr ""
 
-#: inc/Woo/Integration.php:158
+#: inc/Woo/Integration.php:159
 msgid "Show less"
 msgstr ""
 
@@ -2953,7 +3278,7 @@ msgstr ""
 msgid "A code such as #d33a2c. Leave it empty for a text button."
 msgstr ""
 
-#: inc/Woo/Product.php:226
+#: inc/Woo/Product.php:230
 msgid "Specifications"
 msgstr ""
 
@@ -2980,10 +3305,6 @@ msgstr ""
 #. translators: %s: amount of money
 #: inc/Woo/ProductInfo.php:79
 msgid "Free from %s"
-msgstr ""
-
-#: inc/Woo/ProductInfo.php:80
-msgid "Free"
 msgstr ""
 
 #: inc/Woo/ProductInfo.php:85
@@ -3065,6 +3386,7 @@ msgid "Last name"
 msgstr ""
 
 #: template-parts/account-menu.php:88
+#: website-templates/academy/template.php:110
 msgid "Finish"
 msgstr ""
 
@@ -3074,6 +3396,110 @@ msgstr ""
 
 #: template-parts/account-menu.php:98
 msgid "Create an account"
+msgstr ""
+
+#. translators: %s: number of days
+#: template-parts/course.php:48
+msgid "Access for %s day"
+msgid_plural "Access for %s days"
+msgstr[0] ""
+msgstr[1] ""
+
+#: template-parts/course.php:48
+msgid "Access without a time limit"
+msgstr ""
+
+#: template-parts/course.php:51
+msgid "Certificate at the end of the course"
+msgstr ""
+
+#: template-parts/course.php:55
+#: template-parts/course.php:162
+msgid "Chapters and lessons"
+msgstr ""
+
+#: template-parts/course.php:60
+#: template-parts/course.php:90
+#: template-parts/course.php:203
+msgid "Instructor"
+msgstr ""
+
+#: template-parts/course.php:90
+msgid "Training center"
+msgstr ""
+
+#: template-parts/course.php:100
+msgid "Open a free lesson"
+msgstr ""
+
+#: template-parts/course.php:109
+msgid "You have this course"
+msgstr ""
+
+#. translators: %s: percentage of the course that is finished
+#: template-parts/course.php:111
+msgid "%s%% finished"
+msgstr ""
+
+#: template-parts/course.php:111
+msgid "Your progress"
+msgstr ""
+
+#. translators: %s: date
+#: template-parts/course.php:114
+msgid "Your access ends on %s"
+msgstr ""
+
+#: template-parts/course.php:120
+msgid "Watch it in the player"
+msgstr ""
+
+#: template-parts/course.php:122
+msgid "Buy it again"
+msgstr ""
+
+#: template-parts/course.php:133
+msgid "What you get"
+msgstr ""
+
+#: template-parts/course.php:153
+msgid "Parts of this page"
+msgstr ""
+
+#: template-parts/course.php:166
+msgid "The lessons open in the course player."
+msgstr ""
+
+#: template-parts/course.php:168
+msgid "You can open the lessons marked as free here. The others open in the course player after you buy."
+msgstr ""
+
+#: template-parts/course.php:170
+msgid "The lessons open in the course player after you buy."
+msgstr ""
+
+#: template-parts/course.php:191
+msgid "Watch the lessons in the course player"
+msgstr ""
+
+#: template-parts/course.php:193
+msgid "Install the player on your device."
+msgstr ""
+
+#: template-parts/course.php:194
+msgid "Enter the address of this website:"
+msgstr ""
+
+#: template-parts/course.php:194
+msgid "Copy"
+msgstr ""
+
+#: template-parts/course.php:195
+msgid "Sign in with the account you buy the course with. Your courses are listed there."
+msgstr ""
+
+#: template-parts/course.php:221
+msgid "About this course"
 msgstr ""
 
 #: template-parts/footer/columns.php:16
@@ -3092,6 +3518,376 @@ msgstr ""
 
 #: template-parts/post-list.php:40
 msgid "Nothing was found. Try another word."
+msgstr ""
+
+#: website-templates/academy/template.php:21
+msgid "Online courses"
+msgstr ""
+
+#: website-templates/academy/template.php:22
+msgid "Courses with chapters and lessons from the LMS, played in the course player."
+msgstr ""
+
+#: website-templates/academy/template.php:24
+#: website-templates/academy/template.php:128
+msgid "Write here who teaches, what your courses cover, and how students can ask questions."
+msgstr ""
+
+#: website-templates/academy/template.php:58
+msgid "Programming"
+msgstr ""
+
+#: website-templates/academy/template.php:59
+msgid "Design and illustration"
+msgstr ""
+
+#: website-templates/academy/template.php:60
+msgid "Photography and video"
+msgstr ""
+
+#: website-templates/academy/template.php:61
+msgid "Languages"
+msgstr ""
+
+#: website-templates/academy/template.php:62
+msgid "Music"
+msgstr ""
+
+#: website-templates/academy/template.php:63
+msgid "Cooking"
+msgstr ""
+
+#: website-templates/academy/template.php:64
+msgid "Business"
+msgstr ""
+
+#: website-templates/academy/template.php:65
+msgid "Reading and writing"
+msgstr ""
+
+#: website-templates/academy/template.php:68
+msgid "Build your first website"
+msgstr ""
+
+#: website-templates/academy/template.php:68
+msgid "HTML, CSS and a little JavaScript, from an empty file to a page you can publish."
+msgstr ""
+
+#: website-templates/academy/template.php:69
+msgid "Python for data work"
+msgstr ""
+
+#: website-templates/academy/template.php:69
+msgid "Read files, clean tables and draw charts with Python."
+msgstr ""
+
+#: website-templates/academy/template.php:70
+msgid "Drawing with colored pencils"
+msgstr ""
+
+#: website-templates/academy/template.php:70
+msgid "Layering, shading and mixing colors, with an exercise in each chapter."
+msgstr ""
+
+#: website-templates/academy/template.php:71
+msgid "Color for designers"
+msgstr ""
+
+#: website-templates/academy/template.php:71
+msgid "Choose palettes that stay readable on a screen and in print."
+msgstr ""
+
+#: website-templates/academy/template.php:72
+msgid "Studio photography basics"
+msgstr ""
+
+#: website-templates/academy/template.php:72
+msgid "Camera settings, light and background for product and portrait photos."
+msgstr ""
+
+#: website-templates/academy/template.php:73
+msgid "Better photos with your phone"
+msgstr ""
+
+#: website-templates/academy/template.php:73
+msgid "Framing, light and editing with the apps already on your phone."
+msgstr ""
+
+#: website-templates/academy/template.php:74
+msgid "English vocabulary in context"
+msgstr ""
+
+#: website-templates/academy/template.php:74
+msgid "Everyday words in short texts, with a quiz after each topic."
+msgstr ""
+
+#: website-templates/academy/template.php:75
+msgid "Acoustic guitar from the first chord"
+msgstr ""
+
+#: website-templates/academy/template.php:75
+msgid "Tuning, open chords and strumming patterns for beginners."
+msgstr ""
+
+#: website-templates/academy/template.php:76
+msgid "Record a podcast at home"
+msgstr ""
+
+#: website-templates/academy/template.php:76
+msgid "Microphone placement, recording and editing a finished episode."
+msgstr ""
+
+#: website-templates/academy/template.php:77
+msgid "Fresh pasta at home"
+msgstr ""
+
+#: website-templates/academy/template.php:77
+msgid "Dough, shapes and four sauces."
+msgstr ""
+
+#: website-templates/academy/template.php:78
+msgid "Bread and pastry for beginners"
+msgstr ""
+
+#: website-templates/academy/template.php:78
+msgid "Weighing, kneading and proofing, with recipes for a home oven."
+msgstr ""
+
+#: website-templates/academy/template.php:79
+msgid "Run meetings that end on time"
+msgstr ""
+
+#: website-templates/academy/template.php:79
+msgid "Agenda, roles and notes for teams of any size."
+msgstr ""
+
+#: website-templates/academy/template.php:80
+msgid "Write a short story"
+msgstr ""
+
+#: website-templates/academy/template.php:80
+msgid "Character, scene and dialogue, with a draft to finish by the last chapter."
+msgstr ""
+
+#: website-templates/academy/template.php:85
+#: website-templates/academy/template.php:92
+#: website-templates/auto-parts/template.php:120
+#: website-templates/auto-parts/template.php:127
+#: website-templates/auto-parts/template.php:145
+#: website-templates/pet-shop/template.php:90
+#: website-templates/pet-shop/template.php:97
+#: website-templates/store/template.php:117
+#: website-templates/store/template.php:124
+msgid "Offers"
+msgstr ""
+
+#: website-templates/academy/template.php:96
+#: website-templates/academy/template.php:140
+msgid "My account"
+msgstr ""
+
+#: website-templates/academy/template.php:102
+msgid "Learn a skill you can use this week"
+msgstr ""
+
+#: website-templates/academy/template.php:102
+msgid "this week"
+msgstr ""
+
+#: website-templates/academy/template.php:102
+msgid "Short lessons in chapters, with exercises to practice what you saw. Watch on your computer or phone."
+msgstr ""
+
+#: website-templates/academy/template.php:102
+msgid "Stop, take notes, go on later"
+msgstr ""
+
+#: website-templates/academy/template.php:104
+msgid "Choose a course"
+msgstr ""
+
+#: website-templates/academy/template.php:104
+msgid "Each course page lists its chapters and lessons."
+msgstr ""
+
+#: website-templates/academy/template.php:105
+msgid "Look inside a course"
+msgstr ""
+
+#: website-templates/academy/template.php:105
+msgid "Read the table of contents before you decide."
+msgstr ""
+
+#: website-templates/academy/template.php:106
+msgid "How a course works"
+msgstr ""
+
+#: website-templates/academy/template.php:107
+msgid "Choose"
+msgstr ""
+
+#: website-templates/academy/template.php:107
+msgid "Read the chapters and open the free lessons."
+msgstr ""
+
+#: website-templates/academy/template.php:107
+#: website-templates/academy/template.php:128
+msgid "See all courses"
+msgstr ""
+
+#: website-templates/academy/template.php:108
+msgid "Watch"
+msgstr ""
+
+#: website-templates/academy/template.php:108
+msgid "Sign in to the player and start with the first chapter."
+msgstr ""
+
+#: website-templates/academy/template.php:109
+msgid "Practice"
+msgstr ""
+
+#: website-templates/academy/template.php:109
+msgid "Do the exercises and quizzes your instructor added."
+msgstr ""
+
+#: website-templates/academy/template.php:110
+msgid "Your progress is saved in the player until the last lesson."
+msgstr ""
+
+#: website-templates/academy/template.php:112
+msgid "Your lessons in one player"
+msgstr ""
+
+#: website-templates/academy/template.php:112
+msgid "Install the player, enter the address of this website, and sign in with your account."
+msgstr ""
+
+#: website-templates/academy/template.php:113
+msgid "Chapters beside the video"
+msgstr ""
+
+#: website-templates/academy/template.php:113
+msgid "Move between lessons without leaving the player."
+msgstr ""
+
+#: website-templates/academy/template.php:114
+msgid "Go on where you stopped"
+msgstr ""
+
+#: website-templates/academy/template.php:114
+msgid "The player remembers your place in each lesson."
+msgstr ""
+
+#: website-templates/academy/template.php:115
+msgid "Exercises and quizzes"
+msgstr ""
+
+#: website-templates/academy/template.php:115
+msgid "Answer them next to the lesson they belong to."
+msgstr ""
+
+#: website-templates/academy/template.php:117
+msgid "Before you start"
+msgstr ""
+
+#: website-templates/academy/template.php:118
+msgid "How do I open a course after I buy it?"
+msgstr ""
+
+#: website-templates/academy/template.php:118
+msgid "Install the course player, enter the address of this website, and sign in with the account you used for the order."
+msgstr ""
+
+#: website-templates/academy/template.php:119
+msgid "Can I see a lesson before I buy?"
+msgstr ""
+
+#: website-templates/academy/template.php:119
+msgid "Lessons marked as free on the course page open without an account."
+msgstr ""
+
+#: website-templates/academy/template.php:120
+msgid "How long can I use a course?"
+msgstr ""
+
+#: website-templates/academy/template.php:120
+msgid "The course page shows the access time next to the price."
+msgstr ""
+
+#: website-templates/academy/template.php:123
+msgid "Not sure which course fits you?"
+msgstr ""
+
+#: website-templates/academy/template.php:123
+msgid "Tell us what you know already and what you want to make."
+msgstr ""
+
+#: website-templates/academy/template.php:128
+msgid "Who teaches here"
+msgstr ""
+
+#: website-templates/academy/template.php:128
+msgid "Courses in chapters and lessons"
+msgstr ""
+
+#: website-templates/academy/template.php:129
+msgid "How we make a course"
+msgstr ""
+
+#: website-templates/academy/template.php:130
+msgid "Plan"
+msgstr ""
+
+#: website-templates/academy/template.php:130
+msgid "Sample text: write how you choose the topics of a course."
+msgstr ""
+
+#: website-templates/academy/template.php:131
+msgid "Record"
+msgstr ""
+
+#: website-templates/academy/template.php:131
+msgid "Sample text: write where and how you record the lessons."
+msgstr ""
+
+#: website-templates/academy/template.php:132
+msgid "Sample text: write who answers the questions of students, and when."
+msgstr ""
+
+#: website-templates/academy/template.php:137
+msgid "Ask about a course, your account or the player."
+msgstr ""
+
+#: website-templates/academy/template.php:138
+#: website-templates/pet-shop/template.php:146
+msgid "Other ways to reach us"
+msgstr ""
+
+#: website-templates/academy/template.php:139
+#: website-templates/pet-shop/template.php:147
+msgid "Phone"
+msgstr ""
+
+#: website-templates/academy/template.php:139
+#: website-templates/pet-shop/template.php:147
+msgid "For questions about an order"
+msgstr ""
+
+#: website-templates/academy/template.php:140
+msgid "See your orders and downloads"
+msgstr ""
+
+#: website-templates/academy/template.php:140
+msgid "Open my account"
+msgstr ""
+
+#: website-templates/academy/template.php:141
+msgid "Short reads between lessons"
+msgstr ""
+
+#: website-templates/academy/template.php:141
+msgid "Read the articles"
 msgstr ""
 
 #: website-templates/auto-parts/template.php:13
@@ -3238,16 +4034,6 @@ msgstr ""
 #: website-templates/store/template.php:116
 #: website-templates/store/template.php:123
 msgid "Shop"
-msgstr ""
-
-#: website-templates/auto-parts/template.php:120
-#: website-templates/auto-parts/template.php:127
-#: website-templates/auto-parts/template.php:145
-#: website-templates/pet-shop/template.php:90
-#: website-templates/pet-shop/template.php:97
-#: website-templates/store/template.php:117
-#: website-templates/store/template.php:124
-msgid "Offers"
 msgstr ""
 
 #: website-templates/auto-parts/template.php:121
@@ -4193,18 +4979,6 @@ msgstr ""
 
 #: website-templates/pet-shop/template.php:145
 msgid "Tell us which animal you have and what you are looking for."
-msgstr ""
-
-#: website-templates/pet-shop/template.php:146
-msgid "Other ways to reach us"
-msgstr ""
-
-#: website-templates/pet-shop/template.php:147
-msgid "Phone"
-msgstr ""
-
-#: website-templates/pet-shop/template.php:147
-msgid "For questions about an order"
 msgstr ""
 
 #: website-templates/pet-shop/template.php:148

@@ -2,6 +2,8 @@
 
 namespace LoyalAxisTheme\Templates;
 
+use LoyalAxisTheme\Sections\Categories;
+
 defined( 'ABSPATH' ) || exit;
 
 /** Sample products of a website template: saved by the importer, or only shown in a preview. */
@@ -25,6 +27,13 @@ final class Samples {
 		$product->set_status( 'publish' );
 		$product->set_short_description( $item['text'] ?? '' );
 		$product->set_featured( ! empty( $item['featured'] ) );
+		if ( ! empty( $item['photo'] ) ) {
+			$product->update_meta_data( Categories::PHOTO, $item['photo'] );
+		}
+		if ( ! $options && ! empty( $item['virtual'] ) ) {
+			$product->set_virtual( true );
+			$product->set_sold_individually( true );
+		}
 		if ( ! $options ) {
 			$product->set_regular_price( self::price( $item, 'price' ) );
 			$product->set_sale_price( self::price( $item, 'sale' ) );
@@ -54,6 +63,7 @@ final class Samples {
 			// A product with options is shown with its first one.
 			$product = self::product( empty( $item['options'] ) ? $item : array_merge( $item, $item['options']['values'][0], array( 'name' => $item['name'], 'options' => array() ) ) );
 			$product->update_meta_data( '_loyalaxis_icon', $icons[ $item['category'] ] ?? 'tag' );
+			$product->update_meta_data( '_loyalaxis_in', implode( ' ', array_filter( $in ) ) );
 			$list[] = $product;
 		}
 
