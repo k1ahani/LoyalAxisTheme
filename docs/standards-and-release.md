@@ -40,7 +40,7 @@ its translator. To start a language, add its locale to `tools/languages.txt` and
    360, 768 and 1280 px.
 2. Order something: add to the cart, change the address, pay with a test gateway.
 3. Deactivate la24core, WooCommerce and Elementor in turn and open the home page.
-4. `php tools/check-palettes.php`
+4. `php tools/check-palettes.php` and `php tools/test-settings.php`
 5. Add the changes to `CHANGELOG.md`.
 
 ## Release

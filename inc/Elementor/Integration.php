@@ -11,6 +11,9 @@ final class Integration {
 
 	const CATEGORY = 'loyalaxis';
 
+	/** Sections for company home pages have a group of their own in the editor. */
+	const CATEGORY_COMPANY = 'loyalaxis-company';
+
 	/** Section id => widget class. Sections added by a filter bring their own widget class. */
 	const SECTIONS = array(
 		'hero'         => Widgets\Hero::class,
@@ -42,6 +45,20 @@ final class Integration {
 		'course-focus'  => Widgets\CourseFocus::class,
 		'course-player' => Widgets\CoursePlayer::class,
 		'learning-path' => Widgets\LearningPath::class,
+		'corp-hero'     => Widgets\CorpHero::class,
+		'corp-clients'  => Widgets\CorpClients::class,
+		'corp-services' => Widgets\CorpServices::class,
+		'corp-benefits' => Widgets\CorpBenefits::class,
+		'corp-explorer' => Widgets\CorpExplorer::class,
+		'corp-projects' => Widgets\CorpProjects::class,
+		'corp-compare'  => Widgets\CorpCompare::class,
+		'corp-figures'  => Widgets\CorpFigures::class,
+		'corp-process'  => Widgets\CorpProcess::class,
+		'corp-quotes'   => Widgets\CorpQuotes::class,
+		'corp-plans'    => Widgets\CorpPlans::class,
+		'corp-team'     => Widgets\CorpTeam::class,
+		'corp-faq'      => Widgets\CorpFaq::class,
+		'corp-cta'      => Widgets\CorpCta::class,
 	);
 
 	public static function boot(): void {
@@ -50,6 +67,7 @@ final class Integration {
 		} );
 		add_action( 'elementor/elements/categories_registered', static function ( $manager ) {
 			$manager->add_category( self::CATEGORY, array( 'title' => __( 'LoyalAxis', 'loyalaxis' ), 'icon' => 'eicon-site-identity' ) );
+			$manager->add_category( self::CATEGORY_COMPANY, array( 'title' => __( 'LoyalAxis: company website', 'loyalaxis' ), 'icon' => 'eicon-site-identity' ) );
 		} );
 		add_action( 'elementor/widgets/register', array( __CLASS__, 'widgets' ) );
 	}

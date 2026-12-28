@@ -2,6 +2,20 @@
 
 ## Unreleased
 
+- Site Identity in the settings: site title, tagline and site icon.
+- Separate logos for light and dark mode in the header and in the footer. They change with the light and
+  dark switch.
+- Custom JavaScript in the settings: scripts such as Google Analytics, Google Tag Manager and Microsoft
+  Clarity, each with its place in the page and the pages it runs on. Only administrators can change them.
+- Code editor with syntax colors for JavaScript and CSS.
+- New design of the company template, with a services, a projects and an about page. Websites that use the
+  template keep their pages.
+- Fourteen sections and Elementor widgets for company websites, among them a picture comparison, tabs,
+  projects with a filter, figures, client comments and plans with two prices.
+- Color palette "Blueprint", Latin font Archivo, header design "Floating bar" and footer design "Large
+  closing line".
+- Section widgets in Elementor have colors for dark mode. The company widgets also have sizes and columns
+  per screen width.
 - Sliders have arrows, dots, dragging and autoplay. Before, a mouse could not move them.
 - New product page: price with discount and saved amount, color buttons, photos that follow the
   variation, folding description, new specifications, reviews and related products.

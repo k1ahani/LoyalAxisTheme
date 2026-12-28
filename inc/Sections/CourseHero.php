@@ -22,6 +22,10 @@ final class CourseHero extends Section {
 		return 'eicon-play-o';
 	}
 
+	public function opens_page(): bool {
+		return true;
+	}
+
 	public function fields(): array {
 		return array(
 			'title'   => array( 'text', __( 'Title', 'loyalaxis' ), '' ),

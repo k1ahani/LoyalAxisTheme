@@ -99,6 +99,19 @@ final class Css {
 				'preload' => $url,
 			);
 		}
+		if ( $choice === 'archivo' ) {
+			$url   = $dir . 'archivo-latin.woff2';
+			$range = static function ( $face, $range ) {
+				return str_replace( 'font-display:swap', 'font-display:swap;unicode-range:' . $range, $face );
+			};
+
+			return array(
+				'face'    => $range( $face( 'Archivo', $url, '400 800' ), 'U+0-FF,U+131,U+152-153,U+2BB-2BC,U+2C6,U+2DA,U+2DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD' )
+					. $range( $face( 'Archivo', $dir . 'archivo-latin-ext.woff2', '400 800' ), 'U+100-130,U+132-151,U+154-2BA,U+2BD-2C5,U+2C7-2CC,U+2CE-2D7,U+2DD-2FF,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+20A0-20AB,U+20AD-20C4,U+2113' ),
+				'stack'   => 'Archivo,' . $system,
+				'preload' => $url,
+			);
+		}
 		if ( $choice === 'custom' && Options::get( 'font_custom_url' ) ) {
 			$url = Options::get( 'font_custom_url' );
 

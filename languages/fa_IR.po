@@ -94,6 +94,9 @@ msgstr "نوشته‌ها"
 msgid "See all results"
 msgstr "دیدن همه نتیجه‌ها"
 
+msgid "LoyalAxis: company website"
+msgstr "LoyalAxis: سایت شرکتی"
+
 msgid "Style"
 msgstr "ظاهر"
 
@@ -172,6 +175,9 @@ msgstr "نمادهای اعتماد"
 msgid "Copyright line"
 msgstr "خط حق نشر"
 
+msgid "Tagline with button"
+msgstr "شعار سایت با دکمه"
+
 msgid "Blog list"
 msgstr "فهرست وبلاگ"
 
@@ -216,6 +222,21 @@ msgstr "عنوان"
 
 msgid "Space above and below"
 msgstr "فاصله بالا و پایین"
+
+msgid "Colors in dark mode"
+msgstr "رنگ‌ها در حالت تاریک"
+
+msgid "Sizes and columns"
+msgstr "اندازه‌ها و ستون‌ها"
+
+msgid "Heading position"
+msgstr "محل عنوان"
+
+msgid "At the start"
+msgstr "در ابتدای سطر"
+
+msgid "In the middle"
+msgstr "وسط"
 
 msgid "Contact us"
 msgstr "تماس با ما"
@@ -355,6 +376,354 @@ msgstr "عکس، وقتی فرم ندارد"
 msgid "Main heading of the page"
 msgstr "عنوان اصلی صفحه"
 
+msgid "Small line above the title"
+msgstr "سطر کوچک بالای عنوان"
+
+msgid "Title. Words between *asterisks* are highlighted."
+msgstr "عنوان. واژه‌های بین دو *ستاره* برجسته می‌شوند."
+
+msgid "Background"
+msgstr "پس‌زمینه"
+
+msgid "This is the title of the page (H1)"
+msgstr "این عنوان اصلی صفحه است (H1)"
+
+msgid "Plain"
+msgstr "ساده"
+
+msgid "Tinted"
+msgstr "رنگ ملایم"
+
+msgid "Drawing grid"
+msgstr "شبکه نقشه‌کشی"
+
+msgid "Dark, in both modes"
+msgstr "تیره، در هر دو حالت"
+
+msgid "Corner rounding"
+msgstr "گردی گوشه‌ها"
+
+msgid "Number of columns"
+msgstr "تعداد ستون‌ها"
+
+msgid "Space between the items"
+msgstr "فاصله بین موارد"
+
+msgid "Move the border between the two pictures"
+msgstr "جابه‌جا کردن مرز دو تصویر"
+
+msgid "Company: benefits"
+msgstr "شرکتی: مزیت‌ها"
+
+msgid "Cells with thin lines"
+msgstr "خانه‌ها با خط نازک"
+
+msgid "List beside the title"
+msgstr "فهرست کنار عنوان"
+
+msgid "Items"
+msgstr "موارد"
+
+msgid "Company: clients and partners"
+msgstr "شرکتی: مشتریان و همکاران"
+
+msgid "Moving row"
+msgstr "ردیف متحرک"
+
+msgid "Grid"
+msgstr "شبکه‌ای"
+
+msgid "Seconds for one round"
+msgstr "زمان یک دور به ثانیه"
+
+msgid "Clients"
+msgstr "مشتریان"
+
+msgid "Name"
+msgstr "نام"
+
+msgid "Logo, light mode"
+msgstr "لوگو در حالت روشن"
+
+msgid "Logo, dark mode"
+msgstr "لوگو در حالت تاریک"
+
+msgid "Height of the logos"
+msgstr "ارتفاع لوگوها"
+
+msgid "Stop the movement"
+msgstr "توقف حرکت"
+
+msgid "Company: before and after"
+msgstr "شرکتی: قبل و بعد"
+
+msgid "Picture before"
+msgstr "تصویر قبل"
+
+msgid "Label of the picture before"
+msgstr "برچسب تصویر قبل"
+
+msgid "Before"
+msgstr "قبل"
+
+msgid "Picture after"
+msgstr "تصویر بعد"
+
+msgid "Label of the picture after"
+msgstr "برچسب تصویر بعد"
+
+msgid "After"
+msgstr "بعد"
+
+msgid "Short points, one per line"
+msgstr "نکته‌های کوتاه، هر کدام در یک خط"
+
+msgid "Height"
+msgstr "ارتفاع"
+
+msgid "Company: call to action"
+msgstr "شرکتی: دعوت به اقدام"
+
+msgid "Button link"
+msgstr "پیوند دکمه"
+
+msgid "Second button"
+msgstr "دکمه دوم"
+
+msgid "Second button link"
+msgstr "پیوند دکمه دوم"
+
+msgid "Company: interactive tabs"
+msgstr "شرکتی: تب‌های تعاملی"
+
+msgid "Contents of the tabs"
+msgstr "محتوای تب‌ها"
+
+msgid "Link text"
+msgstr "متن پیوند"
+
+msgid "Seconds per tab (0: visitors change them)"
+msgstr "ثانیه برای هر تب (۰: بازدیدکننده خودش عوض می‌کند)"
+
+msgid "Company: questions"
+msgstr "شرکتی: پرسش‌ها"
+
+msgid "Questions"
+msgstr "پرسش‌ها"
+
+msgid "Question"
+msgstr "پرسش"
+
+msgid "Answer"
+msgstr "پاسخ"
+
+msgid "First answer open"
+msgstr "پاسخ اول باز باشد"
+
+msgid "Card: title"
+msgstr "کارت: عنوان"
+
+msgid "Card: text"
+msgstr "کارت: متن"
+
+msgid "Company: figures"
+msgstr "شرکتی: آمار"
+
+msgid "Figures"
+msgstr "آمار"
+
+msgid "Figure"
+msgstr "عدد"
+
+msgid "Sign after it, for example % or +"
+msgstr "علامت بعد از عدد، مثل % یا +"
+
+msgid "Label"
+msgstr "برچسب"
+
+msgid "Explanation"
+msgstr "توضیح"
+
+msgid "Bar below it, in percent (0: no bar)"
+msgstr "نوار زیر عدد، به درصد (۰: بدون نوار)"
+
+msgid "Count up"
+msgstr "شمارش از صفر"
+
+msgid "Company: opening"
+msgstr "شرکتی: بخش آغازین"
+
+msgid "Two pictures with a handle between them"
+msgstr "دو تصویر با دستگیره بین آن‌ها"
+
+msgid "Text beside a photo"
+msgstr "متن کنار عکس"
+
+msgid "Text on a photo or video"
+msgstr "متن روی عکس یا ویدیو"
+
+msgid "Title of a page, without a picture"
+msgstr "عنوان برگه، بدون تصویر"
+
+msgid "Picture before, for example the drawing"
+msgstr "تصویر قبل، برای مثال نقشه"
+
+msgid "Label of the image"
+msgstr "برچسب تصویر"
+
+msgid "Address of an MP4 video without sound"
+msgstr "آدرس ویدیوی MP4 بدون صدا"
+
+msgid "Company: plans and prices"
+msgstr "شرکتی: پلن‌ها و قیمت‌ها"
+
+msgid "Plans"
+msgstr "پلن‌ها"
+
+msgid "For whom"
+msgstr "مناسب چه کسی"
+
+msgid "Price"
+msgstr "قیمت"
+
+msgid "Unit, for example \"per month\""
+msgstr "واحد، مثلاً «ماهانه»"
+
+msgid "Second price, for example for a year"
+msgstr "قیمت دوم، برای مثال برای یک سال"
+
+msgid "Unit of the second price"
+msgstr "واحد قیمت دوم"
+
+msgid "What it includes, one per line. A line that begins with - is shown as not included."
+msgstr "موارد هر پلن، هر کدام در یک خط. خطی که با - شروع شود، به‌عنوان مورد خارج از پلن نشان داده می‌شود."
+
+msgid "Highlight this plan"
+msgstr "برجسته کردن این پلن"
+
+msgid "Label on the plan"
+msgstr "برچسب روی پلن"
+
+msgid "Switch: name of the first price"
+msgstr "کلید: نام قیمت اول"
+
+msgid "Monthly"
+msgstr "ماهانه"
+
+msgid "Switch: name of the second price"
+msgstr "کلید: نام قیمت دوم"
+
+msgid "Yearly"
+msgstr "سالانه"
+
+msgid "Note beside the second price, for example \"Two months free\""
+msgstr "یادداشت کنار قیمت دوم، مثل «دو ماه رایگان»"
+
+msgid "Not included:"
+msgstr "شامل نمی‌شود:"
+
+msgid "Company: steps of a project"
+msgstr "شرکتی: مراحل پروژه"
+
+msgid "Steps"
+msgstr "مرحله‌ها"
+
+msgid "Duration or result"
+msgstr "مدت یا نتیجه"
+
+msgid "Company: projects"
+msgstr "شرکتی: پروژه‌ها"
+
+msgid "Pictures of different sizes"
+msgstr "تصویرهایی با اندازه‌های متفاوت"
+
+msgid "Row that scrolls sideways"
+msgstr "ردیف با پیمایش افقی"
+
+msgid "Projects"
+msgstr "پروژه‌ها"
+
+msgid "Kind, used as a filter"
+msgstr "نوع پروژه، برای فیلتر"
+
+msgid "Place, year or size"
+msgstr "محل، سال یا متراژ"
+
+msgid "Filter by kind"
+msgstr "فیلتر بر اساس نوع"
+
+msgid "Link below the title"
+msgstr "پیوند زیر عنوان"
+
+msgid "Address of that link"
+msgstr "آدرس این پیوند"
+
+msgid "Height of the pictures"
+msgstr "ارتفاع تصویرها"
+
+msgid "All"
+msgstr "همه"
+
+msgid "Company: what clients say"
+msgstr "شرکتی: نظر مشتریان"
+
+msgid "One at a time, large"
+msgstr "یکی‌یکی، با متن درشت"
+
+msgid "All beside each other"
+msgstr "همه کنار هم"
+
+msgid "Comments"
+msgstr "نظرها"
+
+msgid "Comment"
+msgstr "نظر"
+
+msgid "Role and company"
+msgstr "سمت و شرکت"
+
+msgid "Photo"
+msgstr "عکس"
+
+msgid "Stars, 1 to 5 (0: none)"
+msgstr "ستاره، ۱ تا ۵ (۰: بدون ستاره)"
+
+msgid "%s of 5 stars"
+msgstr "%s ستاره از ۵"
+
+msgid "Company: services"
+msgstr "شرکتی: خدمات"
+
+msgid "Photo tiles"
+msgstr "کاشی‌های تصویری"
+
+msgid "Rows with a photo"
+msgstr "ردیف‌ها با عکس"
+
+msgid "Services"
+msgstr "خدمات"
+
+msgid "Height of the tiles"
+msgstr "ارتفاع کاشی‌ها"
+
+msgid "Company: team"
+msgstr "شرکتی: تیم"
+
+msgid "People"
+msgstr "افراد"
+
+msgid "Role"
+msgstr "سمت"
+
+msgid "About this person"
+msgstr "درباره این شخص"
+
+msgid "Email to %s"
+msgstr "ایمیل به %s"
+
+msgid "%s on LinkedIn"
+msgstr "%s در لینکدین"
+
 msgid "One course with its chapters"
 msgstr "یک دوره با فصل‌هایش"
 
@@ -386,9 +755,6 @@ msgstr "جستجوی دوره"
 
 msgid "Categories below the search"
 msgstr "دسته‌های زیر جستجو"
-
-msgid "Button link"
-msgstr "پیوند دکمه"
 
 msgid "Text on the paper note"
 msgstr "متن برگه یادداشت"
@@ -426,9 +792,6 @@ msgstr "تعداد دوره‌ها"
 msgid "All courses"
 msgstr "همه دوره‌ها"
 
-msgid "All"
-msgstr "همه"
-
 msgid "Call to action"
 msgstr "دعوت به اقدام"
 
@@ -453,23 +816,11 @@ msgstr "مدت نگهداری"
 msgid "Questions and answers"
 msgstr "پرسش و پاسخ"
 
-msgid "Questions"
-msgstr "پرسش‌ها"
-
-msgid "Question"
-msgstr "پرسش"
-
-msgid "Answer"
-msgstr "پاسخ"
-
 msgid "Advantages"
 msgstr "مزیت‌ها"
 
 msgid "Icons and text"
 msgstr "آیکون و متن"
-
-msgid "Items"
-msgstr "موارد"
 
 msgid "Opening banner"
 msgstr "بنر آغازین"
@@ -486,20 +837,8 @@ msgstr "متن وسط‌چین"
 msgid "Slides"
 msgstr "اسلایدها"
 
-msgid "Second button"
-msgstr "دکمه دوم"
-
-msgid "Second button link"
-msgstr "پیوند دکمه دوم"
-
 msgid "Seconds per slide (0: visitors turn them)"
 msgstr "زمان هر اسلاید به ثانیه (۰: بدون پخش خودکار)"
-
-msgid "Short points, one per line"
-msgstr "نکته‌های کوتاه، هر کدام در یک خط"
-
-msgid "Photo"
-msgstr "عکس"
 
 msgid "As it is"
 msgstr "به همان شکل"
@@ -519,17 +858,11 @@ msgstr "مسیر یادگیری"
 msgid "Stages"
 msgstr "مرحله‌ها"
 
-msgid "Link text"
-msgstr "متن پیوند"
-
 msgid "Branches and map"
 msgstr "شعبه‌ها و نقشه"
 
 msgid "Branches"
 msgstr "شعبه‌ها"
-
-msgid "Name"
-msgstr "نام"
 
 msgid "Embed address of the map"
 msgstr "آدرس جاسازی نقشه (Embed)"
@@ -612,29 +945,11 @@ msgstr "همه نوشته‌ها"
 msgid "Price table"
 msgstr "جدول قیمت"
 
-msgid "Plans"
-msgstr "پلن‌ها"
-
-msgid "Price"
-msgstr "قیمت"
-
-msgid "Unit, for example \"per month\""
-msgstr "واحد، مثلاً «ماهانه»"
-
 msgid "What it includes, one per line"
 msgstr "موارد شامل، هر کدام در یک خط"
 
-msgid "Highlight this plan"
-msgstr "برجسته کردن این پلن"
-
-msgid "Label on the plan"
-msgstr "برچسب روی پلن"
-
 msgid "Row to scroll"
 msgstr "ردیف پیمایشی"
-
-msgid "Grid"
-msgstr "شبکه‌ای"
 
 msgid "Colored offer strip"
 msgstr "نوار رنگی پیشنهادها"
@@ -663,9 +978,6 @@ msgstr "بالاترین امتیاز"
 msgid "See all"
 msgstr "دیدن همه"
 
-msgid "Services"
-msgstr "خدمات"
-
 msgid "Category showcase"
 msgstr "معرفی دسته"
 
@@ -684,20 +996,8 @@ msgstr "بالای محصولات"
 msgid "Links to the subcategories"
 msgstr "لینک زیردسته‌ها"
 
-msgid "Figures"
-msgstr "آمار"
-
-msgid "Figure"
-msgstr "عدد"
-
-msgid "Label"
-msgstr "برچسب"
-
 msgid "How it works"
 msgstr "روند کار"
-
-msgid "Steps"
-msgstr "مرحله‌ها"
 
 msgid "Our story with photos"
 msgstr "داستان ما با عکس"
@@ -732,26 +1032,11 @@ msgstr "قبل از متن"
 msgid "Team"
 msgstr "تیم"
 
-msgid "People"
-msgstr "افراد"
-
-msgid "Role"
-msgstr "سمت"
-
 msgid "Customer comments"
 msgstr "نظر مشتریان"
 
-msgid "Comments"
-msgstr "نظرها"
-
-msgid "Comment"
-msgstr "نظر"
-
 msgid "Role or city"
 msgstr "سمت یا شهر"
-
-msgid "This is the title of the page (H1)"
-msgstr "این عنوان اصلی صفحه است (H1)"
 
 msgid "Text. An empty line starts a new paragraph."
 msgstr "متن. خط خالی، پاراگراف تازه می‌سازد."
@@ -849,20 +1134,53 @@ msgstr "پالت تیره"
 msgid "Your palettes"
 msgstr "پالت‌های شما"
 
-msgid "Logo and identity"
-msgstr "لوگو و هویت"
+msgid "Site Identity"
+msgstr "هویت سایت"
 
-msgid "Logo"
-msgstr "لوگو"
+msgid "Site title"
+msgstr "عنوان سایت"
+
+msgid "Shown in browser tabs and search results, and in place of a missing logo."
+msgstr "در تب مرورگر و نتایج جستجو دیده می‌شود و اگر لوگو نباشد، جای آن می‌آید."
+
+msgid "Short description (tagline)"
+msgstr "توضیح کوتاه (شعار سایت)"
+
+msgid "What the website is about, in a few words. Search engines may show it below the title."
+msgstr "موضوع سایت در چند کلمه. موتورهای جستجو ممکن است آن را زیر عنوان نشان دهند."
+
+msgid "Site icon (favicon)"
+msgstr "آیکون سایت (فاوآیکون)"
+
+msgid "Use a square image of at least 512 × 512 pixels. Other shapes are cropped around the middle."
+msgstr "تصویر مربع با اندازه دست‌کم ۵۱۲ × ۵۱۲ پیکسل انتخاب کنید. تصویرهای دیگر از وسط بریده می‌شوند."
+
+msgid "Logos"
+msgstr "لوگوها"
+
+msgid "Header logo, light mode"
+msgstr "لوگوی سربرگ در حالت روشن"
 
 msgid "Without a logo, the site title is shown."
 msgstr "اگر لوگو نباشد، عنوان سایت نمایش داده می‌شود."
 
-msgid "Footer logo"
-msgstr "لوگوی پابرگ"
+msgid "Header logo, dark mode"
+msgstr "لوگوی سربرگ در حالت تاریک"
 
-msgid "For a footer whose background needs another version of the logo."
-msgstr "برای پابرگی که رنگ پس‌زمینه‌اش نسخه دیگری از لوگو می‌خواهد."
+msgid "Empty: the logo for light mode is used in dark mode too."
+msgstr "خالی: لوگوی حالت روشن در حالت تاریک هم به کار می‌رود."
+
+msgid "Footer logo, light mode"
+msgstr "لوگوی پابرگ در حالت روشن"
+
+msgid "Many palettes have a dark footer in light mode as well. Empty: the header logos are used."
+msgstr "پابرگ خیلی از پالت‌ها در حالت روشن هم تیره است. خالی: لوگوهای سربرگ به کار می‌روند."
+
+msgid "Footer logo, dark mode"
+msgstr "لوگوی پابرگ در حالت تاریک"
+
+msgid "Empty: the footer logo for light mode is used in dark mode too."
+msgstr "خالی: لوگوی پابرگ در حالت روشن، در حالت تاریک هم به کار می‌رود."
 
 msgid "Colors"
 msgstr "رنگ‌ها"
@@ -890,6 +1208,9 @@ msgstr "فونت زبان‌های دیگر"
 
 msgid "Device font (no download)"
 msgstr "فونت دستگاه (بدون دانلود)"
+
+msgid "Archivo"
+msgstr "Archivo"
 
 msgid "Serif (no download)"
 msgstr "سریف (بدون دانلود)"
@@ -924,18 +1245,11 @@ msgstr "چیدمان"
 msgid "Content width"
 msgstr "عرض محتوا"
 
-msgid "Corner rounding"
-msgstr "گردی گوشه‌ها"
-
 msgid "Button shape"
 msgstr "شکل دکمه‌ها"
 
 msgid "Square"
 msgstr "گوشه‌تیز"
-
-msgctxt "image shape"
-msgid "Square"
-msgstr "مربع"
 
 msgid "Rounded"
 msgstr "گوشه‌گرد"
@@ -951,6 +1265,9 @@ msgstr "طرح سربرگ"
 
 msgid "Standard"
 msgstr "استاندارد"
+
+msgid "Floating bar"
+msgstr "نوار شناور"
 
 msgid "Store with large search"
 msgstr "فروشگاهی با جستجوی بزرگ"
@@ -1002,6 +1319,9 @@ msgstr "طرح پابرگ"
 
 msgid "Columns"
 msgstr "ستونی"
+
+msgid "Large closing line"
+msgstr "جمله پایانی درشت"
 
 msgid "Store with trust badges"
 msgstr "فروشگاهی با نماد اعتماد"
@@ -1075,9 +1395,6 @@ msgstr "ستون کناری"
 msgid "No sidebar"
 msgstr "بدون ستون کناری"
 
-msgid "At the start"
-msgstr "در ابتدای سطر"
-
 msgid "At the end"
 msgstr "در انتهای سطر"
 
@@ -1132,6 +1449,15 @@ msgstr "CSS سفارشی"
 msgid "CSS"
 msgstr "CSS"
 
+msgid "Custom JavaScript"
+msgstr "جاوااسکریپت سفارشی"
+
+msgid "Scripts"
+msgstr "اسکریپت‌ها"
+
+msgid "Paste the code as the service gives it, with or without script tags. It runs on the website, not in the preview or in the management panel."
+msgstr "کد را همان‌طور که سرویس داده است وارد کنید، با تگ script یا بدون آن. کد در سایت اجرا می‌شود، نه در پیش‌نمایش یا پنل مدیریت."
+
 msgid "Shop and categories"
 msgstr "فروشگاه و دسته‌ها"
 
@@ -1170,6 +1496,10 @@ msgstr "تعداد محصول در هر صفحه"
 
 msgid "Image shape"
 msgstr "شکل تصویر"
+
+msgctxt "image shape"
+msgid "Square"
+msgstr "مربع"
 
 msgid "Portrait"
 msgstr "عمودی"
@@ -1372,6 +1702,9 @@ msgstr "سرویس"
 msgid "Payment gateway"
 msgstr "درگاه پرداخت"
 
+msgid "Logo"
+msgstr "لوگو"
+
 msgid "Calculation"
 msgstr "روش محاسبه"
 
@@ -1386,10 +1719,6 @@ msgstr "پیش‌پرداخت، سپس قسط ماهانه"
 
 msgid "Installments"
 msgstr "تعداد قسط"
-
-msgctxt "product tab"
-msgid "Installments"
-msgstr "اقساط"
 
 msgid "Down payment (%)"
 msgstr "پیش‌پرداخت (٪)"
@@ -1430,6 +1759,39 @@ msgstr "بیشترین قیمت (۰: بدون سقف)"
 msgid "Note for the customer"
 msgstr "توضیح برای مشتری"
 
+msgid "In the head of the page"
+msgstr "در head صفحه"
+
+msgid "At the start of the page"
+msgstr "ابتدای صفحه"
+
+msgid "At the end of the page"
+msgstr "انتهای صفحه"
+
+msgid "All pages"
+msgstr "همه صفحه‌ها"
+
+msgid "Blog and articles"
+msgstr "وبلاگ و مقاله‌ها"
+
+msgid "Shop, categories and products"
+msgstr "فروشگاه، دسته‌ها و محصولات"
+
+msgid "After an order was placed"
+msgstr "بعد از ثبت سفارش"
+
+msgid "Addresses I list"
+msgstr "آدرس‌هایی که می‌نویسم"
+
+msgid "“%s” is too long. Put the code in a file and load that file."
+msgstr "«%s» طولانی است. کد را در یک فایل بگذارید و آن فایل را بارگذاری کنید."
+
+msgid "In “%1$s” a %2$s tag is not closed. Copy the whole code again."
+msgstr "در «%1$s» یک تگ %2$s بسته نشده است. کل کد را دوباره کپی کنید."
+
+msgid "In “%s” an HTML comment is not closed. Copy the whole code again."
+msgstr "در «%s» یک توضیح HTML بسته نشده است. کل کد را دوباره کپی کنید."
+
 msgid "Modern Minimal"
 msgstr "مینیمال مدرن"
 
@@ -1456,6 +1818,9 @@ msgstr "آبی اقیانوسی"
 
 msgid "Vibrant E-commerce"
 msgstr "فروشگاهی پررنگ"
+
+msgid "Blueprint"
+msgstr "نقشه فنی"
 
 msgid "Professional Corporate"
 msgstr "شرکتی رسمی"
@@ -2012,6 +2377,10 @@ msgstr "خرید اقساطی از فروشگاه"
 
 msgid "Installment discount, %s"
 msgstr "تخفیف خرید قسطی، %s"
+
+msgctxt "product tab"
+msgid "Installments"
+msgstr "اقساط"
 
 msgid "No installments"
 msgstr "بدون قسط"
@@ -2806,56 +3175,32 @@ msgstr "اینجا بنویسید مشتری از چه مدت قبل باید خ
 msgid "Explain here how the first call works and how to choose a package."
 msgstr "اینجا توضیح دهید تماس اول چطور است و چطور باید بسته را انتخاب کرد."
 
-msgid "Company"
-msgstr "شرکتی"
-
-msgid "For manufacturers, contractors and larger companies."
-msgstr "برای تولیدکنندگان، پیمانکاران و شرکت‌های بزرگ‌تر."
-
-msgid "Write here what the company makes or builds, when it was founded, and in which markets it works."
-msgstr "اینجا بنویسید شرکت چه چیزی تولید می‌کند یا می‌سازد، کی تأسیس شده و در چه بازارهایی کار می‌کند."
-
 msgid "Request a quote"
 msgstr "درخواست پیش‌فاکتور"
 
-msgid "What we do"
-msgstr "کار ما"
+msgid "Name of a residential project"
+msgstr "نام یک پروژه مسکونی"
 
-msgid "News"
-msgstr "خبرها"
+msgid "Residential"
+msgstr "مسکونی"
 
-msgid "From design to handover, with one contractor"
-msgstr "از طراحی تا تحویل، با یک پیمانکار"
+msgid "City, year"
+msgstr "شهر، سال"
 
-msgid "We plan, build and maintain industrial projects."
-msgstr "پروژه‌های صنعتی را طراحی، اجرا و نگهداری می‌کنیم."
+msgid "Name of an industrial project"
+msgstr "نام یک پروژه صنعتی"
 
-msgid "Fixed schedule\nWritten warranty\nService after handover"
-msgstr "زمان‌بندی مشخص\nضمانت کتبی\nخدمات پس از تحویل"
+msgid "Industry"
+msgstr "صنعتی"
 
-msgid "Design and engineering"
-msgstr "طراحی و مهندسی"
+msgid "Name of a bridge or road project"
+msgstr "نام یک پروژه پل یا راه"
 
-msgid "Drawings, calculations and technical files."
-msgstr "نقشه، محاسبات و مدارک فنی."
+msgid "Infrastructure"
+msgstr "زیرساخت"
 
-msgid "Supply and installation"
-msgstr "تأمین و نصب"
-
-msgid "Equipment bought, delivered and installed."
-msgstr "خرید، حمل و نصب تجهیزات."
-
-msgid "Maintenance"
-msgstr "نگهداری"
-
-msgid "Regular visits and repairs."
-msgstr "بازدید دوره‌ای و تعمیر."
-
-msgid "Cities"
-msgstr "شهر"
-
-msgid "How a project runs"
-msgstr "مراحل اجرای پروژه"
+msgid "Name of a warehouse project"
+msgstr "نام یک پروژه انبار"
 
 msgid "Site visit"
 msgstr "بازدید محل"
@@ -2869,11 +3214,50 @@ msgstr "پیشنهاد و قرارداد"
 msgid "You receive the price, schedule and list of materials."
 msgstr "قیمت، زمان‌بندی و فهرست مصالح را دریافت می‌کنید."
 
+msgid "Drawings and permits"
+msgstr "نقشه‌ها و مجوزها"
+
+msgid "We draw the details and prepare the files for the authorities."
+msgstr "جزئیات را می‌کشیم و پرونده مجوزها را آماده می‌کنیم."
+
 msgid "Work and handover"
 msgstr "اجرا و تحویل"
 
 msgid "You get a weekly report until the project is handed over."
 msgstr "تا تحویل پروژه هر هفته گزارش می‌گیرید."
+
+msgid "Before you ask for a quote"
+msgstr "پیش از درخواست پیش‌فاکتور"
+
+msgid "What do you need for a first price?"
+msgstr "برای برآورد اولیه چه چیزی لازم است؟"
+
+msgid "The location, the size, the planned date and any drawings you have. We visit the site before the final offer."
+msgstr "محل، متراژ، تاریخ موردنظر و نقشه‌هایی که دارید. پیش از پیشنهاد نهایی از محل بازدید می‌کنیم."
+
+msgid "Can you take over a project that has started?"
+msgstr "پروژه نیمه‌کاره را هم تحویل می‌گیرید؟"
+
+msgid "Write here when you do this, and which papers you need from the previous contractor."
+msgstr "اینجا بنویسید در چه شرایطی این کار را می‌کنید و چه مدارکی از پیمانکار قبلی لازم دارید."
+
+msgid "Who is my contact during the work?"
+msgstr "در طول کار با چه کسی در ارتباط هستم؟"
+
+msgid "Write here who runs a project and how often customers get a report."
+msgstr "اینجا بنویسید چه کسی پروژه را مدیریت می‌کند و مشتری هر چند وقت یک‌بار گزارش می‌گیرد."
+
+msgid "What does the warranty cover?"
+msgstr "ضمانت چه مواردی را پوشش می‌دهد؟"
+
+msgid "Write here what is covered, for how long, and how customers report a fault."
+msgstr "اینجا بنویسید چه چیزی تا چه مدت ضمانت دارد و مشتری چطور ایراد را خبر می‌دهد."
+
+msgid "Do you have drawings already?"
+msgstr "نقشه آماده دارید؟"
+
+msgid "Send them with your request. The first price is then more accurate."
+msgstr "آن را همراه درخواست بفرستید تا برآورد اولیه دقیق‌تر باشد."
 
 msgid "Tell us about your project"
 msgstr "از پروژه‌تان بگویید"
@@ -2881,8 +3265,251 @@ msgstr "از پروژه‌تان بگویید"
 msgid "Send the location, size and planned date."
 msgstr "محل، ابعاد و تاریخ موردنظر را بفرستید."
 
+msgid "See our projects"
+msgstr "پروژه‌های ما را ببینید"
+
+msgid "Company"
+msgstr "شرکتی"
+
+msgid "For manufacturers, contractors and larger companies."
+msgstr "برای تولیدکنندگان، پیمانکاران و شرکت‌های بزرگ‌تر."
+
+msgid "Write here what the company makes or builds, when it was founded, and in which markets it works."
+msgstr "اینجا بنویسید شرکت چه چیزی تولید می‌کند یا می‌سازد، کی تأسیس شده و در چه بازارهایی کار می‌کند."
+
+msgid "What we do"
+msgstr "کار ما"
+
+msgid "News"
+msgstr "خبرها"
+
+msgid "From *design* to handover, with one contractor"
+msgstr "از *طراحی* تا تحویل، با یک پیمانکار"
+
+msgid "We plan, build and maintain industrial projects."
+msgstr "پروژه‌های صنعتی را طراحی، اجرا و نگهداری می‌کنیم."
+
+msgid "Fixed schedule\nWritten warranty\nService after handover"
+msgstr "زمان‌بندی مشخص\nضمانت کتبی\nخدمات پس از تحویل"
+
+msgid "Drawing"
+msgstr "نقشه"
+
+msgid "Building site"
+msgstr "محل اجرا"
+
+msgid "Companies we work for"
+msgstr "شرکت‌هایی که با آن‌ها کار می‌کنیم"
+
+msgid "Client name"
+msgstr "نام مشتری"
+
+msgid "One team for *every stage*"
+msgstr "یک تیم برای *همه مراحل*"
+
+msgid "Take the whole project, or only the part you need."
+msgstr "کل پروژه را به ما بسپارید یا فقط بخشی را که لازم دارید."
+
+msgid "All services"
+msgstr "همه خدمات"
+
+msgid "Construction"
+msgstr "ساخت"
+
+msgid "Structure, facade and finishing work with our own site managers."
+msgstr "اسکلت، نما و نازک‌کاری با سرپرست کارگاه خودمان."
+
+msgid "Design and engineering"
+msgstr "طراحی و مهندسی"
+
+msgid "Drawings, calculations and technical files."
+msgstr "نقشه، محاسبات و مدارک فنی."
+
+msgid "Supply and installation"
+msgstr "تأمین و نصب"
+
+msgid "Equipment bought, delivered and installed."
+msgstr "خرید، حمل و نصب تجهیزات."
+
+msgid "Electrical and mechanical work"
+msgstr "تأسیسات برقی و مکانیکی"
+
+msgid "Power, ventilation and piping, tested before handover."
+msgstr "برق، تهویه و لوله‌کشی، آزمایش‌شده پیش از تحویل."
+
+msgid "Maintenance"
+msgstr "نگهداری"
+
+msgid "Regular visits and repairs."
+msgstr "بازدید دوره‌ای و تعمیر."
+
+msgid "What does your *building* need to do?"
+msgstr "*ساختمان* شما باید چه کاری انجام دهد؟"
+
+msgid "Make products"
+msgstr "تولید محصول"
+
+msgid "Production halls planned around the machines and the flow of material."
+msgstr "سالن‌های تولید، طراحی‌شده بر اساس ماشین‌آلات و مسیر مواد."
+
+msgid "Machine foundations\nPower and compressed air\nWork while production continues"
+msgstr "فونداسیون ماشین‌آلات\nبرق و هوای فشرده\nاجرا بدون توقف تولید"
+
+msgid "Store and ship goods"
+msgstr "نگهداری و ارسال کالا"
+
+msgid "Warehouses with room for racks, trucks and later growth."
+msgstr "انبارهایی با فضای کافی برای قفسه، کامیون و توسعه بعدی."
+
+msgid "Loading docks\nFloors for heavy loads\nSmoke and fire protection"
+msgstr "سکوی بارگیری\nکف مناسب بار سنگین\nسامانه دود و حریق"
+
+msgid "Give people a place to work"
+msgstr "فضایی برای کار"
+
+msgid "Offices with daylight, quiet rooms and low energy use."
+msgstr "دفترهایی با نور روز، اتاق‌های آرام و مصرف انرژی کم."
+
+msgid "Facades and glazing\nHeating and cooling\nInterior work"
+msgstr "نما و شیشه\nگرمایش و سرمایش\nکارهای داخلی"
+
+msgid "Be a home"
+msgstr "خانه‌ای برای زندگی"
+
+msgid "Apartment buildings, from the foundation to the keys."
+msgstr "ساختمان‌های مسکونی، از پی تا تحویل کلید."
+
+msgid "Permits and inspections\nSound insulation\nHandover of each apartment"
+msgstr "مجوزها و بازرسی‌ها\nعایق صدا\nتحویل هر واحد"
+
+msgid "Finished *projects*"
+msgstr "*پروژه‌های* انجام‌شده"
+
+msgid "Replace these photos with your own projects."
+msgstr "پروژه‌های خودتان را جای این عکس‌ها بگذارید."
+
+msgid "All projects"
+msgstr "همه پروژه‌ها"
+
+msgid "The company in *figures*"
+msgstr "شرکت به روایت *اعداد*"
+
+msgid "Cities"
+msgstr "شهر"
+
+msgid "How a project *runs*"
+msgstr "پروژه چطور *پیش می‌رود*"
+
+msgid "What *clients* say"
+msgstr "نظر *مشتریان*"
+
+msgid "Put the words of a client here. Ask first whether you may publish them with name and company."
+msgstr "گفته یک مشتری را اینجا بگذارید. پیش از آن بپرسید آیا می‌توانید آن را با نام و شرکت منتشر کنید."
+
+msgid "Role, company"
+msgstr "سمت، شرکت"
+
+msgid "A second comment, for example about the schedule or the handover."
+msgstr "نظر دوم، برای مثال درباره زمان‌بندی یا تحویل."
+
+msgid "A third comment, for example about the service after the handover."
+msgstr "نظر سوم، برای مثال درباره خدمات پس از تحویل."
+
+msgid "What we *do*"
+msgstr "چه *کاری* انجام می‌دهیم"
+
 msgid "Describe each field of work with one or two finished projects."
 msgstr "هر زمینه کاری را با یک یا دو پروژه تمام‌شده معرفی کنید."
+
+msgid "Three ways to *work with us*"
+msgstr "سه شیوه *همکاری با ما*"
+
+msgid "Design only"
+msgstr "فقط طراحی"
+
+msgid "You build with your own contractor."
+msgstr "اجرا با پیمانکار خودتان است."
+
+msgid "By quote"
+msgstr "با پیش‌فاکتور"
+
+msgid "Drawings and calculations\nFiles for the permit\nList of materials\n- Work on site\n- Maintenance"
+msgstr "نقشه و محاسبات\nپرونده مجوز\nفهرست مصالح\n- اجرا در محل\n- نگهداری"
+
+msgid "Design and build"
+msgstr "طراحی و اجرا"
+
+msgid "One contract for the whole project."
+msgstr "یک قرارداد برای کل پروژه."
+
+msgid "Drawings and calculations\nFiles for the permit\nSupply and work on site\nWeekly report\n- Maintenance"
+msgstr "نقشه و محاسبات\nپرونده مجوز\nتأمین و اجرا در محل\nگزارش هفتگی\n- نگهداری"
+
+msgid "For buildings by us or by others."
+msgstr "برای ساختمان‌هایی که ما یا دیگران ساخته‌ایم."
+
+msgid "Regular visits\nRepairs\nReport after each visit"
+msgstr "بازدید منظم\nتعمیر\nگزارش پس از هر بازدید"
+
+msgid "Name of an office project"
+msgstr "نام یک پروژه اداری"
+
+msgid "Offices"
+msgstr "اداری"
+
+msgid "From the drawing to the *building*"
+msgstr "از نقشه تا *ساختمان*"
+
+msgid "Move the handle to compare the two pictures. Use a photo of the site before and after the work."
+msgstr "دستگیره را حرکت دهید تا دو تصویر را مقایسه کنید. از عکس محل پیش از کار و پس از آن استفاده کنید."
+
+msgid "Finished building"
+msgstr "ساختمان تمام‌شده"
+
+msgid "We build what we *draw*"
+msgstr "آنچه *می‌کشیم*، می‌سازیم"
+
+msgid "How we *work*"
+msgstr "شیوه *کار* ما"
+
+msgid "A schedule you can check"
+msgstr "زمان‌بندی قابل پیگیری"
+
+msgid "Every stage has a date in the contract."
+msgstr "هر مرحله در قرارداد تاریخ دارد."
+
+msgid "One contact person"
+msgstr "یک نفر پاسخگو"
+
+msgid "The project manager stays the same until the handover."
+msgstr "مدیر پروژه تا زمان تحویل عوض نمی‌شود."
+
+msgid "Written warranty"
+msgstr "ضمانت کتبی"
+
+msgid "You receive the terms before the work begins."
+msgstr "شرایط را پیش از شروع کار دریافت می‌کنید."
+
+msgid "Service after handover"
+msgstr "خدمات پس از تحویل"
+
+msgid "We know the building and repair what we built."
+msgstr "ساختمان را می‌شناسیم و آنچه ساخته‌ایم تعمیر می‌کنیم."
+
+msgid "The people who *run* your project"
+msgstr "کسانی که پروژه شما را *پیش می‌برند*"
+
+msgid "Managing director"
+msgstr "مدیرعامل"
+
+msgid "Head of engineering"
+msgstr "مدیر مهندسی"
+
+msgid "Site manager"
+msgstr "سرپرست کارگاه"
+
+msgid "Customer service"
+msgstr "خدمات مشتریان"
 
 msgid "Clinic"
 msgstr "درمانگاه"

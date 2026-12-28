@@ -23,6 +23,7 @@ final class Theme {
 		Preview::boot();
 		Assets::boot();
 		Scheme::boot();
+		Settings\Scripts::boot();
 		AccountMenu::boot();
 		Seo::boot();
 		Pwa::boot();

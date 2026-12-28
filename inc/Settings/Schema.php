@@ -10,12 +10,16 @@ defined( 'ABSPATH' ) || exit;
  *
  * Field keys:
  *   type     toggle|range|number|color|select|visual|list|image|url|text|textarea|html|css,
- *            rows (a table; see columns), palette and palettes (colors section only)
+ *            rows (a table; see columns), palette and palettes (colors section only),
+ *            media (array( id, url ) from the media library), snippets (see Scripts)
  *   target   CSS selector of the page area the setting changes; the preview outlines it
  *   css      custom property to set, applied in the preview without a reload
  *   columns  columns of a rows field: key => type (text|number|select|url|image), label, default
  *   required columns of a rows field; a row in which all of them are empty is dropped. Default: the first column
  *   show_if  array( other field, value ): shown only while the other field has that value
+ *   option   WordPress option that holds the value instead of the theme settings, see CoreOptions
+ *   cap      the field is left out for users for whom Schema::allows() is false
+ *   scheme   light or dark: the preview switches to it while an image field is in use
  */
 final class Schema {
 
@@ -62,12 +66,17 @@ final class Schema {
 		return $vars;
 	}
 
+	/** Whether the current user may see and change a field. */
+	public static function allows( array $field ): bool {
+		return empty( $field['cap'] ) || ( $field['cap'] === 'code' ? Scripts::can_edit() : current_user_can( $field['cap'] ) );
+	}
+
 	/** Lists instead of maps: JSON objects do not keep the order of numeric keys. */
 	public static function for_client(): array {
 		$sections = array();
 		foreach ( self::sections() as $id => $section ) {
 			$fields = array();
-			foreach ( $section['fields'] as $key => $field ) {
+			foreach ( array_filter( $section['fields'], array( __CLASS__, 'allows' ) ) as $key => $field ) {
 				if ( isset( $field['choices'] ) ) {
 					$field['choices'] = self::choice_list( $field['choices'] );
 				}
@@ -83,6 +92,9 @@ final class Schema {
 					$field['columns'] = $columns;
 				}
 				$fields[] = array( 'key' => $key ) + $field;
+			}
+			if ( ! $fields ) {
+				continue;
 			}
 			$sections[] = array( 'id' => $id, 'fields' => $fields ) + $section;
 		}
@@ -119,13 +131,24 @@ final class Schema {
 	private static function build(): array {
 		$woo      = class_exists( 'WooCommerce' );
 		$sections = array(
+			'site'        => array(
+				'title'  => __( 'Site Identity', 'loyalaxis' ),
+				'icon'   => 'globe',
+				'fields' => array(
+					'site_title'   => array( 'type' => 'text', 'label' => __( 'Site title', 'loyalaxis' ), 'default' => '', 'option' => 'blogname', 'target' => '.la-logo-text', 'desc' => __( 'Shown in browser tabs and search results, and in place of a missing logo.', 'loyalaxis' ) ),
+					'site_tagline' => array( 'type' => 'text', 'label' => __( 'Short description (tagline)', 'loyalaxis' ), 'default' => '', 'option' => 'blogdescription', 'target' => '.la-tagline', 'desc' => __( 'What the website is about, in a few words. Search engines may show it below the title.', 'loyalaxis' ) ),
+					'site_icon'    => array( 'type' => 'media', 'label' => __( 'Site icon (favicon)', 'loyalaxis' ), 'default' => array( 'id' => 0, 'url' => '' ), 'option' => 'site_icon', 'desc' => __( 'Use a square image of at least 512 × 512 pixels. Other shapes are cropped around the middle.', 'loyalaxis' ) ),
+				),
+			),
 			'identity'    => array(
-				'title'  => __( 'Logo and identity', 'loyalaxis' ),
+				'title'  => __( 'Logos', 'loyalaxis' ),
 				'icon'   => 'image',
 				'fields' => array(
-					'logo'        => array( 'type' => 'image', 'label' => __( 'Logo', 'loyalaxis' ), 'default' => '', 'target' => '.la-logo', 'desc' => __( 'Without a logo, the site title is shown.', 'loyalaxis' ) ),
+					'logo'        => array( 'type' => 'image', 'label' => __( 'Header logo, light mode', 'loyalaxis' ), 'default' => '', 'scheme' => 'light', 'target' => '.la-header .la-logo', 'desc' => __( 'Without a logo, the site title is shown.', 'loyalaxis' ) ),
+					'logo_dark'   => array( 'type' => 'image', 'label' => __( 'Header logo, dark mode', 'loyalaxis' ), 'default' => '', 'scheme' => 'dark', 'target' => '.la-header .la-logo', 'desc' => __( 'Empty: the logo for light mode is used in dark mode too.', 'loyalaxis' ) ),
 					'logo_width'  => array( 'type' => 'range', 'label' => __( 'Logo width', 'loyalaxis' ), 'default' => 140, 'min' => 40, 'max' => 320, 'unit' => 'px', 'css' => '--la-logo-w', 'target' => '.la-logo' ),
-					'logo_footer' => array( 'type' => 'image', 'label' => __( 'Footer logo', 'loyalaxis' ), 'default' => '', 'target' => '.la-footer .la-logo', 'desc' => __( 'For a footer whose background needs another version of the logo.', 'loyalaxis' ) ),
+					'logo_footer' => array( 'type' => 'image', 'label' => __( 'Footer logo, light mode', 'loyalaxis' ), 'default' => '', 'scheme' => 'light', 'target' => '.la-footer .la-logo', 'desc' => __( 'Many palettes have a dark footer in light mode as well. Empty: the header logos are used.', 'loyalaxis' ) ),
+					'logo_footer_dark' => array( 'type' => 'image', 'label' => __( 'Footer logo, dark mode', 'loyalaxis' ), 'default' => '', 'scheme' => 'dark', 'target' => '.la-footer .la-logo', 'desc' => __( 'Empty: the footer logo for light mode is used in dark mode too.', 'loyalaxis' ) ),
 				),
 			),
 			'colors'      => array(
@@ -138,7 +161,7 @@ final class Schema {
 				'icon'   => 'type',
 				'fields' => array(
 					'font_fa'         => array( 'type' => 'visual', 'label' => __( 'Persian and Arabic font', 'loyalaxis' ), 'default' => 'vazirmatn', 'choices' => array( 'vazirmatn' => __( 'Vazirmatn', 'loyalaxis' ), 'iransans' => __( 'IRANSans', 'loyalaxis' ), 'system' => __( 'Device font', 'loyalaxis' ) ), 'desc' => __( 'Used while the site language is Persian or Arabic.', 'loyalaxis' ) ),
-					'font_latin'      => array( 'type' => 'select', 'label' => __( 'Font for other languages', 'loyalaxis' ), 'default' => 'system', 'choices' => array( 'system' => __( 'Device font (no download)', 'loyalaxis' ), 'serif' => __( 'Serif (no download)', 'loyalaxis' ), 'vazirmatn' => __( 'Vazirmatn', 'loyalaxis' ), 'custom' => __( 'Your own font file', 'loyalaxis' ) ) ),
+					'font_latin'      => array( 'type' => 'select', 'label' => __( 'Font for other languages', 'loyalaxis' ), 'default' => 'system', 'choices' => array( 'system' => __( 'Device font (no download)', 'loyalaxis' ), 'archivo' => __( 'Archivo', 'loyalaxis' ), 'serif' => __( 'Serif (no download)', 'loyalaxis' ), 'vazirmatn' => __( 'Vazirmatn', 'loyalaxis' ), 'custom' => __( 'Your own font file', 'loyalaxis' ) ) ),
 					'font_custom_url' => array( 'type' => 'url', 'label' => __( 'Font file address (WOFF2)', 'loyalaxis' ), 'default' => '', 'show_if' => array( 'font_latin', 'custom' ) ),
 					'digits'          => array( 'type' => 'select', 'label' => __( 'Digits on Persian and Arabic pages', 'loyalaxis' ), 'default' => 'local', 'choices' => array( 'local' => __( 'Persian or Arabic, by language', 'loyalaxis' ), 'latin' => __( 'Latin (0-9)', 'loyalaxis' ) ), 'desc' => __( 'Changes how prices, quantities and other numbers look. The stored values stay the same.', 'loyalaxis' ) ),
 					'font_size'       => array( 'type' => 'range', 'label' => __( 'Text size', 'loyalaxis' ), 'default' => 16, 'min' => 14, 'max' => 20, 'unit' => 'px', 'css' => '--la-size' ),
@@ -158,7 +181,7 @@ final class Schema {
 				'title'  => __( 'Header and menu', 'loyalaxis' ),
 				'icon'   => 'header',
 				'fields' => array(
-					'header_layout'   => array( 'type' => 'visual', 'label' => __( 'Header design', 'loyalaxis' ), 'default' => 'standard', 'target' => '.la-header', 'choices' => array( 'standard' => __( 'Standard', 'loyalaxis' ), 'market' => __( 'Store with large search', 'loyalaxis' ), 'centered' => __( 'Centered logo', 'loyalaxis' ), 'stacked' => __( 'Contact bar on top', 'loyalaxis' ), 'minimal' => __( 'Minimal', 'loyalaxis' ) ) ),
+					'header_layout'   => array( 'type' => 'visual', 'label' => __( 'Header design', 'loyalaxis' ), 'default' => 'standard', 'target' => '.la-header', 'choices' => array( 'standard' => __( 'Standard', 'loyalaxis' ), 'floating' => __( 'Floating bar', 'loyalaxis' ), 'market' => __( 'Store with large search', 'loyalaxis' ), 'centered' => __( 'Centered logo', 'loyalaxis' ), 'stacked' => __( 'Contact bar on top', 'loyalaxis' ), 'minimal' => __( 'Minimal', 'loyalaxis' ) ) ),
 					'header_sticky'   => array( 'type' => 'toggle', 'label' => __( 'Keep the header visible while scrolling', 'loyalaxis' ), 'default' => true, 'target' => '.la-header' ),
 					'header_search'   => array( 'type' => 'toggle', 'label' => __( 'Search', 'loyalaxis' ), 'default' => true, 'target' => '.la-header .la-search, .la-header [data-la-open="la-search-dialog"]' ),
 					'header_account'  => array( 'type' => 'toggle', 'label' => __( 'Account link', 'loyalaxis' ), 'default' => true, 'target' => '.la-header .la-account' ),
@@ -184,7 +207,7 @@ final class Schema {
 				'title'  => __( 'Footer', 'loyalaxis' ),
 				'icon'   => 'footer',
 				'fields' => array(
-					'footer_layout'    => array( 'type' => 'visual', 'label' => __( 'Footer design', 'loyalaxis' ), 'default' => 'columns', 'target' => '.la-footer', 'choices' => array( 'columns' => __( 'Columns', 'loyalaxis' ), 'store' => __( 'Store with trust badges', 'loyalaxis' ), 'centered' => __( 'Centered', 'loyalaxis' ), 'simple' => __( 'One line', 'loyalaxis' ) ) ),
+					'footer_layout'    => array( 'type' => 'visual', 'label' => __( 'Footer design', 'loyalaxis' ), 'default' => 'columns', 'target' => '.la-footer', 'choices' => array( 'columns' => __( 'Columns', 'loyalaxis' ), 'statement' => __( 'Large closing line', 'loyalaxis' ), 'store' => __( 'Store with trust badges', 'loyalaxis' ), 'centered' => __( 'Centered', 'loyalaxis' ), 'simple' => __( 'One line', 'loyalaxis' ) ) ),
 					'footer_about'     => array( 'type' => 'textarea', 'label' => __( 'About text', 'loyalaxis' ), 'default' => '', 'target' => '.la-footer-about' ),
 					'footer_address'   => array( 'type' => 'textarea', 'label' => __( 'Address', 'loyalaxis' ), 'default' => '', 'target' => '.la-footer-contact' ),
 					'footer_phone'     => array( 'type' => 'text', 'label' => __( 'Phone number', 'loyalaxis' ), 'default' => '', 'target' => '.la-footer-contact' ),
@@ -253,6 +276,13 @@ final class Schema {
 				'icon'   => 'code',
 				'fields' => array(
 					'custom_css' => array( 'type' => 'css', 'label' => __( 'CSS', 'loyalaxis' ), 'default' => '' ),
+				),
+			),
+			'scripts'     => array(
+				'title'  => __( 'Custom JavaScript', 'loyalaxis' ),
+				'icon'   => 'braces',
+				'fields' => array(
+					'js_snippets' => array( 'type' => 'snippets', 'label' => __( 'Scripts', 'loyalaxis' ), 'default' => array(), 'option' => Scripts::OPTION, 'cap' => 'code', 'places' => Scripts::places(), 'pages' => Scripts::pages(), 'max_items' => Scripts::MAX, 'desc' => __( 'Paste the code as the service gives it, with or without script tags. It runs on the website, not in the preview or in the management panel.', 'loyalaxis' ) ),
 				),
 			),
 		);

@@ -23,7 +23,7 @@ final class Library {
 	/** @return array<string,Section> */
 	public static function all(): array {
 		if ( self::$sections === null ) {
-			$classes = array( Hero::class, Features::class, Banners::class, Services::class, Steps::class, Stats::class, Team::class, Testimonials::class, Faq::class, Cta::class, Posts::class, Contact::class, Pricing::class, Text::class, Story::class, Timeline::class, Channels::class, Locations::class, PolicyHead::class, Policy::class, DataUse::class );
+			$classes = array( Hero::class, Features::class, Banners::class, Services::class, Steps::class, Stats::class, Team::class, Testimonials::class, Faq::class, Cta::class, Posts::class, Contact::class, Pricing::class, Text::class, Story::class, Timeline::class, Channels::class, Locations::class, PolicyHead::class, Policy::class, DataUse::class, Corp\Hero::class, Corp\Clients::class, Corp\Services::class, Corp\Benefits::class, Corp\Explorer::class, Corp\Projects::class, Corp\Compare::class, Corp\Figures::class, Corp\Process::class, Corp\Quotes::class, Corp\Plans::class, Corp\Team::class, Corp\Faq::class, Corp\Cta::class );
 			if ( class_exists( 'WooCommerce' ) ) {
 				$classes = array_merge( $classes, array( Categories::class, Products::class, Spotlight::class, CourseHero::class, Courses::class, CourseFocus::class, CoursePlayer::class, LearningPath::class ) );
 			}
@@ -45,14 +45,30 @@ final class Library {
 
 	/** Whether a page shows one of the course sections, from its section list or its Elementor data. */
 	public static function has_courses( int $page_id ): bool {
+		return self::shows( $page_id, self::COURSES );
+	}
+
+	/** Whether a page shows a section that needs the given style sheet and script. */
+	public static function needs( int $page_id, string $asset ): bool {
+		return self::shows( $page_id, array_keys( array_filter( self::all(), static function ( $section ) use ( $asset ) {
+			return $section->asset() === $asset;
+		} ) ) );
+	}
+
+	private static function shows( int $page_id, array $ids ): bool {
 		$template = \LoyalAxisTheme\Preview::template();
 		$list     = $template ? (array) $template['home'] : (array) get_post_meta( $page_id, self::META, true );
-		if ( array_intersect( array_filter( array_column( $list, 0 ), 'is_string' ), self::COURSES ) ) {
+		if ( array_intersect( array_filter( array_column( $list, 0 ), 'is_string' ), $ids ) ) {
 			return true;
 		}
 		$data = $template ? '' : get_post_meta( $page_id, '_elementor_data', true );
+		foreach ( is_string( $data ) && $data !== '' ? $ids : array() as $id ) {
+			if ( strpos( $data, '"loyalaxis-' . $id . '"' ) !== false ) {
+				return true;
+			}
+		}
 
-		return is_string( $data ) && ( strpos( $data, 'loyalaxis-course' ) !== false || strpos( $data, 'loyalaxis-learning-path' ) !== false );
+		return false;
 	}
 
 	/** @param array $list Rows of array( section id, settings, hidden ). */

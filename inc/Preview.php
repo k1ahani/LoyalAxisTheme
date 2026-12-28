@@ -2,6 +2,7 @@
 
 namespace LoyalAxisTheme;
 
+use LoyalAxisTheme\Settings\CoreOptions;
 use LoyalAxisTheme\Settings\Options;
 use LoyalAxisTheme\Settings\Schema;
 use LoyalAxisTheme\Templates\Registry;
@@ -51,7 +52,9 @@ final class Preview {
 				} );
 			}
 		} else {
-			Options::overlay( (array) get_transient( self::draft_key() ) );
+			$draft = (array) get_transient( self::draft_key() );
+			Options::overlay( $draft );
+			CoreOptions::preview( $draft );
 		}
 
 		defined( 'DONOTCACHEPAGE' ) || define( 'DONOTCACHEPAGE', true );

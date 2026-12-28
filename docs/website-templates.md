@@ -42,7 +42,8 @@ return array(
 3. Open **Settings → Website Theme Management → Website templates** and select it. The preview draws
    it without saving anything.
 
-`services` is a complete example for a company, `store` for a shop. A template with `type` `shop` can be
+`services` is a complete example for a small company, `corporate` for one with the company sections, and
+`store` for a shop. A template with `type` `shop` can be
 applied only while WooCommerce is active.
 
 Sample texts must not claim something about the business that uses them. Write "Write here how long
@@ -65,7 +66,7 @@ Add a key under `pages`:
 ```
 
 Use `content` with HTML instead of `sections` for a plain page. The first section carries the `<h1>`:
-`hero`, or `text` with `main`. Link to the page with `@page:prices` in a section or
+`hero` or `corp-hero`, or `text` with `main`. Link to the page with `@page:prices` in a section or
 `'page' => 'prices'` in a menu.
 
 A page that every template should have goes into `inc/Templates/CommonPages.php`.
@@ -81,6 +82,12 @@ A page that every template should have goes into `inc/Templates/CommonPages.php`
   are saved in the meta `_loyalaxis_sections`, and `template-parts/sections-page.php` prints them.
 - What was created and replaced is recorded, so **Undo** can put it back. Pages and products that were
   edited since then are kept.
+
+Because existing pages are not created twice, a site that already applied a template keeps its pages when
+the template gets a new design in an update. To get the new pages, use **Undo** and apply the template
+again. **Undo** goes back to the time before the first template, so it also removes the unchanged pages and
+samples of every template applied since. Pages that were edited stay; rename or delete those first, because
+a page with the same title is used again.
 
 ## Copy a design from Elementor
 

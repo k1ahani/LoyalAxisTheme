@@ -2,8 +2,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: LoyalAxis 1.0.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-24 14:17+0100\n"
-"PO-Revision-Date: 2026-12-24 14:17+0100\n"
+"POT-Creation-Date: 2026-12-28 15:41+0100\n"
+"PO-Revision-Date: 2026-12-28 15:41+0100\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "Language: en\n"
@@ -140,6 +140,16 @@ msgid_plural "%s more chapters"
 msgstr[0] ""
 msgstr[1] ""
 
+#. %s: number of stars out of five
+#: inc/Sections/Corp/Quotes.php:55
+msgid "%s of 5 stars"
+msgstr ""
+
+#. %s: name of a person
+#: inc/Sections/Corp/Team.php:63
+msgid "%s on LinkedIn"
+msgstr ""
+
 #. %s: number of quizzes
 #: inc/Woo/Course.php:187
 msgid "%s quiz"
@@ -215,7 +225,7 @@ msgstr ""
 msgid "3 kg"
 msgstr ""
 
-#: inc/Settings/Schema.php:303
+#: inc/Settings/Schema.php:333
 msgid ""
 "A button on the product page that opens the text in a window. Without a text "
 "here, the refund page chosen in WooCommerce is used."
@@ -234,7 +244,7 @@ msgstr ""
 msgid "A home for your fish"
 msgstr ""
 
-#: inc/Settings/Schema.php:323
+#: inc/Settings/Schema.php:353
 msgid "A panel below the icon"
 msgstr ""
 
@@ -243,24 +253,40 @@ msgid ""
 "A parts shop where customers search by car, part name or part number."
 msgstr ""
 
-#: inc/Settings/Schema.php:209
+#: website-templates/corporate/template.php:202
+msgid "A schedule you can check"
+msgstr ""
+
+#: inc/Settings/Schema.php:232
 msgid "A search for \"red\" also finds products that have a red variation."
 msgstr ""
 
-#: inc/Settings/Schema.php:323
+#: website-templates/corporate/template.php:149
+msgid "A second comment, for example about the schedule or the handover."
+msgstr ""
+
+#: inc/Settings/Schema.php:353
 msgid "A side panel"
+msgstr ""
+
+#: website-templates/corporate/template.php:150
+msgid "A third comment, for example about the service after the handover."
 msgstr ""
 
 #: website-templates/consulting/template.php:33
 msgid "About me"
 msgstr ""
 
-#: inc/Settings/Schema.php:188
+#: inc/Settings/Schema.php:211
 msgid "About text"
 msgstr ""
 
 #: template-parts/course.php:221
 msgid "About this course"
+msgstr ""
+
+#: inc/Sections/Corp/Team.php:31
+msgid "About this person"
 msgstr ""
 
 #: inc/Templates/CommonPages.php:13 inc/Templates/CommonPages.php:42
@@ -270,8 +296,9 @@ msgstr ""
 #: website-templates/academy/template.php:97
 #: website-templates/auto-parts/template.php:122
 #: website-templates/auto-parts/template.php:132
-#: website-templates/corporate/template.php:34
-#: website-templates/corporate/template.php:43
+#: website-templates/corporate/template.php:195
+#: website-templates/corporate/template.php:74
+#: website-templates/corporate/template.php:84
 #: website-templates/medical/template.php:45
 #: website-templates/medical/template.php:51
 #: website-templates/pet-shop/template.php:102
@@ -305,12 +332,12 @@ msgstr[1] ""
 msgid "Access without a time limit"
 msgstr ""
 
-#: inc/Elements.php:133 inc/Elements.php:135 inc/Elements.php:251
-#: inc/Settings/Schema.php:179
+#: inc/Elements.php:152 inc/Elements.php:154 inc/Elements.php:278
+#: inc/Settings/Schema.php:202
 msgid "Account"
 msgstr ""
 
-#: inc/Elementor/part-widgets.php:186 inc/Settings/Schema.php:164
+#: inc/Elementor/part-widgets.php:186 inc/Settings/Schema.php:187
 msgid "Account link"
 msgstr ""
 
@@ -331,7 +358,7 @@ msgid "Adding to your cart…"
 msgstr ""
 
 #: inc/Sections/Contact.php:28 inc/Sections/Locations.php:30
-#: inc/Settings/Schema.php:189 inc/Templates/CommonPages.php:111
+#: inc/Settings/Schema.php:212 inc/Templates/CommonPages.php:111
 #: inc/Woo/Checkout.php:118
 msgid "Address"
 msgstr ""
@@ -340,13 +367,25 @@ msgstr ""
 msgid "Address and hours"
 msgstr ""
 
-#: inc/Settings/Schema.php:319
+#: inc/Sections/Corp/Hero.php:45
+msgid "Address of an MP4 video without sound"
+msgstr ""
+
+#: inc/Sections/Corp/Projects.php:34 inc/Sections/Corp/Services.php:35
+msgid "Address of that link"
+msgstr ""
+
+#: inc/Settings/Schema.php:349
 msgid ""
 "Address, delivery and payment on separate steps. Replaces the block versions "
 "of the cart and checkout."
 msgstr ""
 
-#: inc/Settings/Schema.php:105
+#: inc/Settings/Scripts.php:65
+msgid "Addresses I list"
+msgstr ""
+
+#: inc/Settings/Schema.php:117
 msgid "Adds a button to the header and remembers the choice on that device."
 msgstr ""
 
@@ -362,8 +401,16 @@ msgstr ""
 msgid "Advice before you buy"
 msgstr ""
 
-#: inc/Settings/Schema.php:324
+#: inc/Sections/Corp/Compare.php:29
+msgid "After"
+msgstr ""
+
+#: inc/Settings/Schema.php:354
 msgid "After a product is added"
+msgstr ""
+
+#: inc/Settings/Scripts.php:63
+msgid "After an order was placed"
 msgstr ""
 
 #: inc/Woo/Course.php:276
@@ -382,12 +429,16 @@ msgstr ""
 msgid "Agenda, roles and notes for teams of any size."
 msgstr ""
 
-#: inc/Sections/Courses.php:106
+#: inc/Sections/Corp/Projects.php:52 inc/Sections/Courses.php:106
 msgid "All"
 msgstr ""
 
 #: inc/Sections/Posts.php:37
 msgid "All articles"
+msgstr ""
+
+#: inc/Sections/Corp/Quotes.php:26
+msgid "All beside each other"
 msgstr ""
 
 #: website-templates/pet-shop/template.php:115
@@ -412,17 +463,29 @@ msgstr ""
 msgid "All of %s"
 msgstr ""
 
+#: inc/Settings/Scripts.php:56
+msgid "All pages"
+msgstr ""
+
 #. %s: name of a category
 #: inc/Sections/Categories.php:61 inc/Woo/CategoryStrip.php:35
 #: inc/Woo/CategoryStrip.php:39
 msgid "All products"
 msgstr ""
 
-#: inc/Settings/Schema.php:209
+#: website-templates/corporate/template.php:131
+msgid "All projects"
+msgstr ""
+
+#: website-templates/corporate/template.php:108
+msgid "All services"
+msgstr ""
+
+#: inc/Settings/Schema.php:232
 msgid "Also search product codes, variations and attributes"
 msgstr ""
 
-#: inc/Settings/Schema.php:338
+#: inc/Settings/Schema.php:368
 msgid ""
 "Also shows the terms of the LoyalAxis installment module while it sells in "
 "the online store."
@@ -444,11 +507,12 @@ msgstr ""
 msgid "Animal size"
 msgstr ""
 
-#: inc/Settings/Schema.php:170
+#: inc/Settings/Schema.php:193
 msgid "Announcement above the header"
 msgstr ""
 
-#: inc/Sections/Faq.php:29 website-templates/academy/template.php:132
+#: inc/Sections/Corp/Faq.php:28 inc/Sections/Faq.php:29
+#: website-templates/academy/template.php:132
 msgid "Answer"
 msgstr ""
 
@@ -460,15 +524,19 @@ msgstr ""
 msgid "Answering your message"
 msgstr ""
 
-#: inc/Settings/Schema.php:244
+#: website-templates/corporate/template.php:125
+msgid "Apartment buildings, from the foundation to the keys."
+msgstr ""
+
+#: inc/Settings/Schema.php:267
 msgid "App (PWA)"
 msgstr ""
 
-#: inc/Settings/Schema.php:104
+#: inc/Settings/Schema.php:116
 msgid "Appearance"
 msgstr ""
 
-#: inc/Settings/Schema.php:299
+#: inc/Settings/Schema.php:329
 msgid "Applies on desktop, when the whole gallery fits on the screen."
 msgstr ""
 
@@ -491,19 +559,23 @@ msgstr ""
 msgid "Approval and final terms are up to the payment service."
 msgstr ""
 
+#: inc/Settings/Schema.php:164
+msgid "Archivo"
+msgstr ""
+
 #: website-templates/consulting/template.php:71
 msgid "Are the sessions online?"
 msgstr ""
 
-#: inc/Elementor/part-widgets.php:331
+#: inc/Elementor/part-widgets.php:344
 msgid "Article"
 msgstr ""
 
-#: inc/Settings/Schema.php:219
+#: inc/Settings/Schema.php:242
 msgid "Article design"
 msgstr ""
 
-#: inc/Assets.php:83 website-templates/academy/template.php:122
+#: inc/Assets.php:92 website-templates/academy/template.php:122
 #: website-templates/academy/template.php:126
 #: website-templates/academy/template.php:141
 #: website-templates/academy/template.php:86
@@ -516,7 +588,7 @@ msgstr ""
 msgid "Articles"
 msgstr ""
 
-#: inc/Sections/Hero.php:45
+#: inc/Sections/Hero.php:49
 msgid "As it is"
 msgstr ""
 
@@ -540,15 +612,23 @@ msgstr ""
 msgid "Ask us about food and size"
 msgstr ""
 
-#: inc/Settings/Schema.php:220
+#: inc/Settings/Schema.php:243
 msgid "At the end"
 msgstr ""
 
-#: inc/Settings/Schema.php:220
+#: inc/Settings/Scripts.php:50
+msgid "At the end of the page"
+msgstr ""
+
+#: inc/Elementor/section-widgets.php:116 inc/Settings/Schema.php:243
 msgid "At the start"
 msgstr ""
 
-#: inc/Settings/Schema.php:285
+#: inc/Settings/Scripts.php:49
+msgid "At the start of the page"
+msgstr ""
+
+#: inc/Settings/Schema.php:315
 msgid "Attributes"
 msgstr ""
 
@@ -557,7 +637,7 @@ msgstr ""
 msgid "Audio"
 msgstr ""
 
-#: inc/Settings/Schema.php:221
+#: inc/Settings/Schema.php:244
 msgid "Author name"
 msgstr ""
 
@@ -574,27 +654,35 @@ msgstr ""
 msgid "Back to cart"
 msgstr ""
 
-#: inc/Sections/Banners.php:35 inc/Sections/Hero.php:36
+#: inc/Sections/Corp/Base.php:26
+msgid "Background"
+msgstr ""
+
+#: inc/Sections/Banners.php:35 inc/Sections/Hero.php:40
 #: inc/Sections/Spotlight.php:32
 msgid "Background color"
 msgstr ""
 
 #: inc/Sections/Banners.php:34 inc/Sections/Contact.php:33
-#: inc/Sections/Hero.php:35 inc/Sections/PolicyHead.php:31
+#: inc/Sections/Hero.php:39 inc/Sections/PolicyHead.php:31
 #: inc/Sections/Spotlight.php:33
 msgid "Background pattern"
 msgstr ""
 
-#: inc/Sections/Hero.php:25
+#: inc/Sections/Hero.php:29
 msgid "Banner slides"
 msgstr ""
 
 #: inc/Sections/Banners.php:16 inc/Sections/Banners.php:27
-#: inc/Sections/Hero.php:62
+#: inc/Sections/Hero.php:66
 msgid "Banners"
 msgstr ""
 
-#: inc/Settings/Schema.php:179
+#: inc/Sections/Corp/Figures.php:29
+msgid "Bar below it, in percent (0: no bar)"
+msgstr ""
+
+#: inc/Settings/Schema.php:202
 msgid "Bar items"
 msgstr ""
 
@@ -606,6 +694,10 @@ msgstr ""
 msgid "Battery, 60 Ah"
 msgstr ""
 
+#: website-templates/corporate/template.php:125
+msgid "Be a home"
+msgstr ""
+
 #: website-templates/store/template.php:73
 msgid "Beauty and care"
 msgstr ""
@@ -614,12 +706,20 @@ msgstr ""
 msgid "Beef jerky strips for dogs"
 msgstr ""
 
+#: inc/Sections/Corp/Compare.php:27
+msgid "Before"
+msgstr ""
+
 #: inc/Sections/Spotlight.php:35
 msgid "Before the products"
 msgstr ""
 
 #: inc/Sections/Story.php:37
 msgid "Before the text"
+msgstr ""
+
+#: website-templates/corporate/template.php:29
+msgid "Before you ask for a quote"
 msgstr ""
 
 #: website-templates/medical/template.php:97
@@ -660,7 +760,7 @@ msgid "Black"
 msgstr ""
 
 #. %s: search phrase
-#: inc/Seo.php:142 inc/Settings/Schema.php:214 template-parts/post-list.php:23
+#: inc/Seo.php:142 inc/Settings/Schema.php:237 template-parts/post-list.php:23
 #: website-templates/medical/template.php:121
 #: website-templates/medical/template.php:46
 #: website-templates/medical/template.php:54
@@ -673,17 +773,25 @@ msgstr ""
 msgid "Blog"
 msgstr ""
 
-#: inc/Elementor/part-widgets.php:314
+#: inc/Settings/Scripts.php:58
+msgid "Blog and articles"
+msgstr ""
+
+#: inc/Elementor/part-widgets.php:327
 msgid "Blog list"
 msgstr ""
 
-#: inc/Theme.php:69
+#: inc/Theme.php:70
 msgid "Blog sidebar"
 msgstr ""
 
 #: website-templates/medical/template.php:114
 #: website-templates/medical/template.php:72
 msgid "Blood and urine tests with online results."
+msgstr ""
+
+#: inc/Settings/palette-colors.php:69
+msgid "Blueprint"
 msgstr ""
 
 #: website-templates/auto-parts/template.php:77
@@ -745,7 +853,7 @@ msgstr ""
 msgid "Breadcrumb"
 msgstr ""
 
-#: inc/Elementor/part-widgets.php:242 inc/Settings/Schema.php:229
+#: inc/Elementor/part-widgets.php:242 inc/Settings/Schema.php:252
 msgid "Breadcrumbs"
 msgstr ""
 
@@ -768,30 +876,38 @@ msgstr ""
 msgid "Build your first website"
 msgstr ""
 
+#: website-templates/corporate/template.php:98
+msgid "Building site"
+msgstr ""
+
 #: website-templates/academy/template.php:64
 msgid "Business"
 msgstr ""
 
-#: inc/Sections/CourseHero.php:33 inc/Sections/Cta.php:26
-#: inc/Sections/Hero.php:30 inc/Sections/Policy.php:38
+#: inc/Sections/Corp/Cta.php:28 inc/Sections/Corp/Faq.php:34
+#: inc/Sections/Corp/Hero.php:37 inc/Sections/Corp/Plans.php:35
+#: inc/Sections/CourseHero.php:37 inc/Sections/Cta.php:26
+#: inc/Sections/Hero.php:34 inc/Sections/Policy.php:38
 #: inc/Sections/Pricing.php:34 inc/Sections/Story.php:31
-#: inc/Settings/Schema.php:168
+#: inc/Settings/Schema.php:191
 msgid "Button link"
 msgstr ""
 
-#: inc/Settings/Schema.php:154
+#: inc/Settings/Schema.php:177
 msgid "Button shape"
 msgstr ""
 
-#: inc/Sections/Banners.php:30 inc/Sections/CourseFocus.php:34
-#: inc/Sections/CourseHero.php:32 inc/Sections/Cta.php:25
-#: inc/Sections/Hero.php:29 inc/Sections/Policy.php:37
+#: inc/Sections/Banners.php:30 inc/Sections/Corp/Cta.php:27
+#: inc/Sections/Corp/Faq.php:33 inc/Sections/Corp/Hero.php:36
+#: inc/Sections/Corp/Plans.php:34 inc/Sections/CourseFocus.php:34
+#: inc/Sections/CourseHero.php:36 inc/Sections/Cta.php:25
+#: inc/Sections/Hero.php:33 inc/Sections/Policy.php:37
 #: inc/Sections/Pricing.php:33 inc/Sections/Spotlight.php:34
-#: inc/Sections/Story.php:30 inc/Settings/Schema.php:167
+#: inc/Sections/Story.php:30 inc/Settings/Schema.php:190
 msgid "Button text"
 msgstr ""
 
-#: inc/Elementor/section-widgets.php:67 inc/Settings/Palettes.php:57
+#: inc/Elementor/section-widgets.php:72 inc/Settings/Palettes.php:57
 msgid "Buttons"
 msgstr ""
 
@@ -807,7 +923,13 @@ msgstr ""
 msgid "By phone and message"
 msgstr ""
 
-#: inc/Settings/Schema.php:255
+#: website-templates/corporate/template.php:171
+#: website-templates/corporate/template.php:172
+#: website-templates/corporate/template.php:173
+msgid "By quote"
+msgstr ""
+
+#: inc/Settings/Schema.php:278
 msgid "CSS"
 msgstr ""
 
@@ -815,11 +937,11 @@ msgstr ""
 msgid "Cages"
 msgstr ""
 
-#: inc/Settings/Schema.php:355
+#: inc/Settings/Schema.php:385
 msgid "Calculation"
 msgstr ""
 
-#: inc/Elements.php:253 inc/Settings/Schema.php:179
+#: inc/Elements.php:280 inc/Settings/Schema.php:202
 msgid "Call"
 msgstr ""
 
@@ -844,6 +966,10 @@ msgstr ""
 msgid "Can I see a lesson before I buy?"
 msgstr ""
 
+#: website-templates/corporate/template.php:32
+msgid "Can you take over a project that has started?"
+msgstr ""
+
 #: website-templates/pet-shop/template.php:54
 msgid "Canned dog food"
 msgstr ""
@@ -853,12 +979,20 @@ msgstr ""
 msgid "Car model"
 msgstr ""
 
+#: inc/Sections/Corp/Faq.php:32
+msgid "Card: text"
+msgstr ""
+
+#: inc/Sections/Corp/Faq.php:31
+msgid "Card: title"
+msgstr ""
+
 #: website-templates/medical/template.php:82
 msgid "Cardiologist"
 msgstr ""
 
-#: inc/Elementor/section-widgets.php:67 inc/Sections/Channels.php:28
-#: inc/Sections/Features.php:27
+#: inc/Elementor/section-widgets.php:72 inc/Sections/Channels.php:28
+#: inc/Sections/Corp/Services.php:26 inc/Sections/Features.php:27
 msgid "Cards"
 msgstr ""
 
@@ -878,17 +1012,17 @@ msgstr ""
 msgid "Care guides"
 msgstr ""
 
-#: inc/Elements.php:122 inc/Elements.php:249 inc/Elements.php:298
-#: inc/Settings/Schema.php:166 inc/Settings/Schema.php:179
+#: inc/Elements.php:141 inc/Elements.php:276 inc/Elements.php:325
+#: inc/Settings/Schema.php:189 inc/Settings/Schema.php:202
 #: inc/Woo/Checkout.php:117
 msgid "Cart"
 msgstr ""
 
-#: inc/Settings/Schema.php:315
+#: inc/Settings/Schema.php:345 inc/Settings/Scripts.php:62
 msgid "Cart and checkout"
 msgstr ""
 
-#: inc/Elementor/part-widgets.php:380
+#: inc/Elementor/part-widgets.php:393
 msgid "Cart with panel"
 msgstr ""
 
@@ -900,24 +1034,24 @@ msgstr ""
 msgid "Cat pouches and cans"
 msgstr ""
 
-#: inc/Elements.php:247 inc/Elements.php:294 inc/Sections/Categories.php:31
+#: inc/Elements.php:274 inc/Elements.php:321 inc/Sections/Categories.php:31
 #: inc/Sections/Courses.php:106 inc/Sections/Courses.php:31
-#: inc/Sections/Spotlight.php:29 inc/Settings/Schema.php:179
-#: inc/Settings/Schema.php:285 inc/Woo/Filters.php:207
+#: inc/Sections/Spotlight.php:29 inc/Settings/Schema.php:202
+#: inc/Settings/Schema.php:315 inc/Woo/Filters.php:207
 #: template-parts/header/market.php:20 website-templates/store/template.php:141
 msgid "Categories"
 msgstr ""
 
 #. %s: number of the slide
-#: inc/Assets.php:82
+#: inc/Assets.php:91
 msgid "Categories and options"
 msgstr ""
 
-#: inc/Sections/CourseHero.php:31
+#: inc/Sections/CourseHero.php:35
 msgid "Categories below the search"
 msgstr ""
 
-#: inc/Settings/Schema.php:284
+#: inc/Settings/Schema.php:314
 msgid "Category row above the products"
 msgstr ""
 
@@ -929,15 +1063,19 @@ msgstr ""
 msgid "Cats"
 msgstr ""
 
-#: inc/Settings/Schema.php:187
+#: inc/Sections/Corp/Benefits.php:26
+msgid "Cells with thin lines"
+msgstr ""
+
+#: inc/Settings/Schema.php:210
 msgid "Centered"
 msgstr ""
 
-#: inc/Settings/Schema.php:161
+#: inc/Settings/Schema.php:184
 msgid "Centered logo"
 msgstr ""
 
-#: inc/Sections/Hero.php:25
+#: inc/Sections/Hero.php:29
 msgid "Centered text"
 msgstr ""
 
@@ -957,7 +1095,7 @@ msgstr ""
 msgid "Change the number or email"
 msgstr ""
 
-#: inc/Settings/Schema.php:143
+#: inc/Settings/Schema.php:166
 msgid ""
 "Changes how prices, quantities and other numbers look. The stored values "
 "stay the same."
@@ -989,7 +1127,7 @@ msgid ""
 msgstr ""
 
 #. %s: what the visitor typed
-#: inc/Assets.php:69
+#: inc/Assets.php:78
 msgid "Check the spelling or try a shorter word."
 msgstr ""
 
@@ -1003,7 +1141,7 @@ msgstr ""
 msgid "Checkout"
 msgstr ""
 
-#: inc/Settings/Schema.php:319
+#: inc/Settings/Schema.php:349
 msgid "Checkout in steps"
 msgstr ""
 
@@ -1024,7 +1162,7 @@ msgstr ""
 msgid "Choose all options first"
 msgstr ""
 
-#: inc/Settings/Schema.php:321
+#: inc/Settings/Schema.php:351
 msgid "Choose from saved addresses"
 msgstr ""
 
@@ -1032,7 +1170,7 @@ msgstr ""
 msgid "Choose on the map"
 msgstr ""
 
-#: inc/Elements.php:302
+#: inc/Elements.php:329
 msgid "Choose options"
 msgstr ""
 
@@ -1040,7 +1178,7 @@ msgstr ""
 msgid "Choose palettes that stay readable on a screen and in print."
 msgstr ""
 
-#: inc/Settings/Schema.php:322
+#: inc/Settings/Schema.php:352
 msgid "Choose the address on a map"
 msgstr ""
 
@@ -1056,11 +1194,19 @@ msgstr ""
 msgid "Circles in a row"
 msgstr ""
 
-#: website-templates/corporate/template.php:68
+#: website-templates/corporate/template.php:140
 msgid "Cities"
 msgstr ""
 
-#: inc/Assets.php:74
+#: website-templates/corporate/template.php:15
+#: website-templates/corporate/template.php:16
+#: website-templates/corporate/template.php:17
+#: website-templates/corporate/template.php:18
+#: website-templates/corporate/template.php:182
+msgid "City, year"
+msgstr ""
+
+#: inc/Assets.php:83
 msgid "Clear"
 msgstr ""
 
@@ -1072,11 +1218,22 @@ msgstr ""
 msgid "Clear answers for your business questions"
 msgstr ""
 
+#: website-templates/corporate/template.php:103
+#: website-templates/corporate/template.php:148
+#: website-templates/corporate/template.php:149
+#: website-templates/corporate/template.php:150
+msgid "Client name"
+msgstr ""
+
+#: inc/Sections/Corp/Clients.php:28
+msgid "Clients"
+msgstr ""
+
 #: website-templates/medical/template.php:13
 msgid "Clinic"
 msgstr ""
 
-#: inc/Elements.php:267 inc/Woo/Archive.php:24 inc/Woo/Course.php:83
+#: inc/Elements.php:294 inc/Woo/Archive.php:24 inc/Woo/Course.php:83
 #: inc/Woo/Integration.php:159 inc/Woo/ProductInfo.php:42
 msgid "Close"
 msgstr ""
@@ -1129,19 +1286,23 @@ msgstr ""
 msgid "Colored panel with photo or form"
 msgstr ""
 
-#: inc/Settings/Schema.php:132
+#: inc/Settings/Schema.php:155
 msgid "Colors"
 msgstr ""
 
-#: inc/Settings/Schema.php:187
+#: inc/Elementor/section-widgets.php:87
+msgid "Colors in dark mode"
+msgstr ""
+
+#: inc/Settings/Schema.php:210
 msgid "Columns"
 msgstr ""
 
-#: inc/Settings/Schema.php:277
+#: inc/Settings/Schema.php:307
 msgid "Columns on desktop"
 msgstr ""
 
-#: inc/Settings/Schema.php:278
+#: inc/Settings/Schema.php:308
 msgid "Columns on mobile"
 msgstr ""
 
@@ -1153,11 +1314,11 @@ msgstr ""
 msgid "Come ten minutes early"
 msgstr ""
 
-#: inc/Sections/Testimonials.php:28
+#: inc/Sections/Corp/Quotes.php:28 inc/Sections/Testimonials.php:28
 msgid "Comment"
 msgstr ""
 
-#: inc/Sections/Testimonials.php:27
+#: inc/Sections/Corp/Quotes.php:27 inc/Sections/Testimonials.php:27
 msgid "Comments"
 msgstr ""
 
@@ -1166,17 +1327,77 @@ msgstr ""
 msgid "Common questions"
 msgstr ""
 
-#: inc/Settings/Schema.php:276
+#: inc/Settings/Schema.php:306
 msgid "Compact with add button"
 msgstr ""
 
-#: website-templates/corporate/template.php:11
+#: website-templates/corporate/template.php:102
+msgid "Companies we work for"
+msgstr ""
+
+#: website-templates/corporate/template.php:49
 msgid "Company"
 msgstr ""
 
 #: website-templates/services/template.php:101
 #: website-templates/services/template.php:70
 msgid "Company registration"
+msgstr ""
+
+#: inc/Sections/Corp/Compare.php:17
+msgid "Company: before and after"
+msgstr ""
+
+#: inc/Sections/Corp/Benefits.php:17
+msgid "Company: benefits"
+msgstr ""
+
+#: inc/Sections/Corp/Cta.php:17
+msgid "Company: call to action"
+msgstr ""
+
+#: inc/Sections/Corp/Clients.php:17
+msgid "Company: clients and partners"
+msgstr ""
+
+#: inc/Sections/Corp/Figures.php:15
+msgid "Company: figures"
+msgstr ""
+
+#: inc/Sections/Corp/Explorer.php:17
+msgid "Company: interactive tabs"
+msgstr ""
+
+#: inc/Sections/Corp/Hero.php:17
+msgid "Company: opening"
+msgstr ""
+
+#: inc/Sections/Corp/Plans.php:17
+msgid "Company: plans and prices"
+msgstr ""
+
+#: inc/Sections/Corp/Projects.php:15
+msgid "Company: projects"
+msgstr ""
+
+#: inc/Sections/Corp/Faq.php:17
+msgid "Company: questions"
+msgstr ""
+
+#: inc/Sections/Corp/Services.php:17
+msgid "Company: services"
+msgstr ""
+
+#: inc/Sections/Corp/Process.php:15
+msgid "Company: steps of a project"
+msgstr ""
+
+#: inc/Sections/Corp/Team.php:17
+msgid "Company: team"
+msgstr ""
+
+#: inc/Sections/Corp/Quotes.php:17
+msgid "Company: what clients say"
 msgstr ""
 
 #: template-parts/account-menu.php:75
@@ -1187,11 +1408,16 @@ msgstr ""
 msgid "Confirming that the order is paid"
 msgstr ""
 
+#: website-templates/corporate/template.php:111
+#: website-templates/corporate/template.php:162
+msgid "Construction"
+msgstr ""
+
 #: website-templates/consulting/template.php:11
 msgid "Consulting"
 msgstr ""
 
-#: inc/Settings/Schema.php:161
+#: inc/Settings/Schema.php:184
 msgid "Contact bar on top"
 msgstr ""
 
@@ -1203,7 +1429,7 @@ msgstr ""
 msgid "Contact details and hours"
 msgstr ""
 
-#: inc/Elementor/section-widgets.php:139 inc/Templates/CommonPages.php:14
+#: inc/Elementor/section-widgets.php:182 inc/Templates/CommonPages.php:14
 #: inc/Templates/CommonPages.php:15 inc/Templates/CommonPages.php:48
 #: inc/Templates/CommonPages.php:68 website-templates/academy/template.php:123
 #: website-templates/academy/template.php:134
@@ -1218,8 +1444,8 @@ msgstr ""
 #: website-templates/consulting/template.php:35
 #: website-templates/consulting/template.php:40
 #: website-templates/consulting/template.php:65
-#: website-templates/corporate/template.php:36
-#: website-templates/corporate/template.php:44
+#: website-templates/corporate/template.php:76
+#: website-templates/corporate/template.php:85
 #: website-templates/medical/template.php:119
 #: website-templates/medical/template.php:122
 #: website-templates/medical/template.php:123
@@ -1254,8 +1480,12 @@ msgstr ""
 msgid "Content of this website"
 msgstr ""
 
-#: inc/Settings/Schema.php:152
+#: inc/Settings/Schema.php:175
 msgid "Content width"
+msgstr ""
+
+#: inc/Sections/Corp/Explorer.php:26
+msgid "Contents of the tabs"
 msgstr ""
 
 #. %s: number of pieces in the cart
@@ -1301,11 +1531,11 @@ msgstr ""
 msgid "Copy"
 msgstr ""
 
-#: inc/Elementor/part-widgets.php:301 inc/Settings/Schema.php:201
+#: inc/Elementor/part-widgets.php:301 inc/Settings/Schema.php:224
 msgid "Copyright line"
 msgstr ""
 
-#: inc/Settings/Schema.php:153
+#: inc/Sections/Corp/Base.php:41 inc/Settings/Schema.php:176
 msgid "Corner rounding"
 msgstr ""
 
@@ -1313,7 +1543,11 @@ msgstr ""
 msgid "Cotton T-shirt"
 msgstr ""
 
-#: inc/Settings/Schema.php:294
+#: inc/Sections/Corp/Figures.php:31
+msgid "Count up"
+msgstr ""
+
+#: inc/Settings/Schema.php:324
 msgid "Course page for products with an LMS course"
 msgstr ""
 
@@ -1321,7 +1555,7 @@ msgstr ""
 msgid "Course player"
 msgstr ""
 
-#: inc/Sections/CourseHero.php:30
+#: inc/Sections/CourseHero.php:34
 msgid "Course search"
 msgstr ""
 
@@ -1346,28 +1580,40 @@ msgstr ""
 msgid "Create an account"
 msgstr ""
 
-#: inc/Settings/Schema.php:252
+#: inc/Settings/Schema.php:275
 msgid "Custom CSS"
+msgstr ""
+
+#: inc/Settings/Schema.php:282
+msgid "Custom JavaScript"
 msgstr ""
 
 #: inc/Sections/Testimonials.php:16
 msgid "Customer comments"
 msgstr ""
 
-#: inc/Settings/Schema.php:309 inc/Woo/ProductInfo.php:31
+#: website-templates/corporate/template.php:215
+msgid "Customer service"
+msgstr ""
+
+#: inc/Settings/Schema.php:339 inc/Woo/ProductInfo.php:31
 msgid "Customer support"
 msgstr ""
 
-#: inc/Settings/Schema.php:104
+#: inc/Settings/Schema.php:116
 msgid "Dark"
 msgstr ""
 
-#: inc/Elements.php:281 inc/Scheme.php:59
+#: inc/Elements.php:308 inc/Scheme.php:59
 msgid "Dark appearance"
 msgstr ""
 
-#: inc/Settings/Schema.php:107
+#: inc/Settings/Schema.php:119
 msgid "Dark palette"
+msgstr ""
+
+#: inc/Sections/Corp/Base.php:36
+msgid "Dark, in both modes"
 msgstr ""
 
 #: inc/Sections/Timeline.php:27
@@ -1419,7 +1665,7 @@ msgstr ""
 msgid "Dentistry"
 msgstr ""
 
-#: website-templates/corporate/template.php:85
+#: website-templates/corporate/template.php:159
 msgid "Describe each field of work with one or two finished projects."
 msgstr ""
 
@@ -1431,19 +1677,27 @@ msgstr ""
 msgid "Describe here how you work with clients who are further away."
 msgstr ""
 
-#: inc/Settings/Schema.php:295
+#: inc/Settings/Schema.php:325
 msgid "Description and reviews"
 msgstr ""
 
 #: inc/Elementor/part-widgets.php:81 inc/Sections/Categories.php:30
-#: inc/Sections/Contact.php:27 inc/Sections/Features.php:27
-#: inc/Sections/Hero.php:25 inc/Sections/Policy.php:26
-#: inc/Sections/Products.php:27 inc/Sections/Timeline.php:25
+#: inc/Sections/Contact.php:27 inc/Sections/Corp/Benefits.php:26
+#: inc/Sections/Corp/Clients.php:26 inc/Sections/Corp/Hero.php:30
+#: inc/Sections/Corp/Projects.php:24 inc/Sections/Corp/Quotes.php:26
+#: inc/Sections/Corp/Services.php:26 inc/Sections/Corp/Team.php:26
+#: inc/Sections/Features.php:27 inc/Sections/Hero.php:29
+#: inc/Sections/Policy.php:26 inc/Sections/Products.php:27
+#: inc/Sections/Timeline.php:25
 msgid "Design"
 msgstr ""
 
-#: website-templates/corporate/template.php:58
-#: website-templates/corporate/template.php:87
+#: website-templates/corporate/template.php:172
+msgid "Design and build"
+msgstr ""
+
+#: website-templates/corporate/template.php:112
+#: website-templates/corporate/template.php:161
 msgid "Design and engineering"
 msgstr ""
 
@@ -1451,15 +1705,19 @@ msgstr ""
 msgid "Design and illustration"
 msgstr ""
 
+#: website-templates/corporate/template.php:171
+msgid "Design only"
+msgstr ""
+
 #: inc/Sections/Contact.php:27
 msgid "Details beside the form"
 msgstr ""
 
-#: inc/Settings/Schema.php:140
+#: inc/Settings/Schema.php:163
 msgid "Device font"
 msgstr ""
 
-#: inc/Settings/Schema.php:141
+#: inc/Settings/Schema.php:164
 msgid "Device font (no download)"
 msgstr ""
 
@@ -1471,7 +1729,7 @@ msgstr ""
 msgid "Digital devices"
 msgstr ""
 
-#: inc/Settings/Schema.php:143
+#: inc/Settings/Schema.php:166
 msgid "Digits on Persian and Arabic pages"
 msgstr ""
 
@@ -1480,7 +1738,7 @@ msgid "Directions"
 msgstr ""
 
 #. %s: currency symbol
-#: inc/Settings/Schema.php:360 inc/Woo/InstallmentsProduct.php:53
+#: inc/Settings/Schema.php:390 inc/Woo/InstallmentsProduct.php:53
 msgid "Discount (%)"
 msgstr ""
 
@@ -1508,6 +1766,10 @@ msgstr ""
 #: website-templates/academy/template.php:134
 #: website-templates/pet-shop/template.php:142
 msgid "Do you have a question?"
+msgstr ""
+
+#: website-templates/corporate/template.php:36
+msgid "Do you have drawings already?"
 msgstr ""
 
 #: website-templates/services/template.php:109
@@ -1554,11 +1816,11 @@ msgstr ""
 msgid "Down payment"
 msgstr ""
 
-#: inc/Settings/Schema.php:357
+#: inc/Settings/Schema.php:387
 msgid "Down payment (%)"
 msgstr ""
 
-#: inc/Settings/Schema.php:355
+#: inc/Settings/Schema.php:385
 msgid "Down payment, then monthly parts"
 msgstr ""
 
@@ -1575,12 +1837,43 @@ msgstr ""
 msgid "Drafting and review before you sign."
 msgstr ""
 
+#: website-templates/corporate/template.php:188
+#: website-templates/corporate/template.php:96
+msgid "Drawing"
+msgstr ""
+
+#: inc/Sections/Corp/Base.php:35
+msgid "Drawing grid"
+msgstr ""
+
 #: website-templates/academy/template.php:70
 msgid "Drawing with colored pencils"
 msgstr ""
 
-#: website-templates/corporate/template.php:58
-#: website-templates/corporate/template.php:87
+#: website-templates/corporate/template.php:171
+msgid ""
+"Drawings and calculations\n"
+"Files for the permit\n"
+"List of materials\n"
+"- Work on site\n"
+"- Maintenance"
+msgstr ""
+
+#: website-templates/corporate/template.php:172
+msgid ""
+"Drawings and calculations\n"
+"Files for the permit\n"
+"Supply and work on site\n"
+"Weekly report\n"
+"- Maintenance"
+msgstr ""
+
+#: website-templates/corporate/template.php:24
+msgid "Drawings and permits"
+msgstr ""
+
+#: website-templates/corporate/template.php:112
+#: website-templates/corporate/template.php:161
 msgid "Drawings, calculations and technical files."
 msgstr ""
 
@@ -1600,6 +1893,10 @@ msgstr ""
 msgid "Dry food for kittens, salmon"
 msgstr ""
 
+#: inc/Sections/Corp/Process.php:27
+msgid "Duration or result"
+msgstr ""
+
 #: website-templates/auto-parts/template.php:161
 msgid "During working hours"
 msgstr ""
@@ -1617,7 +1914,7 @@ msgstr ""
 msgid "Each installment"
 msgstr ""
 
-#: inc/Settings/Schema.php:348
+#: inc/Settings/Schema.php:378
 msgid ""
 "Each product can have its own number of installments, amount and discount: "
 "see the Installments tab of the product. The discount is taken off the order "
@@ -1632,6 +1929,11 @@ msgstr ""
 msgid "Electrical"
 msgstr ""
 
+#: website-templates/corporate/template.php:114
+#: website-templates/corporate/template.php:163
+msgid "Electrical and mechanical work"
+msgstr ""
+
 #: inc/Settings/palette-colors.php:29
 msgid "Elegant Neutral"
 msgstr ""
@@ -1640,8 +1942,8 @@ msgstr ""
 msgid "Elementor did not save the page. Check that you may edit it."
 msgstr ""
 
-#: inc/Sections/Contact.php:30 inc/Settings/Schema.php:191
-#: template-parts/account-menu.php:85
+#: inc/Sections/Contact.php:30 inc/Sections/Corp/Team.php:32
+#: inc/Settings/Schema.php:214 template-parts/account-menu.php:85
 msgid "Email"
 msgstr ""
 
@@ -1651,6 +1953,11 @@ msgstr ""
 
 #: template-parts/account-menu.php:54
 msgid "Email or username"
+msgstr ""
+
+#. %s: name of a person
+#: inc/Sections/Corp/Team.php:59
+msgid "Email to %s"
 msgstr ""
 
 #: inc/Sections/Locations.php:34
@@ -1671,15 +1978,23 @@ msgstr ""
 msgid "Empty: calculated from the price by the rules in the theme settings."
 msgstr ""
 
+#: inc/Settings/Schema.php:151
+msgid "Empty: the footer logo for light mode is used in dark mode too."
+msgstr ""
+
 #: inc/Elementor/part-widgets.php:274
 msgid "Empty: the form from the theme settings."
+msgstr ""
+
+#: inc/Settings/Schema.php:148
+msgid "Empty: the logo for light mode is used in dark mode too."
 msgstr ""
 
 #: inc/Elementor/part-widgets.php:203
 msgid "Empty: the number from the theme settings."
 msgstr ""
 
-#: inc/Settings/Schema.php:201
+#: inc/Settings/Schema.php:224
 msgid "Empty: the year and the site title."
 msgstr ""
 
@@ -1695,7 +2010,7 @@ msgstr ""
 msgid "English vocabulary in context"
 msgstr ""
 
-#: inc/Settings/Schema.php:298
+#: inc/Settings/Schema.php:328
 msgid "Enlarge the image under the mouse"
 msgstr ""
 
@@ -1719,16 +2034,16 @@ msgstr ""
 msgid "Enter your address to see the delivery options."
 msgstr ""
 
-#: inc/Settings/Schema.php:355
+#: inc/Settings/Schema.php:385
 msgid "Equal parts, the first after a month"
 msgstr ""
 
-#: inc/Settings/Schema.php:355
+#: inc/Settings/Schema.php:385
 msgid "Equal parts, the first when ordering"
 msgstr ""
 
-#: website-templates/corporate/template.php:59
-#: website-templates/corporate/template.php:88
+#: website-templates/corporate/template.php:113
+#: website-templates/corporate/template.php:164
 msgid "Equipment bought, delivered and installed."
 msgstr ""
 
@@ -1742,6 +2057,10 @@ msgstr ""
 
 #: inc/Sections/Timeline.php:26
 msgid "Events"
+msgstr ""
+
+#: website-templates/corporate/template.php:202
+msgid "Every stage has a date in the contract."
 msgstr ""
 
 #: website-templates/academy/template.php:74
@@ -1774,6 +2093,17 @@ msgstr ""
 msgid "Explain here how the first call works and how to choose a package."
 msgstr ""
 
+#: inc/Sections/Corp/Figures.php:28
+msgid "Explanation"
+msgstr ""
+
+#: website-templates/corporate/template.php:124
+msgid ""
+"Facades and glazing\n"
+"Heating and cooling\n"
+"Interior work"
+msgstr ""
+
 #: website-templates/store/template.php:153
 msgid "Fast delivery"
 msgstr ""
@@ -1782,7 +2112,7 @@ msgstr ""
 msgid "Featured"
 msgstr ""
 
-#: inc/Settings/Schema.php:359
+#: inc/Settings/Schema.php:389
 msgid "Fee applies"
 msgstr ""
 
@@ -1790,11 +2120,12 @@ msgstr ""
 msgid "Fees and payment"
 msgstr ""
 
-#: inc/Sections/Stats.php:28
+#: inc/Sections/Corp/Figures.php:25 inc/Sections/Stats.php:28
 msgid "Figure"
 msgstr ""
 
-#: inc/Sections/Stats.php:16 inc/Sections/Stats.php:27
+#: inc/Sections/Corp/Figures.php:24 inc/Sections/Stats.php:16
+#: inc/Sections/Stats.php:27
 msgid "Figures"
 msgstr ""
 
@@ -1807,23 +2138,27 @@ msgstr ""
 msgid "Fill in this field"
 msgstr ""
 
+#: inc/Sections/Corp/Projects.php:32 inc/Sections/Corp/Projects.php:52
+msgid "Filter by kind"
+msgstr ""
+
 #: website-templates/specialty/template.php:61
 msgid "Filter coffee, light roast"
 msgstr ""
 
-#: inc/Settings/Schema.php:285 inc/Woo/Archive.php:23 inc/Woo/Archive.php:34
+#: inc/Settings/Schema.php:315 inc/Woo/Archive.php:23 inc/Woo/Archive.php:34
 msgid "Filters"
 msgstr ""
 
-#: inc/Settings/Schema.php:275
+#: inc/Settings/Schema.php:305
 msgid "Filters at the end"
 msgstr ""
 
-#: inc/Settings/Schema.php:275
+#: inc/Settings/Schema.php:305
 msgid "Filters at the start"
 msgstr ""
 
-#: inc/Settings/Schema.php:275
+#: inc/Settings/Schema.php:305
 msgid "Filters in a drawer"
 msgstr ""
 
@@ -1840,15 +2175,29 @@ msgstr ""
 msgid "Finish"
 msgstr ""
 
-#: inc/Templates/CommonPages.php:45 website-templates/corporate/template.php:67
+#: website-templates/corporate/template.php:129
+#: website-templates/corporate/template.php:180
+msgid "Finished *projects*"
+msgstr ""
+
+#: website-templates/corporate/template.php:190
+msgid "Finished building"
+msgstr ""
+
+#: inc/Templates/CommonPages.php:45
+#: website-templates/corporate/template.php:139
 msgid "Finished projects"
+msgstr ""
+
+#: inc/Sections/Corp/Faq.php:30
+msgid "First answer open"
 msgstr ""
 
 #: inc/Woo/Installments.php:378
 msgid "First installment, when you order"
 msgstr ""
 
-#: inc/Sections/CourseHero.php:36
+#: inc/Sections/CourseHero.php:40
 msgid "First lessons of a featured course beside the image"
 msgstr ""
 
@@ -1872,7 +2221,7 @@ msgstr ""
 msgid "Fit checked before shipping"
 msgstr ""
 
-#: website-templates/corporate/template.php:53
+#: website-templates/corporate/template.php:94
 msgid ""
 "Fixed schedule\n"
 "Written warranty\n"
@@ -1883,15 +2232,19 @@ msgstr ""
 msgid "Flakes for tropical fish"
 msgstr ""
 
-#: inc/Settings/Schema.php:142
+#: inc/Settings/Schema.php:184
+msgid "Floating bar"
+msgstr ""
+
+#: inc/Settings/Schema.php:165
 msgid "Font file address (WOFF2)"
 msgstr ""
 
-#: inc/Settings/Schema.php:141
+#: inc/Settings/Schema.php:164
 msgid "Font for other languages"
 msgstr ""
 
-#: inc/Settings/Schema.php:137
+#: inc/Settings/Schema.php:160
 msgid "Fonts"
 msgstr ""
 
@@ -1919,9 +2272,9 @@ msgstr ""
 msgid "Food, treats, and what you need for the daily walk."
 msgstr ""
 
-#: inc/Settings/Schema.php:184 template-parts/footer/centered.php:11
+#: inc/Settings/Schema.php:207 template-parts/footer/centered.php:11
 #: template-parts/footer/columns.php:15 template-parts/footer/simple.php:9
-#: template-parts/footer/store.php:15
+#: template-parts/footer/statement.php:20 template-parts/footer/store.php:15
 msgid "Footer"
 msgstr ""
 
@@ -1929,23 +2282,28 @@ msgstr ""
 msgid "Footer background"
 msgstr ""
 
-#: inc/Settings/Schema.php:187
+#: inc/Settings/Schema.php:210
 msgid "Footer design"
 msgstr ""
 
-#: inc/Settings/Schema.php:128
-msgid "Footer logo"
+#: inc/Settings/Schema.php:151
+msgid "Footer logo, dark mode"
 msgstr ""
 
-#: inc/Theme.php:57
-msgid "Footer, first column"
-msgstr ""
-
-#: template-parts/footer/columns.php:16 template-parts/footer/store.php:16
-msgid "Footer, more links"
+#: inc/Settings/Schema.php:150
+msgid "Footer logo, light mode"
 msgstr ""
 
 #: inc/Theme.php:58
+msgid "Footer, first column"
+msgstr ""
+
+#: template-parts/footer/columns.php:16 template-parts/footer/statement.php:21
+#: template-parts/footer/store.php:16
+msgid "Footer, more links"
+msgstr ""
+
+#: inc/Theme.php:59
 msgid "Footer, second column"
 msgstr ""
 
@@ -1954,8 +2312,8 @@ msgid ""
 "For a clinic, practice or dentist, with doctors, services and working hours."
 msgstr ""
 
-#: inc/Settings/Schema.php:128
-msgid "For a footer whose background needs another version of the logo."
+#: website-templates/corporate/template.php:173
+msgid "For buildings by us or by others."
 msgstr ""
 
 #: website-templates/pet-shop/template.php:115
@@ -1978,15 +2336,15 @@ msgstr ""
 msgid "For dogs, cats, birds and fish"
 msgstr ""
 
-#: inc/Settings/Schema.php:167
+#: inc/Settings/Schema.php:190
 msgid "For example \"Book an appointment\". Leave empty for no button."
 msgstr ""
 
-#: inc/Settings/Schema.php:283
+#: inc/Settings/Schema.php:313
 msgid "For example sizes or colors. A click opens the option chooser."
 msgstr ""
 
-#: website-templates/corporate/template.php:12
+#: website-templates/corporate/template.php:50
 msgid "For manufacturers, contractors and larger companies."
 msgstr ""
 
@@ -2014,6 +2372,10 @@ msgstr ""
 
 #: website-templates/store/template.php:155
 msgid "For unused products"
+msgstr ""
+
+#: inc/Sections/Corp/Plans.php:28
+msgid "For whom"
 msgstr ""
 
 #: website-templates/store/template.php:146
@@ -2045,7 +2407,7 @@ msgid ""
 "Questions by message"
 msgstr ""
 
-#: inc/Settings/Schema.php:276
+#: inc/Settings/Schema.php:306
 msgid "Framed with full button"
 msgstr ""
 
@@ -2084,12 +2446,16 @@ msgstr ""
 msgid "From %s"
 msgstr ""
 
-#: website-templates/corporate/template.php:51
-msgid "From design to handover, with one contractor"
+#: website-templates/corporate/template.php:90
+msgid "From *design* to handover, with one contractor"
 msgstr ""
 
 #: website-templates/specialty/template.php:78
 msgid "From order to cup"
+msgstr ""
+
+#: website-templates/corporate/template.php:185
+msgid "From the drawing to the *building*"
 msgstr ""
 
 #: inc/Sections/CourseFocus.php:33 inc/Sections/Products.php:26
@@ -2125,15 +2491,19 @@ msgstr ""
 msgid "Gifts"
 msgstr ""
 
+#: website-templates/corporate/template.php:124
+msgid "Give people a place to work"
+msgstr ""
+
 #: website-templates/academy/template.php:114
 msgid "Go on where you stopped"
 msgstr ""
 
-#: inc/Settings/Schema.php:324
+#: inc/Settings/Schema.php:354
 msgid "Go to checkout"
 msgstr ""
 
-#: inc/Settings/Schema.php:324
+#: inc/Settings/Schema.php:354
 msgid "Go to the cart page"
 msgstr ""
 
@@ -2152,7 +2522,9 @@ msgstr ""
 msgid "Goals for a quarter and a weekly review."
 msgstr ""
 
-#: inc/Sections/Products.php:27 inc/Settings/Schema.php:218
+#: inc/Sections/Corp/Clients.php:26 inc/Sections/Corp/Projects.php:24
+#: inc/Sections/Corp/Team.php:26 inc/Sections/Products.php:27
+#: inc/Settings/Schema.php:241
 msgid "Grid"
 msgstr ""
 
@@ -2161,7 +2533,7 @@ msgstr ""
 msgid "Growth checks and vaccination."
 msgstr ""
 
-#: inc/Settings/Schema.php:165
+#: inc/Settings/Schema.php:188
 msgid ""
 "Guests can log in there with the methods that are on in the LoyalAxis login "
 "settings."
@@ -2189,7 +2561,11 @@ msgstr ""
 msgid "Hay, bedding and small houses"
 msgstr ""
 
-#: inc/Settings/Schema.php:158
+#: website-templates/corporate/template.php:213
+msgid "Head of engineering"
+msgstr ""
+
+#: inc/Settings/Schema.php:181
 msgid "Header and menu"
 msgstr ""
 
@@ -2197,15 +2573,27 @@ msgstr ""
 msgid "Header background"
 msgstr ""
 
-#: inc/Settings/Schema.php:161
+#: inc/Settings/Schema.php:184
 msgid "Header design"
 msgstr ""
 
-#: inc/Elementor/section-widgets.php:70
+#: inc/Settings/Schema.php:148
+msgid "Header logo, dark mode"
+msgstr ""
+
+#: inc/Settings/Schema.php:147
+msgid "Header logo, light mode"
+msgstr ""
+
+#: inc/Elementor/section-widgets.php:77
 msgid "Heading"
 msgstr ""
 
-#: inc/Settings/Schema.php:145
+#: inc/Elementor/section-widgets.php:113
+msgid "Heading position"
+msgstr ""
+
+#: inc/Settings/Schema.php:168
 msgid "Heading weight"
 msgstr ""
 
@@ -2230,23 +2618,40 @@ msgstr ""
 msgid "Heavy parts by freight"
 msgstr ""
 
+#: inc/Sections/Corp/Compare.php:35 inc/Sections/Corp/Explorer.php:40
+#: inc/Sections/Corp/Hero.php:50
+msgid "Height"
+msgstr ""
+
+#: inc/Sections/Corp/Clients.php:38
+msgid "Height of the logos"
+msgstr ""
+
+#: inc/Sections/Corp/Projects.php:39
+msgid "Height of the pictures"
+msgstr ""
+
+#: inc/Sections/Corp/Services.php:40
+msgid "Height of the tiles"
+msgstr ""
+
 #: website-templates/specialty/template.php:63
 msgid "Herbal infusion with lemon balm"
 msgstr ""
 
-#: inc/Settings/Schema.php:320
+#: inc/Settings/Schema.php:350
 msgid "Hide menus during checkout"
 msgstr ""
 
-#: inc/Settings/Schema.php:363
+#: inc/Settings/Schema.php:393
 msgid "Highest price (0: no limit)"
 msgstr ""
 
-#: inc/Settings/Schema.php:363
+#: inc/Settings/Schema.php:393
 msgid "Highest price (toman)"
 msgstr ""
 
-#: inc/Sections/Pricing.php:35
+#: inc/Sections/Corp/Plans.php:36 inc/Sections/Pricing.php:35
 msgid "Highlight this plan"
 msgstr ""
 
@@ -2258,8 +2663,8 @@ msgstr ""
 msgid "Hiring, roles and meetings."
 msgstr ""
 
-#: inc/Elements.php:246 inc/Seo.php:115 inc/Seo.php:124
-#: inc/Settings/Schema.php:179 inc/Templates/Importer.php:144
+#: inc/Elements.php:273 inc/Seo.php:115 inc/Seo.php:124
+#: inc/Settings/Schema.php:202 inc/Templates/Importer.php:144
 #: inc/Templates/Importer.php:357 inc/Templates/Registry.php:51
 msgid "Home"
 msgstr ""
@@ -2268,7 +2673,7 @@ msgstr ""
 msgid "Home and kitchen"
 msgstr ""
 
-#: 404.php:20
+#: 404.php:20 inc/Settings/Scripts.php:57
 msgid "Home page"
 msgstr ""
 
@@ -2280,8 +2685,8 @@ msgstr ""
 msgid "How a course works"
 msgstr ""
 
-#: website-templates/corporate/template.php:73
-msgid "How a project runs"
+#: website-templates/corporate/template.php:144
+msgid "How a project *runs*"
 msgstr ""
 
 #: website-templates/medical/template.php:101
@@ -2304,6 +2709,10 @@ msgstr ""
 msgid "How the shop grew"
 msgstr ""
 
+#: website-templates/corporate/template.php:198
+msgid "How we *work*"
+msgstr ""
+
 #: website-templates/pet-shop/template.php:132
 msgid "How we choose products"
 msgstr ""
@@ -2316,15 +2725,16 @@ msgstr ""
 msgid "How we work"
 msgstr ""
 
-#: inc/Settings/Schema.php:140
+#: inc/Settings/Schema.php:163
 msgid "IRANSans"
 msgstr ""
 
-#: inc/Sections/Channels.php:29 inc/Sections/CoursePlayer.php:30
-#: inc/Sections/DataUse.php:29 inc/Sections/Features.php:29
-#: inc/Sections/LearningPath.php:29 inc/Sections/Policy.php:30
-#: inc/Sections/PolicyHead.php:27 inc/Sections/PolicyHead.php:33
-#: inc/Sections/Services.php:28
+#: inc/Sections/Channels.php:29 inc/Sections/Corp/Benefits.php:28
+#: inc/Sections/Corp/Explorer.php:27 inc/Sections/Corp/Services.php:28
+#: inc/Sections/CoursePlayer.php:30 inc/Sections/DataUse.php:29
+#: inc/Sections/Features.php:29 inc/Sections/LearningPath.php:29
+#: inc/Sections/Policy.php:30 inc/Sections/PolicyHead.php:27
+#: inc/Sections/PolicyHead.php:33 inc/Sections/Services.php:28
 msgid "Icon"
 msgstr ""
 
@@ -2336,15 +2746,18 @@ msgstr ""
 msgid "Icons and text"
 msgstr ""
 
-#: inc/Sections/Banners.php:32 inc/Sections/CourseHero.php:34
-#: inc/Sections/Hero.php:33 inc/Sections/Locations.php:33
+#: inc/Sections/Banners.php:32 inc/Sections/Corp/Benefits.php:32
+#: inc/Sections/Corp/Cta.php:26 inc/Sections/Corp/Explorer.php:31
+#: inc/Sections/Corp/Hero.php:41 inc/Sections/Corp/Projects.php:26
+#: inc/Sections/Corp/Services.php:29 inc/Sections/CourseHero.php:38
+#: inc/Sections/Hero.php:37 inc/Sections/Locations.php:33
 #: inc/Sections/Services.php:29 inc/Sections/Spotlight.php:30
 #: inc/Sections/Team.php:28 inc/Sections/Text.php:27
-#: inc/Sections/Timeline.php:30 inc/Settings/Schema.php:198
+#: inc/Sections/Timeline.php:30 inc/Settings/Schema.php:221
 msgid "Image"
 msgstr ""
 
-#: inc/Settings/Schema.php:293
+#: inc/Settings/Schema.php:323
 msgid "Image beside details"
 msgstr ""
 
@@ -2356,31 +2769,59 @@ msgstr ""
 msgid "Image on the phone"
 msgstr ""
 
-#: inc/Settings/Schema.php:280
+#: inc/Settings/Schema.php:310
 msgid "Image shape"
 msgstr ""
 
-#: inc/Sections/Hero.php:45
+#: inc/Sections/Hero.php:49
 msgid "In a rounded shape"
 msgstr ""
 
-#: inc/Sections/Hero.php:45
+#: inc/Sections/Hero.php:49
 msgid "In an arch"
 msgstr ""
 
-#: inc/Settings/Schema.php:285 inc/Woo/Filters.php:131 inc/Woo/Product.php:93
+#: inc/Settings/Schema.php:315 inc/Woo/Filters.php:131 inc/Woo/Product.php:93
 msgid "In stock"
+msgstr ""
+
+#: inc/Settings/Scripts.php:48
+msgid "In the head of the page"
+msgstr ""
+
+#: inc/Elementor/section-widgets.php:117
+msgid "In the middle"
+msgstr ""
+
+#. 1: name of the script, 2: name of an HTML tag
+#: inc/Settings/Scripts.php:108
+msgid "In “%1$s” a %2$s tag is not closed. Copy the whole code again."
+msgstr ""
+
+#. %s: name of the script
+#: inc/Settings/Scripts.php:113
+msgid ""
+"In “%s” an HTML comment is not closed. Copy the whole code again."
+msgstr ""
+
+#: website-templates/corporate/template.php:16
+#: website-templates/corporate/template.php:18
+msgid "Industry"
 msgstr ""
 
 #: inc/Sections/DataUse.php:30 inc/Sections/DataUse.php:50
 msgid "Information"
 msgstr ""
 
+#: website-templates/corporate/template.php:17
+msgid "Infrastructure"
+msgstr ""
+
 #: website-templates/pet-shop/template.php:133
 msgid "Ingredients first"
 msgstr ""
 
-#: inc/Elements.php:184 inc/Settings/Schema.php:192
+#: inc/Elements.php:211 inc/Settings/Schema.php:215
 msgid "Instagram"
 msgstr ""
 
@@ -2405,16 +2846,20 @@ msgstr ""
 msgid "Installment discount, %s"
 msgstr ""
 
-#: inc/Settings/Schema.php:334
+#: inc/Settings/Schema.php:364
 msgid "Installment payment"
 msgstr ""
 
-#: inc/Elementor/part-widgets.php:424
+#: inc/Elementor/part-widgets.php:437
 msgid "Installment plan"
 msgstr ""
 
-#: inc/Settings/Schema.php:356 inc/Woo/InstallmentsProduct.php:20
-#: inc/Woo/InstallmentsProduct.php:64
+#: inc/Settings/Schema.php:386
+msgid "Installments"
+msgstr ""
+
+#: inc/Woo/InstallmentsProduct.php:20 inc/Woo/InstallmentsProduct.php:64
+msgctxt "product tab"
 msgid "Installments"
 msgstr ""
 
@@ -2445,7 +2890,7 @@ msgid ""
 "the home page."
 msgstr ""
 
-#: inc/Sections/Features.php:28
+#: inc/Sections/Corp/Benefits.php:27 inc/Sections/Features.php:28
 msgid "Items"
 msgstr ""
 
@@ -2453,16 +2898,20 @@ msgstr ""
 msgid "Keep at least one section on the home page."
 msgstr ""
 
-#: inc/Settings/Schema.php:162
+#: inc/Settings/Schema.php:185
 msgid "Keep the header visible while scrolling"
 msgstr ""
 
-#: inc/Settings/Schema.php:299
+#: inc/Settings/Schema.php:329
 msgid "Keep the image visible while the details scroll"
 msgstr ""
 
 #: inc/Sections/DataUse.php:33 inc/Sections/DataUse.php:43
 msgid "Kept for"
+msgstr ""
+
+#: inc/Sections/Corp/Projects.php:28
+msgid "Kind, used as a filter"
 msgstr ""
 
 #: website-templates/store/template.php:146
@@ -2481,11 +2930,23 @@ msgstr ""
 msgid "LED headlight bulb H7, pair"
 msgstr ""
 
-#: inc/Sections/Stats.php:29
+#: inc/Sections/Corp/Figures.php:27 inc/Sections/Stats.php:29
 msgid "Label"
 msgstr ""
 
-#: inc/Sections/Pricing.php:36
+#: inc/Sections/Corp/Hero.php:44
+msgid "Label of the image"
+msgstr ""
+
+#: inc/Sections/Corp/Compare.php:29
+msgid "Label of the picture after"
+msgstr ""
+
+#: inc/Sections/Corp/Compare.php:27 inc/Sections/Corp/Hero.php:43
+msgid "Label of the picture before"
+msgstr ""
+
+#: inc/Sections/Corp/Plans.php:37 inc/Sections/Pricing.php:36
 msgid "Label on the plan"
 msgstr ""
 
@@ -2498,7 +2959,7 @@ msgstr ""
 msgid "Lahijan black tea, 500 g"
 msgstr ""
 
-#: inc/Settings/Schema.php:280
+#: inc/Settings/Schema.php:310
 msgid "Landscape"
 msgstr ""
 
@@ -2510,7 +2971,11 @@ msgstr ""
 msgid "Large"
 msgstr ""
 
-#: inc/Settings/Schema.php:276
+#: inc/Settings/Schema.php:210
+msgid "Large closing line"
+msgstr ""
+
+#: inc/Settings/Schema.php:306
 msgid "Large image, no frame"
 msgstr ""
 
@@ -2531,7 +2996,7 @@ msgstr ""
 msgid "Latest articles"
 msgstr ""
 
-#: inc/Settings/Schema.php:143
+#: inc/Settings/Schema.php:166
 msgid "Latin (0-9)"
 msgstr ""
 
@@ -2544,7 +3009,7 @@ msgid ""
 "Layering, shading and mixing colors, with an exercise in each chapter."
 msgstr ""
 
-#: inc/Settings/Schema.php:149
+#: inc/Settings/Schema.php:172
 msgid "Layout"
 msgstr ""
 
@@ -2556,7 +3021,7 @@ msgstr ""
 msgid "Learning path"
 msgstr ""
 
-#: inc/Settings/Schema.php:170
+#: inc/Settings/Schema.php:193
 msgid "Leave empty to hide the bar."
 msgstr ""
 
@@ -2576,15 +3041,15 @@ msgstr ""
 msgid "Lessons marked as free on the course page open without an account."
 msgstr ""
 
-#: inc/Settings/Schema.php:247
+#: inc/Settings/Schema.php:270
 msgid "Let visitors install the website as an app"
 msgstr ""
 
-#: inc/Settings/Schema.php:105
+#: inc/Settings/Schema.php:117
 msgid "Let visitors switch between light and dark"
 msgstr ""
 
-#: inc/Settings/Schema.php:104
+#: inc/Settings/Schema.php:116
 msgid "Light"
 msgstr ""
 
@@ -2592,7 +3057,7 @@ msgstr ""
 msgid "Light and dark switch"
 msgstr ""
 
-#: inc/Settings/Schema.php:106
+#: inc/Settings/Schema.php:118
 msgid "Light palette"
 msgstr ""
 
@@ -2612,17 +3077,23 @@ msgstr ""
 msgid "Lines"
 msgstr ""
 
-#: inc/Sections/Banners.php:31 inc/Sections/LearningPath.php:33
+#: inc/Sections/Banners.php:31 inc/Sections/Corp/Clients.php:32
+#: inc/Sections/Corp/Explorer.php:33 inc/Sections/Corp/Projects.php:30
+#: inc/Sections/Corp/Services.php:32 inc/Sections/LearningPath.php:33
 #: inc/Sections/PolicyHead.php:39 inc/Sections/Services.php:32
-#: inc/Sections/Team.php:31 inc/Settings/Schema.php:198
+#: inc/Sections/Team.php:31 inc/Settings/Schema.php:221
 msgid "Link"
+msgstr ""
+
+#: inc/Sections/Corp/Projects.php:33 inc/Sections/Corp/Services.php:34
+msgid "Link below the title"
 msgstr ""
 
 #: inc/Sections/Locations.php:35
 msgid "Link for directions"
 msgstr ""
 
-#: inc/Sections/LearningPath.php:32
+#: inc/Sections/Corp/Explorer.php:32 inc/Sections/LearningPath.php:32
 msgid "Link text"
 msgstr ""
 
@@ -2630,7 +3101,8 @@ msgstr ""
 msgid "Link, when the text above is not a phone number or an email"
 msgstr ""
 
-#: inc/Elements.php:184 inc/Settings/Schema.php:195
+#: inc/Elements.php:211 inc/Sections/Corp/Team.php:33
+#: inc/Settings/Schema.php:218
 msgid "LinkedIn"
 msgstr ""
 
@@ -2646,11 +3118,15 @@ msgstr ""
 msgid "Links to the subcategories"
 msgstr ""
 
-#: inc/Settings/Schema.php:218
+#: inc/Settings/Schema.php:241
 msgid "List"
 msgstr ""
 
-#: inc/Settings/Schema.php:218
+#: inc/Sections/Corp/Benefits.php:26
+msgid "List beside the title"
+msgstr ""
+
+#: inc/Settings/Schema.php:241
 msgid "List design"
 msgstr ""
 
@@ -2662,16 +3138,23 @@ msgstr ""
 msgid "Litter and trays"
 msgstr ""
 
-#: inc/Settings/Schema.php:240
+#: inc/Settings/Schema.php:263
 msgid "Load WooCommerce scripts only where they are used"
 msgstr ""
 
-#: inc/Settings/Schema.php:239
+#: inc/Settings/Schema.php:262
 msgid "Load block editor styles only on pages with blocks"
 msgstr ""
 
-#: inc/Settings/Schema.php:237
+#: inc/Settings/Schema.php:260
 msgid "Load the main font first"
+msgstr ""
+
+#: website-templates/corporate/template.php:123
+msgid ""
+"Loading docks\n"
+"Floors for heavy loads\n"
+"Smoke and fire protection"
 msgstr ""
 
 #: inc/Woo/Course.php:84
@@ -2686,31 +3169,39 @@ msgstr ""
 msgid "Log in"
 msgstr ""
 
-#: inc/Settings/Schema.php:126 inc/Settings/Schema.php:354
+#: inc/Settings/Schema.php:384
 msgid "Logo"
 msgstr ""
 
-#: inc/Settings/Schema.php:123
-msgid "Logo and identity"
+#: inc/Elementor/part-widgets.php:130 inc/Settings/Schema.php:149
+msgid "Logo width"
 msgstr ""
 
-#: inc/Elementor/part-widgets.php:130 inc/Settings/Schema.php:127
-msgid "Logo width"
+#: inc/Sections/Corp/Clients.php:31
+msgid "Logo, dark mode"
+msgstr ""
+
+#: inc/Sections/Corp/Clients.php:30
+msgid "Logo, light mode"
+msgstr ""
+
+#: inc/Settings/Schema.php:144
+msgid "Logos"
 msgstr ""
 
 #: website-templates/academy/template.php:105
 msgid "Look inside a course"
 msgstr ""
 
-#: inc/Settings/Schema.php:362
+#: inc/Settings/Schema.php:392
 msgid "Lowest price"
 msgstr ""
 
-#: inc/Settings/Schema.php:362
+#: inc/Settings/Schema.php:392
 msgid "Lowest price (toman)"
 msgstr ""
 
-#: inc/Elementor/Integration.php:52 inc/Settings/palette-colors.php:19
+#: inc/Elementor/Integration.php:69 inc/Settings/palette-colors.php:19
 msgid "LoyalAxis"
 msgstr ""
 
@@ -2722,11 +3213,11 @@ msgstr ""
 msgid "LoyalAxis blog list"
 msgstr ""
 
-#: inc/Templates/Importer.php:601
+#: inc/Templates/Importer.php:603
 msgid "LoyalAxis footer"
 msgstr ""
 
-#: inc/Templates/Importer.php:601
+#: inc/Templates/Importer.php:603
 msgid "LoyalAxis header"
 msgstr ""
 
@@ -2738,6 +3229,10 @@ msgstr ""
 msgid "LoyalAxis shop"
 msgstr ""
 
+#: inc/Elementor/Integration.php:70
+msgid "LoyalAxis: company website"
+msgstr ""
+
 #: inc/Settings/palette-colors.php:54
 msgid "Luxury Dark"
 msgstr ""
@@ -2746,7 +3241,14 @@ msgstr ""
 msgid "M"
 msgstr ""
 
-#: inc/Elementor/part-widgets.php:70 inc/Elementor/section-widgets.php:67
+#: website-templates/corporate/template.php:122
+msgid ""
+"Machine foundations\n"
+"Power and compressed air\n"
+"Work while production continues"
+msgstr ""
+
+#: inc/Elementor/part-widgets.php:70 inc/Elementor/section-widgets.php:72
 #: inc/Settings/Palettes.php:48
 msgid "Main color"
 msgstr ""
@@ -2755,9 +3257,9 @@ msgstr ""
 msgid "Main heading of the page"
 msgstr ""
 
-#: inc/Theme.php:54 template-parts/header/centered.php:16
-#: template-parts/header/market.php:24 template-parts/header/stacked.php:28
-#: template-parts/header/standard.php:12
+#: inc/Theme.php:55 template-parts/header/centered.php:16
+#: template-parts/header/floating.php:12 template-parts/header/market.php:24
+#: template-parts/header/stacked.php:28 template-parts/header/standard.php:12
 msgid "Main menu"
 msgstr ""
 
@@ -2765,17 +3267,26 @@ msgstr ""
 msgid "Main points"
 msgstr ""
 
-#: inc/Settings/Schema.php:300
+#: inc/Settings/Schema.php:330
 msgid "Main specifications next to the image"
 msgstr ""
 
-#: website-templates/corporate/template.php:60
-#: website-templates/corporate/template.php:89
+#: website-templates/corporate/template.php:115
+#: website-templates/corporate/template.php:165
+#: website-templates/corporate/template.php:173
 msgid "Maintenance"
+msgstr ""
+
+#: website-templates/corporate/template.php:122
+msgid "Make products"
 msgstr ""
 
 #: website-templates/consulting/template.php:48
 msgid "Make the next decision with someone who has done it before"
+msgstr ""
+
+#: website-templates/corporate/template.php:212
+msgid "Managing director"
 msgstr ""
 
 #: website-templates/services/template.php:86
@@ -2784,6 +3295,12 @@ msgstr ""
 
 #: website-templates/store/template.php:14
 msgid "Many kinds of products in one shop, with offers on the front page."
+msgstr ""
+
+#: inc/Settings/Schema.php:150
+msgid ""
+"Many palettes have a dark footer in light mode as well. Empty: the header "
+"logos are used."
 msgstr ""
 
 #: website-templates/medical/template.php:107
@@ -2801,8 +3318,8 @@ msgstr ""
 msgid "Men"
 msgstr ""
 
-#: inc/Elementor/part-widgets.php:149 inc/Elements.php:162 inc/Elements.php:252
-#: inc/Elements.php:276 inc/Settings/Schema.php:179
+#: inc/Elementor/part-widgets.php:149 inc/Elements.php:189 inc/Elements.php:279
+#: inc/Elements.php:303 inc/Settings/Schema.php:202
 msgid "Menu"
 msgstr ""
 
@@ -2814,15 +3331,15 @@ msgstr ""
 msgid "Microphone placement, recording and editing a finished episode."
 msgstr ""
 
-#: inc/Settings/Schema.php:161
+#: inc/Settings/Schema.php:184
 msgid "Minimal"
 msgstr ""
 
-#: inc/Theme.php:56
+#: inc/Theme.php:57
 msgid "Mobile menu"
 msgstr ""
 
-#: inc/Settings/Schema.php:174
+#: inc/Settings/Schema.php:197
 msgid "Mobile navigation"
 msgstr ""
 
@@ -2840,6 +3357,10 @@ msgstr ""
 
 #: website-templates/specialty/template.php:64
 msgid "Moka pot for three cups"
+msgstr ""
+
+#: inc/Sections/Corp/Plans.php:39
+msgid "Monthly"
 msgstr ""
 
 #: website-templates/services/template.php:100
@@ -2860,8 +3381,22 @@ msgstr ""
 msgid "Move between lessons without leaving the player."
 msgstr ""
 
+#: inc/Sections/Corp/Base.php:123
+msgid "Move the border between the two pictures"
+msgstr ""
+
+#: website-templates/corporate/template.php:186
+msgid ""
+"Move the handle to compare the two pictures. Use a photo of the site before "
+"and after the work."
+msgstr ""
+
 #: inc/Woo/Checkout.php:186
 msgid "Move the pin to the delivery address."
+msgstr ""
+
+#: inc/Sections/Corp/Clients.php:26
+msgid "Moving row"
 msgstr ""
 
 #: website-templates/pet-shop/template.php:85
@@ -2889,9 +3424,15 @@ msgstr ""
 msgid "My orders"
 msgstr ""
 
+#: inc/Sections/Corp/Clients.php:29 inc/Sections/Corp/Plans.php:27
+#: inc/Sections/Corp/Quotes.php:29 inc/Sections/Corp/Team.php:29
 #: inc/Sections/Locations.php:29 inc/Sections/Pricing.php:29
 #: inc/Sections/Team.php:29 inc/Sections/Testimonials.php:29
-#: inc/Settings/Schema.php:198 inc/Settings/Schema.php:350
+#: inc/Settings/Schema.php:221 inc/Settings/Schema.php:380
+#: website-templates/corporate/template.php:212
+#: website-templates/corporate/template.php:213
+#: website-templates/corporate/template.php:214
+#: website-templates/corporate/template.php:215
 #: website-templates/services/template.php:86
 #: website-templates/services/template.php:87
 #: website-templates/services/template.php:88
@@ -2902,15 +3443,35 @@ msgstr ""
 msgid "Name and phone number"
 msgstr ""
 
+#: website-templates/corporate/template.php:17
+msgid "Name of a bridge or road project"
+msgstr ""
+
+#: website-templates/corporate/template.php:15
+msgid "Name of a residential project"
+msgstr ""
+
+#: website-templates/corporate/template.php:18
+msgid "Name of a warehouse project"
+msgstr ""
+
+#: website-templates/corporate/template.php:16
+msgid "Name of an industrial project"
+msgstr ""
+
+#: website-templates/corporate/template.php:182
+msgid "Name of an office project"
+msgstr ""
+
 #: inc/Woo/Checkout.php:171
 msgid "Name of the address"
 msgstr ""
 
-#: inc/Settings/Schema.php:178
+#: inc/Settings/Schema.php:201
 msgid "Navigation bar at the bottom of the screen"
 msgstr ""
 
-#: inc/Settings/Schema.php:247
+#: inc/Settings/Schema.php:270
 msgid ""
 "Needs the LoyalAxis PWA module. The app name and icons are set in that "
 "module."
@@ -2937,10 +3498,10 @@ msgstr ""
 msgid "Newest"
 msgstr ""
 
-#: website-templates/corporate/template.php:35
-#: website-templates/corporate/template.php:40
-#: website-templates/corporate/template.php:80
-#: website-templates/corporate/template.php:92
+#: website-templates/corporate/template.php:154
+#: website-templates/corporate/template.php:220
+#: website-templates/corporate/template.php:75
+#: website-templates/corporate/template.php:81
 msgid "News"
 msgstr ""
 
@@ -2948,15 +3509,15 @@ msgstr ""
 msgid "Newsletter form"
 msgstr ""
 
-#: inc/Settings/Schema.php:200
+#: inc/Settings/Schema.php:223
 msgid "Newsletter form (shortcode)"
 msgstr ""
 
-#: inc/Settings/Schema.php:199
+#: inc/Settings/Schema.php:222
 msgid "Newsletter title"
 msgstr ""
 
-#: inc/Assets.php:75 template-parts/post-list.php:38
+#: inc/Assets.php:84 template-parts/post-list.php:38
 msgid "Next"
 msgstr ""
 
@@ -2974,12 +3535,16 @@ msgstr ""
 msgid "No installments"
 msgstr ""
 
-#: inc/Settings/Schema.php:220
+#: inc/Settings/Schema.php:243
 msgid "No sidebar"
 msgstr ""
 
 #: inc/Woo/InstallmentsProduct.php:49
 msgid "Not available"
+msgstr ""
+
+#: inc/Sections/Corp/Plans.php:71
+msgid "Not included:"
 msgstr ""
 
 #: website-templates/academy/template.php:123
@@ -2990,12 +3555,16 @@ msgstr ""
 msgid "Not sure which part fits?"
 msgstr ""
 
-#: inc/Settings/Schema.php:364
+#: inc/Sections/Corp/Plans.php:41
+msgid "Note beside the second price, for example \"Two months free\""
+msgstr ""
+
+#: inc/Settings/Schema.php:394
 msgid "Note for the customer"
 msgstr ""
 
 #. %s: what the visitor typed
-#: inc/Assets.php:68
+#: inc/Assets.php:77
 msgid "Nothing found for “%s”"
 msgstr ""
 
@@ -3005,6 +3574,10 @@ msgstr ""
 
 #: inc/Sections/Posts.php:25
 msgid "Number of articles"
+msgstr ""
+
+#: inc/Sections/Corp/Base.php:46
+msgid "Number of columns"
 msgstr ""
 
 #: inc/Sections/Courses.php:33
@@ -3035,11 +3608,11 @@ msgstr ""
 msgid "Ocean Blue"
 msgstr ""
 
-#: inc/Settings/Schema.php:351
+#: inc/Settings/Schema.php:381
 msgid "Off"
 msgstr ""
 
-#: website-templates/corporate/template.php:76
+#: website-templates/corporate/template.php:23
 msgid "Offer and contract"
 msgstr ""
 
@@ -3060,6 +3633,14 @@ msgstr ""
 msgid "Offers of the week"
 msgstr ""
 
+#: website-templates/corporate/template.php:182
+msgid "Offices"
+msgstr ""
+
+#: website-templates/corporate/template.php:124
+msgid "Offices with daylight, quiet rooms and low energy use."
+msgstr ""
+
 #: website-templates/auto-parts/template.php:96
 msgid "Oil filter"
 msgstr ""
@@ -3072,7 +3653,7 @@ msgstr ""
 msgid "Oils and fluids"
 msgstr ""
 
-#: inc/Settings/Schema.php:351
+#: inc/Settings/Schema.php:381
 msgid "On"
 msgstr ""
 
@@ -3080,7 +3661,7 @@ msgstr ""
 msgid "On both sides of a line"
 msgstr ""
 
-#: inc/Sections/Products.php:38 inc/Settings/Schema.php:285
+#: inc/Sections/Products.php:38 inc/Settings/Schema.php:315
 #: inc/Woo/Filters.php:134
 msgid "On sale"
 msgstr ""
@@ -3089,24 +3670,36 @@ msgstr ""
 msgid "On this page"
 msgstr ""
 
-#: inc/Settings/Schema.php:351
+#: inc/Settings/Schema.php:381
 msgid "On while its gateway is active"
 msgstr ""
 
-#: inc/Settings/Schema.php:359
+#: inc/Settings/Schema.php:389
 msgid "Once"
 msgstr ""
 
-#: inc/Settings/Schema.php:295
+#: inc/Settings/Schema.php:325
 msgid "One after another"
+msgstr ""
+
+#: inc/Sections/Corp/Quotes.php:26
+msgid "One at a time, large"
 msgstr ""
 
 #: inc/Sections/Timeline.php:25
 msgid "One below the other"
 msgstr ""
 
+#: website-templates/corporate/template.php:203
+msgid "One contact person"
+msgstr ""
+
 #: website-templates/services/template.php:79
 msgid "One contact person keeps you informed."
+msgstr ""
+
+#: website-templates/corporate/template.php:172
+msgid "One contract for the whole project."
 msgstr ""
 
 #: inc/Sections/CourseFocus.php:21
@@ -3125,7 +3718,7 @@ msgstr ""
 msgid "One less"
 msgstr ""
 
-#: inc/Settings/Schema.php:187
+#: inc/Settings/Schema.php:210
 msgid "One line"
 msgstr ""
 
@@ -3143,6 +3736,10 @@ msgstr ""
 msgid ""
 "One question, one hour\n"
 "Summary by email"
+msgstr ""
+
+#: website-templates/corporate/template.php:106
+msgid "One team for *every stage*"
 msgstr ""
 
 #: website-templates/consulting/template.php:48
@@ -3171,7 +3768,7 @@ msgstr ""
 msgid "Open a free lesson"
 msgstr ""
 
-#: inc/Settings/Schema.php:165
+#: inc/Settings/Schema.php:188
 msgid "Open a menu with login from the account link"
 msgstr ""
 
@@ -3179,7 +3776,7 @@ msgstr ""
 msgid "Open all chapters"
 msgstr ""
 
-#: inc/Settings/Schema.php:297
+#: inc/Settings/Schema.php:327
 msgid "Open images full screen"
 msgstr ""
 
@@ -3195,7 +3792,7 @@ msgstr ""
 msgid "Open the PDF"
 msgstr ""
 
-#: inc/Settings/Schema.php:324
+#: inc/Settings/Schema.php:354
 msgid "Open the cart panel"
 msgstr ""
 
@@ -3215,7 +3812,7 @@ msgstr ""
 msgid "Order it online"
 msgstr ""
 
-#: inc/Elements.php:250 inc/Settings/Schema.php:179
+#: inc/Elements.php:277 inc/Settings/Schema.php:202
 #: inc/Templates/CommonPages.php:112 inc/Templates/CommonPages.php:89
 msgid "Orders"
 msgstr ""
@@ -3274,7 +3871,7 @@ msgid "Our story with photos"
 msgstr ""
 
 #. %s: what the visitor typed
-#: inc/Assets.php:70 inc/Woo/Card.php:150 inc/Woo/Integration.php:144
+#: inc/Assets.php:79 inc/Woo/Card.php:150 inc/Woo/Integration.php:144
 #: inc/Woo/Product.php:93
 msgid "Out of stock"
 msgstr ""
@@ -3305,7 +3902,7 @@ msgstr ""
 msgid "Page background"
 msgstr ""
 
-#: inc/Settings/Schema.php:275 inc/Settings/Schema.php:293
+#: inc/Settings/Schema.php:305 inc/Settings/Schema.php:323
 msgid "Page design"
 msgstr ""
 
@@ -3335,7 +3932,13 @@ msgstr ""
 msgid "Password"
 msgstr ""
 
-#: inc/Settings/Schema.php:197
+#: inc/Settings/Schema.php:285
+msgid ""
+"Paste the code as the service gives it, with or without script tags. It runs "
+"on the website, not in the preview or in the management panel."
+msgstr ""
+
+#: inc/Settings/Schema.php:220
 msgid "Paste the image and link code of your trust seals."
 msgstr ""
 
@@ -3348,11 +3951,11 @@ msgstr ""
 msgid "Payment"
 msgstr ""
 
-#: inc/Settings/Schema.php:353
+#: inc/Settings/Schema.php:383
 msgid "Payment gateway"
 msgstr ""
 
-#: inc/Settings/Schema.php:342
+#: inc/Settings/Schema.php:372
 msgid "Payment services"
 msgstr ""
 
@@ -3360,23 +3963,31 @@ msgstr ""
 msgid "Pediatrician"
 msgstr ""
 
-#: inc/Sections/Team.php:27
+#: inc/Sections/Corp/Team.php:27 inc/Sections/Team.php:27
 msgid "People"
 msgstr ""
 
-#: inc/Templates/CommonPages.php:46 website-templates/corporate/template.php:69
+#: inc/Templates/CommonPages.php:46
+#: website-templates/corporate/template.php:141
 msgid "People on the team"
 msgstr ""
 
-#: inc/Settings/Schema.php:359
+#: inc/Settings/Schema.php:389
 msgid "Per installment"
 msgstr ""
 
-#: inc/Settings/Schema.php:140
+#: website-templates/corporate/template.php:125
+msgid ""
+"Permits and inspections\n"
+"Sound insulation\n"
+"Handover of each apartment"
+msgstr ""
+
+#: inc/Settings/Schema.php:163
 msgid "Persian and Arabic font"
 msgstr ""
 
-#: inc/Settings/Schema.php:143
+#: inc/Settings/Schema.php:166
 msgid "Persian or Arabic, by language"
 msgstr ""
 
@@ -3403,10 +4014,10 @@ msgid "Phone advice"
 msgstr ""
 
 #: inc/Elementor/part-widgets.php:199 inc/Elementor/part-widgets.php:203
-#: inc/Sections/Contact.php:29 inc/Sections/Cta.php:27
-#: inc/Sections/Locations.php:31 inc/Settings/Schema.php:169
-#: inc/Settings/Schema.php:190 template-parts/account-menu.php:30
-#: template-parts/account-menu.php:51
+#: inc/Sections/Contact.php:29 inc/Sections/Corp/Faq.php:35
+#: inc/Sections/Cta.php:27 inc/Sections/Locations.php:31
+#: inc/Settings/Schema.php:192 inc/Settings/Schema.php:213
+#: template-parts/account-menu.php:30 template-parts/account-menu.php:51
 msgid "Phone number"
 msgstr ""
 
@@ -3418,12 +4029,17 @@ msgstr ""
 msgid "Phones"
 msgstr ""
 
-#: inc/Sections/Hero.php:45
+#: inc/Sections/Corp/Quotes.php:31 inc/Sections/Corp/Team.php:28
+#: inc/Sections/Hero.php:49
 msgid "Photo"
 msgstr ""
 
 #: inc/Sections/Categories.php:30
 msgid "Photo mosaic"
+msgstr ""
+
+#: inc/Sections/Corp/Services.php:26
+msgid "Photo tiles"
 msgstr ""
 
 #: inc/Sections/Contact.php:32
@@ -3434,8 +4050,32 @@ msgstr ""
 msgid "Photography and video"
 msgstr ""
 
-#: inc/Settings/Schema.php:154
+#: inc/Sections/Corp/Compare.php:28
+msgid "Picture after"
+msgstr ""
+
+#: inc/Sections/Corp/Compare.php:26
+msgid "Picture before"
+msgstr ""
+
+#: inc/Sections/Corp/Hero.php:42
+msgid "Picture before, for example the drawing"
+msgstr ""
+
+#: inc/Sections/Corp/Projects.php:24
+msgid "Pictures of different sizes"
+msgstr ""
+
+#: inc/Settings/Schema.php:177
 msgid "Pill"
+msgstr ""
+
+#: inc/Sections/Corp/Projects.php:29
+msgid "Place, year or size"
+msgstr ""
+
+#: inc/Sections/Corp/Base.php:33
+msgid "Plain"
 msgstr ""
 
 #: website-templates/academy/template.php:130
@@ -3446,11 +4086,11 @@ msgstr ""
 msgid "Planning"
 msgstr ""
 
-#: inc/Sections/Pricing.php:28
+#: inc/Sections/Corp/Plans.php:26 inc/Sections/Pricing.php:28
 msgid "Plans"
 msgstr ""
 
-#: inc/Assets.php:78
+#: inc/Assets.php:87
 msgid "Play the slides"
 msgstr ""
 
@@ -3462,7 +4102,7 @@ msgstr ""
 msgid "Portable speaker"
 msgstr ""
 
-#: inc/Settings/Schema.php:280
+#: inc/Settings/Schema.php:310
 msgid "Portrait"
 msgstr ""
 
@@ -3474,11 +4114,16 @@ msgstr ""
 msgid "Position of the photos"
 msgstr ""
 
+#: website-templates/corporate/template.php:114
+#: website-templates/corporate/template.php:163
+msgid "Power, ventilation and piping, tested before handover."
+msgstr ""
+
 #: website-templates/academy/template.php:109
 msgid "Practice"
 msgstr ""
 
-#: inc/Assets.php:76 template-parts/post-list.php:38
+#: inc/Assets.php:85 template-parts/post-list.php:38
 msgid "Previous"
 msgstr ""
 
@@ -3486,7 +4131,8 @@ msgstr ""
 msgid "Previous image"
 msgstr ""
 
-#: inc/Sections/Pricing.php:30 inc/Settings/Schema.php:285
+#: inc/Sections/Corp/Plans.php:29 inc/Sections/Corp/Plans.php:56
+#: inc/Sections/Pricing.php:30 inc/Settings/Schema.php:315
 #: inc/Woo/Filters.php:237 inc/Woo/Product.php:87
 msgid "Price"
 msgstr ""
@@ -3529,7 +4175,7 @@ msgstr ""
 msgid "Product"
 msgstr ""
 
-#: inc/Settings/Schema.php:276
+#: inc/Settings/Schema.php:306
 msgid "Product card"
 msgstr ""
 
@@ -3537,17 +4183,22 @@ msgstr ""
 msgid "Product categories"
 msgstr ""
 
-#: inc/Elementor/part-widgets.php:393
+#: inc/Elementor/part-widgets.php:406
 msgid "Product list with filters"
 msgstr ""
 
-#: inc/Elementor/part-widgets.php:354 inc/Settings/Schema.php:289
+#: inc/Elementor/part-widgets.php:367 inc/Settings/Schema.php:319
 msgid "Product page"
+msgstr ""
+
+#: website-templates/corporate/template.php:122
+msgid ""
+"Production halls planned around the machines and the flow of material."
 msgstr ""
 
 #. %s: number of the slide
 #. %s: number of pieces in the cart
-#: inc/Assets.php:81 inc/Sections/Products.php:14 inc/Settings/Schema.php:210
+#: inc/Assets.php:90 inc/Sections/Products.php:14 inc/Settings/Schema.php:233
 #: inc/Woo/CartPage.php:72
 msgid "Products"
 msgstr ""
@@ -3556,11 +4207,11 @@ msgstr ""
 msgid "Products in stock"
 msgstr ""
 
-#: inc/Settings/Schema.php:279
+#: inc/Settings/Schema.php:309
 msgid "Products per page"
 msgstr ""
 
-#: inc/Settings/palette-colors.php:69
+#: inc/Settings/palette-colors.php:74
 msgid "Professional Corporate"
 msgstr ""
 
@@ -3572,19 +4223,32 @@ msgstr ""
 msgid "Programming"
 msgstr ""
 
-#: inc/Settings/Schema.php:296
+#: inc/Sections/Corp/Projects.php:25
+#: website-templates/corporate/template.php:179
+#: website-templates/corporate/template.php:73
+#: website-templates/corporate/template.php:80
+msgid "Projects"
+msgstr ""
+
+#: inc/Settings/Schema.php:326
 msgid "Purchase bar at the bottom on mobile"
+msgstr ""
+
+#: website-templates/corporate/template.php:148
+msgid ""
+"Put the words of a client here. Ask first whether you may publish them with "
+"name and company."
 msgstr ""
 
 #: website-templates/academy/template.php:69
 msgid "Python for data work"
 msgstr ""
 
-#: inc/Sections/Faq.php:28
+#: inc/Sections/Corp/Faq.php:27 inc/Sections/Faq.php:28
 msgid "Question"
 msgstr ""
 
-#: inc/Sections/Faq.php:27
+#: inc/Sections/Corp/Faq.php:26 inc/Sections/Faq.php:27
 msgid "Questions"
 msgstr ""
 
@@ -3592,7 +4256,7 @@ msgstr ""
 msgid "Questions and answers"
 msgstr ""
 
-#: inc/Elements.php:255
+#: inc/Elements.php:282
 msgid "Quick navigation"
 msgstr ""
 
@@ -3611,11 +4275,11 @@ msgstr ""
 msgid "Rated %s out of 5"
 msgstr ""
 
-#: inc/Settings/Schema.php:285 inc/Woo/Filters.php:178
+#: inc/Settings/Schema.php:315 inc/Woo/Filters.php:178
 msgid "Rating"
 msgstr ""
 
-#: inc/Settings/Schema.php:281
+#: inc/Settings/Schema.php:311
 msgid "Rating on the card"
 msgstr ""
 
@@ -3671,16 +4335,23 @@ msgstr ""
 msgid "Record a podcast at home"
 msgstr ""
 
-#: website-templates/corporate/template.php:60
-#: website-templates/corporate/template.php:89
+#: website-templates/corporate/template.php:173
+msgid ""
+"Regular visits\n"
+"Repairs\n"
+"Report after each visit"
+msgstr ""
+
+#: website-templates/corporate/template.php:115
+#: website-templates/corporate/template.php:165
 msgid "Regular visits and repairs."
 msgstr ""
 
-#: inc/Settings/Schema.php:222 template-parts/related-posts.php:23
+#: inc/Settings/Schema.php:245 template-parts/related-posts.php:23
 msgid "Related articles"
 msgstr ""
 
-#: inc/Settings/Schema.php:301
+#: inc/Settings/Schema.php:331
 msgid "Related products"
 msgstr ""
 
@@ -3693,7 +4364,7 @@ msgstr ""
 msgid "Remove filter: %s"
 msgstr ""
 
-#: inc/Settings/Schema.php:238
+#: inc/Settings/Schema.php:261
 msgid "Remove the WordPress emoji script"
 msgstr ""
 
@@ -3703,14 +4374,18 @@ msgstr ""
 msgid "Repair guides"
 msgstr ""
 
+#: website-templates/corporate/template.php:130
+#: website-templates/corporate/template.php:180
+msgid "Replace these photos with your own projects."
+msgstr ""
+
 #: website-templates/services/template.php:20
 #: website-templates/services/template.php:62
 msgid "Request a consultation"
 msgstr ""
 
-#: website-templates/corporate/template.php:21
-#: website-templates/corporate/template.php:51
-#: website-templates/corporate/template.php:81
+#: website-templates/corporate/template.php:12
+#: website-templates/corporate/template.php:60
 msgid "Request a quote"
 msgstr ""
 
@@ -3718,7 +4393,11 @@ msgstr ""
 msgid "Required guarantees"
 msgstr ""
 
-#: inc/Settings/Schema.php:303
+#: website-templates/corporate/template.php:15
+msgid "Residential"
+msgstr ""
+
+#: inc/Settings/Schema.php:333
 msgid "Return and refund policy"
 msgstr ""
 
@@ -3737,24 +4416,38 @@ msgstr ""
 msgid "Roasted this week, delivered next week"
 msgstr ""
 
-#: inc/Sections/Team.php:30
+#: inc/Sections/Corp/Team.php:30 inc/Sections/Team.php:30
 msgid "Role"
+msgstr ""
+
+#: inc/Sections/Corp/Quotes.php:30
+msgid "Role and company"
 msgstr ""
 
 #: inc/Sections/Testimonials.php:30
 msgid "Role or city"
 msgstr ""
 
-#: inc/Settings/Schema.php:361
+#: website-templates/corporate/template.php:148
+#: website-templates/corporate/template.php:149
+#: website-templates/corporate/template.php:150
+msgid "Role, company"
+msgstr ""
+
+#: inc/Settings/Schema.php:391
 msgid "Round up to"
 msgstr ""
 
-#: inc/Settings/Schema.php:361
+#: inc/Settings/Schema.php:391
 msgid "Round up to (toman)"
 msgstr ""
 
-#: inc/Settings/Schema.php:154
+#: inc/Settings/Schema.php:177
 msgid "Rounded"
+msgstr ""
+
+#: inc/Sections/Corp/Projects.php:24 inc/Sections/Corp/Team.php:26
+msgid "Row that scrolls sideways"
 msgstr ""
 
 #: inc/Sections/Products.php:27
@@ -3765,6 +4458,10 @@ msgstr ""
 msgid "Rows"
 msgstr ""
 
+#: inc/Sections/Corp/Services.php:26
+msgid "Rows with a photo"
+msgstr ""
+
 #: website-templates/pet-shop/template.php:81
 msgid "Rubber chew ball"
 msgstr ""
@@ -3773,7 +4470,7 @@ msgstr ""
 msgid "Run meetings that end on time"
 msgstr ""
 
-#: inc/Settings/Schema.php:226
+#: inc/Settings/Schema.php:249
 msgid "SEO"
 msgstr ""
 
@@ -3786,7 +4483,7 @@ msgstr ""
 msgid "Sales"
 msgstr ""
 
-#: inc/Settings/Schema.php:104
+#: inc/Settings/Schema.php:116
 msgid "Same as the device"
 msgstr ""
 
@@ -3862,14 +4559,18 @@ msgstr ""
 msgid "Scratching posts"
 msgstr ""
 
-#: inc/Elements.php:103 inc/Elements.php:105 inc/Elements.php:166
-#: inc/Elements.php:248 inc/Elements.php:287 inc/Sections/CourseHero.php:64
-#: inc/Settings/Schema.php:163 inc/Settings/Schema.php:179
-#: inc/Settings/Schema.php:205
+#: inc/Settings/Schema.php:285
+msgid "Scripts"
+msgstr ""
+
+#: inc/Elements.php:122 inc/Elements.php:124 inc/Elements.php:193
+#: inc/Elements.php:275 inc/Elements.php:314 inc/Sections/CourseHero.php:68
+#: inc/Settings/Schema.php:186 inc/Settings/Schema.php:202
+#: inc/Settings/Schema.php:228
 msgid "Search"
 msgstr ""
 
-#: inc/Settings/Schema.php:180
+#: inc/Settings/Schema.php:203
 msgid "Search box under the mobile header"
 msgstr ""
 
@@ -3881,11 +4582,11 @@ msgstr ""
 msgid "Search for a street or neighborhood"
 msgstr ""
 
-#: inc/Settings/Schema.php:210
+#: inc/Settings/Schema.php:233
 msgid "Search in"
 msgstr ""
 
-#: inc/Elements.php:105
+#: inc/Elements.php:124
 msgid "Search products, brands and categories"
 msgstr ""
 
@@ -3894,7 +4595,7 @@ msgstr ""
 msgid "Search results for “%s”"
 msgstr ""
 
-#: inc/Sections/CourseHero.php:64
+#: inc/Sections/CourseHero.php:68
 msgid "Search the courses"
 msgstr ""
 
@@ -3907,15 +4608,17 @@ msgstr ""
 msgid "Search: %s"
 msgstr ""
 
-#: inc/Assets.php:71 inc/Woo/Checkout.php:85
+#: inc/Assets.php:80 inc/Woo/Checkout.php:85
 msgid "Searching…"
 msgstr ""
 
-#: inc/Sections/Hero.php:31
+#: inc/Sections/Corp/Cta.php:29 inc/Sections/Corp/Hero.php:38
+#: inc/Sections/Hero.php:35
 msgid "Second button"
 msgstr ""
 
-#: inc/Sections/Hero.php:32
+#: inc/Sections/Corp/Cta.php:30 inc/Sections/Corp/Hero.php:39
+#: inc/Sections/Hero.php:36
 msgid "Second button link"
 msgstr ""
 
@@ -3927,12 +4630,24 @@ msgstr ""
 msgid "Second photo"
 msgstr ""
 
+#: inc/Sections/Corp/Plans.php:31
+msgid "Second price, for example for a year"
+msgstr ""
+
 #: inc/Settings/Palettes.php:55
 msgid "Secondary text"
 msgstr ""
 
-#: inc/Sections/Hero.php:38
+#: inc/Sections/Corp/Clients.php:27
+msgid "Seconds for one round"
+msgstr ""
+
+#: inc/Sections/Hero.php:42
 msgid "Seconds per slide (0: visitors turn them)"
+msgstr ""
+
+#: inc/Sections/Corp/Explorer.php:35
+msgid "Seconds per tab (0: visitors change them)"
 msgstr ""
 
 #: website-templates/store/template.php:154
@@ -3952,7 +4667,7 @@ msgstr ""
 msgid "See all parts"
 msgstr ""
 
-#: inc/Assets.php:84
+#: inc/Assets.php:93
 msgid "See all results"
 msgstr ""
 
@@ -3974,6 +4689,15 @@ msgstr ""
 
 #: website-templates/store/template.php:138
 msgid "See offers"
+msgstr ""
+
+#: website-templates/corporate/template.php:122
+#: website-templates/corporate/template.php:123
+#: website-templates/corporate/template.php:124
+#: website-templates/corporate/template.php:125
+#: website-templates/corporate/template.php:44
+#: website-templates/corporate/template.php:92
+msgid "See our projects"
 msgstr ""
 
 #: website-templates/medical/template.php:62
@@ -4037,8 +4761,12 @@ msgstr ""
 msgid "Send the code again"
 msgstr ""
 
-#: website-templates/corporate/template.php:81
+#: website-templates/corporate/template.php:42
 msgid "Send the location, size and planned date."
+msgstr ""
+
+#: website-templates/corporate/template.php:37
+msgid "Send them with your request. The first price is then more accurate."
 msgstr ""
 
 #: website-templates/auto-parts/template.php:150
@@ -4053,24 +4781,28 @@ msgstr ""
 msgid "Sensors"
 msgstr ""
 
-#: inc/Settings/Schema.php:293
+#: inc/Settings/Schema.php:323
 msgid "Separate purchase box"
 msgstr ""
 
-#: inc/Settings/Schema.php:141
+#: inc/Settings/Schema.php:164
 msgid "Serif (no download)"
 msgstr ""
 
-#: inc/Settings/Schema.php:352
+#: inc/Settings/Schema.php:382
 msgid "Service"
 msgstr ""
 
-#: inc/Settings/Schema.php:358
+#: website-templates/corporate/template.php:205
+msgid "Service after handover"
+msgstr ""
+
+#: inc/Settings/Schema.php:388
 msgid "Service fee (%)"
 msgstr ""
 
-#: inc/Sections/Services.php:16 inc/Sections/Services.php:27
-#: website-templates/medical/template.php:67
+#: inc/Sections/Corp/Services.php:27 inc/Sections/Services.php:16
+#: inc/Sections/Services.php:27 website-templates/medical/template.php:67
 #: website-templates/services/template.php:44
 #: website-templates/services/template.php:50
 #: website-templates/services/template.php:95
@@ -4086,7 +4818,7 @@ msgstr ""
 msgid "Shipping and delivery"
 msgstr ""
 
-#: inc/Settings/Schema.php:306
+#: inc/Settings/Schema.php:336
 msgid "Shipping and delivery methods"
 msgstr ""
 
@@ -4106,7 +4838,7 @@ msgstr ""
 msgid "Shop"
 msgstr ""
 
-#: inc/Settings/Schema.php:271
+#: inc/Settings/Schema.php:301
 msgid "Shop and categories"
 msgstr ""
 
@@ -4114,12 +4846,20 @@ msgstr ""
 msgid "Shop by system"
 msgstr ""
 
-#: inc/Theme.php:55
+#: inc/Theme.php:56
 msgid "Shop categories"
 msgstr ""
 
-#: inc/Theme.php:70
+#: inc/Theme.php:71
 msgid "Shop sidebar, below the filters"
+msgstr ""
+
+#: inc/Settings/Scripts.php:61
+msgid "Shop, categories and products"
+msgstr ""
+
+#: inc/Settings/Schema.php:139
+msgid "Short description (tagline)"
 msgstr ""
 
 #: website-templates/academy/template.php:102
@@ -4128,7 +4868,9 @@ msgid ""
 "your computer or phone."
 msgstr ""
 
-#: inc/Sections/Hero.php:39 inc/Sections/Story.php:29
+#: inc/Sections/Corp/Compare.php:30 inc/Sections/Corp/Cta.php:31
+#: inc/Sections/Corp/Explorer.php:30 inc/Sections/Corp/Hero.php:40
+#: inc/Sections/Hero.php:43 inc/Sections/Story.php:29
 msgid "Short points, one per line"
 msgstr ""
 
@@ -4136,7 +4878,7 @@ msgstr ""
 msgid "Short reads between lessons"
 msgstr ""
 
-#: inc/Settings/Schema.php:200
+#: inc/Settings/Schema.php:223
 msgid ""
 "Shortcode of the form from your newsletter or form plugin. The theme does "
 "not store email addresses itself."
@@ -4150,15 +4892,15 @@ msgstr ""
 msgid "Show a print button"
 msgstr ""
 
-#: inc/Settings/Schema.php:324
+#: inc/Settings/Schema.php:354
 msgid "Show a short message"
 msgstr ""
 
-#: inc/Settings/Schema.php:282
+#: inc/Settings/Schema.php:312
 msgid "Show how many are left when stock is low"
 msgstr ""
 
-#: inc/Settings/Schema.php:338
+#: inc/Settings/Schema.php:368
 msgid "Show installments on product pages"
 msgstr ""
 
@@ -4174,19 +4916,19 @@ msgstr ""
 msgid "Show products"
 msgstr ""
 
-#: inc/Settings/Schema.php:208
+#: inc/Settings/Schema.php:231
 msgid "Show results while typing"
 msgstr ""
 
-#: inc/Settings/Schema.php:325
+#: inc/Settings/Schema.php:355
 msgid "Show the amount left until free shipping"
 msgstr ""
 
-#: inc/Settings/Schema.php:248
+#: inc/Settings/Schema.php:271
 msgid "Show the install banner"
 msgstr ""
 
-#: inc/Settings/Schema.php:339
+#: inc/Settings/Schema.php:369
 msgid "Show the installment amount on product cards"
 msgstr ""
 
@@ -4194,11 +4936,11 @@ msgstr ""
 msgid "Show the map"
 msgstr ""
 
-#: inc/Settings/Schema.php:283
+#: inc/Settings/Schema.php:313
 msgid "Show the options of variable products on the card"
 msgstr ""
 
-#: inc/Elementor/part-widgets.php:399
+#: inc/Elementor/part-widgets.php:412
 msgid "Show the title and description"
 msgstr ""
 
@@ -4206,11 +4948,16 @@ msgstr ""
 msgid "Show when the page was last changed"
 msgstr ""
 
-#: inc/Settings/Schema.php:302
+#: inc/Settings/Schema.php:332
 msgid "Show when the price and stock last changed"
 msgstr ""
 
-#: inc/Settings/Schema.php:294
+#: inc/Settings/Schema.php:138
+msgid ""
+"Shown in browser tabs and search results, and in place of a missing logo."
+msgstr ""
+
+#: inc/Settings/Schema.php:324
 msgid ""
 "Shows the chapters and lessons registered in the LMS module of LoyalAxis, "
 "free lessons and the player downloads."
@@ -4220,8 +4967,12 @@ msgstr ""
 msgid "Side by side"
 msgstr ""
 
-#: inc/Settings/Schema.php:220
+#: inc/Settings/Schema.php:243
 msgid "Sidebar"
+msgstr ""
+
+#: inc/Sections/Corp/Figures.php:26
+msgid "Sign after it, for example % or +"
 msgstr ""
 
 #: website-templates/academy/template.php:108
@@ -4239,15 +4990,31 @@ msgstr ""
 msgid "Single session"
 msgstr ""
 
+#: inc/Settings/Schema.php:135
+msgid "Site Identity"
+msgstr ""
+
+#: inc/Settings/Schema.php:140
+msgid "Site icon (favicon)"
+msgstr ""
+
 #: inc/Elementor/part-widgets.php:124
 msgid "Site logo"
+msgstr ""
+
+#: website-templates/corporate/template.php:214
+msgid "Site manager"
 msgstr ""
 
 #: inc/Elementor/part-widgets.php:144
 msgid "Site menu"
 msgstr ""
 
-#: website-templates/corporate/template.php:75
+#: inc/Settings/Schema.php:138
+msgid "Site title"
+msgstr ""
+
+#: website-templates/corporate/template.php:22
 msgid "Site visit"
 msgstr ""
 
@@ -4255,16 +5022,20 @@ msgstr ""
 msgid "Size"
 msgstr ""
 
+#: inc/Elementor/section-widgets.php:102
+msgid "Sizes and columns"
+msgstr ""
+
 #: header.php:21
 msgid "Skip to content"
 msgstr ""
 
 #. %s: number of the slide
-#: inc/Assets.php:80
+#: inc/Assets.php:89
 msgid "Slide %s"
 msgstr ""
 
-#: inc/Sections/Hero.php:26
+#: inc/Sections/Hero.php:30
 msgid "Slides"
 msgstr ""
 
@@ -4274,6 +5045,10 @@ msgstr ""
 
 #: inc/Sections/Categories.php:30
 msgid "Small buttons"
+msgstr ""
+
+#: inc/Sections/Corp/Base.php:22
+msgid "Small line above the title"
 msgstr ""
 
 #: inc/Sections/Story.php:26
@@ -4296,8 +5071,12 @@ msgstr ""
 msgid "Sorted by budget"
 msgstr ""
 
-#: inc/Elementor/section-widgets.php:72
+#: inc/Elementor/section-widgets.php:79
 msgid "Space above and below"
+msgstr ""
+
+#: inc/Sections/Corp/Base.php:47
+msgid "Space between the items"
 msgstr ""
 
 #: website-templates/auto-parts/template.php:51
@@ -4312,11 +5091,16 @@ msgstr ""
 msgid "Specifications"
 msgstr ""
 
-#: inc/Settings/Schema.php:234
+#: inc/Settings/Schema.php:257
 msgid "Speed"
 msgstr ""
 
-#: inc/Settings/Schema.php:154 inc/Settings/Schema.php:280
+#: inc/Settings/Schema.php:177
+msgid "Square"
+msgstr ""
+
+#: inc/Settings/Schema.php:310
+msgctxt "image shape"
 msgid "Square"
 msgstr ""
 
@@ -4324,11 +5108,15 @@ msgstr ""
 msgid "Stages"
 msgstr ""
 
-#: inc/Settings/Schema.php:161
+#: inc/Settings/Schema.php:184
 msgid "Standard"
 msgstr ""
 
-#: inc/Settings/Schema.php:351
+#: inc/Sections/Corp/Quotes.php:32
+msgid "Stars, 1 to 5 (0: none)"
+msgstr ""
+
+#: inc/Settings/Schema.php:381
 msgid "Status"
 msgstr ""
 
@@ -4340,11 +5128,15 @@ msgstr ""
 msgid "Steel bowl with non-slip base"
 msgstr ""
 
-#: inc/Sections/Steps.php:27
+#: inc/Sections/Corp/Process.php:24 inc/Sections/Steps.php:27
 msgid "Steps"
 msgstr ""
 
-#: inc/Assets.php:77
+#: inc/Sections/Corp/Clients.php:54
+msgid "Stop the movement"
+msgstr ""
+
+#: inc/Assets.php:86
 msgid "Stop the slides"
 msgstr ""
 
@@ -4352,15 +5144,24 @@ msgstr ""
 msgid "Stop, take notes, go on later"
 msgstr ""
 
-#: inc/Settings/Schema.php:161
+#: website-templates/corporate/template.php:123
+msgid "Store and ship goods"
+msgstr ""
+
+#: inc/Settings/Schema.php:184
 msgid "Store with large search"
 msgstr ""
 
-#: inc/Settings/Schema.php:187
+#: inc/Settings/Schema.php:210
 msgid "Store with trust badges"
 msgstr ""
 
-#: inc/Settings/Schema.php:230
+#: website-templates/corporate/template.php:111
+#: website-templates/corporate/template.php:162
+msgid "Structure, facade and finishing work with our own site managers."
+msgstr ""
+
+#: inc/Settings/Schema.php:253
 msgid "Structured data for search engines"
 msgstr ""
 
@@ -4368,7 +5169,7 @@ msgstr ""
 msgid "Studio photography basics"
 msgstr ""
 
-#: inc/Elementor/part-widgets.php:68 inc/Elementor/section-widgets.php:66
+#: inc/Elementor/part-widgets.php:68 inc/Elementor/section-widgets.php:73
 msgid "Style"
 msgstr ""
 
@@ -4381,8 +5182,8 @@ msgstr ""
 msgid "Success"
 msgstr ""
 
-#: website-templates/corporate/template.php:59
-#: website-templates/corporate/template.php:88
+#: website-templates/corporate/template.php:113
+#: website-templates/corporate/template.php:164
 msgid "Supply and installation"
 msgstr ""
 
@@ -4390,7 +5191,15 @@ msgstr ""
 msgid "Support"
 msgstr ""
 
-#: inc/Settings/Schema.php:230
+#: inc/Sections/Corp/Plans.php:39
+msgid "Switch: name of the first price"
+msgstr ""
+
+#: inc/Sections/Corp/Plans.php:40
+msgid "Switch: name of the second price"
+msgstr ""
+
+#: inc/Settings/Schema.php:253
 msgid "Switches itself off while an SEO plugin provides this data."
 msgstr ""
 
@@ -4398,8 +5207,16 @@ msgstr ""
 msgid "Table of contents beside the text"
 msgstr ""
 
-#: inc/Settings/Schema.php:295
+#: inc/Settings/Schema.php:325
 msgid "Tabs"
+msgstr ""
+
+#: inc/Elementor/part-widgets.php:314
+msgid "Tagline with button"
+msgstr ""
+
+#: website-templates/corporate/template.php:107
+msgid "Take the whole project, or only the part you need."
 msgstr ""
 
 #. %s: currency symbol
@@ -4438,7 +5255,7 @@ msgstr ""
 msgid "Team"
 msgstr ""
 
-#: inc/Elements.php:184 inc/Settings/Schema.php:193 inc/Woo/ProductInfo.php:103
+#: inc/Elements.php:211 inc/Settings/Schema.php:216 inc/Woo/ProductInfo.php:103
 msgid "Telegram"
 msgstr ""
 
@@ -4446,7 +5263,7 @@ msgstr ""
 msgid "Tell us about your matter"
 msgstr ""
 
-#: website-templates/corporate/template.php:81
+#: website-templates/corporate/template.php:41
 msgid "Tell us about your project"
 msgstr ""
 
@@ -4472,16 +5289,18 @@ msgid "Terms and time limit"
 msgstr ""
 
 #. %s: number of written lessons
-#: inc/Elementor/part-widgets.php:69 inc/Elementor/section-widgets.php:67
+#: inc/Elementor/part-widgets.php:69 inc/Elementor/section-widgets.php:72
 #: inc/Sections/Banners.php:26 inc/Sections/Banners.php:29
 #: inc/Sections/Categories.php:29 inc/Sections/Channels.php:27
 #: inc/Sections/Channels.php:31 inc/Sections/Contact.php:26
-#: inc/Sections/CourseFocus.php:31 inc/Sections/CourseHero.php:29
-#: inc/Sections/CoursePlayer.php:28 inc/Sections/CoursePlayer.php:32
-#: inc/Sections/Courses.php:30 inc/Sections/Cta.php:24
-#: inc/Sections/DataUse.php:27 inc/Sections/Faq.php:26
+#: inc/Sections/Corp/Base.php:24 inc/Sections/Corp/Benefits.php:30
+#: inc/Sections/Corp/Explorer.php:29 inc/Sections/Corp/Process.php:26
+#: inc/Sections/Corp/Services.php:31 inc/Sections/CourseFocus.php:31
+#: inc/Sections/CourseHero.php:33 inc/Sections/CoursePlayer.php:28
+#: inc/Sections/CoursePlayer.php:32 inc/Sections/Courses.php:30
+#: inc/Sections/Cta.php:24 inc/Sections/DataUse.php:27 inc/Sections/Faq.php:26
 #: inc/Sections/Features.php:26 inc/Sections/Features.php:31
-#: inc/Sections/Hero.php:28 inc/Sections/LearningPath.php:27
+#: inc/Sections/Hero.php:32 inc/Sections/LearningPath.php:27
 #: inc/Sections/LearningPath.php:31 inc/Sections/Locations.php:27
 #: inc/Sections/PolicyHead.php:29 inc/Sections/PolicyHead.php:35
 #: inc/Sections/Posts.php:24 inc/Sections/Pricing.php:27
@@ -4495,7 +5314,11 @@ msgstr ""
 msgid "Text"
 msgstr ""
 
-#: inc/Sections/Hero.php:25
+#: inc/Sections/Corp/Hero.php:32
+msgid "Text beside a photo"
+msgstr ""
+
+#: inc/Sections/Hero.php:29
 msgid "Text beside image"
 msgstr ""
 
@@ -4503,7 +5326,11 @@ msgstr ""
 msgid "Text of the contact box"
 msgstr ""
 
-#: inc/Sections/CourseHero.php:35
+#: inc/Sections/Corp/Hero.php:33
+msgid "Text on a photo or video"
+msgstr ""
+
+#: inc/Sections/CourseHero.php:39
 msgid "Text on the paper note"
 msgstr ""
 
@@ -4515,7 +5342,7 @@ msgstr ""
 msgid "Text only"
 msgstr ""
 
-#: inc/Settings/Schema.php:144
+#: inc/Settings/Schema.php:167
 msgid "Text size"
 msgstr ""
 
@@ -4527,15 +5354,15 @@ msgstr ""
 msgid "Text. Lines that start with a hyphen become a list."
 msgstr ""
 
-#: inc/Settings/Schema.php:305
+#: inc/Settings/Schema.php:335
 msgid "Text: returns"
 msgstr ""
 
-#: inc/Settings/Schema.php:308
+#: inc/Settings/Schema.php:338
 msgid "Text: shipping"
 msgstr ""
 
-#: inc/Settings/Schema.php:311
+#: inc/Settings/Schema.php:341
 msgid "Text: support"
 msgstr ""
 
@@ -4550,7 +5377,7 @@ msgid ""
 "prices differ."
 msgstr ""
 
-#: inc/Elementor/part-widgets.php:341
+#: inc/Elementor/part-widgets.php:354
 msgid "The article being viewed appears here."
 msgstr ""
 
@@ -4564,16 +5391,20 @@ msgstr ""
 msgid "The browser did not share your location. Place the pin yourself."
 msgstr ""
 
-#: inc/Settings/Schema.php:323
+#: inc/Settings/Schema.php:353
 msgid "The cart icon opens"
 msgstr ""
 
-#: inc/Settings/Schema.php:323
+#: inc/Settings/Schema.php:353
 msgid "The cart page"
 msgstr ""
 
 #: inc/Sections/CourseFocus.php:70
 msgid "The chapters you add to this course in the LMS are listed here."
+msgstr ""
+
+#: website-templates/corporate/template.php:136
+msgid "The company in *figures*"
 msgstr ""
 
 #: website-templates/academy/template.php:120
@@ -4592,6 +5423,12 @@ msgstr ""
 msgid "The lessons open in the course player."
 msgstr ""
 
+#: website-templates/corporate/template.php:31
+msgid ""
+"The location, the size, the planned date and any drawings you have. We visit "
+"the site before the final offer."
+msgstr ""
+
 #: inc/Woo/Checkout.php:84
 msgid "The map could not be loaded. Type the address instead."
 msgstr ""
@@ -4604,7 +5441,11 @@ msgstr ""
 msgid "The payment service"
 msgstr ""
 
-#: inc/Settings/Schema.php:309
+#: website-templates/corporate/template.php:209
+msgid "The people who *run* your project"
+msgstr ""
+
+#: inc/Settings/Schema.php:339
 msgid ""
 "The phone numbers, email, address and social links of the header and footer "
 "settings are listed below your text."
@@ -4624,19 +5465,23 @@ msgid ""
 "separately and shown before payment."
 msgstr ""
 
-#: inc/Elementor/part-widgets.php:365
+#: inc/Elementor/part-widgets.php:378
 msgid "The product being viewed appears here."
 msgstr ""
 
-#: inc/Elementor/part-widgets.php:407
+#: inc/Elementor/part-widgets.php:420
 msgid "The products of the shop or category appear here."
 msgstr ""
 
-#: inc/Assets.php:72
+#: website-templates/corporate/template.php:203
+msgid "The project manager stays the same until the handover."
+msgstr ""
+
+#: inc/Assets.php:81
 msgid "The search did not answer."
 msgstr ""
 
-#: inc/Settings/Schema.php:306
+#: inc/Settings/Schema.php:336
 msgid "The shipping methods of WooCommerce are listed below your text."
 msgstr ""
 
@@ -4654,7 +5499,7 @@ msgid ""
 "logged in. You can delete them in the browser settings."
 msgstr ""
 
-#: inc/Settings/Schema.php:210
+#: inc/Settings/Schema.php:233
 msgid "The whole site"
 msgstr ""
 
@@ -4676,11 +5521,11 @@ msgid ""
 "player."
 msgstr ""
 
-#: inc/Templates/Importer.php:515 inc/Templates/Importer.php:580
+#: inc/Templates/Importer.php:515 inc/Templates/Importer.php:582
 msgid "This design does not exist."
 msgstr ""
 
-#: inc/Sections/Text.php:25
+#: inc/Sections/Corp/Base.php:27 inc/Sections/Text.php:25
 msgid "This is the title of the page (H1)"
 msgstr ""
 
@@ -4712,6 +5557,10 @@ msgstr ""
 msgid "This week’s offers"
 msgstr ""
 
+#: website-templates/corporate/template.php:168
+msgid "Three ways to *work with us*"
+msgstr ""
+
 #: website-templates/store/template.php:154
 msgid "Through the bank gateway"
 msgstr ""
@@ -4732,7 +5581,11 @@ msgstr ""
 msgid "Timing belt kit"
 msgstr ""
 
-#: inc/Elementor/section-widgets.php:67 inc/Settings/Palettes.php:52
+#: inc/Sections/Corp/Base.php:34
+msgid "Tinted"
+msgstr ""
+
+#: inc/Elementor/section-widgets.php:72 inc/Settings/Palettes.php:52
 msgid "Tinted areas"
 msgstr ""
 
@@ -4761,12 +5614,15 @@ msgstr ""
 #: inc/Elementor/part-widgets.php:273 inc/Sections/Banners.php:25
 #: inc/Sections/Banners.php:28 inc/Sections/Categories.php:28
 #: inc/Sections/Channels.php:26 inc/Sections/Channels.php:30
-#: inc/Sections/Contact.php:25 inc/Sections/CourseFocus.php:30
-#: inc/Sections/CourseHero.php:27 inc/Sections/CoursePlayer.php:27
-#: inc/Sections/CoursePlayer.php:31 inc/Sections/Courses.php:29
-#: inc/Sections/Cta.php:23 inc/Sections/DataUse.php:26 inc/Sections/Faq.php:25
+#: inc/Sections/Contact.php:25 inc/Sections/Corp/Benefits.php:29
+#: inc/Sections/Corp/Explorer.php:28 inc/Sections/Corp/Process.php:25
+#: inc/Sections/Corp/Projects.php:27 inc/Sections/Corp/Services.php:30
+#: inc/Sections/CourseFocus.php:30 inc/Sections/CourseHero.php:31
+#: inc/Sections/CoursePlayer.php:27 inc/Sections/CoursePlayer.php:31
+#: inc/Sections/Courses.php:29 inc/Sections/Cta.php:23
+#: inc/Sections/DataUse.php:26 inc/Sections/Faq.php:25
 #: inc/Sections/Features.php:25 inc/Sections/Features.php:30
-#: inc/Sections/Hero.php:27 inc/Sections/LearningPath.php:26
+#: inc/Sections/Hero.php:31 inc/Sections/LearningPath.php:26
 #: inc/Sections/LearningPath.php:30 inc/Sections/Locations.php:26
 #: inc/Sections/Policy.php:31 inc/Sections/PolicyHead.php:28
 #: inc/Sections/PolicyHead.php:34 inc/Sections/PolicyHead.php:38
@@ -4780,27 +5636,35 @@ msgstr ""
 msgid "Title"
 msgstr ""
 
-#: inc/Settings/Schema.php:219
+#: inc/Settings/Schema.php:242
 msgid "Title above the image"
+msgstr ""
+
+#: inc/Sections/Corp/Hero.php:34
+msgid "Title of a page, without a picture"
 msgstr ""
 
 #: inc/Sections/Policy.php:35
 msgid "Title of the contact box"
 msgstr ""
 
-#: inc/Settings/Schema.php:219
+#: inc/Settings/Schema.php:242
 msgid "Title on the image"
 msgstr ""
 
-#: inc/Settings/Schema.php:304
+#: inc/Sections/Corp/Base.php:23
+msgid "Title. Words between *asterisks* are highlighted."
+msgstr ""
+
+#: inc/Settings/Schema.php:334
 msgid "Title: returns"
 msgstr ""
 
-#: inc/Settings/Schema.php:307
+#: inc/Settings/Schema.php:337
 msgid "Title: shipping"
 msgstr ""
 
-#: inc/Settings/Schema.php:310
+#: inc/Settings/Schema.php:340
 msgid "Title: support"
 msgstr ""
 
@@ -4836,11 +5700,11 @@ msgstr ""
 msgid "Training center"
 msgstr ""
 
-#: inc/Sections/Hero.php:45
+#: inc/Sections/Hero.php:49
 msgid "Transparent background, on the lower edge"
 msgstr ""
 
-#: inc/Settings/Schema.php:198
+#: inc/Settings/Schema.php:221
 msgid "Trust badge images"
 msgstr ""
 
@@ -4848,11 +5712,11 @@ msgstr ""
 msgid "Trust badges"
 msgstr ""
 
-#: inc/Settings/Schema.php:197
+#: inc/Settings/Schema.php:220
 msgid "Trust badges (HTML)"
 msgstr ""
 
-#: inc/Assets.php:73
+#: inc/Assets.php:82
 msgid "Try again"
 msgstr ""
 
@@ -4860,7 +5724,7 @@ msgstr ""
 msgid "Tuning, open chords and strumming patterns for beginners."
 msgstr ""
 
-#: inc/Settings/Schema.php:240
+#: inc/Settings/Schema.php:263
 msgid ""
 "Turn this off if a plugin that extends the product list stops working."
 msgstr ""
@@ -4869,12 +5733,26 @@ msgstr ""
 msgid "Twice a week, with the date on the pack."
 msgstr ""
 
+#: inc/Sections/Corp/Hero.php:31
+msgid "Two pictures with a handle between them"
+msgstr ""
+
 #: website-templates/pet-shop/template.php:80
 msgid "Two-level scratching post"
 msgstr ""
 
-#: inc/Sections/Pricing.php:31
+#: inc/Sections/Corp/Plans.php:32
+msgid "Unit of the second price"
+msgstr ""
+
+#: inc/Sections/Corp/Plans.php:30 inc/Sections/Pricing.php:31
 msgid "Unit, for example \"per month\""
+msgstr ""
+
+#: inc/Settings/Schema.php:140
+msgid ""
+"Use a square image of at least 512 × 512 pixels. Other shapes are cropped "
+"around the middle."
 msgstr ""
 
 #: inc/Elementor/part-widgets.php:129
@@ -4889,11 +5767,11 @@ msgstr ""
 msgid "Used for"
 msgstr ""
 
-#: inc/Settings/Schema.php:140
+#: inc/Settings/Schema.php:163
 msgid "Used while the site language is Persian or Arabic."
 msgstr ""
 
-#: inc/Settings/Schema.php:140 inc/Settings/Schema.php:141
+#: inc/Settings/Schema.php:163 inc/Settings/Schema.php:164
 msgid "Vazirmatn"
 msgstr ""
 
@@ -4922,6 +5800,10 @@ msgstr ""
 msgid "Vitamins and supplements"
 msgstr ""
 
+#: website-templates/corporate/template.php:123
+msgid "Warehouses with room for racks, trucks and later growth."
+msgstr ""
+
 #: inc/Settings/palette-colors.php:49
 msgid "Warm Earth"
 msgstr ""
@@ -4946,15 +5828,27 @@ msgstr ""
 msgid "Ways to contact us"
 msgstr ""
 
+#: website-templates/corporate/template.php:196
+msgid "We build what we *draw*"
+msgstr ""
+
 #: website-templates/auto-parts/template.php:151
 msgid "We check the part number"
 msgstr ""
 
-#: website-templates/corporate/template.php:75
+#: website-templates/corporate/template.php:24
+msgid "We draw the details and prepare the files for the authorities."
+msgstr ""
+
+#: website-templates/corporate/template.php:205
+msgid "We know the building and repair what we built."
+msgstr ""
+
+#: website-templates/corporate/template.php:22
 msgid "We measure and record what is there."
 msgstr ""
 
-#: website-templates/corporate/template.php:51
+#: website-templates/corporate/template.php:91
 msgid "We plan, build and maintain industrial projects."
 msgstr ""
 
@@ -4978,7 +5872,15 @@ msgstr ""
 msgid "Weight"
 msgstr ""
 
-#: inc/Sections/CourseHero.php:64 website-templates/academy/template.php:103
+#: website-templates/corporate/template.php:146
+msgid "What *clients* say"
+msgstr ""
+
+#: website-templates/corporate/template.php:31
+msgid "What do you need for a first price?"
+msgstr ""
+
+#: inc/Sections/CourseHero.php:68 website-templates/academy/template.php:103
 msgid "What do you want to learn?"
 msgstr ""
 
@@ -4986,20 +5888,41 @@ msgstr ""
 msgid "What does the first meeting cost?"
 msgstr ""
 
+#: website-templates/corporate/template.php:34
+msgid "What does the warranty cover?"
+msgstr ""
+
+#: website-templates/corporate/template.php:119
+msgid "What does your *building* need to do?"
+msgstr ""
+
 #: inc/Sections/Pricing.php:32
 msgid "What it includes, one per line"
+msgstr ""
+
+#: inc/Sections/Corp/Plans.php:33
+msgid ""
+"What it includes, one per line. A line that begins with - is shown as not "
+"included."
+msgstr ""
+
+#: inc/Settings/Schema.php:139
+msgid ""
+"What the website is about, in a few words. Search engines may show it below "
+"the title."
+msgstr ""
+
+#: website-templates/corporate/template.php:159
+msgid "What we *do*"
 msgstr ""
 
 #: website-templates/consulting/template.php:52
 msgid "What we can work on"
 msgstr ""
 
-#: website-templates/corporate/template.php:33
-#: website-templates/corporate/template.php:39
-#: website-templates/corporate/template.php:51
-#: website-templates/corporate/template.php:56
-#: website-templates/corporate/template.php:84
-#: website-templates/corporate/template.php:85
+#: website-templates/corporate/template.php:158
+#: website-templates/corporate/template.php:72
+#: website-templates/corporate/template.php:79
 #: website-templates/services/template.php:62
 #: website-templates/services/template.php:66
 msgid "What we do"
@@ -5013,7 +5936,7 @@ msgstr ""
 msgid "What you get"
 msgstr ""
 
-#: inc/Elements.php:184 inc/Settings/Schema.php:194 inc/Woo/ProductInfo.php:103
+#: inc/Elements.php:211 inc/Settings/Schema.php:217 inc/Woo/ProductInfo.php:103
 msgid "WhatsApp"
 msgstr ""
 
@@ -5033,6 +5956,10 @@ msgstr ""
 msgid "White"
 msgstr ""
 
+#: website-templates/corporate/template.php:33
+msgid "Who is my contact during the work?"
+msgstr ""
+
 #: website-templates/pet-shop/template.php:131
 msgid "Who runs this shop"
 msgstr ""
@@ -5046,7 +5973,7 @@ msgstr ""
 msgid "Who teaches here"
 msgstr ""
 
-#: inc/Settings/Schema.php:293
+#: inc/Settings/Schema.php:323
 msgid "Wide image"
 msgstr ""
 
@@ -5058,7 +5985,7 @@ msgstr ""
 msgid "With a card on how to brew it."
 msgstr ""
 
-#: inc/Settings/Schema.php:219
+#: inc/Settings/Schema.php:242
 msgid "With sidebar"
 msgstr ""
 
@@ -5066,7 +5993,7 @@ msgstr ""
 msgid "With the expiry date checked"
 msgstr ""
 
-#: inc/Settings/Schema.php:126
+#: inc/Settings/Schema.php:147
 msgid "Without a logo, the site title is shown."
 msgstr ""
 
@@ -5078,11 +6005,11 @@ msgstr ""
 msgid "Wooden building blocks"
 msgstr ""
 
-#: inc/Sections/CourseHero.php:28
+#: inc/Sections/CourseHero.php:32
 msgid "Words of the title to highlight"
 msgstr ""
 
-#: website-templates/corporate/template.php:77
+#: website-templates/corporate/template.php:25
 msgid "Work and handover"
 msgstr ""
 
@@ -5146,7 +6073,13 @@ msgstr ""
 msgid "Write here how you tell customers about a change."
 msgstr ""
 
-#: website-templates/corporate/template.php:14
+#: website-templates/corporate/template.php:34
+msgid ""
+"Write here what is covered, for how long, and how customers report a fault."
+msgstr ""
+
+#: website-templates/corporate/template.php:196
+#: website-templates/corporate/template.php:52
 msgid ""
 "Write here what the company makes or builds, when it was founded, and in "
 "which markets it works."
@@ -5186,6 +6119,12 @@ msgid ""
 "equipment it has."
 msgstr ""
 
+#: website-templates/corporate/template.php:32
+msgid ""
+"Write here when you do this, and which papers you need from the previous "
+"contractor."
+msgstr ""
+
 #: website-templates/consulting/template.php:71
 msgid "Write here whether you meet online, in person or both."
 msgstr ""
@@ -5200,6 +6139,10 @@ msgstr ""
 msgid ""
 "Write here who can open an account, and what a customer has to do when "
 "somebody else has used it."
+msgstr ""
+
+#: website-templates/corporate/template.php:33
+msgid "Write here who runs a project and how often customers get a report."
 msgstr ""
 
 #: website-templates/pet-shop/template.php:131
@@ -5248,7 +6191,11 @@ msgstr ""
 msgid "Written offer"
 msgstr ""
 
-#: inc/Elements.php:184 inc/Settings/Schema.php:196
+#: website-templates/corporate/template.php:204
+msgid "Written warranty"
+msgstr ""
+
+#: inc/Elements.php:211 inc/Settings/Schema.php:219
 msgid "X"
 msgstr ""
 
@@ -5262,18 +6209,27 @@ msgstr ""
 msgid "Year"
 msgstr ""
 
+#: inc/Sections/Corp/Plans.php:40
+msgid "Yearly"
+msgstr ""
+
 #: website-templates/medical/template.php:116
 #: website-templates/medical/template.php:74
 msgid "Yearly check-up"
 msgstr ""
 
-#: inc/Templates/CommonPages.php:44 website-templates/corporate/template.php:66
+#: inc/Templates/CommonPages.php:44
+#: website-templates/corporate/template.php:138
 msgid "Years in business"
 msgstr ""
 
 #: website-templates/medical/template.php:99
 msgid ""
 "Yes, except in an emergency. Call reception for a time on the same day."
+msgstr ""
+
+#: website-templates/corporate/template.php:171
+msgid "You build with your own contractor."
 msgstr ""
 
 #: template-parts/course.php:168
@@ -5287,7 +6243,7 @@ msgid ""
 "You explain the matter; we tell you what is possible and what it costs."
 msgstr ""
 
-#: website-templates/corporate/template.php:77
+#: website-templates/corporate/template.php:25
 msgid "You get a weekly report until the project is handed over."
 msgstr ""
 
@@ -5307,8 +6263,12 @@ msgstr ""
 msgid "You order"
 msgstr ""
 
-#: website-templates/corporate/template.php:76
+#: website-templates/corporate/template.php:23
 msgid "You receive the price, schedule and list of materials."
+msgstr ""
+
+#: website-templates/corporate/template.php:204
+msgid "You receive the terms before the work begins."
 msgstr ""
 
 #: inc/Woo/CartPage.php:83
@@ -5329,7 +6289,7 @@ msgstr ""
 msgid "Your account"
 msgstr ""
 
-#: inc/Elementor/section-widgets.php:140 inc/Templates/CommonPages.php:15
+#: inc/Elementor/section-widgets.php:183 inc/Templates/CommonPages.php:15
 #: website-templates/academy/template.php:137
 #: website-templates/auto-parts/template.php:168
 #: website-templates/medical/template.php:104
@@ -5362,11 +6322,11 @@ msgstr ""
 msgid "Your order"
 msgstr ""
 
-#: inc/Settings/Schema.php:141
+#: inc/Settings/Schema.php:164
 msgid "Your own font file"
 msgstr ""
 
-#: inc/Settings/Schema.php:108
+#: inc/Settings/Schema.php:120
 msgid "Your palettes"
 msgstr ""
 
@@ -5406,4 +6366,9 @@ msgstr ""
 
 #: website-templates/academy/template.php:102
 msgid "this week"
+msgstr ""
+
+#. %s: name of the script
+#: inc/Settings/Scripts.php:100
+msgid "“%s” is too long. Put the code in a file and load that file."
 msgstr ""

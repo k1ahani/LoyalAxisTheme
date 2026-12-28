@@ -45,10 +45,14 @@ needed in every design: it is the only menu on a phone.
 
 `template-parts/header/focus.php` is the header of the cart and checkout. It has no menu on purpose.
 
+`floating` is a bar with space around it. An opening of a company page (`corp-hero`) that follows it
+directly begins behind the bar; `--la-float` is the height it takes.
+
 ## Add a footer design
 
 The same with `template-parts/footer/` and `footer_layout`. `Elements::contact()`, `social()`, `badges()`,
 `newsletter()` and `copyright()` print the parts and nothing when the setting is empty.
+`statement()` prints the tagline of the site in large type with the button of the header.
 
 ## Menu locations
 

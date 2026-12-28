@@ -54,6 +54,15 @@ final class Assets {
 			self::style( 'sections' );
 			self::script( 'sections', array( 'loyalaxis-theme' ) );
 		}
+		// Registered on every page: Elementor asks for them by name where a widget appears.
+		wp_register_style( 'loyalaxis-corporate', self::url( 'css/corporate.css' ), array( 'loyalaxis' ), self::version( 'css/corporate.css' ) );
+		wp_register_script( 'loyalaxis-corporate', self::url( 'js/corporate.js' ), array( 'loyalaxis-theme' ), self::version( 'js/corporate.js' ), array( 'strategy' => 'defer', 'in_footer' => true ) );
+		if ( Preview::template() || is_singular() ) {
+			if ( Sections\Library::needs( (int) get_queried_object_id(), 'corporate' ) ) {
+				wp_enqueue_style( 'loyalaxis-corporate' );
+				wp_enqueue_script( 'loyalaxis-corporate' );
+			}
+		}
 		if ( is_child_theme() ) {
 			wp_enqueue_style( 'loyalaxis-child', get_stylesheet_uri(), array( 'loyalaxis' ), wp_get_theme()->get( 'Version' ) );
 		}

@@ -20,6 +20,10 @@ final class Hero extends Section {
 		return 'eicon-banner';
 	}
 
+	public function opens_page(): bool {
+		return true;
+	}
+
 	public function fields(): array {
 		return array(
 			'layout' => array( 'select', __( 'Design', 'loyalaxis' ), 'split', array( 'split' => __( 'Text beside image', 'loyalaxis' ), 'slides' => __( 'Banner slides', 'loyalaxis' ), 'center' => __( 'Centered text', 'loyalaxis' ) ) ),

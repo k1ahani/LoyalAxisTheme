@@ -39,15 +39,21 @@ abstract class Section_Widget extends Widget_Base {
 	}
 
 	public function get_categories() {
-		return array( Integration::CATEGORY );
+		return array( $this->section()->asset() === 'corporate' ? Integration::CATEGORY_COMPANY : Integration::CATEGORY );
 	}
 
 	public function get_style_depends(): array {
-		return in_array( static::SECTION, Library::COURSES, true ) ? array( 'loyalaxis-sections', 'loyalaxis-courses' ) : array( 'loyalaxis-sections' );
+		return $this->handles();
 	}
 
 	public function get_script_depends(): array {
-		return in_array( static::SECTION, Library::COURSES, true ) ? array( 'loyalaxis-sections', 'loyalaxis-courses' ) : array( 'loyalaxis-sections' );
+		return $this->handles();
+	}
+
+	private function handles(): array {
+		$asset = in_array( static::SECTION, Library::COURSES, true ) ? 'courses' : $this->section()->asset();
+
+		return $asset !== '' ? array( 'loyalaxis-sections', 'loyalaxis-' . $asset ) : array( 'loyalaxis-sections' );
 	}
 
 	protected function is_dynamic_content(): bool {
@@ -63,8 +69,9 @@ abstract class Section_Widget extends Widget_Base {
 		$this->controls( $this, $this->section()->fields() );
 		$this->end_controls_section();
 
+		$colors = array( '--la-primary' => __( 'Main color', 'loyalaxis' ), '--la-text' => __( 'Text', 'loyalaxis' ), '--la-surface' => __( 'Tinted areas', 'loyalaxis' ), '--la-card' => __( 'Cards', 'loyalaxis' ), '--la-btn' => __( 'Buttons', 'loyalaxis' ) );
 		$this->start_controls_section( 'style', array( 'label' => __( 'Style', 'loyalaxis' ), 'tab' => Controls_Manager::TAB_STYLE ) );
-		foreach ( array( '--la-primary' => __( 'Main color', 'loyalaxis' ), '--la-text' => __( 'Text', 'loyalaxis' ), '--la-surface' => __( 'Tinted areas', 'loyalaxis' ), '--la-card' => __( 'Cards', 'loyalaxis' ), '--la-btn' => __( 'Buttons', 'loyalaxis' ) ) as $var => $label ) {
+		foreach ( $colors as $var => $label ) {
 			$this->add_control( 'style' . str_replace( '-', '_', $var ), array( 'label' => $label, 'type' => Controls_Manager::COLOR, 'selectors' => array( '{{WRAPPER}}' => $var . ': {{VALUE}};' ) ) );
 		}
 		$this->add_group_control( Group_Control_Typography::get_type(), array( 'name' => 'heading', 'label' => __( 'Heading', 'loyalaxis' ), 'selector' => '{{WRAPPER}} h1, {{WRAPPER}} h2' ) );
@@ -74,6 +81,42 @@ abstract class Section_Widget extends Widget_Base {
 			'size_units' => array( 'px' ),
 			'range'      => array( 'px' => array( 'min' => 0, 'max' => 160 ) ),
 			'selectors'  => array( '{{WRAPPER}} .la-sec' => 'padding-block: {{SIZE}}{{UNIT}};' ),
+		) );
+		$this->end_controls_section();
+
+		$this->start_controls_section( 'style_dark', array( 'label' => __( 'Colors in dark mode', 'loyalaxis' ), 'tab' => Controls_Manager::TAB_STYLE ) );
+		foreach ( $colors as $var => $label ) {
+			$this->add_control( 'dark' . str_replace( '-', '_', $var ), array( 'label' => $label, 'type' => Controls_Manager::COLOR, 'selectors' => array( '[data-la-scheme="dark"] {{WRAPPER}}' => $var . ': {{VALUE}};' ) ) );
+		}
+		$this->end_controls_section();
+
+		$this->size_controls();
+	}
+
+	/** Columns, gaps and other sizes, each with a value per screen width. */
+	private function size_controls(): void {
+		$sizes = $this->section()->sizes();
+		if ( ! $sizes ) {
+			return;
+		}
+		$this->start_controls_section( 'section_sizes', array( 'label' => __( 'Sizes and columns', 'loyalaxis' ), 'tab' => Controls_Manager::TAB_STYLE ) );
+		foreach ( $sizes as $property => list( $label, $min, $max, $unit ) ) {
+			$this->add_responsive_control( 'size' . str_replace( '-', '_', $property ), array(
+				'label'      => $label,
+				'type'       => Controls_Manager::SLIDER,
+				'size_units' => array( 'px' ),
+				'range'      => array( 'px' => array( 'min' => $min, 'max' => $max ) ),
+				'selectors'  => array( '{{WRAPPER}} .la-sec' => $property . ': {{SIZE}}' . $unit . ';' ),
+			) );
+		}
+		$this->add_responsive_control( 'head_align', array(
+			'label'     => __( 'Heading position', 'loyalaxis' ),
+			'type'      => Controls_Manager::CHOOSE,
+			'options'   => array(
+				'start'  => array( 'title' => __( 'At the start', 'loyalaxis' ), 'icon' => 'eicon-align-start-h' ),
+				'center' => array( 'title' => __( 'In the middle', 'loyalaxis' ), 'icon' => 'eicon-align-center-h' ),
+			),
+			'selectors' => array( '{{WRAPPER}} .la-sec' => '--corp-align: {{VALUE}};' ),
 		) );
 		$this->end_controls_section();
 	}
@@ -125,7 +168,7 @@ abstract class Section_Widget extends Widget_Base {
 		if ( $field[0] === 'repeater' ) {
 			$row = array();
 			foreach ( $field[3] as $name => $column ) {
-				if ( in_array( $column[0], array( 'text', 'textarea' ), true ) && ! in_array( $name, array( 'button2', 'map' ), true ) ) {
+				if ( in_array( $column[0], array( 'text', 'textarea' ), true ) && ! in_array( $name, array( 'button2', 'map', 'price_year', 'period_year', 'badge', 'group', 'after' ), true ) ) {
 					$row[ $name ] = $column[1];
 				} elseif ( $column[0] === 'icon' && $name === 'icon' ) {
 					$row[ $name ] = 'check';
@@ -178,7 +221,7 @@ abstract class Section_Widget extends Widget_Base {
 
 	protected function render() {
 		$section = $this->section();
-		$section->output( self::values( $section->fields(), $this->get_settings_for_display() ), in_array( static::SECTION, array( 'hero', 'course-hero' ), true ) );
+		$section->output( self::values( $section->fields(), $this->get_settings_for_display() ), $section->opens_page() );
 	}
 }
 
@@ -212,3 +255,17 @@ class Courses extends Section_Widget { const SECTION = 'courses'; }
 class CourseFocus extends Section_Widget { const SECTION = 'course-focus'; }
 class CoursePlayer extends Section_Widget { const SECTION = 'course-player'; }
 class LearningPath extends Section_Widget { const SECTION = 'learning-path'; }
+class CorpHero extends Section_Widget { const SECTION = 'corp-hero'; }
+class CorpClients extends Section_Widget { const SECTION = 'corp-clients'; }
+class CorpServices extends Section_Widget { const SECTION = 'corp-services'; }
+class CorpBenefits extends Section_Widget { const SECTION = 'corp-benefits'; }
+class CorpExplorer extends Section_Widget { const SECTION = 'corp-explorer'; }
+class CorpProjects extends Section_Widget { const SECTION = 'corp-projects'; }
+class CorpCompare extends Section_Widget { const SECTION = 'corp-compare'; }
+class CorpFigures extends Section_Widget { const SECTION = 'corp-figures'; }
+class CorpProcess extends Section_Widget { const SECTION = 'corp-process'; }
+class CorpQuotes extends Section_Widget { const SECTION = 'corp-quotes'; }
+class CorpPlans extends Section_Widget { const SECTION = 'corp-plans'; }
+class CorpTeam extends Section_Widget { const SECTION = 'corp-team'; }
+class CorpFaq extends Section_Widget { const SECTION = 'corp-faq'; }
+class CorpCta extends Section_Widget { const SECTION = 'corp-cta'; }

@@ -94,17 +94,20 @@ msgstr ""
 msgid "See all results"
 msgstr ""
 
+msgid "LoyalAxis: company website"
+msgstr "LoyalAxis: موقع شركة"
+
 msgid "Style"
 msgstr ""
 
 msgid "Text"
-msgstr ""
+msgstr "النص"
 
 msgid "Main color"
 msgstr ""
 
 msgid "Design"
-msgstr ""
+msgstr "التصميم"
 
 msgid "Ready-made header"
 msgstr ""
@@ -137,7 +140,7 @@ msgid "Account link"
 msgstr ""
 
 msgid "Phone number"
-msgstr ""
+msgstr "رقم الهاتف"
 
 msgid "Empty: the number from the theme settings."
 msgstr ""
@@ -158,7 +161,7 @@ msgid "Newsletter form"
 msgstr ""
 
 msgid "Title"
-msgstr ""
+msgstr "العنوان"
 
 msgid "Form shortcode"
 msgstr ""
@@ -171,6 +174,9 @@ msgstr ""
 
 msgid "Copyright line"
 msgstr ""
+
+msgid "Tagline with button"
+msgstr "شعار الموقع مع زر"
 
 msgid "Blog list"
 msgstr ""
@@ -206,7 +212,7 @@ msgid "Tinted areas"
 msgstr ""
 
 msgid "Cards"
-msgstr ""
+msgstr "بطاقات"
 
 msgid "Buttons"
 msgstr ""
@@ -217,8 +223,23 @@ msgstr ""
 msgid "Space above and below"
 msgstr ""
 
-msgid "Contact us"
+msgid "Colors in dark mode"
+msgstr "الألوان في الوضع الداكن"
+
+msgid "Sizes and columns"
+msgstr "المقاسات والأعمدة"
+
+msgid "Heading position"
+msgstr "موضع العنوان"
+
+msgid "At the start"
 msgstr ""
+
+msgid "In the middle"
+msgstr "في الوسط"
+
+msgid "Contact us"
+msgstr "اتصل بنا"
 
 msgid "Your address"
 msgstr ""
@@ -281,13 +302,13 @@ msgid "Banners"
 msgstr ""
 
 msgid "Button text"
-msgstr ""
+msgstr "نص الزر"
 
 msgid "Link"
-msgstr ""
+msgstr "الرابط"
 
 msgid "Image"
-msgstr ""
+msgstr "الصورة"
 
 msgid "Background pattern"
 msgstr ""
@@ -323,7 +344,7 @@ msgid "Ways to contact us"
 msgstr ""
 
 msgid "Icon"
-msgstr ""
+msgstr "الأيقونة"
 
 msgid "Phone number, email or link text"
 msgstr ""
@@ -355,6 +376,354 @@ msgstr ""
 msgid "Main heading of the page"
 msgstr ""
 
+msgid "Small line above the title"
+msgstr "سطر صغير فوق العنوان"
+
+msgid "Title. Words between *asterisks* are highlighted."
+msgstr "العنوان. تُبرز الكلمات الواقعة بين *نجمتين*."
+
+msgid "Background"
+msgstr "الخلفية"
+
+msgid "This is the title of the page (H1)"
+msgstr ""
+
+msgid "Plain"
+msgstr "بسيطة"
+
+msgid "Tinted"
+msgstr "بلون خفيف"
+
+msgid "Drawing grid"
+msgstr "شبكة الرسم الهندسي"
+
+msgid "Dark, in both modes"
+msgstr "داكنة في الوضعين"
+
+msgid "Corner rounding"
+msgstr ""
+
+msgid "Number of columns"
+msgstr "عدد الأعمدة"
+
+msgid "Space between the items"
+msgstr "المسافة بين العناصر"
+
+msgid "Move the border between the two pictures"
+msgstr "تحريك الحد الفاصل بين الصورتين"
+
+msgid "Company: benefits"
+msgstr "شركة: المزايا"
+
+msgid "Cells with thin lines"
+msgstr "خلايا بخطوط رفيعة"
+
+msgid "List beside the title"
+msgstr "قائمة بجانب العنوان"
+
+msgid "Items"
+msgstr ""
+
+msgid "Company: clients and partners"
+msgstr "شركة: العملاء والشركاء"
+
+msgid "Moving row"
+msgstr "صف متحرك"
+
+msgid "Grid"
+msgstr "شبكة"
+
+msgid "Seconds for one round"
+msgstr "ثواني الدورة الواحدة"
+
+msgid "Clients"
+msgstr "العملاء"
+
+msgid "Name"
+msgstr "الاسم"
+
+msgid "Logo, light mode"
+msgstr "الشعار في الوضع الفاتح"
+
+msgid "Logo, dark mode"
+msgstr "الشعار في الوضع الداكن"
+
+msgid "Height of the logos"
+msgstr "ارتفاع الشعارات"
+
+msgid "Stop the movement"
+msgstr "إيقاف الحركة"
+
+msgid "Company: before and after"
+msgstr "شركة: قبل وبعد"
+
+msgid "Picture before"
+msgstr "الصورة قبل"
+
+msgid "Label of the picture before"
+msgstr "تسمية الصورة قبل"
+
+msgid "Before"
+msgstr "قبل"
+
+msgid "Picture after"
+msgstr "الصورة بعد"
+
+msgid "Label of the picture after"
+msgstr "تسمية الصورة بعد"
+
+msgid "After"
+msgstr "بعد"
+
+msgid "Short points, one per line"
+msgstr "نقاط قصيرة، كل نقطة في سطر"
+
+msgid "Height"
+msgstr "الارتفاع"
+
+msgid "Company: call to action"
+msgstr "شركة: دعوة إلى التواصل"
+
+msgid "Button link"
+msgstr "رابط الزر"
+
+msgid "Second button"
+msgstr "الزر الثاني"
+
+msgid "Second button link"
+msgstr "رابط الزر الثاني"
+
+msgid "Company: interactive tabs"
+msgstr "شركة: تبويبات تفاعلية"
+
+msgid "Contents of the tabs"
+msgstr "محتوى علامات التبويب"
+
+msgid "Link text"
+msgstr "نص الرابط"
+
+msgid "Seconds per tab (0: visitors change them)"
+msgstr "الثواني لكل تبويب (0: يبدّلها الزائر)"
+
+msgid "Company: questions"
+msgstr "شركة: الأسئلة"
+
+msgid "Questions"
+msgstr "الأسئلة"
+
+msgid "Question"
+msgstr "السؤال"
+
+msgid "Answer"
+msgstr "الإجابة"
+
+msgid "First answer open"
+msgstr "الإجابة الأولى مفتوحة"
+
+msgid "Card: title"
+msgstr "البطاقة: العنوان"
+
+msgid "Card: text"
+msgstr "البطاقة: النص"
+
+msgid "Company: figures"
+msgstr "شركة: الأرقام"
+
+msgid "Figures"
+msgstr ""
+
+msgid "Figure"
+msgstr ""
+
+msgid "Sign after it, for example % or +"
+msgstr "العلامة بعد الرقم، مثل % أو +"
+
+msgid "Label"
+msgstr ""
+
+msgid "Explanation"
+msgstr "توضيح"
+
+msgid "Bar below it, in percent (0: no bar)"
+msgstr "شريط أسفل الرقم بالنسبة المئوية (0: بلا شريط)"
+
+msgid "Count up"
+msgstr "العدّ من الصفر"
+
+msgid "Company: opening"
+msgstr "شركة: القسم الافتتاحي"
+
+msgid "Two pictures with a handle between them"
+msgstr "صورتان بينهما مقبض"
+
+msgid "Text beside a photo"
+msgstr "نص بجانب صورة"
+
+msgid "Text on a photo or video"
+msgstr "نص فوق صورة أو فيديو"
+
+msgid "Title of a page, without a picture"
+msgstr "عنوان الصفحة دون صورة"
+
+msgid "Picture before, for example the drawing"
+msgstr "الصورة قبل، مثل المخطط"
+
+msgid "Label of the image"
+msgstr "تسمية الصورة"
+
+msgid "Address of an MP4 video without sound"
+msgstr "عنوان فيديو MP4 دون صوت"
+
+msgid "Company: plans and prices"
+msgstr "شركة: الباقات والأسعار"
+
+msgid "Plans"
+msgstr ""
+
+msgid "For whom"
+msgstr "لمن"
+
+msgid "Price"
+msgstr ""
+
+msgid "Unit, for example \"per month\""
+msgstr ""
+
+msgid "Second price, for example for a year"
+msgstr "السعر الثاني، مثلًا لسنة"
+
+msgid "Unit of the second price"
+msgstr "وحدة السعر الثاني"
+
+msgid "What it includes, one per line. A line that begins with - is shown as not included."
+msgstr "محتوى الباقة، كل بند في سطر. السطر الذي يبدأ بعلامة - يظهر كبند غير مشمول."
+
+msgid "Highlight this plan"
+msgstr ""
+
+msgid "Label on the plan"
+msgstr ""
+
+msgid "Switch: name of the first price"
+msgstr "المبدّل: اسم السعر الأول"
+
+msgid "Monthly"
+msgstr "شهري"
+
+msgid "Switch: name of the second price"
+msgstr "المبدّل: اسم السعر الثاني"
+
+msgid "Yearly"
+msgstr "سنوي"
+
+msgid "Note beside the second price, for example \"Two months free\""
+msgstr "ملاحظة بجانب السعر الثاني، مثل «شهران مجانًا»"
+
+msgid "Not included:"
+msgstr "غير مشمول:"
+
+msgid "Company: steps of a project"
+msgstr "شركة: مراحل المشروع"
+
+msgid "Steps"
+msgstr ""
+
+msgid "Duration or result"
+msgstr "المدة أو النتيجة"
+
+msgid "Company: projects"
+msgstr "شركة: المشاريع"
+
+msgid "Pictures of different sizes"
+msgstr "صور بأحجام مختلفة"
+
+msgid "Row that scrolls sideways"
+msgstr "صف يُمرَّر أفقيًا"
+
+msgid "Projects"
+msgstr "المشاريع"
+
+msgid "Kind, used as a filter"
+msgstr "النوع، يُستخدم للتصفية"
+
+msgid "Place, year or size"
+msgstr "المكان أو السنة أو المساحة"
+
+msgid "Filter by kind"
+msgstr "التصفية حسب النوع"
+
+msgid "Link below the title"
+msgstr "الرابط أسفل العنوان"
+
+msgid "Address of that link"
+msgstr "عنوان هذا الرابط"
+
+msgid "Height of the pictures"
+msgstr "ارتفاع الصور"
+
+msgid "All"
+msgstr "الكل"
+
+msgid "Company: what clients say"
+msgstr "شركة: آراء العملاء"
+
+msgid "One at a time, large"
+msgstr "واحد تلو الآخر، بخط كبير"
+
+msgid "All beside each other"
+msgstr "جميعها متجاورة"
+
+msgid "Comments"
+msgstr ""
+
+msgid "Comment"
+msgstr ""
+
+msgid "Role and company"
+msgstr "المنصب والشركة"
+
+msgid "Photo"
+msgstr ""
+
+msgid "Stars, 1 to 5 (0: none)"
+msgstr "النجوم من 1 إلى 5 (0: بلا نجوم)"
+
+msgid "%s of 5 stars"
+msgstr "%s من 5 نجوم"
+
+msgid "Company: services"
+msgstr "شركة: الخدمات"
+
+msgid "Photo tiles"
+msgstr "بلاطات بالصور"
+
+msgid "Rows with a photo"
+msgstr "صفوف مع صورة"
+
+msgid "Services"
+msgstr "الخدمات"
+
+msgid "Height of the tiles"
+msgstr "ارتفاع البلاطات"
+
+msgid "Company: team"
+msgstr "شركة: الفريق"
+
+msgid "People"
+msgstr ""
+
+msgid "Role"
+msgstr ""
+
+msgid "About this person"
+msgstr "نبذة عن هذا الشخص"
+
+msgid "Email to %s"
+msgstr "مراسلة %s"
+
+msgid "%s on LinkedIn"
+msgstr "%s على LinkedIn"
+
 msgid "One course with its chapters"
 msgstr ""
 
@@ -385,9 +754,6 @@ msgid "Course search"
 msgstr ""
 
 msgid "Categories below the search"
-msgstr ""
-
-msgid "Button link"
 msgstr ""
 
 msgid "Text on the paper note"
@@ -426,9 +792,6 @@ msgstr ""
 msgid "All courses"
 msgstr ""
 
-msgid "All"
-msgstr ""
-
 msgid "Call to action"
 msgstr ""
 
@@ -453,22 +816,10 @@ msgstr ""
 msgid "Questions and answers"
 msgstr ""
 
-msgid "Questions"
-msgstr ""
-
-msgid "Question"
-msgstr ""
-
-msgid "Answer"
-msgstr ""
-
 msgid "Advantages"
 msgstr ""
 
 msgid "Icons and text"
-msgstr ""
-
-msgid "Items"
 msgstr ""
 
 msgid "Opening banner"
@@ -486,19 +837,7 @@ msgstr ""
 msgid "Slides"
 msgstr ""
 
-msgid "Second button"
-msgstr ""
-
-msgid "Second button link"
-msgstr ""
-
 msgid "Seconds per slide (0: visitors turn them)"
-msgstr ""
-
-msgid "Short points, one per line"
-msgstr ""
-
-msgid "Photo"
 msgstr ""
 
 msgid "As it is"
@@ -519,16 +858,10 @@ msgstr ""
 msgid "Stages"
 msgstr ""
 
-msgid "Link text"
-msgstr ""
-
 msgid "Branches and map"
 msgstr ""
 
 msgid "Branches"
-msgstr ""
-
-msgid "Name"
 msgstr ""
 
 msgid "Embed address of the map"
@@ -612,28 +945,10 @@ msgstr ""
 msgid "Price table"
 msgstr ""
 
-msgid "Plans"
-msgstr ""
-
-msgid "Price"
-msgstr ""
-
-msgid "Unit, for example \"per month\""
-msgstr ""
-
 msgid "What it includes, one per line"
 msgstr ""
 
-msgid "Highlight this plan"
-msgstr ""
-
-msgid "Label on the plan"
-msgstr ""
-
 msgid "Row to scroll"
-msgstr ""
-
-msgid "Grid"
 msgstr ""
 
 msgid "Colored offer strip"
@@ -663,9 +978,6 @@ msgstr ""
 msgid "See all"
 msgstr ""
 
-msgid "Services"
-msgstr ""
-
 msgid "Category showcase"
 msgstr ""
 
@@ -684,19 +996,7 @@ msgstr ""
 msgid "Links to the subcategories"
 msgstr ""
 
-msgid "Figures"
-msgstr ""
-
-msgid "Figure"
-msgstr ""
-
-msgid "Label"
-msgstr ""
-
 msgid "How it works"
-msgstr ""
-
-msgid "Steps"
 msgstr ""
 
 msgid "Our story with photos"
@@ -732,25 +1032,10 @@ msgstr ""
 msgid "Team"
 msgstr ""
 
-msgid "People"
-msgstr ""
-
-msgid "Role"
-msgstr ""
-
 msgid "Customer comments"
 msgstr ""
 
-msgid "Comments"
-msgstr ""
-
-msgid "Comment"
-msgstr ""
-
 msgid "Role or city"
-msgstr ""
-
-msgid "This is the title of the page (H1)"
 msgstr ""
 
 msgid "Text. An empty line starts a new paragraph."
@@ -849,20 +1134,53 @@ msgstr ""
 msgid "Your palettes"
 msgstr ""
 
-msgid "Logo and identity"
-msgstr ""
+msgid "Site Identity"
+msgstr "هوية الموقع"
 
-msgid "Logo"
-msgstr ""
+msgid "Site title"
+msgstr "عنوان الموقع"
+
+msgid "Shown in browser tabs and search results, and in place of a missing logo."
+msgstr "يظهر في تبويب المتصفح ونتائج البحث، وبدل الشعار إن لم يوجد."
+
+msgid "Short description (tagline)"
+msgstr "وصف قصير (شعار الموقع)"
+
+msgid "What the website is about, in a few words. Search engines may show it below the title."
+msgstr "موضوع الموقع في بضع كلمات. قد تعرضه محركات البحث أسفل العنوان."
+
+msgid "Site icon (favicon)"
+msgstr "أيقونة الموقع (favicon)"
+
+msgid "Use a square image of at least 512 × 512 pixels. Other shapes are cropped around the middle."
+msgstr "اختر صورة مربعة لا تقل عن 512 × 512 بكسل. تُقص الأشكال الأخرى من الوسط."
+
+msgid "Logos"
+msgstr "الشعارات"
+
+msgid "Header logo, light mode"
+msgstr "شعار الترويسة في الوضع الفاتح"
 
 msgid "Without a logo, the site title is shown."
 msgstr ""
 
-msgid "Footer logo"
-msgstr ""
+msgid "Header logo, dark mode"
+msgstr "شعار الترويسة في الوضع الداكن"
 
-msgid "For a footer whose background needs another version of the logo."
-msgstr ""
+msgid "Empty: the logo for light mode is used in dark mode too."
+msgstr "فارغ: يُستخدم شعار الوضع الفاتح في الوضع الداكن أيضًا."
+
+msgid "Footer logo, light mode"
+msgstr "شعار التذييل في الوضع الفاتح"
+
+msgid "Many palettes have a dark footer in light mode as well. Empty: the header logos are used."
+msgstr "التذييل داكن في كثير من لوحات الألوان حتى في الوضع الفاتح. فارغ: تُستخدم شعارات الترويسة."
+
+msgid "Footer logo, dark mode"
+msgstr "شعار التذييل في الوضع الداكن"
+
+msgid "Empty: the footer logo for light mode is used in dark mode too."
+msgstr "فارغ: يُستخدم شعار التذييل للوضع الفاتح في الوضع الداكن أيضًا."
 
 msgid "Colors"
 msgstr ""
@@ -890,6 +1208,9 @@ msgstr ""
 
 msgid "Device font (no download)"
 msgstr ""
+
+msgid "Archivo"
+msgstr "Archivo"
 
 msgid "Serif (no download)"
 msgstr ""
@@ -924,16 +1245,9 @@ msgstr ""
 msgid "Content width"
 msgstr ""
 
-msgid "Corner rounding"
-msgstr ""
-
 msgid "Button shape"
 msgstr ""
 
-msgid "Square"
-msgstr ""
-
-msgctxt "image shape"
 msgid "Square"
 msgstr ""
 
@@ -951,6 +1265,9 @@ msgstr ""
 
 msgid "Standard"
 msgstr ""
+
+msgid "Floating bar"
+msgstr "شريط عائم"
 
 msgid "Store with large search"
 msgstr ""
@@ -1002,6 +1319,9 @@ msgstr ""
 
 msgid "Columns"
 msgstr ""
+
+msgid "Large closing line"
+msgstr "جملة ختامية كبيرة"
 
 msgid "Store with trust badges"
 msgstr ""
@@ -1075,9 +1395,6 @@ msgstr ""
 msgid "No sidebar"
 msgstr ""
 
-msgid "At the start"
-msgstr ""
-
 msgid "At the end"
 msgstr ""
 
@@ -1132,6 +1449,15 @@ msgstr ""
 msgid "CSS"
 msgstr ""
 
+msgid "Custom JavaScript"
+msgstr "JavaScript مخصص"
+
+msgid "Scripts"
+msgstr "النصوص البرمجية"
+
+msgid "Paste the code as the service gives it, with or without script tags. It runs on the website, not in the preview or in the management panel."
+msgstr "الصق الشيفرة كما تعطيها الخدمة، مع وسوم script أو بدونها. تعمل في الموقع، لا في المعاينة ولا في لوحة الإدارة."
+
 msgid "Shop and categories"
 msgstr ""
 
@@ -1169,6 +1495,10 @@ msgid "Products per page"
 msgstr ""
 
 msgid "Image shape"
+msgstr ""
+
+msgctxt "image shape"
+msgid "Square"
 msgstr ""
 
 msgid "Portrait"
@@ -1226,7 +1556,7 @@ msgid "One after another"
 msgstr ""
 
 msgid "Tabs"
-msgstr ""
+msgstr "التبويبات"
 
 msgid "Purchase bar at the bottom on mobile"
 msgstr ""
@@ -1372,6 +1702,9 @@ msgstr ""
 msgid "Payment gateway"
 msgstr ""
 
+msgid "Logo"
+msgstr ""
+
 msgid "Calculation"
 msgstr ""
 
@@ -1384,10 +1717,6 @@ msgstr ""
 msgid "Down payment, then monthly parts"
 msgstr ""
 
-msgid "Installments"
-msgstr ""
-
-msgctxt "product tab"
 msgid "Installments"
 msgstr ""
 
@@ -1430,6 +1759,39 @@ msgstr ""
 msgid "Note for the customer"
 msgstr ""
 
+msgid "In the head of the page"
+msgstr "في رأس الصفحة (head)"
+
+msgid "At the start of the page"
+msgstr "في بداية الصفحة"
+
+msgid "At the end of the page"
+msgstr "في نهاية الصفحة"
+
+msgid "All pages"
+msgstr "كل الصفحات"
+
+msgid "Blog and articles"
+msgstr "المدونة والمقالات"
+
+msgid "Shop, categories and products"
+msgstr "المتجر والتصنيفات والمنتجات"
+
+msgid "After an order was placed"
+msgstr "بعد إتمام الطلب"
+
+msgid "Addresses I list"
+msgstr "عناوين أحددها"
+
+msgid "“%s” is too long. Put the code in a file and load that file."
+msgstr "«%s» طويل جدًا. ضع الشيفرة في ملف وحمّل ذلك الملف."
+
+msgid "In “%1$s” a %2$s tag is not closed. Copy the whole code again."
+msgstr "في «%1$s» وسم %2$s غير مغلق. انسخ الشيفرة كاملة مرة أخرى."
+
+msgid "In “%s” an HTML comment is not closed. Copy the whole code again."
+msgstr "في «%s» تعليق HTML غير مغلق. انسخ الشيفرة كاملة مرة أخرى."
+
 msgid "Modern Minimal"
 msgstr ""
 
@@ -1457,11 +1819,14 @@ msgstr ""
 msgid "Vibrant E-commerce"
 msgstr ""
 
+msgid "Blueprint"
+msgstr "مخطط هندسي"
+
 msgid "Professional Corporate"
 msgstr ""
 
 msgid "About us"
-msgstr ""
+msgstr "من نحن"
 
 msgid "Saturday to Wednesday, 9 to 18\nThursday, 9 to 13"
 msgstr ""
@@ -1479,16 +1844,16 @@ msgid "Write here what you do, who leads the team, and which kinds of clients yo
 msgstr ""
 
 msgid "Years in business"
-msgstr ""
+msgstr "سنوات العمل"
 
 msgid "Products in stock"
 msgstr ""
 
 msgid "Finished projects"
-msgstr ""
+msgstr "مشاريع منجزة"
 
 msgid "People on the team"
-msgstr ""
+msgstr "أفراد الفريق"
 
 msgid "Do you have a question?"
 msgstr ""
@@ -2011,6 +2376,10 @@ msgid "Installments from the shop"
 msgstr ""
 
 msgid "Installment discount, %s"
+msgstr ""
+
+msgctxt "product tab"
+msgid "Installments"
 msgstr ""
 
 msgid "No installments"
@@ -2806,83 +3175,341 @@ msgstr ""
 msgid "Explain here how the first call works and how to choose a package."
 msgstr ""
 
-msgid "Company"
-msgstr ""
-
-msgid "For manufacturers, contractors and larger companies."
-msgstr ""
-
-msgid "Write here what the company makes or builds, when it was founded, and in which markets it works."
-msgstr ""
-
 msgid "Request a quote"
-msgstr ""
+msgstr "اطلب عرض سعر"
 
-msgid "What we do"
-msgstr ""
+msgid "Name of a residential project"
+msgstr "اسم مشروع سكني"
 
-msgid "News"
-msgstr ""
+msgid "Residential"
+msgstr "سكني"
 
-msgid "From design to handover, with one contractor"
-msgstr ""
+msgid "City, year"
+msgstr "المدينة، السنة"
 
-msgid "We plan, build and maintain industrial projects."
-msgstr ""
+msgid "Name of an industrial project"
+msgstr "اسم مشروع صناعي"
 
-msgid "Fixed schedule\nWritten warranty\nService after handover"
-msgstr ""
+msgid "Industry"
+msgstr "صناعي"
 
-msgid "Design and engineering"
-msgstr ""
+msgid "Name of a bridge or road project"
+msgstr "اسم مشروع جسر أو طريق"
 
-msgid "Drawings, calculations and technical files."
-msgstr ""
+msgid "Infrastructure"
+msgstr "بنية تحتية"
 
-msgid "Supply and installation"
-msgstr ""
-
-msgid "Equipment bought, delivered and installed."
-msgstr ""
-
-msgid "Maintenance"
-msgstr ""
-
-msgid "Regular visits and repairs."
-msgstr ""
-
-msgid "Cities"
-msgstr ""
-
-msgid "How a project runs"
-msgstr ""
+msgid "Name of a warehouse project"
+msgstr "اسم مشروع مستودع"
 
 msgid "Site visit"
-msgstr ""
+msgstr "زيارة الموقع"
 
 msgid "We measure and record what is there."
-msgstr ""
+msgstr "نقيس الموقع ونوثّق وضعه الحالي."
 
 msgid "Offer and contract"
-msgstr ""
+msgstr "العرض والعقد"
 
 msgid "You receive the price, schedule and list of materials."
-msgstr ""
+msgstr "تستلم السعر والجدول الزمني وقائمة المواد."
+
+msgid "Drawings and permits"
+msgstr "المخططات والتراخيص"
+
+msgid "We draw the details and prepare the files for the authorities."
+msgstr "نرسم التفاصيل ونجهّز الملفات للجهات المختصة."
 
 msgid "Work and handover"
-msgstr ""
+msgstr "التنفيذ والتسليم"
 
 msgid "You get a weekly report until the project is handed over."
-msgstr ""
+msgstr "يصلك تقرير أسبوعي حتى تسليم المشروع."
+
+msgid "Before you ask for a quote"
+msgstr "قبل أن تطلب عرض سعر"
+
+msgid "What do you need for a first price?"
+msgstr "ماذا تحتاجون لتقدير السعر الأولي؟"
+
+msgid "The location, the size, the planned date and any drawings you have. We visit the site before the final offer."
+msgstr "الموقع والمساحة والتاريخ المطلوب وما لديك من مخططات. نزور الموقع قبل العرض النهائي."
+
+msgid "Can you take over a project that has started?"
+msgstr "هل تستلمون مشروعًا بدأ تنفيذه؟"
+
+msgid "Write here when you do this, and which papers you need from the previous contractor."
+msgstr "اكتب هنا متى تفعلون ذلك وما الأوراق المطلوبة من المقاول السابق."
+
+msgid "Who is my contact during the work?"
+msgstr "مع من أتواصل أثناء العمل؟"
+
+msgid "Write here who runs a project and how often customers get a report."
+msgstr "اكتب هنا من يدير المشروع وكم مرة يتلقى العميل تقريرًا."
+
+msgid "What does the warranty cover?"
+msgstr "ماذا يشمل الضمان؟"
+
+msgid "Write here what is covered, for how long, and how customers report a fault."
+msgstr "اكتب هنا ما الذي يشمله ومدته وكيف يبلّغ العميل عن عطل."
+
+msgid "Do you have drawings already?"
+msgstr "هل لديك مخططات جاهزة؟"
+
+msgid "Send them with your request. The first price is then more accurate."
+msgstr "أرسلها مع طلبك ليكون السعر الأولي أدق."
 
 msgid "Tell us about your project"
-msgstr ""
+msgstr "حدّثنا عن مشروعك"
 
 msgid "Send the location, size and planned date."
-msgstr ""
+msgstr "أرسل الموقع والمساحة والتاريخ المطلوب."
+
+msgid "See our projects"
+msgstr "شاهد مشاريعنا"
+
+msgid "Company"
+msgstr "شركة"
+
+msgid "For manufacturers, contractors and larger companies."
+msgstr "للمصنّعين والمقاولين والشركات الكبيرة."
+
+msgid "Write here what the company makes or builds, when it was founded, and in which markets it works."
+msgstr "اكتب هنا ما تصنعه الشركة أو تبنيه، ومتى تأسست، وفي أي أسواق تعمل."
+
+msgid "What we do"
+msgstr "خدماتنا"
+
+msgid "News"
+msgstr "الأخبار"
+
+msgid "From *design* to handover, with one contractor"
+msgstr "من *التصميم* إلى التسليم مع مقاول واحد"
+
+msgid "We plan, build and maintain industrial projects."
+msgstr "نخطط المشاريع الصناعية وننفّذها ونصونها."
+
+msgid "Fixed schedule\nWritten warranty\nService after handover"
+msgstr "جدول زمني ثابت\nضمان مكتوب\nخدمة بعد التسليم"
+
+msgid "Drawing"
+msgstr "المخطط"
+
+msgid "Building site"
+msgstr "موقع البناء"
+
+msgid "Companies we work for"
+msgstr "شركات نعمل معها"
+
+msgid "Client name"
+msgstr "اسم العميل"
+
+msgid "One team for *every stage*"
+msgstr "فريق واحد *لكل المراحل*"
+
+msgid "Take the whole project, or only the part you need."
+msgstr "سلّمنا المشروع كاملًا أو الجزء الذي تحتاجه فقط."
+
+msgid "All services"
+msgstr "كل الخدمات"
+
+msgid "Construction"
+msgstr "البناء"
+
+msgid "Structure, facade and finishing work with our own site managers."
+msgstr "الهيكل والواجهة والتشطيبات بإشراف مديري مواقعنا."
+
+msgid "Design and engineering"
+msgstr "التصميم والهندسة"
+
+msgid "Drawings, calculations and technical files."
+msgstr "مخططات وحسابات وملفات فنية."
+
+msgid "Supply and installation"
+msgstr "التوريد والتركيب"
+
+msgid "Equipment bought, delivered and installed."
+msgstr "شراء المعدات ونقلها وتركيبها."
+
+msgid "Electrical and mechanical work"
+msgstr "الأعمال الكهربائية والميكانيكية"
+
+msgid "Power, ventilation and piping, tested before handover."
+msgstr "الكهرباء والتهوية والتمديدات، تُختبر قبل التسليم."
+
+msgid "Maintenance"
+msgstr "الصيانة"
+
+msgid "Regular visits and repairs."
+msgstr "زيارات منتظمة وإصلاحات."
+
+msgid "What does your *building* need to do?"
+msgstr "ما الذي تحتاجه من *المبنى*؟"
+
+msgid "Make products"
+msgstr "تصنيع المنتجات"
+
+msgid "Production halls planned around the machines and the flow of material."
+msgstr "صالات إنتاج مخططة حول الآلات وحركة المواد."
+
+msgid "Machine foundations\nPower and compressed air\nWork while production continues"
+msgstr "قواعد الآلات\nالكهرباء والهواء المضغوط\nالعمل دون إيقاف الإنتاج"
+
+msgid "Store and ship goods"
+msgstr "تخزين البضائع وشحنها"
+
+msgid "Warehouses with room for racks, trucks and later growth."
+msgstr "مستودعات تتسع للرفوف والشاحنات والتوسع لاحقًا."
+
+msgid "Loading docks\nFloors for heavy loads\nSmoke and fire protection"
+msgstr "أرصفة تحميل\nأرضيات للأحمال الثقيلة\nحماية من الدخان والحريق"
+
+msgid "Give people a place to work"
+msgstr "مكان للعمل"
+
+msgid "Offices with daylight, quiet rooms and low energy use."
+msgstr "مكاتب بضوء طبيعي وغرف هادئة واستهلاك منخفض للطاقة."
+
+msgid "Facades and glazing\nHeating and cooling\nInterior work"
+msgstr "الواجهات والزجاج\nالتدفئة والتبريد\nالأعمال الداخلية"
+
+msgid "Be a home"
+msgstr "بيت للسكن"
+
+msgid "Apartment buildings, from the foundation to the keys."
+msgstr "مبانٍ سكنية من الأساس حتى المفاتيح."
+
+msgid "Permits and inspections\nSound insulation\nHandover of each apartment"
+msgstr "التراخيص والفحوص\nعزل الصوت\nتسليم كل شقة"
+
+msgid "Finished *projects*"
+msgstr "*مشاريع* منجزة"
+
+msgid "Replace these photos with your own projects."
+msgstr "ضع مشاريعك مكان هذه الصور."
+
+msgid "All projects"
+msgstr "كل المشاريع"
+
+msgid "The company in *figures*"
+msgstr "الشركة *بالأرقام*"
+
+msgid "Cities"
+msgstr "المدن"
+
+msgid "How a project *runs*"
+msgstr "كيف *يسير* المشروع"
+
+msgid "What *clients* say"
+msgstr "ماذا يقول *العملاء*"
+
+msgid "Put the words of a client here. Ask first whether you may publish them with name and company."
+msgstr "ضع هنا كلام أحد العملاء. اسأله أولًا إن كان يسمح بنشره مع اسمه وشركته."
+
+msgid "Role, company"
+msgstr "المنصب، الشركة"
+
+msgid "A second comment, for example about the schedule or the handover."
+msgstr "تعليق ثانٍ، مثلًا عن الجدول الزمني أو التسليم."
+
+msgid "A third comment, for example about the service after the handover."
+msgstr "تعليق ثالث، مثلًا عن الخدمة بعد التسليم."
+
+msgid "What we *do*"
+msgstr "ماذا *نقدّم*"
 
 msgid "Describe each field of work with one or two finished projects."
-msgstr ""
+msgstr "صف كل مجال عمل مع مشروع أو مشروعين منجزين."
+
+msgid "Three ways to *work with us*"
+msgstr "ثلاث طرق *للعمل معنا*"
+
+msgid "Design only"
+msgstr "التصميم فقط"
+
+msgid "You build with your own contractor."
+msgstr "تنفّذ مع مقاولك."
+
+msgid "By quote"
+msgstr "حسب العرض"
+
+msgid "Drawings and calculations\nFiles for the permit\nList of materials\n- Work on site\n- Maintenance"
+msgstr "المخططات والحسابات\nملفات الترخيص\nقائمة المواد\n- العمل في الموقع\n- الصيانة"
+
+msgid "Design and build"
+msgstr "التصميم والتنفيذ"
+
+msgid "One contract for the whole project."
+msgstr "عقد واحد للمشروع كله."
+
+msgid "Drawings and calculations\nFiles for the permit\nSupply and work on site\nWeekly report\n- Maintenance"
+msgstr "المخططات والحسابات\nملفات الترخيص\nالتوريد والعمل في الموقع\nتقرير أسبوعي\n- الصيانة"
+
+msgid "For buildings by us or by others."
+msgstr "لمبانٍ نفّذناها نحن أو غيرنا."
+
+msgid "Regular visits\nRepairs\nReport after each visit"
+msgstr "زيارات منتظمة\nإصلاحات\nتقرير بعد كل زيارة"
+
+msgid "Name of an office project"
+msgstr "اسم مشروع مكاتب"
+
+msgid "Offices"
+msgstr "مكاتب"
+
+msgid "From the drawing to the *building*"
+msgstr "من المخطط إلى *المبنى*"
+
+msgid "Move the handle to compare the two pictures. Use a photo of the site before and after the work."
+msgstr "حرّك المقبض لمقارنة الصورتين. استخدم صورة للموقع قبل العمل وبعده."
+
+msgid "Finished building"
+msgstr "المبنى المنجز"
+
+msgid "We build what we *draw*"
+msgstr "نبني ما *نرسمه*"
+
+msgid "How we *work*"
+msgstr "كيف *نعمل*"
+
+msgid "A schedule you can check"
+msgstr "جدول زمني يمكنك متابعته"
+
+msgid "Every stage has a date in the contract."
+msgstr "لكل مرحلة تاريخ في العقد."
+
+msgid "One contact person"
+msgstr "شخص واحد للتواصل"
+
+msgid "The project manager stays the same until the handover."
+msgstr "يبقى مدير المشروع نفسه حتى التسليم."
+
+msgid "Written warranty"
+msgstr "ضمان مكتوب"
+
+msgid "You receive the terms before the work begins."
+msgstr "تستلم الشروط قبل بدء العمل."
+
+msgid "Service after handover"
+msgstr "خدمة بعد التسليم"
+
+msgid "We know the building and repair what we built."
+msgstr "نعرف المبنى ونصلح ما بنيناه."
+
+msgid "The people who *run* your project"
+msgstr "الأشخاص الذين *يديرون* مشروعك"
+
+msgid "Managing director"
+msgstr "المدير العام"
+
+msgid "Head of engineering"
+msgstr "رئيس قسم الهندسة"
+
+msgid "Site manager"
+msgstr "مدير الموقع"
+
+msgid "Customer service"
+msgstr "خدمة العملاء"
 
 msgid "Clinic"
 msgstr ""

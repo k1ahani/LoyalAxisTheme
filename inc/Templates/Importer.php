@@ -564,6 +564,7 @@ final class Importer {
 		$parts = array(
 			'header' => array(
 				'standard' => array( array( 'logo', 'menu', 'phone', 'search', 'scheme', 'account', 'cart' ) ),
+				'floating' => array( array( 'logo', 'menu', 'phone', 'search', 'scheme', 'account', 'cart' ) ),
 				'market'   => array( array( 'logo', 'search', 'phone', 'scheme', 'account', 'cart' ), array( 'menu' ) ),
 				'centered' => array( array( 'search', 'logo', 'scheme', 'account', 'cart' ), array( 'menu' ) ),
 				'stacked'  => array( array( 'phone', 'social' ), array( 'logo', 'menu', 'search', 'scheme', 'account', 'cart' ) ),
@@ -571,6 +572,7 @@ final class Importer {
 			),
 			'footer' => array(
 				'columns'  => array( array( 'logo', 'footer-1', 'footer-2', 'contact-list' ), array( 'social', 'badges' ), array( 'copyright' ) ),
+				'statement' => array( array( 'tagline' ), array( 'logo', 'footer-1', 'footer-2', 'contact-list' ), array( 'social', 'badges' ), array( 'copyright' ) ),
 				'store'    => array( array( 'logo', 'contact-list' ), array( 'footer-1', 'footer-2', 'newsletter', 'badges' ), array( 'copyright', 'social' ) ),
 				'centered' => array( array( 'logo' ), array( 'footer-1' ), array( 'social' ), array( 'copyright' ) ),
 				'simple'   => array( array( 'copyright', 'footer-1', 'social' ) ),

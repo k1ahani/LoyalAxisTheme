@@ -65,6 +65,11 @@ return array(
 		array( '#c81e4a', '#5a3fc0', '#c2410c', '#ffffff', '#f7f5f8', '#ffffff', '#1f1a24', '#665f6e', '#e6e1ea', '#c81e4a', '#b81a43', '#13803f', '#8f5b00', '#b91c1c', '#ffffff', '#241b33' ),
 		array( '#ff86a3', '#b4a2ff', '#ffa15e', '#131017', '#201b27', '#1a1621', '#f2edf5', '#aea5b8', '#37303f', '#ff86a3', '#ff9bb3', '#65d391', '#f0bb49', '#ff8f8f', '#16121b', '#0c0a0f' )
 	),
+	'blueprint'     => $loyalaxis_palette(
+		__( 'Blueprint', 'loyalaxis' ),
+		array( '#1b3a9c', '#4a5c91', '#f5b700', '#ffffff', '#eff2fa', '#ffffff', '#101a38', '#54607f', '#d6dced', '#1b3a9c', '#1b3a9c', '#1d7a46', '#865900', '#bf2626', '#ffffff', '#0d1c4d' ),
+		array( '#a3b8ff', '#a9b6da', '#ffce3d', '#0a1024', '#131b36', '#10182f', '#e8ecfa', '#a2adcb', '#29345a', '#a3b8ff', '#b3c4ff', '#6fd09a', '#ebbb52', '#ff9490', '#0c1329', '#070c1c' )
+	),
 	'corporate'     => $loyalaxis_palette(
 		__( 'Professional Corporate', 'loyalaxis' ),
 		array( '#1f3f66', '#4b647f', '#a63d2f', '#ffffff', '#f3f5f8', '#ffffff', '#1a2430', '#586472', '#dce2e9', '#1f3f66', '#24507f', '#2b7346', '#865900', '#b32d2d', '#ffffff', '#182a40' ),

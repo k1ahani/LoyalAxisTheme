@@ -34,6 +34,24 @@ abstract class Section {
 		return true;
 	}
 
+	/** Style sheet and script of assets/ that the section needs besides sections.css and sections.js. */
+	public function asset(): string {
+		return '';
+	}
+
+	/** Whether the section opens a page: its title is the h1 and its image is loaded first. */
+	public function opens_page(): bool {
+		return false;
+	}
+
+	/**
+	 * Sizes that can differ by screen width in Elementor: CSS property => array( label, min, max, unit ).
+	 * The style sheet reads the property and has the default.
+	 */
+	public function sizes(): array {
+		return array();
+	}
+
 	public function output( array $settings, bool $first = false ): void {
 		$this->first = $first;
 		$defaults    = array();

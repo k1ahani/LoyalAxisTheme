@@ -24,7 +24,7 @@ final class Options {
 
 	public static function all(): array {
 		if ( self::$values === null ) {
-			self::$values = array_merge( Schema::defaults(), self::stored(), self::$overlay );
+			self::$values = array_merge( Schema::defaults(), self::stored(), CoreOptions::values(), self::$overlay );
 		}
 
 		return self::$values;
@@ -32,7 +32,7 @@ final class Options {
 
 	/** Saved values with the defaults filled in, without any preview values. */
 	public static function saved(): array {
-		return array_merge( Schema::defaults(), self::stored() );
+		return array_merge( Schema::defaults(), self::stored(), CoreOptions::values() );
 	}
 
 	/** Saved values for the settings screen, without what does not belong to the website language. */
@@ -42,7 +42,9 @@ final class Options {
 			$values['inst_methods'] = \LoyalAxisTheme\Woo\Installments::visible_rows( (array) $values['inst_methods'] );
 		}
 
-		return $values;
+		return array_filter( $values, static function ( $key ) {
+			return Schema::allows( Schema::fields()[ $key ] );
+		}, ARRAY_FILTER_USE_KEY );
 	}
 
 	public static function overlay( array $values ): void {
@@ -50,9 +52,17 @@ final class Options {
 		self::$values  = null;
 	}
 
-	/** Changes the given settings and leaves the others as they are. */
-	public static function save( array $values ): array {
+	/**
+	 * Changes the given settings and leaves the others as they are.
+	 *
+	 * @return array|\WP_Error
+	 */
+	public static function save( array $values ) {
 		$values = self::sanitize( $values );
+		$saved  = CoreOptions::save( $values );
+		if ( is_wp_error( $saved ) ) {
+			return $saved;
+		}
 		if ( isset( $values['inst_methods'] ) ) {
 			$values['inst_methods'] = \LoyalAxisTheme\Woo\Installments::keep_hidden_rows( $values['inst_methods'], (array) ( self::stored()['inst_methods'] ?? array() ) );
 		}
@@ -76,6 +86,7 @@ final class Options {
 
 	private static function store( array $values ): void {
 		$defaults = Schema::defaults();
+		$values   = array_diff_key( $values, CoreOptions::fields() );
 		// Settings that are not offered right now, such as those of a deactivated plugin, stay as they were.
 		$changed  = $values ? array_diff_key( (array) get_option( self::OPTION, array() ), $defaults ) : array();
 		foreach ( $values as $key => $value ) {
@@ -92,6 +103,9 @@ final class Options {
 		$clean = array();
 		foreach ( array_intersect_key( $values, Schema::fields() ) as $key => $value ) {
 			$field = Schema::fields()[ $key ];
+			if ( ! Schema::allows( $field ) ) {
+				continue;
+			}
 			switch ( $field['type'] ) {
 				case 'toggle':
 					$clean[ $key ] = (bool) filter_var( $value, FILTER_VALIDATE_BOOLEAN );
@@ -123,6 +137,12 @@ final class Options {
 				case 'image':
 				case 'url':
 					$clean[ $key ] = esc_url_raw( (string) $value );
+					break;
+				case 'media':
+					$clean[ $key ] = CoreOptions::media( (int) ( is_array( $value ) ? $value['id'] ?? 0 : 0 ) );
+					break;
+				case 'snippets':
+					$clean[ $key ] = Scripts::sanitize( $value );
 					break;
 				case 'html':
 					$clean[ $key ] = wp_kses_post( (string) $value );
