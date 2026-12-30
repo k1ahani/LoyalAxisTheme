@@ -97,7 +97,7 @@ desktop and phone, and between light and dark mode. The search field looks throu
 | Search, Blog | Search suggestions, article list and article design |
 | SEO, Speed | Structured data, loading options |
 | Custom CSS, Custom JavaScript | Your own code. JavaScript is for administrators only |
-| App (PWA) | Lets visitors install the website as an app |
+| App (PWA) | Lets visitors install the website as an app. Needs the PWA module of LoyalAxis ERP |
 
 ## Section library and Elementor
 
