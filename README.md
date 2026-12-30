@@ -129,8 +129,8 @@ also edit the header, footer, shop and product pages in its Theme Builder.
 
 ## Updates
 
-A theme installed from WordPress.org is updated by WordPress.org. The package from GitHub or la24crm.com has the header
-`Update URI` and gets its updates from la24crm.com, on the same **Updates** screen of WordPress.
+A theme installed from WordPress.org is updated by WordPress.org. The package from GitHub or [la24crm.com](https://la24crm.com) has the header
+`Update URI` and gets its updates from [la24crm.com]([la24crm.com](https://la24crm.com)), on the same **Updates** screen of WordPress.
 
 An update replaces the theme folder. Keep your own code in a child theme.
 
