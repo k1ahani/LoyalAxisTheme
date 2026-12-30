@@ -301,6 +301,12 @@ msgstr "این درس رایگان نیست."
 msgid "Banners"
 msgstr "بنرها"
 
+msgid "Equal width"
+msgstr ""
+
+msgid "Mosaic, the first two large"
+msgstr ""
+
 msgid "Button text"
 msgstr "متن دکمه"
 
@@ -813,6 +819,33 @@ msgstr "چه کسی آن را می‌بیند"
 msgid "Kept for"
 msgstr "مدت نگهداری"
 
+msgid "Opening with photo panels"
+msgstr ""
+
+msgid "Panels"
+msgstr ""
+
+msgid "What the image shows"
+msgstr ""
+
+msgid "Quick link 1"
+msgstr ""
+
+msgid "Address of quick link 1"
+msgstr ""
+
+msgid "Quick link 2"
+msgstr ""
+
+msgid "Address of quick link 2"
+msgstr ""
+
+msgid "Quick link 3"
+msgstr ""
+
+msgid "Address of quick link 3"
+msgstr ""
+
 msgid "Questions and answers"
 msgstr "پرسش و پاسخ"
 
@@ -875,6 +908,24 @@ msgstr "نمایش نقشه"
 
 msgid "Directions"
 msgstr "مسیریابی"
+
+msgid "Payment methods"
+msgstr ""
+
+msgid "Methods"
+msgstr ""
+
+msgid "The list below"
+msgstr ""
+
+msgid "Active payment methods of WooCommerce"
+msgstr ""
+
+msgid "Logo instead of the icon"
+msgstr ""
+
+msgid "Symbol on the card"
+msgstr ""
 
 msgid "Legal page: text with contents"
 msgstr "صفحه حقوقی: متن با فهرست"
@@ -977,6 +1028,45 @@ msgstr "بالاترین امتیاز"
 
 msgid "See all"
 msgstr "دیدن همه"
+
+msgid "Shipping methods"
+msgstr ""
+
+msgid "Shipping zones of WooCommerce"
+msgstr ""
+
+msgid "Destination"
+msgstr ""
+
+msgid "Shipping method"
+msgstr ""
+
+msgid "Note"
+msgstr ""
+
+msgid "Title of the dispatch hours"
+msgstr ""
+
+msgid "Dispatch hours, one round per line, for example 12-15"
+msgstr ""
+
+msgid "Note below the hours"
+msgstr ""
+
+msgid "Other places"
+msgstr "مناطق دیگر"
+
+msgid "%1$s to %2$s"
+msgstr ""
+
+msgid "Orders are leaving now: %s"
+msgstr ""
+
+msgid "Next round today: %s"
+msgstr ""
+
+msgid "Next round tomorrow: %s"
+msgstr ""
 
 msgid "Category showcase"
 msgstr "معرفی دسته"
@@ -2493,9 +2583,6 @@ msgstr "پرسش پیش از خرید"
 msgid "Free from %s"
 msgstr "رایگان از %s"
 
-msgid "Other places"
-msgstr "مناطق دیگر"
-
 msgid "%s rating"
 msgid_plural "%s ratings"
 msgstr[0] "%s امتیاز"
@@ -3643,6 +3730,156 @@ msgstr "شنبه تا چهارشنبه، ۸ تا ۲۰\nپنجشنبه، ۸ تا 
 msgid "Tell us the service and the days that suit you."
 msgstr "خدمت موردنظر و روزهای مناسب خود را بنویسید."
 
+msgid "For dogs and cats"
+msgstr ""
+
+msgid "Dog and cat food"
+msgstr ""
+
+msgid "Food first, for two animals, with payment and shipping on the home page."
+msgstr ""
+
+msgid "Good food for your dog and cat"
+msgstr ""
+
+msgid "Choose by animal, then by the kind of food."
+msgstr ""
+
+msgid "This week’s offers"
+msgstr "پیشنهادهای این هفته"
+
+msgid "Dog food"
+msgstr ""
+
+msgid "Dry food, cans and treats, for puppies and adult dogs"
+msgstr ""
+
+msgid "A light-colored dog looking at the camera"
+msgstr ""
+
+msgid "Dry food"
+msgstr ""
+
+msgid "Cans"
+msgstr ""
+
+msgid "Treats"
+msgstr ""
+
+msgid "Cat food"
+msgstr ""
+
+msgid "Dry food, pouches and cans, for kittens and adult cats"
+msgstr ""
+
+msgid "A white cat with blue eyes looking up"
+msgstr ""
+
+msgid "Pouches and cans"
+msgstr ""
+
+msgid "Litter"
+msgstr ""
+
+msgid "Shop by type of food"
+msgstr ""
+
+msgid "Dry dog food"
+msgstr "غذای خشک سگ"
+
+msgid "Choose the pack by the size and age of your dog"
+msgstr ""
+
+msgid "See products"
+msgstr "دیدن محصولات"
+
+msgid "Dry cat food"
+msgstr "غذای خشک گربه"
+
+msgid "For kittens and adult cats"
+msgstr ""
+
+msgid "Wet food for cats"
+msgstr ""
+
+msgid "Dog treats"
+msgstr "تشویقی سگ"
+
+msgid "For training and between meals"
+msgstr ""
+
+msgid "Litter and trays"
+msgstr "خاک و ظرف خاک"
+
+msgid "Heavy packs, brought to your door"
+msgstr ""
+
+msgid "For dogs"
+msgstr "برای سگ"
+
+msgid "Food, treats, and what you need for the daily walk."
+msgstr "غذا، تشویقی و وسایل پیاده‌روی روزانه."
+
+msgid "All dog products"
+msgstr "همه محصولات سگ"
+
+msgid "For cats"
+msgstr "برای گربه"
+
+msgid "Food, litter, and somewhere to scratch other than the sofa."
+msgstr "غذا، خاک بستر و جایی به‌جز مبل برای پنجه کشیدن."
+
+msgid "All cat products"
+msgstr "همه محصولات گربه"
+
+msgid "How your order reaches you"
+msgstr ""
+
+msgid "The shipping cost is shown before you pay."
+msgstr ""
+
+msgid "Your city"
+msgstr ""
+
+msgid "Courier"
+msgstr ""
+
+msgid "Sample text: write how long it takes and who pays."
+msgstr ""
+
+msgid "Other cities"
+msgstr ""
+
+msgid "Post or parcel service"
+msgstr ""
+
+msgid "Dispatch hours"
+msgstr ""
+
+msgid "Sample hours. Write your own, and what happens to later orders."
+msgstr ""
+
+msgid "Pay the way you prefer"
+msgstr ""
+
+msgid "You choose the method in the last step of the order."
+msgstr ""
+
+msgid "Online payment"
+msgstr ""
+
+msgid "Sample text: write which cards you accept."
+msgstr ""
+
+msgid "Bank transfer"
+msgstr ""
+
+msgid "Sample text: write how a customer sends the receipt."
+msgstr ""
+
+msgid "Care guides"
+msgstr "راهنمای نگهداری"
+
 msgid "Pet shop"
 msgstr "پت‌شاپ"
 
@@ -3655,14 +3892,8 @@ msgstr "اینجا بنویسید فروشگاه را چه کسی اداره م�
 msgid "Dogs"
 msgstr "سگ"
 
-msgid "Dry dog food"
-msgstr "غذای خشک سگ"
-
 msgid "Canned dog food"
 msgstr "کنسرو سگ"
-
-msgid "Dog treats"
-msgstr "تشویقی سگ"
 
 msgid "Collars and leashes"
 msgstr "قلاده و بند"
@@ -3673,14 +3904,8 @@ msgstr "تشک سگ"
 msgid "Cats"
 msgstr "گربه"
 
-msgid "Dry cat food"
-msgstr "غذای خشک گربه"
-
 msgid "Cat pouches and cans"
 msgstr "پوچ و کنسرو گربه"
-
-msgid "Litter and trays"
-msgstr "خاک و ظرف خاک"
 
 msgid "Scratching posts"
 msgstr "اسکرچر"
@@ -3781,9 +4006,6 @@ msgstr "غذای پولکی ماهی گرمسیری"
 msgid "Multivitamin paste for cats"
 msgstr "خمیر مولتی‌ویتامین گربه"
 
-msgid "Care guides"
-msgstr "راهنمای نگهداری"
-
 msgid "Food and supplies for every pet"
 msgstr "غذا و لوازم برای همه حیوانات خانگی"
 
@@ -3814,32 +4036,8 @@ msgstr "دیدن لوازم آکواریوم"
 msgid "Which pet do you have?"
 msgstr "چه حیوانی دارید؟"
 
-msgid "This week’s offers"
-msgstr "پیشنهادهای این هفته"
-
-msgid "For dogs"
-msgstr "برای سگ"
-
-msgid "Food, treats, and what you need for the daily walk."
-msgstr "غذا، تشویقی و وسایل پیاده‌روی روزانه."
-
-msgid "All dog products"
-msgstr "همه محصولات سگ"
-
-msgid "For cats"
-msgstr "برای گربه"
-
-msgid "Food, litter, and somewhere to scratch other than the sofa."
-msgstr "غذا، خاک بستر و جایی به‌جز مبل برای پنجه کشیدن."
-
-msgid "All cat products"
-msgstr "همه محصولات گربه"
-
 msgid "Seed, pellets and cages"
 msgstr "دانه، پلت و قفس"
-
-msgid "See products"
-msgstr "دیدن محصولات"
 
 msgid "Hay, bedding and small houses"
 msgstr "یونجه، بستر و خانه کوچک"

@@ -93,6 +93,11 @@ ul.products{list-style:none;margin:0;padding:0}
 /* Shop */
 .woocommerce-products-header h1{margin-bottom:.4em}
 .term-description{color:var(--la-muted);max-width:80ch}
+.la-term-more{margin-top:clamp(32px,5vw,56px);padding:clamp(20px,3vw,40px);border-radius:calc(var(--la-radius)*1.2);background:var(--la-surface)}
+.la-term-more>*{max-width:78ch}
+.la-term-more h2{font-size:1.25rem;margin-top:1.4em}
+.la-term-more>:first-child{margin-top:0}
+.la-term-more>:last-child{margin-bottom:0}
 .la-shop{display:grid;gap:32px}
 .la-shop-start{grid-template-columns:264px minmax(0,1fr)}
 .la-shop-end{grid-template-columns:minmax(0,1fr) 264px}

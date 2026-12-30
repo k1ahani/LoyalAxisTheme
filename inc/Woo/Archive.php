@@ -62,5 +62,6 @@ final class Archive {
 		</div>
 		</div>
 		<?php
+		CategoryText::render_rest();
 	}
 }

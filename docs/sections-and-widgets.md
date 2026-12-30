@@ -176,3 +176,13 @@ control from the choices of a setting, so new designs appear in the widget by th
 theme's own design otherwise. Every core location is registered: `header`, `footer`, `archive`,
 `single`. The panel's **Edit in Elementor** buttons call `Importer::create_builder_template( $type,
 $design )`, which saves a template made of the theme's widgets.
+
+## Payment, shipping and photo panels
+
+| Section | Notes |
+|---|---|
+| `duo` | Opens a page: large photo panels, each with up to three quick links. The panel under the pointer grows |
+| `shipping` | Methods from the list or from the WooCommerce shipping zones. `rounds` holds the dispatch hours, one range per line (`12-15`). `sections.js` marks the current round in the time zone of the website, so a cached page stays correct |
+| `payments` | Methods from the list or the active WooCommerce gateways |
+
+With `source` = `shop`, the list is used when WooCommerce has no active method.

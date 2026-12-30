@@ -7,7 +7,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'LOYALAXIS_VERSION', '1.2.1' );
+define( 'LOYALAXIS_VERSION', '1.2.2' );
 define( 'LOYALAXIS_DIR', get_template_directory() );
 define( 'LOYALAXIS_URI', get_template_directory_uri() );
 

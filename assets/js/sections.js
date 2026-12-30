@@ -232,12 +232,38 @@
 	addEventListener( 'hashchange', unfold );
 	unfold();
 
+	/* Dispatch hours: marks the current round in the shop's own time, whatever the visitor's clock shows. */
+	const rounds = ( box ) => {
+		if ( box.dataset.ready ) {
+			return;
+		}
+		box.dataset.ready = '1';
+		const list = JSON.parse( box.dataset.laRounds );
+		const rows = box.querySelectorAll( 'li' );
+		const line = box.querySelector( '.la-rounds-now' );
+		const tick = () => {
+			const now = ( ( Date.now() / 60000 + Number( box.dataset.offset ) ) % 1440 + 1440 ) % 1440;
+			list.forEach( ( [ from, to ], i ) => {
+				rows[ i ].classList.toggle( 'is-now', now >= from && now < to );
+				rows[ i ].style.setProperty( '--part', Math.min( 1, Math.max( 0, ( now - from ) / ( to - from ) ) ) * 100 + '%' );
+			} );
+			const current = list.findIndex( ( [ from, to ] ) => now >= from && now < to );
+			const later = list.findIndex( ( [ from ] ) => from > now );
+			const [ text, i ] = current >= 0 ? [ box.dataset.now, current ] : later >= 0 ? [ box.dataset.next, later ] : [ box.dataset.tomorrow, 0 ];
+			line.textContent = text.replace( '%s', rows[ i ].textContent.trim() );
+			line.hidden = false;
+		};
+		tick();
+		setInterval( tick, 60000 );
+	};
+
 	const start = ( root ) => {
 		root.querySelectorAll( '.la-hero-track, .la-rail' ).forEach( slider );
 		root.querySelectorAll( '[data-la-contents]' ).forEach( contents );
 		root.querySelectorAll( '[data-la-print]' ).forEach( ( button ) => {
 			button.hidden = false;
 		} );
+		root.querySelectorAll( '[data-la-rounds]' ).forEach( rounds );
 		reveal( root );
 	};
 	start( document );

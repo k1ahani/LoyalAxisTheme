@@ -2,8 +2,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: LoyalAxis 1.0.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-28 15:41+0100\n"
-"PO-Revision-Date: 2026-12-28 15:41+0100\n"
+"POT-Creation-Date: 2026-12-30 17:36+0100\n"
+"PO-Revision-Date: 2026-12-30 17:36+0100\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "Language: ar\n"
@@ -27,6 +27,11 @@ msgstr ""
 #. 1: finished lessons, 2: all lessons
 #: inc/Woo/Course.php:253
 msgid "%1$s of %2$s done"
+msgstr ""
+
+#. 1: start, 2: end of a time range, for example 12 to 15
+#: inc/Sections/Shipping.php:127
+msgid "%1$s to %2$s"
 msgstr ""
 
 #. 1: number of installments, for example "4 installments", 2: down payment
@@ -110,7 +115,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. %s: amount of money
-#: inc/Woo/Integration.php:147
+#: inc/Woo/Integration.php:148
 msgid "%s left until free shipping"
 msgstr ""
 
@@ -244,6 +249,10 @@ msgstr ""
 msgid "A home for your fish"
 msgstr ""
 
+#: website-templates/pet-food/template.php:40
+msgid "A light-colored dog looking at the camera"
+msgstr ""
+
 #: inc/Settings/Schema.php:353
 msgid "A panel below the icon"
 msgstr ""
@@ -275,6 +284,10 @@ msgstr ""
 msgid "A third comment, for example about the service after the handover."
 msgstr ""
 "تعليق ثالث، مثلًا عن الخدمة بعد التسليم."
+
+#: website-templates/pet-food/template.php:41
+msgid "A white cat with blue eyes looking up"
+msgstr ""
 
 #: website-templates/consulting/template.php:33
 msgid "About me"
@@ -348,15 +361,19 @@ msgstr ""
 msgid "Acoustic guitar from the first chord"
 msgstr ""
 
-#: inc/Woo/Integration.php:137
+#: inc/Sections/Payments.php:28
+msgid "Active payment methods of WooCommerce"
+msgstr ""
+
+#: inc/Woo/Integration.php:138
 msgid "Add to cart"
 msgstr ""
 
-#: inc/Woo/Integration.php:142
+#: inc/Woo/Integration.php:143
 msgid "Added to your cart"
 msgstr ""
 
-#: inc/Woo/Integration.php:141
+#: inc/Woo/Integration.php:142
 msgid "Adding to your cart…"
 msgstr ""
 
@@ -373,6 +390,18 @@ msgstr ""
 #: inc/Sections/Corp/Hero.php:45
 msgid "Address of an MP4 video without sound"
 msgstr "عنوان فيديو MP4 دون صوت"
+
+#: inc/Sections/Duo.php:46
+msgid "Address of quick link 1"
+msgstr ""
+
+#: inc/Sections/Duo.php:48
+msgid "Address of quick link 2"
+msgstr ""
+
+#: inc/Sections/Duo.php:50
+msgid "Address of quick link 3"
+msgstr ""
 
 #: inc/Sections/Corp/Projects.php:34 inc/Sections/Corp/Services.php:35
 msgid "Address of that link"
@@ -444,6 +473,7 @@ msgstr ""
 msgid "All beside each other"
 msgstr "جميعها متجاورة"
 
+#: website-templates/pet-food/template.php:52
 #: website-templates/pet-shop/template.php:115
 msgid "All cat products"
 msgstr ""
@@ -457,6 +487,7 @@ msgstr ""
 msgid "All courses"
 msgstr ""
 
+#: website-templates/pet-food/template.php:51
 #: website-templates/pet-shop/template.php:114
 msgid "All dog products"
 msgstr ""
@@ -661,22 +692,26 @@ msgstr ""
 msgid "Background"
 msgstr "الخلفية"
 
-#: inc/Sections/Banners.php:35 inc/Sections/Hero.php:40
-#: inc/Sections/Spotlight.php:32
+#: inc/Sections/Banners.php:36 inc/Sections/Duo.php:44 inc/Sections/Hero.php:40
+#: inc/Sections/Payments.php:35 inc/Sections/Spotlight.php:32
 msgid "Background color"
 msgstr ""
 
-#: inc/Sections/Banners.php:34 inc/Sections/Contact.php:33
+#: inc/Sections/Banners.php:35 inc/Sections/Contact.php:33
 #: inc/Sections/Hero.php:39 inc/Sections/PolicyHead.php:31
 #: inc/Sections/Spotlight.php:33
 msgid "Background pattern"
+msgstr ""
+
+#: website-templates/pet-food/template.php:59
+msgid "Bank transfer"
 msgstr ""
 
 #: inc/Sections/Hero.php:29
 msgid "Banner slides"
 msgstr ""
 
-#: inc/Sections/Banners.php:16 inc/Sections/Banners.php:27
+#: inc/Sections/Banners.php:16 inc/Sections/Banners.php:28
 #: inc/Sections/Hero.php:66
 msgid "Banners"
 msgstr ""
@@ -892,9 +927,10 @@ msgstr ""
 #: inc/Sections/Corp/Cta.php:28 inc/Sections/Corp/Faq.php:34
 #: inc/Sections/Corp/Hero.php:37 inc/Sections/Corp/Plans.php:35
 #: inc/Sections/CourseHero.php:37 inc/Sections/Cta.php:26
-#: inc/Sections/Hero.php:34 inc/Sections/Policy.php:38
-#: inc/Sections/Pricing.php:34 inc/Sections/Story.php:31
-#: inc/Settings/Schema.php:191
+#: inc/Sections/Duo.php:35 inc/Sections/Hero.php:34
+#: inc/Sections/Payments.php:38 inc/Sections/Policy.php:38
+#: inc/Sections/Pricing.php:34 inc/Sections/Shipping.php:39
+#: inc/Sections/Story.php:31 inc/Settings/Schema.php:191
 msgid "Button link"
 msgstr "رابط الزر"
 
@@ -902,13 +938,15 @@ msgstr "رابط الزر"
 msgid "Button shape"
 msgstr ""
 
-#: inc/Sections/Banners.php:30 inc/Sections/Corp/Cta.php:27
+#: inc/Sections/Banners.php:31 inc/Sections/Corp/Cta.php:27
 #: inc/Sections/Corp/Faq.php:33 inc/Sections/Corp/Hero.php:36
 #: inc/Sections/Corp/Plans.php:34 inc/Sections/CourseFocus.php:34
 #: inc/Sections/CourseHero.php:36 inc/Sections/Cta.php:25
-#: inc/Sections/Hero.php:33 inc/Sections/Policy.php:37
-#: inc/Sections/Pricing.php:33 inc/Sections/Spotlight.php:34
-#: inc/Sections/Story.php:30 inc/Settings/Schema.php:190
+#: inc/Sections/Duo.php:34 inc/Sections/Hero.php:33
+#: inc/Sections/Payments.php:37 inc/Sections/Policy.php:37
+#: inc/Sections/Pricing.php:33 inc/Sections/Shipping.php:38
+#: inc/Sections/Spotlight.php:34 inc/Sections/Story.php:30
+#: inc/Settings/Schema.php:190
 msgid "Button text"
 msgstr "نص الزر"
 
@@ -979,6 +1017,10 @@ msgstr "هل تستلمون مشروعًا بدأ تنفيذه؟"
 msgid "Canned dog food"
 msgstr ""
 
+#: website-templates/pet-food/template.php:40
+msgid "Cans"
+msgstr ""
+
 #: website-templates/auto-parts/template.php:100
 #: website-templates/auto-parts/template.php:87
 msgid "Car model"
@@ -1009,6 +1051,7 @@ msgstr ""
 msgid "Care for you and your family, near home"
 msgstr ""
 
+#: website-templates/pet-food/template.php:61
 #: website-templates/pet-shop/template.php:126
 #: website-templates/pet-shop/template.php:129
 #: website-templates/pet-shop/template.php:149
@@ -1029,6 +1072,10 @@ msgstr ""
 
 #: inc/Elementor/part-widgets.php:393
 msgid "Cart with panel"
+msgstr ""
+
+#: website-templates/pet-food/template.php:41
+msgid "Cat food"
 msgstr ""
 
 #: website-templates/pet-shop/template.php:73
@@ -1141,7 +1188,7 @@ msgstr ""
 msgid "Check-ups, fillings and restorations."
 msgstr ""
 
-#: inc/Woo/CartPage.php:93 inc/Woo/Integration.php:135
+#: inc/Woo/CartPage.php:93 inc/Woo/Integration.php:136
 #: woocommerce/checkout/form-checkout.php:32
 msgid "Checkout"
 msgstr ""
@@ -1163,8 +1210,14 @@ msgstr ""
 msgid "Choose a course"
 msgstr ""
 
-#: inc/Woo/Integration.php:143
+#: inc/Woo/Integration.php:144
 msgid "Choose all options first"
+msgstr ""
+
+#: website-templates/pet-food/template.php:39
+msgid ""
+"Choose by animal, then by the kind of food. The pack size and the expiry "
+"date are on the product page."
 msgstr ""
 
 #: inc/Settings/Schema.php:351
@@ -1185,6 +1238,10 @@ msgstr ""
 
 #: inc/Settings/Schema.php:352
 msgid "Choose the address on a map"
+msgstr ""
+
+#: website-templates/pet-food/template.php:45
+msgid "Choose the pack by the size and age of your dog"
 msgstr ""
 
 #: website-templates/specialty/template.php:81
@@ -1239,7 +1296,7 @@ msgid "Clinic"
 msgstr ""
 
 #: inc/Elements.php:294 inc/Woo/Archive.php:24 inc/Woo/Course.php:83
-#: inc/Woo/Integration.php:159 inc/Woo/ProductInfo.php:42
+#: inc/Woo/Integration.php:160 inc/Woo/ProductInfo.php:42
 msgid "Close"
 msgstr ""
 
@@ -1494,7 +1551,7 @@ msgid "Contents of the tabs"
 msgstr "محتوى علامات التبويب"
 
 #. %s: number of pieces in the cart
-#: inc/Woo/CartPage.php:72 inc/Woo/Integration.php:136
+#: inc/Woo/CartPage.php:72 inc/Woo/Integration.php:137
 msgid "Continue shopping"
 msgstr ""
 
@@ -1551,6 +1608,10 @@ msgstr ""
 #: inc/Sections/Corp/Figures.php:31
 msgid "Count up"
 msgstr "العدّ من الصفر"
+
+#: website-templates/pet-food/template.php:54
+msgid "Courier"
+msgstr ""
 
 #: inc/Settings/Schema.php:324
 msgid "Course page for products with an LMS course"
@@ -1687,14 +1748,14 @@ msgstr ""
 msgid "Description and reviews"
 msgstr ""
 
-#: inc/Elementor/part-widgets.php:81 inc/Sections/Categories.php:30
-#: inc/Sections/Contact.php:27 inc/Sections/Corp/Benefits.php:26
-#: inc/Sections/Corp/Clients.php:26 inc/Sections/Corp/Hero.php:30
-#: inc/Sections/Corp/Projects.php:24 inc/Sections/Corp/Quotes.php:26
-#: inc/Sections/Corp/Services.php:26 inc/Sections/Corp/Team.php:26
-#: inc/Sections/Features.php:27 inc/Sections/Hero.php:29
-#: inc/Sections/Policy.php:26 inc/Sections/Products.php:27
-#: inc/Sections/Timeline.php:25
+#: inc/Elementor/part-widgets.php:81 inc/Sections/Banners.php:27
+#: inc/Sections/Categories.php:30 inc/Sections/Contact.php:27
+#: inc/Sections/Corp/Benefits.php:26 inc/Sections/Corp/Clients.php:26
+#: inc/Sections/Corp/Hero.php:30 inc/Sections/Corp/Projects.php:24
+#: inc/Sections/Corp/Quotes.php:26 inc/Sections/Corp/Services.php:26
+#: inc/Sections/Corp/Team.php:26 inc/Sections/Features.php:27
+#: inc/Sections/Hero.php:29 inc/Sections/Policy.php:26
+#: inc/Sections/Products.php:27 inc/Sections/Timeline.php:25
 msgid "Design"
 msgstr "التصميم"
 
@@ -1714,6 +1775,10 @@ msgstr ""
 #: website-templates/corporate/template.php:171
 msgid "Design only"
 msgstr "التصميم فقط"
+
+#: inc/Sections/Shipping.php:31
+msgid "Destination"
+msgstr ""
 
 #: inc/Sections/Contact.php:27
 msgid "Details beside the form"
@@ -1754,6 +1819,14 @@ msgstr ""
 
 #: website-templates/auto-parts/template.php:62
 msgid "Discs and drums"
+msgstr ""
+
+#: website-templates/pet-food/template.php:56
+msgid "Dispatch hours"
+msgstr ""
+
+#: inc/Sections/Shipping.php:36
+msgid "Dispatch hours, one round per line, for example 12-15"
 msgstr ""
 
 #: website-templates/medical/template.php:99
@@ -1797,10 +1870,19 @@ msgstr ""
 msgid "Documents"
 msgstr ""
 
+#: website-templates/pet-food/template.php:24
+msgid "Dog and cat food"
+msgstr ""
+
 #: website-templates/pet-shop/template.php:54
 msgid "Dog beds"
 msgstr ""
 
+#: website-templates/pet-food/template.php:40
+msgid "Dog food"
+msgstr ""
+
+#: website-templates/pet-food/template.php:48
 #: website-templates/pet-shop/template.php:54
 msgid "Dog treats"
 msgstr ""
@@ -1893,12 +1975,19 @@ msgstr "المخططات والتراخيص"
 msgid "Drawings, calculations and technical files."
 msgstr "مخططات وحسابات وملفات فنية."
 
+#: website-templates/pet-food/template.php:46
 #: website-templates/pet-shop/template.php:55
 msgid "Dry cat food"
 msgstr ""
 
+#: website-templates/pet-food/template.php:45
 #: website-templates/pet-shop/template.php:54
 msgid "Dry dog food"
+msgstr ""
+
+#: website-templates/pet-food/template.php:40
+#: website-templates/pet-food/template.php:41
+msgid "Dry food"
 msgstr ""
 
 #: website-templates/pet-shop/template.php:64
@@ -1907,6 +1996,14 @@ msgstr ""
 
 #: website-templates/pet-shop/template.php:68
 msgid "Dry food for kittens, salmon"
+msgstr ""
+
+#: website-templates/pet-food/template.php:40
+msgid "Dry food, cans and treats, for puppies and adult dogs"
+msgstr ""
+
+#: website-templates/pet-food/template.php:41
+msgid "Dry food, pouches and cans, for kittens and adult cats"
 msgstr ""
 
 #: inc/Sections/Corp/Process.php:27
@@ -2060,6 +2157,10 @@ msgstr ""
 
 #: inc/Settings/Schema.php:385
 msgid "Equal parts, the first when ordering"
+msgstr ""
+
+#: inc/Sections/Banners.php:27
+msgid "Equal width"
 msgstr ""
 
 #: website-templates/corporate/template.php:113
@@ -2278,10 +2379,16 @@ msgstr ""
 msgid "Food and supplies for every pet"
 msgstr ""
 
+#: website-templates/pet-food/template.php:25
+msgid ""
+"Food first, for two animals, with payment and shipping on the home page."
+msgstr ""
+
 #: website-templates/pet-shop/template.php:109
 msgid "Food, litter, a scratching post and the first toys."
 msgstr ""
 
+#: website-templates/pet-food/template.php:52
 #: website-templates/pet-shop/template.php:115
 msgid "Food, litter, and somewhere to scratch other than the sofa."
 msgstr ""
@@ -2294,6 +2401,7 @@ msgstr ""
 msgid "Food, training and health"
 msgstr ""
 
+#: website-templates/pet-food/template.php:51
 #: website-templates/pet-shop/template.php:114
 msgid "Food, treats, and what you need for the daily walk."
 msgstr ""
@@ -2342,6 +2450,7 @@ msgstr ""
 msgid "For buildings by us or by others."
 msgstr "لمبانٍ نفّذناها نحن أو غيرنا."
 
+#: website-templates/pet-food/template.php:52
 #: website-templates/pet-shop/template.php:115
 msgid "For cats"
 msgstr ""
@@ -2354,8 +2463,13 @@ msgstr ""
 msgid "For consultants, lawyers, accountants and agencies."
 msgstr ""
 
+#: website-templates/pet-food/template.php:51
 #: website-templates/pet-shop/template.php:114
 msgid "For dogs"
+msgstr ""
+
+#: website-templates/pet-food/template.php:21
+msgid "For dogs and cats"
 msgstr ""
 
 #: website-templates/pet-shop/template.php:131
@@ -2368,6 +2482,10 @@ msgstr ""
 
 #: inc/Settings/Schema.php:313
 msgid "For example sizes or colors. A click opens the option chooser."
+msgstr ""
+
+#: website-templates/pet-food/template.php:46
+msgid "For kittens and adult cats"
 msgstr ""
 
 #: website-templates/corporate/template.php:50
@@ -2391,6 +2509,10 @@ msgstr ""
 
 #: website-templates/consulting/template.php:65
 msgid "For teams"
+msgstr ""
+
+#: website-templates/pet-food/template.php:48
+msgid "For training and between meals"
 msgstr ""
 
 #: website-templates/pet-shop/template.php:123
@@ -2539,7 +2661,8 @@ msgstr ""
 msgid "Go to the login page"
 msgstr ""
 
-#: inc/Woo/Integration.php:132 website-templates/pet-shop/template.php:108
+#: inc/Woo/Integration.php:133 website-templates/pet-food/template.php:39
+#: website-templates/pet-shop/template.php:108
 #: website-templates/pet-shop/template.php:131
 #: website-templates/specialty/template.php:72
 #: woocommerce/cart/cart-empty.php:19
@@ -2548,6 +2671,10 @@ msgstr ""
 
 #: website-templates/consulting/template.php:56
 msgid "Goals for a quarter and a weekly review."
+msgstr ""
+
+#: website-templates/pet-food/template.php:39
+msgid "Good food for your dog and cat"
 msgstr ""
 
 #: inc/Sections/Corp/Clients.php:26 inc/Sections/Corp/Projects.php:24
@@ -2640,6 +2767,10 @@ msgstr ""
 
 #: website-templates/pet-shop/template.php:121
 msgid "Heavy bags of food and litter too"
+msgstr ""
+
+#: website-templates/pet-food/template.php:49
+msgid "Heavy packs, brought to your door"
 msgstr ""
 
 #: website-templates/auto-parts/template.php:159
@@ -2753,6 +2884,10 @@ msgstr ""
 msgid "How we work"
 msgstr ""
 
+#: website-templates/pet-food/template.php:53
+msgid "How your order reaches you"
+msgstr ""
+
 #: inc/Settings/Schema.php:163
 msgid "IRANSans"
 msgstr ""
@@ -2761,8 +2896,9 @@ msgstr ""
 #: inc/Sections/Corp/Explorer.php:27 inc/Sections/Corp/Services.php:28
 #: inc/Sections/CoursePlayer.php:30 inc/Sections/DataUse.php:29
 #: inc/Sections/Features.php:29 inc/Sections/LearningPath.php:29
-#: inc/Sections/Policy.php:30 inc/Sections/PolicyHead.php:27
-#: inc/Sections/PolicyHead.php:33 inc/Sections/Services.php:28
+#: inc/Sections/Payments.php:30 inc/Sections/Policy.php:30
+#: inc/Sections/PolicyHead.php:27 inc/Sections/PolicyHead.php:33
+#: inc/Sections/Services.php:28 inc/Sections/Shipping.php:30
 msgid "Icon"
 msgstr "الأيقونة"
 
@@ -2774,14 +2910,15 @@ msgstr ""
 msgid "Icons and text"
 msgstr ""
 
-#: inc/Sections/Banners.php:32 inc/Sections/Corp/Benefits.php:32
+#: inc/Sections/Banners.php:33 inc/Sections/Corp/Benefits.php:32
 #: inc/Sections/Corp/Cta.php:26 inc/Sections/Corp/Explorer.php:31
 #: inc/Sections/Corp/Hero.php:41 inc/Sections/Corp/Projects.php:26
 #: inc/Sections/Corp/Services.php:29 inc/Sections/CourseHero.php:38
-#: inc/Sections/Hero.php:37 inc/Sections/Locations.php:33
-#: inc/Sections/Services.php:29 inc/Sections/Spotlight.php:30
-#: inc/Sections/Team.php:28 inc/Sections/Text.php:27
-#: inc/Sections/Timeline.php:30 inc/Settings/Schema.php:221
+#: inc/Sections/Duo.php:42 inc/Sections/Hero.php:37
+#: inc/Sections/Locations.php:33 inc/Sections/Services.php:29
+#: inc/Sections/Spotlight.php:30 inc/Sections/Team.php:28
+#: inc/Sections/Text.php:27 inc/Sections/Timeline.php:30
+#: inc/Settings/Schema.php:221
 msgid "Image"
 msgstr "الصورة"
 
@@ -3109,11 +3246,12 @@ msgstr ""
 msgid "Lines"
 msgstr ""
 
-#: inc/Sections/Banners.php:31 inc/Sections/Corp/Clients.php:32
+#: inc/Sections/Banners.php:32 inc/Sections/Corp/Clients.php:32
 #: inc/Sections/Corp/Explorer.php:33 inc/Sections/Corp/Projects.php:30
-#: inc/Sections/Corp/Services.php:32 inc/Sections/LearningPath.php:33
-#: inc/Sections/PolicyHead.php:39 inc/Sections/Services.php:32
-#: inc/Sections/Team.php:31 inc/Settings/Schema.php:221
+#: inc/Sections/Corp/Services.php:32 inc/Sections/Duo.php:41
+#: inc/Sections/LearningPath.php:33 inc/Sections/PolicyHead.php:39
+#: inc/Sections/Services.php:32 inc/Sections/Team.php:31
+#: inc/Settings/Schema.php:221
 msgid "Link"
 msgstr "الرابط"
 
@@ -3166,6 +3304,11 @@ msgstr ""
 msgid "List the insurers you work with here."
 msgstr ""
 
+#: website-templates/pet-food/template.php:41
+msgid "Litter"
+msgstr ""
+
+#: website-templates/pet-food/template.php:49
 #: website-templates/pet-shop/template.php:55
 msgid "Litter and trays"
 msgstr ""
@@ -3208,6 +3351,10 @@ msgstr ""
 msgid "Logo"
 msgstr ""
 
+#: inc/Sections/Payments.php:31
+msgid "Logo instead of the icon"
+msgstr ""
+
 #: inc/Elementor/part-widgets.php:130 inc/Settings/Schema.php:149
 msgid "Logo width"
 msgstr ""
@@ -3236,7 +3383,7 @@ msgstr ""
 msgid "Lowest price (toman)"
 msgstr ""
 
-#: inc/Elementor/Integration.php:69 inc/Settings/palette-colors.php:19
+#: inc/Elementor/Integration.php:72 inc/Settings/palette-colors.php:19
 msgid "LoyalAxis"
 msgstr ""
 
@@ -3264,7 +3411,7 @@ msgstr ""
 msgid "LoyalAxis shop"
 msgstr ""
 
-#: inc/Elementor/Integration.php:70
+#: inc/Elementor/Integration.php:73
 msgid "LoyalAxis: company website"
 msgstr "LoyalAxis: موقع شركة"
 
@@ -3364,6 +3511,10 @@ msgstr ""
 msgid "Menu"
 msgstr ""
 
+#: inc/Sections/Payments.php:28 inc/Sections/Shipping.php:28
+msgid "Methods"
+msgstr ""
+
 #: inc/Woo/ProductInfo.php:30
 msgid "Methods and costs"
 msgstr ""
@@ -3416,6 +3567,10 @@ msgstr ""
 
 #: website-templates/pet-shop/template.php:139
 msgid "More animals"
+msgstr ""
+
+#: inc/Sections/Banners.php:27
+msgid "Mosaic, the first two large"
 msgstr ""
 
 #: website-templates/academy/template.php:113
@@ -3564,8 +3719,18 @@ msgstr ""
 msgid "Next"
 msgstr ""
 
-#: inc/Woo/Integration.php:159
+#: inc/Woo/Integration.php:160
 msgid "Next image"
+msgstr ""
+
+#. %s: time range
+#: inc/Sections/Shipping.php:134
+msgid "Next round today: %s"
+msgstr ""
+
+#. %s: time range
+#: inc/Sections/Shipping.php:136
+msgid "Next round tomorrow: %s"
 msgstr ""
 
 #: inc/Woo/Checkout.php:83
@@ -3596,6 +3761,14 @@ msgstr ""
 
 #: website-templates/auto-parts/template.php:148
 msgid "Not sure which part fits?"
+msgstr ""
+
+#: inc/Sections/Shipping.php:33
+msgid "Note"
+msgstr ""
+
+#: inc/Sections/Shipping.php:37
+msgid "Note below the hours"
 msgstr ""
 
 #: inc/Sections/Corp/Plans.php:41
@@ -3761,7 +3934,7 @@ msgstr ""
 msgid "One last step: tell us your name."
 msgstr ""
 
-#: inc/Woo/Integration.php:140
+#: inc/Woo/Integration.php:141
 msgid "One less"
 msgstr ""
 
@@ -3774,7 +3947,7 @@ msgstr ""
 msgid "One month"
 msgstr ""
 
-#: inc/Woo/Integration.php:139
+#: inc/Woo/Integration.php:140
 msgid "One more"
 msgstr ""
 
@@ -3796,6 +3969,10 @@ msgstr ""
 
 #: website-templates/academy/template.php:21
 msgid "Online courses"
+msgstr ""
+
+#: website-templates/pet-food/template.php:58
+msgid "Online payment"
 msgstr ""
 
 #: inc/Woo/Filters.php:160
@@ -3851,6 +4028,10 @@ msgstr ""
 msgid "Opening hours, one per line"
 msgstr ""
 
+#: inc/Sections/Duo.php:18
+msgid "Opening with photo panels"
+msgstr ""
+
 #: website-templates/auto-parts/template.php:152
 msgid "Or pick it up at the shop."
 msgstr ""
@@ -3864,11 +4045,20 @@ msgstr ""
 msgid "Orders"
 msgstr ""
 
+#. %s: time range
+#: inc/Sections/Shipping.php:132
+msgid "Orders are leaving now: %s"
+msgstr ""
+
 #: website-templates/pet-shop/template.php:122
 msgid "Original products"
 msgstr ""
 
-#: inc/Woo/ProductInfo.php:85
+#: website-templates/pet-food/template.php:55
+msgid "Other cities"
+msgstr ""
+
+#: inc/Sections/Shipping.php:80 inc/Woo/ProductInfo.php:85
 msgid "Other places"
 msgstr ""
 
@@ -3918,7 +4108,7 @@ msgid "Our story with photos"
 msgstr ""
 
 #. %s: what the visitor typed
-#: inc/Assets.php:79 inc/Woo/Card.php:150 inc/Woo/Integration.php:144
+#: inc/Assets.php:79 inc/Woo/Card.php:150 inc/Woo/Integration.php:145
 #: inc/Woo/Product.php:93
 msgid "Out of stock"
 msgstr ""
@@ -3955,6 +4145,10 @@ msgstr ""
 
 #: inc/Seo.php:144
 msgid "Page not found"
+msgstr ""
+
+#: inc/Sections/Duo.php:38
+msgid "Panels"
 msgstr ""
 
 #: website-templates/auto-parts/template.php:142
@@ -3996,6 +4190,10 @@ msgstr ""
 msgid "Pay in installments"
 msgstr ""
 
+#: website-templates/pet-food/template.php:57
+msgid "Pay the way you prefer"
+msgstr ""
+
 #: inc/Templates/CommonPages.php:113 inc/Templates/CommonPages.php:85
 #: inc/Woo/Checkout.php:120 woocommerce/checkout/form-checkout.php:57
 msgid "Payment"
@@ -4003,6 +4201,10 @@ msgstr ""
 
 #: inc/Settings/Schema.php:383
 msgid "Payment gateway"
+msgstr ""
+
+#: inc/Sections/Payments.php:17 inc/Sections/Payments.php:29
+msgid "Payment methods"
 msgstr ""
 
 #: inc/Settings/Schema.php:372
@@ -4167,6 +4369,15 @@ msgstr ""
 msgid "Position of the photos"
 msgstr ""
 
+#: website-templates/pet-food/template.php:55
+msgid "Post or parcel service"
+msgstr ""
+
+#: website-templates/pet-food/template.php:41
+#: website-templates/pet-food/template.php:47
+msgid "Pouches and cans"
+msgstr ""
+
 #: website-templates/corporate/template.php:114
 #: website-templates/corporate/template.php:163
 msgid "Power, ventilation and piping, tested before handover."
@@ -4182,7 +4393,7 @@ msgstr ""
 msgid "Previous"
 msgstr ""
 
-#: inc/Woo/Integration.php:159
+#: inc/Woo/Integration.php:160
 msgid "Previous image"
 msgstr ""
 
@@ -4315,6 +4526,18 @@ msgstr "الأسئلة"
 msgid "Questions and answers"
 msgstr ""
 
+#: inc/Sections/Duo.php:45
+msgid "Quick link 1"
+msgstr ""
+
+#: inc/Sections/Duo.php:47
+msgid "Quick link 2"
+msgstr ""
+
+#: inc/Sections/Duo.php:49
+msgid "Quick link 3"
+msgstr ""
+
 #: inc/Elements.php:282
 msgid "Quick navigation"
 msgstr ""
@@ -4417,7 +4640,7 @@ msgstr ""
 msgid "Related products"
 msgstr ""
 
-#: inc/Woo/Integration.php:138
+#: inc/Woo/Integration.php:139
 msgid "Remove"
 msgstr ""
 
@@ -4553,10 +4776,23 @@ msgstr ""
 msgid "Sample events. Replace them with your own."
 msgstr ""
 
+#: website-templates/pet-food/template.php:56
+msgid "Sample hours. Write your own, and what happens to later orders."
+msgstr ""
+
 #: inc/Templates/CommonPages.php:56
 msgid ""
 "Sample text. Replace it with the rules of your own business, and have it "
 "checked before you rely on it."
+msgstr ""
+
+#: website-templates/pet-food/template.php:59
+msgid "Sample text: write how a customer sends the receipt."
+msgstr ""
+
+#: website-templates/pet-food/template.php:54
+#: website-templates/pet-food/template.php:55
+msgid "Sample text: write how long it takes and who pays."
 msgstr ""
 
 #: website-templates/academy/template.php:130
@@ -4573,6 +4809,10 @@ msgstr ""
 
 #: website-templates/academy/template.php:131
 msgid "Sample text: write where and how you record the lessons."
+msgstr ""
+
+#: website-templates/pet-food/template.php:58
+msgid "Sample text: write which cards you accept."
 msgstr ""
 
 #: website-templates/pet-shop/template.php:135
@@ -4675,12 +4915,12 @@ msgid "Searching…"
 msgstr ""
 
 #: inc/Sections/Corp/Cta.php:29 inc/Sections/Corp/Hero.php:38
-#: inc/Sections/Hero.php:35
+#: inc/Sections/Duo.php:36 inc/Sections/Hero.php:35
 msgid "Second button"
 msgstr "الزر الثاني"
 
 #: inc/Sections/Corp/Cta.php:30 inc/Sections/Corp/Hero.php:39
-#: inc/Sections/Hero.php:36
+#: inc/Sections/Duo.php:37 inc/Sections/Hero.php:36
 msgid "Second button link"
 msgstr "رابط الزر الثاني"
 
@@ -4770,6 +5010,11 @@ msgstr ""
 msgid "See packages"
 msgstr ""
 
+#: website-templates/pet-food/template.php:45
+#: website-templates/pet-food/template.php:46
+#: website-templates/pet-food/template.php:47
+#: website-templates/pet-food/template.php:48
+#: website-templates/pet-food/template.php:49
 #: website-templates/pet-shop/template.php:117
 #: website-templates/pet-shop/template.php:118
 #: website-templates/store/template.php:146
@@ -4887,8 +5132,20 @@ msgid "Shipping and delivery methods"
 msgstr ""
 
 #. %s: amount of money
-#: inc/Woo/Integration.php:148
+#: inc/Woo/Integration.php:149
 msgid "Shipping is free for this order"
+msgstr ""
+
+#: inc/Sections/Shipping.php:32
+msgid "Shipping method"
+msgstr ""
+
+#: inc/Sections/Shipping.php:17 inc/Sections/Shipping.php:29
+msgid "Shipping methods"
+msgstr ""
+
+#: inc/Sections/Shipping.php:28
+msgid "Shipping zones of WooCommerce"
 msgstr ""
 
 #: website-templates/auto-parts/template.php:119
@@ -4968,11 +5225,11 @@ msgstr ""
 msgid "Show installments on product pages"
 msgstr ""
 
-#: inc/Woo/Integration.php:159
+#: inc/Woo/Integration.php:160
 msgid "Show less"
 msgstr ""
 
-#: inc/Woo/Integration.php:159
+#: inc/Woo/Integration.php:160
 msgid "Show more"
 msgstr ""
 
@@ -5113,7 +5370,7 @@ msgstr ""
 msgid "Small buttons"
 msgstr ""
 
-#: inc/Sections/Corp/Base.php:22
+#: inc/Sections/Corp/Base.php:22 inc/Sections/Duo.php:31
 msgid "Small line above the title"
 msgstr "سطر صغير فوق العنوان"
 
@@ -5271,6 +5528,10 @@ msgstr "المبدّل: اسم السعر الثاني"
 msgid "Switches itself off while an SEO plugin provides this data."
 msgstr ""
 
+#: inc/Sections/Payments.php:36
+msgid "Symbol on the card"
+msgstr ""
+
 #: inc/Sections/Policy.php:26
 msgid "Table of contents beside the text"
 msgstr ""
@@ -5360,7 +5621,7 @@ msgstr ""
 
 #. %s: number of written lessons
 #: inc/Elementor/part-widgets.php:69 inc/Elementor/section-widgets.php:72
-#: inc/Sections/Banners.php:26 inc/Sections/Banners.php:29
+#: inc/Sections/Banners.php:26 inc/Sections/Banners.php:30
 #: inc/Sections/Categories.php:29 inc/Sections/Channels.php:27
 #: inc/Sections/Channels.php:31 inc/Sections/Contact.php:26
 #: inc/Sections/Corp/Base.php:24 inc/Sections/Corp/Benefits.php:30
@@ -5368,14 +5629,16 @@ msgstr ""
 #: inc/Sections/Corp/Services.php:31 inc/Sections/CourseFocus.php:31
 #: inc/Sections/CourseHero.php:33 inc/Sections/CoursePlayer.php:28
 #: inc/Sections/CoursePlayer.php:32 inc/Sections/Courses.php:30
-#: inc/Sections/Cta.php:24 inc/Sections/DataUse.php:27 inc/Sections/Faq.php:26
-#: inc/Sections/Features.php:26 inc/Sections/Features.php:31
-#: inc/Sections/Hero.php:32 inc/Sections/LearningPath.php:27
-#: inc/Sections/LearningPath.php:31 inc/Sections/Locations.php:27
-#: inc/Sections/PolicyHead.php:29 inc/Sections/PolicyHead.php:35
-#: inc/Sections/Posts.php:24 inc/Sections/Pricing.php:27
-#: inc/Sections/Products.php:24 inc/Sections/Services.php:26
-#: inc/Sections/Services.php:31 inc/Sections/Spotlight.php:28
+#: inc/Sections/Cta.php:24 inc/Sections/DataUse.php:27 inc/Sections/Duo.php:33
+#: inc/Sections/Duo.php:40 inc/Sections/Faq.php:26 inc/Sections/Features.php:26
+#: inc/Sections/Features.php:31 inc/Sections/Hero.php:32
+#: inc/Sections/LearningPath.php:27 inc/Sections/LearningPath.php:31
+#: inc/Sections/Locations.php:27 inc/Sections/Payments.php:27
+#: inc/Sections/Payments.php:33 inc/Sections/PolicyHead.php:29
+#: inc/Sections/PolicyHead.php:35 inc/Sections/Posts.php:24
+#: inc/Sections/Pricing.php:27 inc/Sections/Products.php:24
+#: inc/Sections/Services.php:26 inc/Sections/Services.php:31
+#: inc/Sections/Shipping.php:27 inc/Sections/Spotlight.php:28
 #: inc/Sections/Stats.php:26 inc/Sections/Steps.php:26
 #: inc/Sections/Steps.php:29 inc/Sections/Story.php:28 inc/Sections/Team.php:26
 #: inc/Sections/Testimonials.php:26 inc/Sections/Text.php:15
@@ -5437,7 +5700,7 @@ msgid "Text: support"
 msgstr ""
 
 #. %s: number of seconds
-#: inc/AccountMenu.php:43 inc/Woo/Checkout.php:77 inc/Woo/Integration.php:145
+#: inc/AccountMenu.php:43 inc/Woo/Checkout.php:77 inc/Woo/Integration.php:146
 msgid "That did not work. Please try again."
 msgstr ""
 
@@ -5491,6 +5754,10 @@ msgstr ""
 
 #: template-parts/course.php:166
 msgid "The lessons open in the course player."
+msgstr ""
+
+#: inc/Sections/Payments.php:28 inc/Sections/Shipping.php:28
+msgid "The list below"
 msgstr ""
 
 #: website-templates/corporate/template.php:31
@@ -5552,6 +5819,10 @@ msgstr "يبقى مدير المشروع نفسه حتى التسليم."
 
 #: inc/Assets.php:81
 msgid "The search did not answer."
+msgstr ""
+
+#: website-templates/pet-food/template.php:53
+msgid "The shipping cost is shown before you pay."
 msgstr ""
 
 #: inc/Settings/Schema.php:336
@@ -5626,6 +5897,8 @@ msgstr ""
 msgid "This website template does not exist."
 msgstr ""
 
+#: website-templates/pet-food/template.php:39
+#: website-templates/pet-food/template.php:43
 #: website-templates/pet-shop/template.php:113
 msgid "This week’s offers"
 msgstr ""
@@ -5662,15 +5935,16 @@ msgstr "بلون خفيف"
 msgid "Tinted areas"
 msgstr ""
 
-#: inc/Sections/Banners.php:37 inc/Sections/Categories.php:33
+#: inc/Sections/Banners.php:38 inc/Sections/Categories.php:33
 #: inc/Sections/Channels.php:35 inc/Sections/Contact.php:36
 #: inc/Sections/CourseFocus.php:35 inc/Sections/Courses.php:34
 #: inc/Sections/Cta.php:28 inc/Sections/DataUse.php:35 inc/Sections/Faq.php:31
 #: inc/Sections/Features.php:33 inc/Sections/LearningPath.php:35
 #: inc/Sections/Locations.php:37 inc/Sections/Posts.php:26
 #: inc/Sections/Pricing.php:38 inc/Sections/Products.php:29
-#: inc/Sections/Services.php:34 inc/Sections/Stats.php:31
-#: inc/Sections/Steps.php:31 inc/Sections/Story.php:39 inc/Sections/Team.php:33
+#: inc/Sections/Services.php:34 inc/Sections/Shipping.php:40
+#: inc/Sections/Stats.php:31 inc/Sections/Steps.php:31
+#: inc/Sections/Story.php:39 inc/Sections/Team.php:33
 #: inc/Sections/Testimonials.php:32 inc/Sections/Text.php:28
 #: inc/Sections/Timeline.php:32
 msgid "Tinted background"
@@ -5685,7 +5959,7 @@ msgid "Tires and wheels"
 msgstr ""
 
 #: inc/Elementor/part-widgets.php:273 inc/Sections/Banners.php:25
-#: inc/Sections/Banners.php:28 inc/Sections/Categories.php:28
+#: inc/Sections/Banners.php:29 inc/Sections/Categories.php:28
 #: inc/Sections/Channels.php:26 inc/Sections/Channels.php:30
 #: inc/Sections/Contact.php:25 inc/Sections/Corp/Benefits.php:29
 #: inc/Sections/Corp/Explorer.php:28 inc/Sections/Corp/Process.php:25
@@ -5693,15 +5967,17 @@ msgstr ""
 #: inc/Sections/CourseFocus.php:30 inc/Sections/CourseHero.php:31
 #: inc/Sections/CoursePlayer.php:27 inc/Sections/CoursePlayer.php:31
 #: inc/Sections/Courses.php:29 inc/Sections/Cta.php:23
-#: inc/Sections/DataUse.php:26 inc/Sections/Faq.php:25
-#: inc/Sections/Features.php:25 inc/Sections/Features.php:30
-#: inc/Sections/Hero.php:31 inc/Sections/LearningPath.php:26
-#: inc/Sections/LearningPath.php:30 inc/Sections/Locations.php:26
-#: inc/Sections/Policy.php:31 inc/Sections/PolicyHead.php:28
-#: inc/Sections/PolicyHead.php:34 inc/Sections/PolicyHead.php:38
-#: inc/Sections/Posts.php:23 inc/Sections/Pricing.php:26
-#: inc/Sections/Products.php:23 inc/Sections/Services.php:25
-#: inc/Sections/Services.php:30 inc/Sections/Spotlight.php:27
+#: inc/Sections/DataUse.php:26 inc/Sections/Duo.php:32 inc/Sections/Duo.php:39
+#: inc/Sections/Faq.php:25 inc/Sections/Features.php:25
+#: inc/Sections/Features.php:30 inc/Sections/Hero.php:31
+#: inc/Sections/LearningPath.php:26 inc/Sections/LearningPath.php:30
+#: inc/Sections/Locations.php:26 inc/Sections/Payments.php:26
+#: inc/Sections/Payments.php:32 inc/Sections/Policy.php:31
+#: inc/Sections/PolicyHead.php:28 inc/Sections/PolicyHead.php:34
+#: inc/Sections/PolicyHead.php:38 inc/Sections/Posts.php:23
+#: inc/Sections/Pricing.php:26 inc/Sections/Products.php:23
+#: inc/Sections/Services.php:25 inc/Sections/Services.php:30
+#: inc/Sections/Shipping.php:26 inc/Sections/Spotlight.php:27
 #: inc/Sections/Stats.php:25 inc/Sections/Steps.php:25
 #: inc/Sections/Steps.php:28 inc/Sections/Story.php:27 inc/Sections/Team.php:25
 #: inc/Sections/Testimonials.php:25 inc/Sections/Text.php:24
@@ -5719,6 +5995,10 @@ msgstr "عنوان الصفحة دون صورة"
 
 #: inc/Sections/Policy.php:35
 msgid "Title of the contact box"
+msgstr ""
+
+#: inc/Sections/Shipping.php:35
+msgid "Title of the dispatch hours"
 msgstr ""
 
 #: inc/Settings/Schema.php:242
@@ -5758,7 +6038,7 @@ msgstr ""
 #. %s: number of months
 #. 1: number of installments, 2: amount of each
 #: inc/Woo/CartPage.php:93 inc/Woo/Installments.php:388
-#: inc/Woo/Installments.php:405 inc/Woo/Integration.php:133
+#: inc/Woo/Installments.php:405 inc/Woo/Integration.php:134
 #: woocommerce/checkout/review-order.php:123
 msgid "Total"
 msgstr ""
@@ -5777,6 +6057,10 @@ msgstr ""
 
 #: inc/Sections/Hero.php:49
 msgid "Transparent background, on the lower edge"
+msgstr ""
+
+#: website-templates/pet-food/template.php:40
+msgid "Treats"
 msgstr ""
 
 #: inc/Settings/Schema.php:221
@@ -5861,11 +6145,11 @@ msgstr ""
 msgid "Video"
 msgstr ""
 
-#: inc/Woo/Integration.php:134
+#: inc/Woo/Integration.php:135
 msgid "View cart"
 msgstr ""
 
-#: inc/Woo/Integration.php:159
+#: inc/Woo/Integration.php:160
 msgid "View full size"
 msgstr ""
 
@@ -5954,6 +6238,10 @@ msgstr ""
 msgid "Weight"
 msgstr ""
 
+#: website-templates/pet-food/template.php:47
+msgid "Wet food for cats"
+msgstr ""
+
 #: website-templates/corporate/template.php:146
 msgid "What *clients* say"
 msgstr "ماذا يقول *العملاء*"
@@ -5978,6 +6266,10 @@ msgstr "ماذا يشمل الضمان؟"
 msgid "What does your *building* need to do?"
 msgstr "ما الذي تحتاجه من *المبنى*؟"
 
+#: website-templates/pet-food/template.php:44
+msgid "What is on the menu?"
+msgstr ""
+
 #: inc/Sections/Pricing.php:32
 msgid "What it includes, one per line"
 msgstr ""
@@ -5989,6 +6281,10 @@ msgid ""
 msgstr ""
 "محتوى الباقة، كل بند في سطر. السطر الذي "
 "يبدأ بعلامة - يظهر كبند غير مشمول."
+
+#: inc/Sections/Duo.php:43
+msgid "What the image shows"
+msgstr ""
 
 #: inc/Settings/Schema.php:139
 msgid ""
@@ -6332,6 +6628,10 @@ msgid ""
 "player after you buy."
 msgstr ""
 
+#: website-templates/pet-food/template.php:57
+msgid "You choose the method in the last step of the order."
+msgstr ""
+
 #: website-templates/services/template.php:77
 msgid ""
 "You explain the matter; we tell you what is possible and what it costs."
@@ -6396,8 +6696,12 @@ msgstr ""
 msgid "Your address"
 msgstr ""
 
-#: inc/Woo/Integration.php:131
+#: inc/Woo/Integration.php:132
 msgid "Your cart is empty"
+msgstr ""
+
+#: website-templates/pet-food/template.php:54
+msgid "Your city"
 msgstr ""
 
 #: inc/Templates/CommonPages.php:125
@@ -6469,6 +6773,3 @@ msgid "“%s” is too long. Put the code in a file and load that file."
 msgstr ""
 "«%s» طويل جدًا. ضع الشيفرة في ملف وحمّل ذلك "
 "الملف."
-
-#~ msgid "Lightweight theme for service businesses and WooCommerce stores. Works with Elementor and has ready-made website templates, header and footer designs, a multi-step checkout and full RTL support."
-#~ msgstr "قالب خفيف لشركات الخدمات ومتاجر WooCommerce. يعمل مع Elementor ويضم قوالب مواقع جاهزة وتصاميم للترويسة والتذييل وصفحة دفع متعددة الخطوات ودعمًا كاملًا للكتابة من اليمين إلى اليسار."

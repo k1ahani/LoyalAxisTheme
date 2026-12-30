@@ -301,6 +301,12 @@ msgstr ""
 msgid "Banners"
 msgstr ""
 
+msgid "Equal width"
+msgstr ""
+
+msgid "Mosaic, the first two large"
+msgstr ""
+
 msgid "Button text"
 msgstr "نص الزر"
 
@@ -813,6 +819,33 @@ msgstr ""
 msgid "Kept for"
 msgstr ""
 
+msgid "Opening with photo panels"
+msgstr ""
+
+msgid "Panels"
+msgstr ""
+
+msgid "What the image shows"
+msgstr ""
+
+msgid "Quick link 1"
+msgstr ""
+
+msgid "Address of quick link 1"
+msgstr ""
+
+msgid "Quick link 2"
+msgstr ""
+
+msgid "Address of quick link 2"
+msgstr ""
+
+msgid "Quick link 3"
+msgstr ""
+
+msgid "Address of quick link 3"
+msgstr ""
+
 msgid "Questions and answers"
 msgstr ""
 
@@ -874,6 +907,24 @@ msgid "Show the map"
 msgstr ""
 
 msgid "Directions"
+msgstr ""
+
+msgid "Payment methods"
+msgstr ""
+
+msgid "Methods"
+msgstr ""
+
+msgid "The list below"
+msgstr ""
+
+msgid "Active payment methods of WooCommerce"
+msgstr ""
+
+msgid "Logo instead of the icon"
+msgstr ""
+
+msgid "Symbol on the card"
 msgstr ""
 
 msgid "Legal page: text with contents"
@@ -976,6 +1027,45 @@ msgid "Best rated"
 msgstr ""
 
 msgid "See all"
+msgstr ""
+
+msgid "Shipping methods"
+msgstr ""
+
+msgid "Shipping zones of WooCommerce"
+msgstr ""
+
+msgid "Destination"
+msgstr ""
+
+msgid "Shipping method"
+msgstr ""
+
+msgid "Note"
+msgstr ""
+
+msgid "Title of the dispatch hours"
+msgstr ""
+
+msgid "Dispatch hours, one round per line, for example 12-15"
+msgstr ""
+
+msgid "Note below the hours"
+msgstr ""
+
+msgid "Other places"
+msgstr ""
+
+msgid "%1$s to %2$s"
+msgstr ""
+
+msgid "Orders are leaving now: %s"
+msgstr ""
+
+msgid "Next round today: %s"
+msgstr ""
+
+msgid "Next round tomorrow: %s"
 msgstr ""
 
 msgid "Category showcase"
@@ -2493,9 +2583,6 @@ msgstr ""
 msgid "Free from %s"
 msgstr ""
 
-msgid "Other places"
-msgstr ""
-
 msgid "%s rating"
 msgid_plural "%s ratings"
 msgstr[0] ""
@@ -3643,6 +3730,156 @@ msgstr ""
 msgid "Tell us the service and the days that suit you."
 msgstr ""
 
+msgid "For dogs and cats"
+msgstr ""
+
+msgid "Dog and cat food"
+msgstr ""
+
+msgid "Food first, for two animals, with payment and shipping on the home page."
+msgstr ""
+
+msgid "Good food for your dog and cat"
+msgstr ""
+
+msgid "Choose by animal, then by the kind of food."
+msgstr ""
+
+msgid "This week’s offers"
+msgstr ""
+
+msgid "Dog food"
+msgstr ""
+
+msgid "Dry food, cans and treats, for puppies and adult dogs"
+msgstr ""
+
+msgid "A light-colored dog looking at the camera"
+msgstr ""
+
+msgid "Dry food"
+msgstr ""
+
+msgid "Cans"
+msgstr ""
+
+msgid "Treats"
+msgstr ""
+
+msgid "Cat food"
+msgstr ""
+
+msgid "Dry food, pouches and cans, for kittens and adult cats"
+msgstr ""
+
+msgid "A white cat with blue eyes looking up"
+msgstr ""
+
+msgid "Pouches and cans"
+msgstr ""
+
+msgid "Litter"
+msgstr ""
+
+msgid "Shop by type of food"
+msgstr ""
+
+msgid "Dry dog food"
+msgstr ""
+
+msgid "Choose the pack by the size and age of your dog"
+msgstr ""
+
+msgid "See products"
+msgstr ""
+
+msgid "Dry cat food"
+msgstr ""
+
+msgid "For kittens and adult cats"
+msgstr ""
+
+msgid "Wet food for cats"
+msgstr ""
+
+msgid "Dog treats"
+msgstr ""
+
+msgid "For training and between meals"
+msgstr ""
+
+msgid "Litter and trays"
+msgstr ""
+
+msgid "Heavy packs, brought to your door"
+msgstr ""
+
+msgid "For dogs"
+msgstr ""
+
+msgid "Food, treats, and what you need for the daily walk."
+msgstr ""
+
+msgid "All dog products"
+msgstr ""
+
+msgid "For cats"
+msgstr ""
+
+msgid "Food, litter, and somewhere to scratch other than the sofa."
+msgstr ""
+
+msgid "All cat products"
+msgstr ""
+
+msgid "How your order reaches you"
+msgstr ""
+
+msgid "The shipping cost is shown before you pay."
+msgstr ""
+
+msgid "Your city"
+msgstr ""
+
+msgid "Courier"
+msgstr ""
+
+msgid "Sample text: write how long it takes and who pays."
+msgstr ""
+
+msgid "Other cities"
+msgstr ""
+
+msgid "Post or parcel service"
+msgstr ""
+
+msgid "Dispatch hours"
+msgstr ""
+
+msgid "Sample hours. Write your own, and what happens to later orders."
+msgstr ""
+
+msgid "Pay the way you prefer"
+msgstr ""
+
+msgid "You choose the method in the last step of the order."
+msgstr ""
+
+msgid "Online payment"
+msgstr ""
+
+msgid "Sample text: write which cards you accept."
+msgstr ""
+
+msgid "Bank transfer"
+msgstr ""
+
+msgid "Sample text: write how a customer sends the receipt."
+msgstr ""
+
+msgid "Care guides"
+msgstr ""
+
 msgid "Pet shop"
 msgstr ""
 
@@ -3655,13 +3892,7 @@ msgstr ""
 msgid "Dogs"
 msgstr ""
 
-msgid "Dry dog food"
-msgstr ""
-
 msgid "Canned dog food"
-msgstr ""
-
-msgid "Dog treats"
 msgstr ""
 
 msgid "Collars and leashes"
@@ -3673,13 +3904,7 @@ msgstr ""
 msgid "Cats"
 msgstr ""
 
-msgid "Dry cat food"
-msgstr ""
-
 msgid "Cat pouches and cans"
-msgstr ""
-
-msgid "Litter and trays"
 msgstr ""
 
 msgid "Scratching posts"
@@ -3781,9 +4006,6 @@ msgstr ""
 msgid "Multivitamin paste for cats"
 msgstr ""
 
-msgid "Care guides"
-msgstr ""
-
 msgid "Food and supplies for every pet"
 msgstr ""
 
@@ -3814,31 +4036,7 @@ msgstr ""
 msgid "Which pet do you have?"
 msgstr ""
 
-msgid "This week’s offers"
-msgstr ""
-
-msgid "For dogs"
-msgstr ""
-
-msgid "Food, treats, and what you need for the daily walk."
-msgstr ""
-
-msgid "All dog products"
-msgstr ""
-
-msgid "For cats"
-msgstr ""
-
-msgid "Food, litter, and somewhere to scratch other than the sofa."
-msgstr ""
-
-msgid "All cat products"
-msgstr ""
-
 msgid "Seed, pellets and cages"
-msgstr ""
-
-msgid "See products"
 msgstr ""
 
 msgid "Hay, bedding and small houses"

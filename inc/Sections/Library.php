@@ -23,7 +23,7 @@ final class Library {
 	/** @return array<string,Section> */
 	public static function all(): array {
 		if ( self::$sections === null ) {
-			$classes = array( Hero::class, Features::class, Banners::class, Services::class, Steps::class, Stats::class, Team::class, Testimonials::class, Faq::class, Cta::class, Posts::class, Contact::class, Pricing::class, Text::class, Story::class, Timeline::class, Channels::class, Locations::class, PolicyHead::class, Policy::class, DataUse::class, Corp\Hero::class, Corp\Clients::class, Corp\Services::class, Corp\Benefits::class, Corp\Explorer::class, Corp\Projects::class, Corp\Compare::class, Corp\Figures::class, Corp\Process::class, Corp\Quotes::class, Corp\Plans::class, Corp\Team::class, Corp\Faq::class, Corp\Cta::class );
+			$classes = array( Hero::class, Features::class, Banners::class, Services::class, Steps::class, Stats::class, Team::class, Testimonials::class, Faq::class, Cta::class, Posts::class, Contact::class, Pricing::class, Text::class, Story::class, Timeline::class, Channels::class, Locations::class, PolicyHead::class, Policy::class, DataUse::class, Duo::class, Shipping::class, Payments::class, Corp\Hero::class, Corp\Clients::class, Corp\Services::class, Corp\Benefits::class, Corp\Explorer::class, Corp\Projects::class, Corp\Compare::class, Corp\Figures::class, Corp\Process::class, Corp\Quotes::class, Corp\Plans::class, Corp\Team::class, Corp\Faq::class, Corp\Cta::class );
 			if ( class_exists( 'WooCommerce' ) ) {
 				$classes = array_merge( $classes, array( Categories::class, Products::class, Spotlight::class, CourseHero::class, Courses::class, CourseFocus::class, CoursePlayer::class, LearningPath::class ) );
 			}

@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- Website template "Dog and cat food" with a home page about food.
+- Three sections and Elementor widgets: opening with photo panels, shipping methods with dispatch hours, and
+  payment methods. The last two can read the methods from WooCommerce.
+- Banners have a mosaic design in which the first two are large and photos fill the banner.
+- A long category description shows its first paragraph above the products and the rest below them.
 - Site Identity in the settings: site title, tagline and site icon.
 - Separate logos for light and dark mode in the header and in the footer. They change with the light and
   dark switch.

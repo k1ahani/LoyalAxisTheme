@@ -14,6 +14,7 @@ defined( 'ABSPATH' ) || exit;
 final class Integration {
 
 	public static function boot(): void {
+		CategoryText::boot();
 		add_action( 'after_setup_theme', array( __CLASS__, 'hooks' ), 20 );
 		// The Elementor editor loads WooCommerce's default hooks again on init, priority 5.
 		add_action( 'init', array( __CLASS__, 'replace_defaults' ), 6 );

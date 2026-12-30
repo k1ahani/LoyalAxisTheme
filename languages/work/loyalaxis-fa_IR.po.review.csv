@@ -1,4 +1,5 @@
 ﻿msgctxt,msgid,msgid_plural,reference,translation,translation_1
+,"%1$s to %2$s",,inc/Sections/Shipping.php:127,"%1$s تا %2$s",
 ,"%s PDF","%s PDFs",inc/Woo/Course.php:184,"%s PDF","%s PDF"
 ,"%s audio lesson","%s audio lessons",inc/Woo/Course.php:181,"%s درس صوتی","%s درس صوتی"
 ,"%s chapter","%s chapters",inc/Woo/Course.php:169,"%s فصل","%s فصل"
@@ -8,7 +9,7 @@
 ,"%s hour","%s hours",inc/Woo/Course.php:156,"%s ساعت","%s ساعت"
 ,"%s installment","%s installments",inc/Woo/Installments.php:355,"%s قسط","%s قسط"
 ,"%s item","%s items",inc/Woo/CartPage.php:71,"%s مورد","%s مورد"
-,"%s left","%s left",inc/Woo/Card.php:156,"%s مورد باقی مانده","%s مورد باقی مانده"
+,"%s left","%s left",inc/Woo/Card.php:156,"%s عدد باقی مانده","%s عدد باقی مانده"
 ,"%s lesson","%s lessons",inc/Woo/Course.php:164,"%s درس","%s درس"
 ,"%s month later","%s months later",inc/Woo/Installments.php:386,"%s ماه بعد","%s ماه بعد"
 ,"%s more chapter","%s more chapters",inc/Sections/CourseFocus.php:87,"%s فصل دیگر","%s فصل دیگر"
@@ -16,4 +17,69 @@
 ,"%s rating","%s ratings",inc/Woo/Reviews.php:41,"%s امتیاز","%s امتیاز"
 ,"%s video","%s videos",inc/Woo/Course.php:178,"%s ویدیو","%s ویدیو"
 ,"%s written lesson","%s written lessons",inc/Woo/Course.php:196,"%s درس متنی","%s درس متنی"
+,"A light-colored dog looking at the camera",,website-templates/pet-food/template.php:40,"سگی با موی روشن که به دوربین نگاه می‌کند",
+,"A white cat with blue eyes looking up",,website-templates/pet-food/template.php:41,"گربه‌ای سفید با چشمان آبی که به بالا نگاه می‌کند",
 ,"Access for %s day","Access for %s days",template-parts/course.php:48,"دسترسی به مدت %s روز","دسترسی به مدت %s روز"
+,"Active payment methods of WooCommerce",,inc/Sections/Payments.php:28,"روش‌های پرداخت فعال ووکامرس",
+,"Address of quick link 1",,inc/Sections/Duo.php:46,"آدرس پیوند سریع ۱",
+,"Address of quick link 2",,inc/Sections/Duo.php:48,"آدرس پیوند سریع ۲",
+,"Address of quick link 3",,inc/Sections/Duo.php:50,"آدرس پیوند سریع ۳",
+,"Bank transfer",,website-templates/pet-food/template.php:59,"انتقال بانکی",
+,Cans,,website-templates/pet-food/template.php:40,کنسروها,
+,"Cat food",,website-templates/pet-food/template.php:41,"غذای گربه",
+,"Choose by animal, then by the kind of food. The pack size and the expiry date are on the product page.",,website-templates/pet-food/template.php:39,"ابتدا حیوان و سپس نوع غذا را انتخاب کنید. وزن بسته و تاریخ انقضا در صفحه محصول آمده است.",
+,"Choose the pack by the size and age of your dog",,website-templates/pet-food/template.php:45,"بسته را بر اساس جثه و سن سگ خود انتخاب کنید",
+,Courier,,website-templates/pet-food/template.php:54,پیک,
+,Destination,,inc/Sections/Shipping.php:31,مقصد,
+,"Dispatch hours",,website-templates/pet-food/template.php:56,"ساعت‌های ارسال",
+,"Dispatch hours, one round per line, for example 12-15",,inc/Sections/Shipping.php:36,"ساعت‌های ارسال، هر نوبت در یک خط، برای مثال 12-15",
+,"Dog and cat food",,website-templates/pet-food/template.php:24,"غذای سگ و گربه",
+,"Dog food",,website-templates/pet-food/template.php:40,"غذای سگ",
+,"Dry food",,"website-templates/pet-food/template.php:40; website-templates/pet-food/template.php:41","غذای خشک",
+,"Dry food, cans and treats, for puppies and adult dogs",,website-templates/pet-food/template.php:40,"غذای خشک، کنسرو و تشویقی، برای توله‌سگ‌ها و سگ‌های بالغ",
+,"Dry food, pouches and cans, for kittens and adult cats",,website-templates/pet-food/template.php:41,"غذای خشک، پوچ و کنسرو، برای بچه‌گربه‌ها و گربه‌های بالغ",
+,"Equal width",,inc/Sections/Banners.php:27,"عرض یکسان",
+,"Food first, for two animals, with payment and shipping on the home page.",,website-templates/pet-food/template.php:25,"اول غذا، برای دو حیوان، همراه با پرداخت و حمل و نقل در صفحه اصلی.",
+,"For dogs and cats",,website-templates/pet-food/template.php:21,"برای سگ و گربه",
+,"For kittens and adult cats",,website-templates/pet-food/template.php:46,"برای بچه‌گربه‌ها و گربه‌های بالغ",
+,"For training and between meals",,website-templates/pet-food/template.php:48,"برای آموزش و میان‌وعده",
+,"Good food for your dog and cat",,website-templates/pet-food/template.php:39,"غذای خوب برای سگ و گربه شما",
+,"Heavy packs, brought to your door",,website-templates/pet-food/template.php:49,"بسته‌های سنگین، تحویل درب منزل",
+,"How your order reaches you",,website-templates/pet-food/template.php:53,"سفارش شما چگونه به دستتان می‌رسد",
+,Litter,,website-templates/pet-food/template.php:41,"خاک گربه",
+,"Logo instead of the icon",,inc/Sections/Payments.php:31,"لوگو به‌جای آیکن",
+,Methods,,"inc/Sections/Payments.php:28; inc/Sections/Shipping.php:28",روش‌ها,
+,"Mosaic, the first two large",,inc/Sections/Banners.php:27,"موزاییکی، دو مورد اول بزرگ",
+,"Next round today: %s",,inc/Sections/Shipping.php:134,"نوبت بعدی امروز: %s",
+,"Next round tomorrow: %s",,inc/Sections/Shipping.php:136,"نوبت بعدی فردا: %s",
+,Note,,inc/Sections/Shipping.php:33,یادداشت,
+,"Note below the hours",,inc/Sections/Shipping.php:37,"یادداشت زیر ساعت‌ها",
+,"Online payment",,website-templates/pet-food/template.php:58,"پرداخت آنلاین",
+,"Opening with photo panels",,inc/Sections/Duo.php:18,"بخش آغازین با پنل‌های عکس",
+,"Orders are leaving now: %s",,inc/Sections/Shipping.php:132,"سفارش‌ها هم‌اکنون در حال ارسال هستند: %s",
+,"Other cities",,website-templates/pet-food/template.php:55,"شهرهای دیگر",
+,Panels,,inc/Sections/Duo.php:38,پنل‌ها,
+,"Pay the way you prefer",,website-templates/pet-food/template.php:57,"به روشی که ترجیح می‌دهید پرداخت کنید",
+,"Payment methods",,"inc/Sections/Payments.php:17; inc/Sections/Payments.php:29","روش‌های پرداخت",
+,"Post or parcel service",,website-templates/pet-food/template.php:55,"پست یا شرکت‌های ارسال مرسوله",
+,"Pouches and cans",,"website-templates/pet-food/template.php:41; website-templates/pet-food/template.php:47","پوچ و کنسرو",
+,"Quick link 1",,inc/Sections/Duo.php:45,"پیوند سریع ۱",
+,"Quick link 2",,inc/Sections/Duo.php:47,"پیوند سریع ۲",
+,"Quick link 3",,inc/Sections/Duo.php:49,"پیوند سریع ۳",
+,"Sample hours. Write your own, and what happens to later orders.",,website-templates/pet-food/template.php:56,"ساعت‌های نمونه. ساعت‌های خود را بنویسید و توضیح دهید که سفارش‌های بعد از آن چه می‌شوند.",
+,"Sample text: write how a customer sends the receipt.",,website-templates/pet-food/template.php:59,"متن نمونه: بنویسید مشتری چگونه رسید را ارسال کند.",
+,"Sample text: write how long it takes and who pays.",,"website-templates/pet-food/template.php:54; website-templates/pet-food/template.php:55","متن نمونه: بنویسید ارسال چقدر طول می‌کشد و هزینه آن با کیست.",
+,"Sample text: write which cards you accept.",,website-templates/pet-food/template.php:58,"متن نمونه: بنویسید چه کارت‌هایی را می‌پذیرید.",
+,"Shipping method",,inc/Sections/Shipping.php:32,"روش حمل و نقل",
+,"Shipping methods",,"inc/Sections/Shipping.php:17; inc/Sections/Shipping.php:29","روش‌های حمل و نقل",
+,"Shipping zones of WooCommerce",,inc/Sections/Shipping.php:28,"مناطق حمل و نقل ووکامرس",
+,"Symbol on the card",,inc/Sections/Payments.php:36,"نماد روی کارت",
+,"The list below",,"inc/Sections/Payments.php:28; inc/Sections/Shipping.php:28","فهرست زیر",
+,"The shipping cost is shown before you pay.",,website-templates/pet-food/template.php:53,"هزینه حمل و نقل پیش از پرداخت نمایش داده می‌شود.",
+,"Title of the dispatch hours",,inc/Sections/Shipping.php:35,"عنوان ساعت‌های ارسال",
+,Treats,,website-templates/pet-food/template.php:40,تشویقی‌ها,
+,"Wet food for cats",,website-templates/pet-food/template.php:47,"غذای مرطوب برای گربه",
+,"What is on the menu?",,website-templates/pet-food/template.php:44,"در منو چه داریم؟",
+,"What the image shows",,inc/Sections/Duo.php:43,"آنچه تصویر نشان می‌دهد",
+,"You choose the method in the last step of the order.",,website-templates/pet-food/template.php:57,"روش را در آخرین مرحله سفارش انتخاب می‌کنید.",
+,"Your city",,website-templates/pet-food/template.php:54,"شهر شما",
