@@ -19,6 +19,9 @@ add_filter( 'loyalaxis_template_dirs', function ( $dirs ) {
 |---|---|
 | `name`, `description` | Shown in the settings screen |
 | `type` | `service` or `shop`. A `shop` template needs WooCommerce |
+| `group` | Heading in the list: `creative`, `personal`, `shop`, `business` or `courses`. Without it: `shop` or `business`, by `type` |
+| `for` | Who the template suits, one line |
+| `features` | Two to four short points |
 | `about` | First paragraph of the About us page, when `pages` has no `about` of its own |
 | `settings` | Theme settings, by the keys in `inc/Settings/Schema.php`. Missing keys go back to their defaults |
 | `home` | Sections of the home page |
@@ -41,9 +44,16 @@ A price is `array( price in toman, price in other currencies )`.
 | `@cat:dog` | The product category with that slug |
 | `@shop`, `@sale`, `@account` | The shop, its products on sale, My Account |
 
+A section with `'_anchor' => 'prices'` can be opened with `#prices`, for example from the menu of a one-page website.
+
+## Pictures
+
+`previews/template.webp` is the picture of the template, `previews/<page>-<section>.webp` those of its sections in the section
+library. `npm run previews` makes them. A template without pictures works too.
+
 ## Try it
 
-Open **Settings → Website Theme Management → Website templates** and select the template. The
+Open **Theme Settings → Website templates** (in the LoyalAxis panel: **Settings → Website Theme Management**) and select the template. The
 preview shows it with its sample content. Nothing is saved until you apply it.
 
 ## Pages every template has

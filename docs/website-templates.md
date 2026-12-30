@@ -39,8 +39,8 @@ return array(
 );
 ```
 
-3. Open **Settings → Website Theme Management → Website templates** and select it. The preview draws
-   it without saving anything.
+3. Open **Theme Settings → Website templates** and select it. The preview draws it without saving anything.
+4. Run `npm run previews` to make the pictures for the settings screen and the section library.
 
 `services` is a complete example for a small company, `corporate` for one with the company sections, and
 `store` for a shop. A template with `type` `shop` can be
@@ -48,6 +48,16 @@ applied only while WooCommerce is active.
 
 Sample texts must not claim something about the business that uses them. Write "Write here how long
 delivery takes", not "Delivery in 24 hours". Do not include invented customer quotes or numbers.
+
+## Section library
+
+Every section of every template appears in the section library and in the Elementor tab **LoyalAxis sections** by itself.
+`inc/Templates/SectionLibrary.php` puts it in a category by the id of its section. Ids that are not in
+`SectionLibrary::CATEGORIES` are listed under Content, so add the id of a new section there.
+
+Sections do not depend on the template they come from: they take colors, fonts and corners from the settings of the site.
+`launch`, `agency`, `portfolio`, `resume` and `onepage` use the creative sections in `inc/Sections/Fx/`, which any other page can
+use as well.
 
 ## A new page in a template
 
@@ -72,6 +82,8 @@ Use `content` with HTML instead of `sections` for a plain page. The first sectio
 A page that every template should have goes into `inc/Templates/CommonPages.php`.
 
 ## What the import does
+
+The WordPress.org edition imports only `settings`, `header`, `footer` and `blog`.
 
 `Importer::import( $id, $parts, $pages )` works on the chosen parts only: `settings`, `header`,
 `footer`, `blog`, `pages`, `menus`, `categories`, `products`. `$pages` sets the menu of each page:

@@ -10,24 +10,38 @@
 | Course pages and the LMS | [courses.md](courses.md) |
 | Code rules, translations, release | [standards-and-release.md](standards-and-release.md) |
 
-This folder and `tools/` are not part of the package. How la24core installs the theme and hosts its
-settings screen is described in `la24core/docs/development/WEBSITE_THEME.md`.
+This folder and `tools/` are not part of the package. How la24core installs the theme and shows its
+settings screen in the panel is described in `la24core/docs/development/WEBSITE_THEME.md`.
 
 ## Folders
 
 | Folder | Content |
 |---|---|
 | `inc/` | PHP classes, namespace `LoyalAxisTheme`, loaded by path: `LoyalAxisTheme\Woo\Card` is `inc/Woo/Card.php` |
+| `inc/Admin/` | Settings page, REST routes, installation of Elementor and WooCommerce |
 | `inc/Settings/` | List of settings, their values, palettes and the CSS custom properties made from them |
 | `inc/Sections/` | Page sections; each is also an Elementor widget |
-| `inc/Elementor/` | Theme Builder locations and widgets |
-| `inc/Templates/` | Website templates: list, import, undo, home page editor |
+| `inc/Elementor/` | Theme Builder locations, widgets, tab in the template library |
+| `inc/Templates/` | Website templates: list, import, undo, home page editor, section library |
+| `inc/Edition.php`, `inc/Updates.php` | Which package this is, and updates from la24crm.com |
+| `src/settings/` | React source of the settings screen; `composer build` writes `assets/settings/` |
 | `inc/Woo/` | Everything that needs WooCommerce |
 | `template-parts/` | Markup of headers, footers, article list and article |
 | `woocommerce/` | WooCommerce templates the theme replaces |
 | `website-templates/` | One folder per website template |
 | `child-theme/` | Copied to `themes/loyalaxis-child` once, on activation |
-| `assets/` | Style sheets, scripts, fonts and images. No build step is needed to work on them |
+| `assets/` | Style sheets, scripts, fonts and images. Only `assets/settings/` is built |
+
+## Settings screen
+
+`inc/Admin/Screen.php` adds **Theme Settings** to the admin menu, or **Appearance → Theme Settings** in the WordPress.org
+edition. The React application talks to the REST routes `loyalaxis/v1/settings/*` in `inc/Admin/Api.php`.
+
+While la24core is active it answers two filters: `loyalaxis_core_active` (true) and `loyalaxis_settings_url` (address of the
+panel page). The menu item then redirects to the panel, and the panel prints the same screen with
+`loyalaxis_settings_screen()`. A user who may not open the panel page keeps the one in the WordPress admin.
+
+The LoyalAxis ERP banner is shown only while la24core is not active, and never in the WordPress.org edition.
 
 ## Where to put your code
 

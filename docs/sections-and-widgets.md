@@ -9,6 +9,10 @@ There are two kinds of widgets in the category **LoyalAxis**:
 
 The sections for company websites have a category of their own, **LoyalAxis: company website**.
 
+The creative sections are in `inc/Sections/Fx/`: opening (`fx-hero`), 3D object, moving words, stacked cards, 3D gallery,
+profile and resume. Their styles and script, `assets/css/studio.css` and `assets/js/studio.js`, load only on pages that use
+one of them. The motion stops for visitors who prefer reduced motion.
+
 ## Add a section
 
 This works in a child theme's `functions.php` or a plugin.

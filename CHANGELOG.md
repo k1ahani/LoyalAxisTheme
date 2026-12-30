@@ -2,6 +2,16 @@
 
 ## Unreleased
 
+- The settings screen is part of the theme and works without la24core. With la24core it opens in the panel as before.
+- Five website templates: 3D product launch, one page, creative agency, portfolio and resume.
+- Seven creative sections and Elementor widgets, usable on every page.
+- Section library in the settings and as a tab in the Elementor template library.
+- Pictures, use case and features for every template in the settings.
+- Updates from la24crm.com without la24core.
+- `composer wporg` builds a package for WordPress.org.
+- Packages are no longer encoded.
+- The preview opens a dark template in dark mode.
+- On narrow windows the arrows of a slider no longer make the page wider.
 - Website template "Dog and cat food" with a home page about food.
 - Three sections and Elementor widgets: opening with photo panels, shipping methods with dispatch hours, and
   payment methods. The last two can read the methods from WooCommerce.
