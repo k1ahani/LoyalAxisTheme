@@ -2,6 +2,8 @@
 
 namespace LoyalAxisTheme\Settings;
 
+use LoyalAxisTheme\Edition;
+
 defined( 'ABSPATH' ) || exit;
 
 /**
@@ -160,7 +162,7 @@ final class Schema {
 				'title'  => __( 'Fonts', 'loyalaxis' ),
 				'icon'   => 'type',
 				'fields' => array(
-					'font_fa'         => array( 'type' => 'visual', 'label' => __( 'Persian and Arabic font', 'loyalaxis' ), 'default' => 'vazirmatn', 'choices' => array( 'vazirmatn' => __( 'Vazirmatn', 'loyalaxis' ), 'iransans' => __( 'IRANSans', 'loyalaxis' ), 'system' => __( 'Device font', 'loyalaxis' ) ), 'desc' => __( 'Used while the site language is Persian or Arabic.', 'loyalaxis' ) ),
+					'font_fa'         => array( 'type' => 'visual', 'label' => __( 'Persian and Arabic font', 'loyalaxis' ), 'default' => 'vazirmatn', 'choices' => array( 'vazirmatn' => __( 'Vazirmatn', 'loyalaxis' ) ) + ( Css::has_iransans() ? array( 'iransans' => __( 'IRANSans', 'loyalaxis' ) ) : array() ) + array( 'system' => __( 'Device font', 'loyalaxis' ) ), 'desc' => __( 'Used while the site language is Persian or Arabic.', 'loyalaxis' ) ),
 					'font_latin'      => array( 'type' => 'select', 'label' => __( 'Font for other languages', 'loyalaxis' ), 'default' => 'system', 'choices' => array( 'system' => __( 'Device font (no download)', 'loyalaxis' ), 'archivo' => __( 'Archivo', 'loyalaxis' ), 'serif' => __( 'Serif (no download)', 'loyalaxis' ), 'vazirmatn' => __( 'Vazirmatn', 'loyalaxis' ), 'custom' => __( 'Your own font file', 'loyalaxis' ) ) ),
 					'font_custom_url' => array( 'type' => 'url', 'label' => __( 'Font file address (WOFF2)', 'loyalaxis' ), 'default' => '', 'show_if' => array( 'font_latin', 'custom' ) ),
 					'digits'          => array( 'type' => 'select', 'label' => __( 'Digits on Persian and Arabic pages', 'loyalaxis' ), 'default' => 'local', 'choices' => array( 'local' => __( 'Persian or Arabic, by language', 'loyalaxis' ), 'latin' => __( 'Latin (0-9)', 'loyalaxis' ) ), 'desc' => __( 'Changes how prices, quantities and other numbers look. The stored values stay the same.', 'loyalaxis' ) ),
@@ -263,19 +265,37 @@ final class Schema {
 					'perf_woo'       => array( 'type' => 'toggle', 'label' => __( 'Load WooCommerce scripts only where they are used', 'loyalaxis' ), 'default' => true, 'desc' => __( 'Turn this off if a plugin that extends the product list stops working.', 'loyalaxis' ) ),
 				),
 			),
+			'advanced'    => array(
+				'title'  => __( 'Custom CSS', 'loyalaxis' ),
+				'icon'   => 'code',
+				'fields' => array(
+					'custom_css' => array( 'type' => 'css', 'label' => __( 'CSS', 'loyalaxis' ), 'default' => '' ),
+				),
+			),
+		);
+		if ( Edition::full() ) {
+			$sections = array_merge( $sections, self::site_sections() );
+		} else {
+			unset( $sections['seo']['fields']['seo_schema'] );
+		}
+
+		if ( $woo ) {
+			$at       = array_search( 'search', array_keys( $sections ), true );
+			$sections = array_slice( $sections, 0, $at, true ) + self::shop_sections() + array_slice( $sections, $at, null, true );
+		}
+
+		return $sections;
+	}
+
+	/** Features that belong to a plugin by the rules of the WordPress.org directory. */
+	private static function site_sections(): array {
+		return array(
 			'pwa'         => array(
 				'title'  => __( 'App (PWA)', 'loyalaxis' ),
 				'icon'   => 'download',
 				'fields' => array(
 					'pwa_enabled' => array( 'type' => 'toggle', 'label' => __( 'Let visitors install the website as an app', 'loyalaxis' ), 'default' => false, 'desc' => __( 'Needs the LoyalAxis PWA module. The app name and icons are set in that module.', 'loyalaxis' ) ),
 					'pwa_banner'  => array( 'type' => 'toggle', 'label' => __( 'Show the install banner', 'loyalaxis' ), 'default' => true, 'show_if' => array( 'pwa_enabled', true ) ),
-				),
-			),
-			'advanced'    => array(
-				'title'  => __( 'Custom CSS', 'loyalaxis' ),
-				'icon'   => 'code',
-				'fields' => array(
-					'custom_css' => array( 'type' => 'css', 'label' => __( 'CSS', 'loyalaxis' ), 'default' => '' ),
 				),
 			),
 			'scripts'     => array(
@@ -286,13 +306,6 @@ final class Schema {
 				),
 			),
 		);
-
-		if ( $woo ) {
-			$at       = array_search( 'search', array_keys( $sections ), true );
-			$sections = array_slice( $sections, 0, $at, true ) + self::shop_sections() + array_slice( $sections, $at, null, true );
-		}
-
-		return $sections;
 	}
 
 	private static function shop_sections(): array {
@@ -356,6 +369,10 @@ final class Schema {
 				),
 			),
 		);
+
+		if ( ! Edition::full() ) {
+			return $sections;
+		}
 
 		$iran  = \LoyalAxisTheme\Theme::site_is_persian();
 		$plans = \LoyalAxisTheme\Woo\Installments::class;

@@ -2,6 +2,7 @@
 
 namespace LoyalAxisTheme\Woo;
 
+use LoyalAxisTheme\Edition;
 use LoyalAxisTheme\Icons;
 use LoyalAxisTheme\Sections\Categories;
 use LoyalAxisTheme\Settings\Options;
@@ -36,7 +37,9 @@ final class Card {
 		do_action( 'woocommerce_after_shop_loop_item_title' );
 		echo self::options( $product ); // phpcs:ignore WordPress.Security.EscapeOutput
 		echo '<div class="la-price">' . self::price( $product ) . '</div>'; // phpcs:ignore WordPress.Security.EscapeOutput
-		echo Installments::card( $product ); // phpcs:ignore WordPress.Security.EscapeOutput
+		if ( Edition::full() ) {
+			echo Installments::card( $product ); // phpcs:ignore WordPress.Security.EscapeOutput
+		}
 		do_action( 'woocommerce_after_shop_loop_item' );
 		echo '</div></div>';
 	}

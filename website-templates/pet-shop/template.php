@@ -22,6 +22,8 @@ return array(
 	'name'        => __( 'Pet shop', 'loyalaxis' ),
 	'description' => __( 'Food, toys and care products, sorted by animal.', 'loyalaxis' ),
 	'type'        => 'shop',
+	'for'         => __( 'Pet shops and shops with several departments', 'loyalaxis' ),
+	'features'    => array( __( 'Photo categories', 'loyalaxis' ), __( 'Offers with a countdown', 'loyalaxis' ), __( 'Sample products', 'loyalaxis' ) ),
 	'about' => __( 'Write here who runs the shop, which animals you know best, and where customers can visit you.', 'loyalaxis' ),
 	'settings'    => array(
 		'palette_dark' => 'green',

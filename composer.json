@@ -7,7 +7,12 @@
         "php": ">=7.4"
     },
     "scripts": {
+        "build": [
+            "npm install --no-audit --no-fund",
+            "npm run build"
+        ],
         "release": "@php tools/release.php",
+        "wporg": "@php tools/release.php wporg",
         "check": "@php tools/release.php check",
         "i18n": [
             "@php tools/make-pot.php",
@@ -16,9 +21,14 @@
         "translate": "@php tools/translate.php"
     },
     "scripts-descriptions": {
+        "build": "Install the npm packages and build the settings application",
         "release": "Build info/themes/loyalaxis.zip and publish its version in the update manifests",
+        "wporg": "Build build/loyalaxis.zip for the WordPress.org theme directory",
         "check": "Compare the update manifests with the built package",
         "i18n": "Collect the strings and compile the translations",
         "translate": "Translate the missing strings with la24core's i18n translator"
+    },
+    "config": {
+        "process-timeout": 0
     }
 }

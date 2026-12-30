@@ -13,6 +13,8 @@ return array(
 	'name' => __( 'Clinic', 'loyalaxis' ),
 	'description' => __( 'For a clinic, practice or dentist, with doctors, services and working hours.', 'loyalaxis' ),
 	'type' => 'service',
+	'for' => __( 'Clinics, dentists and doctors', 'loyalaxis' ),
+	'features' => array( __( 'Services with icons', 'loyalaxis' ), __( 'Opening hours and address', 'loyalaxis' ), __( 'Questions and answers', 'loyalaxis' ) ),
 	'about' => __( 'Write here when the clinic opened, who leads it, and which licenses and equipment it has.', 'loyalaxis' ),
 	'settings' => array(
 		'palette_dark' => 'ocean',

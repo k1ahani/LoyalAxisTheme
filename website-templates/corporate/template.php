@@ -49,6 +49,8 @@ return array(
 	'name' => __( 'Company', 'loyalaxis' ),
 	'description' => __( 'For manufacturers, contractors and larger companies.', 'loyalaxis' ),
 	'type' => 'service',
+	'for' => __( 'Manufacturers, contractors and engineering companies', 'loyalaxis' ),
+	'features' => array( __( 'Before and after comparison', 'loyalaxis' ), __( 'Projects with a filter', 'loyalaxis' ), __( 'Plans and team', 'loyalaxis' ) ),
 	'about' => __( 'Write here what the company makes or builds, when it was founded, and in which markets it works.', 'loyalaxis' ),
 	'settings' => array(
 		'palette_light' => 'blueprint',

@@ -2,6 +2,7 @@
 
 namespace LoyalAxisTheme\Woo;
 
+use LoyalAxisTheme\Edition;
 use LoyalAxisTheme\Assets;
 use LoyalAxisTheme\Layout;
 use LoyalAxisTheme\Seo;
@@ -33,7 +34,9 @@ final class Integration {
 		Search::boot();
 		Checkout::boot();
 		CartPage::boot();
-		Installments::boot();
+		if ( Edition::full() ) {
+			Installments::boot();
+		}
 		Product::boot();
 		ProductInfo::boot();
 		Updated::boot();

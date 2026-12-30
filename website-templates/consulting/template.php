@@ -11,6 +11,8 @@ return array(
 	'name' => __( 'Consulting', 'loyalaxis' ),
 	'description' => __( 'For consultants, coaches and trainers who sell sessions or packages.', 'loyalaxis' ),
 	'type' => 'service',
+	'for' => __( 'Consultants, coaches and trainers', 'loyalaxis' ),
+	'features' => array( __( 'Packages with prices', 'loyalaxis' ), __( 'Appointment button in the header', 'loyalaxis' ), __( 'Questions and answers', 'loyalaxis' ) ),
 	'about' => __( 'Write here what you have worked on, whom you help, and what a client can expect from you.', 'loyalaxis' ),
 	'settings' => array(
 		'palette_light' => 'purple',

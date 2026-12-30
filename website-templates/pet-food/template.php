@@ -23,6 +23,8 @@ $loyalaxis_base['pages']['about']['sections'][0][1]['badge'] = __( 'For dogs and
 return array_merge( $loyalaxis_base, array(
 	'name'        => __( 'Dog and cat food', 'loyalaxis' ),
 	'description' => __( 'Food first, for two animals, with payment and shipping on the home page.', 'loyalaxis' ),
+	'for'         => __( 'Shops for food and other supplies', 'loyalaxis' ),
+	'features'    => array( __( 'Opening with photo panels', 'loyalaxis' ), __( 'Shipping and payment sections', 'loyalaxis' ), __( 'Sample products', 'loyalaxis' ) ),
 	'settings'    => array_merge( $loyalaxis_base['settings'], array(
 		'color_primary'   => '#1d5a4c',
 		'color_accent'    => '#ffb43b',

@@ -55,12 +55,12 @@ final class Assets {
 			self::script( 'sections', array( 'loyalaxis-theme' ) );
 		}
 		// Registered on every page: Elementor asks for them by name where a widget appears.
-		wp_register_style( 'loyalaxis-corporate', self::url( 'css/corporate.css' ), array( 'loyalaxis' ), self::version( 'css/corporate.css' ) );
-		wp_register_script( 'loyalaxis-corporate', self::url( 'js/corporate.js' ), array( 'loyalaxis-theme' ), self::version( 'js/corporate.js' ), array( 'strategy' => 'defer', 'in_footer' => true ) );
-		if ( Preview::template() || is_singular() ) {
-			if ( Sections\Library::needs( (int) get_queried_object_id(), 'corporate' ) ) {
-				wp_enqueue_style( 'loyalaxis-corporate' );
-				wp_enqueue_script( 'loyalaxis-corporate' );
+		foreach ( array( 'corporate', 'studio' ) as $set ) {
+			wp_register_style( 'loyalaxis-' . $set, self::url( "css/$set.css" ), array( $set === 'studio' ? 'loyalaxis-corporate' : 'loyalaxis' ), self::version( "css/$set.css" ) );
+			wp_register_script( 'loyalaxis-' . $set, self::url( "js/$set.js" ), array( 'loyalaxis-theme' ), self::version( "js/$set.js" ), array( 'strategy' => 'defer', 'in_footer' => true ) );
+			if ( ( Preview::template() || is_singular() ) && Sections\Library::needs( (int) get_queried_object_id(), $set ) ) {
+				wp_enqueue_style( 'loyalaxis-' . $set );
+				wp_enqueue_script( 'loyalaxis-' . $set );
 			}
 		}
 		if ( is_child_theme() ) {

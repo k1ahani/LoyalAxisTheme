@@ -11,7 +11,7 @@ msgstr ""
 msgid "LoyalAxis"
 msgstr "LoyalAxis"
 
-msgid "Lightweight theme for service businesses and WooCommerce stores. Works with Elementor and has ready-made website templates, header and footer designs, a multi-step checkout and full RTL support."
+msgid "Theme for company websites, WooCommerce stores, courses and portfolios. Choose one of fifteen designs and change colors, fonts, header, footer and shop pages beside a preview. Includes dark mode, a section library for Elementor, a multi-step checkout and full right-to-left support."
 msgstr ""
 
 msgid "This page does not exist"
@@ -45,6 +45,42 @@ msgstr "انجام نشد. دوباره امتحان کنید."
 
 msgid "Enter a valid phone number."
 msgstr "شماره تلفن معتبر وارد کنید."
+
+msgid "Something went wrong. The error was written to the log."
+msgstr "مشکلی پیش آمد. جزئیات خطا در لاگ ثبت شد."
+
+msgid "No file was received. Choose a file and try again."
+msgstr "فایلی دریافت نشد. یک فایل انتخاب کنید و دوباره امتحان کنید."
+
+msgid "The image is larger than %s."
+msgstr "حجم تصویر بیشتر از %s است."
+
+msgid "This file is not a valid image."
+msgstr "این فایل تصویر معتبری نیست."
+
+msgid "You do not have permission to install or activate plugins."
+msgstr "اجازه نصب یا فعال کردن افزونه را ندارید."
+
+msgid "Another plugin is being installed. Try again when it has finished."
+msgstr "افزونه دیگری در حال نصب است. بعد از پایان آن دوباره امتحان کنید."
+
+msgid "The plugin could not be installed."
+msgstr "افزونه نصب نشد."
+
+msgid "WordPress cannot write to the plugins folder on this server. Install the plugin from the Plugins screen of WordPress."
+msgstr "وردپرس روی این سرور نمی‌تواند در پوشه افزونه‌ها بنویسد. افزونه را از صفحه افزونه‌های وردپرس نصب کنید."
+
+msgid "The installation was interrupted. Try again."
+msgstr "نصب نیمه‌کاره ماند. دوباره امتحان کنید."
+
+msgid "Invalid request."
+msgstr "درخواست نامعتبر است."
+
+msgid "Theme Settings"
+msgstr "تنظیمات پوسته"
+
+msgid "The settings need JavaScript."
+msgstr "تنظیمات به جاوااسکریپت نیاز دارد."
 
 msgid "Nothing found for “%s”"
 msgstr "نتیجه‌ای برای «%s» پیدا نشد"
@@ -96,6 +132,21 @@ msgstr "دیدن همه نتیجه‌ها"
 
 msgid "LoyalAxis: company website"
 msgstr "LoyalAxis: سایت شرکتی"
+
+msgid "LoyalAxis: creative and personal"
+msgstr "LoyalAxis: خلاقانه و شخصی"
+
+msgid "LoyalAxis sections"
+msgstr "بخش‌های LoyalAxis"
+
+msgid "All categories"
+msgstr "همه دسته‌ها"
+
+msgid "This section does not exist."
+msgstr "این بخش وجود ندارد."
+
+msgid "The sections of the theme cannot be changed. Save your version as a template of your own."
+msgstr "بخش‌های پوسته قابل تغییر نیستند. نسخه خودتان را به‌عنوان قالب ذخیره کنید."
 
 msgid "Style"
 msgstr "ظاهر"
@@ -302,10 +353,10 @@ msgid "Banners"
 msgstr "بنرها"
 
 msgid "Equal width"
-msgstr ""
+msgstr "عرض برابر"
 
 msgid "Mosaic, the first two large"
-msgstr ""
+msgstr "موزاییکی، دو مورد اول بزرگ"
 
 msgid "Button text"
 msgstr "متن دکمه"
@@ -820,31 +871,31 @@ msgid "Kept for"
 msgstr "مدت نگهداری"
 
 msgid "Opening with photo panels"
-msgstr ""
+msgstr "شروع صفحه با پنل‌های تصویری"
 
 msgid "Panels"
-msgstr ""
+msgstr "پنل‌ها"
 
 msgid "What the image shows"
-msgstr ""
+msgstr "آنچه در تصویر دیده می‌شود"
 
 msgid "Quick link 1"
-msgstr ""
+msgstr "لینک سریع ۱"
 
 msgid "Address of quick link 1"
-msgstr ""
+msgstr "آدرس لینک سریع ۱"
 
 msgid "Quick link 2"
-msgstr ""
+msgstr "لینک سریع ۲"
 
 msgid "Address of quick link 2"
-msgstr ""
+msgstr "آدرس لینک سریع ۲"
 
 msgid "Quick link 3"
-msgstr ""
+msgstr "لینک سریع ۳"
 
 msgid "Address of quick link 3"
-msgstr ""
+msgstr "آدرس لینک سریع ۳"
 
 msgid "Questions and answers"
 msgstr "پرسش و پاسخ"
@@ -854,6 +905,117 @@ msgstr "مزیت‌ها"
 
 msgid "Icons and text"
 msgstr "آیکون و متن"
+
+msgid "Creative: 3D gallery"
+msgstr "خلاقانه: گالری سه‌بعدی"
+
+msgid "Pictures"
+msgstr "تصویرها"
+
+msgid "Width of the pictures"
+msgstr "عرض تصویرها"
+
+msgid "Creative: opening"
+msgstr "خلاقانه: شروع صفحه"
+
+msgid "Pictures in layers that tilt with the pointer"
+msgstr "تصویرهای لایه‌ای که با نشانگر کج می‌شوند"
+
+msgid "Pictures on a turning 3D ring"
+msgstr "تصویرها روی حلقه سه‌بعدی چرخان"
+
+msgid "Very large title filled with a picture"
+msgstr "عنوان خیلی بزرگ پرشده با تصویر"
+
+msgid "Picture lit by the pointer"
+msgstr "تصویری که با نشانگر روشن می‌شود"
+
+msgid "Pictures. Layers use the first three, the large title and the light only the first."
+msgstr "تصویرها. حالت لایه‌ای سه تصویر اول و حالت‌های عنوان بزرگ و نور فقط تصویر اول را به کار می‌برند."
+
+msgid "Creative: moving words"
+msgstr "خلاقانه: کلمه‌های متحرک"
+
+msgid "Words, one per line"
+msgstr "کلمه‌ها، هر کدام در یک خط"
+
+msgid "Design\nBrand\nFilm\nWeb"
+msgstr "طراحی\nبرند\nفیلم\nوب"
+
+msgid "Every second word as an outline"
+msgstr "یک‌درمیان، فقط خط دور کلمه"
+
+msgid "Personal: profile"
+msgstr "شخصی: معرفی"
+
+msgid "Short note on the photo, such as \"Free from May\""
+msgstr "یادداشت کوتاه روی عکس، مثل «آماده همکاری از خرداد»"
+
+msgid "Contact details and facts"
+msgstr "راه‌های تماس و مشخصات"
+
+msgid "Personal: resume"
+msgstr "شخصی: رزومه"
+
+msgid "Jobs and education"
+msgstr "سوابق کاری و تحصیلی"
+
+msgid "Period"
+msgstr "بازه زمانی"
+
+msgid "Position or degree"
+msgstr "سمت یا مدرک"
+
+msgid "Company or school"
+msgstr "شرکت یا دانشگاه"
+
+msgid "Heading of the group, such as Experience"
+msgstr "عنوان گروه، مثل سوابق کاری"
+
+msgid "Title of the skills"
+msgstr "عنوان مهارت‌ها"
+
+msgid "Skills, one per line"
+msgstr "مهارت‌ها، هر کدام در یک خط"
+
+msgid "Title of the second list"
+msgstr "عنوان فهرست دوم"
+
+msgid "Second list, such as languages. One per line: name | level"
+msgstr "فهرست دوم، مثل زبان‌ها. هر خط یک مورد: نام | سطح"
+
+msgid "Creative: 3D object"
+msgstr "خلاقانه: شیء سه‌بعدی"
+
+msgid "Object"
+msgstr "شیء"
+
+msgid "Knot"
+msgstr "گره"
+
+msgid "Crystal"
+msgstr "بلور"
+
+msgid "Soft shape that moves"
+msgstr "شکل نرم متحرک"
+
+msgid "Rings"
+msgstr "حلقه‌ها"
+
+msgid "Position of the object"
+msgstr "محل شیء"
+
+msgid "Beside the text"
+msgstr "کنار متن"
+
+msgid "Behind the text"
+msgstr "پشت متن"
+
+msgid "Color of the object. Empty: the main color."
+msgstr "رنگ شیء. اگر خالی باشد، رنگ اصلی به کار می‌رود."
+
+msgid "Creative: stacked cards"
+msgstr "خلاقانه: کارت‌های روی هم"
 
 msgid "Opening banner"
 msgstr "بنر آغازین"
@@ -910,22 +1072,22 @@ msgid "Directions"
 msgstr "مسیریابی"
 
 msgid "Payment methods"
-msgstr ""
+msgstr "روش‌های پرداخت"
 
 msgid "Methods"
-msgstr ""
+msgstr "روش‌ها"
 
 msgid "The list below"
-msgstr ""
+msgstr "فهرست زیر"
 
 msgid "Active payment methods of WooCommerce"
-msgstr ""
+msgstr "روش‌های پرداخت فعال ووکامرس"
 
 msgid "Logo instead of the icon"
-msgstr ""
+msgstr "لوگو به‌جای آیکن"
 
 msgid "Symbol on the card"
-msgstr ""
+msgstr "نشان روی کارت"
 
 msgid "Legal page: text with contents"
 msgstr "صفحه حقوقی: متن با فهرست"
@@ -1030,43 +1192,43 @@ msgid "See all"
 msgstr "دیدن همه"
 
 msgid "Shipping methods"
-msgstr ""
+msgstr "روش‌های ارسال"
 
 msgid "Shipping zones of WooCommerce"
-msgstr ""
+msgstr "مناطق ارسال ووکامرس"
 
 msgid "Destination"
-msgstr ""
+msgstr "مقصد"
 
 msgid "Shipping method"
-msgstr ""
+msgstr "روش ارسال"
 
 msgid "Note"
-msgstr ""
+msgstr "توضیح"
 
 msgid "Title of the dispatch hours"
-msgstr ""
+msgstr "عنوان ساعت‌های ارسال"
 
 msgid "Dispatch hours, one round per line, for example 12-15"
-msgstr ""
+msgstr "ساعت‌های ارسال، هر نوبت در یک خط، مثلاً 12-15"
 
 msgid "Note below the hours"
-msgstr ""
+msgstr "توضیح زیر ساعت‌ها"
 
 msgid "Other places"
 msgstr "مناطق دیگر"
 
 msgid "%1$s to %2$s"
-msgstr ""
+msgstr "%1$s تا %2$s"
 
 msgid "Orders are leaving now: %s"
-msgstr ""
+msgstr "سفارش‌ها همین حالا ارسال می‌شوند: %s"
 
 msgid "Next round today: %s"
-msgstr ""
+msgstr "نوبت بعدی امروز: %s"
 
 msgid "Next round tomorrow: %s"
-msgstr ""
+msgstr "نوبت بعدی فردا: %s"
 
 msgid "Category showcase"
 msgstr "معرفی دسته"
@@ -1521,6 +1683,12 @@ msgstr "بارگذاری اسکریپت‌های ووکامرس فقط در صف
 msgid "Turn this off if a plugin that extends the product list stops working."
 msgstr "اگر افزونه‌ای که فهرست محصولات را گسترش می‌دهد از کار افتاد، این گزینه را خاموش کنید."
 
+msgid "Custom CSS"
+msgstr "CSS سفارشی"
+
+msgid "CSS"
+msgstr "CSS"
+
 msgid "App (PWA)"
 msgstr "اپلیکیشن (PWA)"
 
@@ -1532,12 +1700,6 @@ msgstr "به ماژول PWA لویال اکسیس نیاز دارد. نام و �
 
 msgid "Show the install banner"
 msgstr "نمایش بنر نصب"
-
-msgid "Custom CSS"
-msgstr "CSS سفارشی"
-
-msgid "CSS"
-msgstr "CSS"
 
 msgid "Custom JavaScript"
 msgstr "جاوااسکریپت سفارشی"
@@ -2131,6 +2293,51 @@ msgstr "سربرگ لویال اکسیس"
 msgid "LoyalAxis footer"
 msgstr "پابرگ لویال اکسیس"
 
+msgid "Creative and one-page websites"
+msgstr "سایت‌های خلاقانه و تک‌صفحه‌ای"
+
+msgid "Portfolio and resume"
+msgstr "نمونه‌کار و رزومه"
+
+msgid "Online stores"
+msgstr "فروشگاه‌های اینترنتی"
+
+msgid "Courses and training"
+msgstr "دوره و آموزش"
+
+msgid "Companies and services"
+msgstr "شرکت‌ها و خدمات"
+
+msgid "Openings"
+msgstr "شروع صفحه"
+
+msgid "Services and features"
+msgstr "خدمات و ویژگی‌ها"
+
+msgid "Portfolio"
+msgstr "نمونه‌کارها"
+
+msgid "Shop"
+msgstr "فروشگاه"
+
+msgid "Courses"
+msgstr "دوره‌ها"
+
+msgid "Clients, figures and team"
+msgstr "مشتریان، آمار و تیم"
+
+msgid "Prices"
+msgstr "قیمت‌ها"
+
+msgid "Contact and questions"
+msgstr "تماس و پرسش‌ها"
+
+msgid "Text and articles"
+msgstr "متن و مقاله"
+
+msgid "Sections cannot be added to this page."
+msgstr "نمی‌توان به این برگه بخش اضافه کرد."
+
 msgid "Main menu"
 msgstr "منوی اصلی"
 
@@ -2391,9 +2598,6 @@ msgstr "فقط محصولات موجود"
 
 msgid "Only products on sale"
 msgstr "فقط محصولات تخفیف‌دار"
-
-msgid "All categories"
-msgstr "همه دسته‌ها"
 
 msgid "From"
 msgstr "از"
@@ -2737,6 +2941,12 @@ msgstr "دوره‌های آنلاین"
 msgid "Courses with chapters and lessons from the LMS, played in the course player."
 msgstr "دوره‌هایی با فصل و درس‌های LMS که در پخش‌کننده دوره پخش می‌شوند."
 
+msgid "Online schools, teachers and training companies"
+msgstr "آموزشگاه‌های آنلاین، مدرسان و شرکت‌های آموزشی"
+
+msgid "Course cards with chapters and lessons"
+msgstr "کارت دوره با فصل‌ها و درس‌ها"
+
 msgid "Write here who teaches, what your courses cover, and how students can ask questions."
 msgstr "اینجا بنویسید چه کسی تدریس می‌کند، دوره‌ها چه موضوع‌هایی دارند و دانشجو چطور می‌تواند سؤال بپرسد."
 
@@ -2998,11 +3208,152 @@ msgstr "خواندنی‌های کوتاه بین درس‌ها"
 msgid "Read the articles"
 msgstr "خواندن نوشته‌ها"
 
+msgid "Name of a brand project"
+msgstr "نام یک پروژه برندسازی"
+
+msgid "Brand"
+msgstr "برند"
+
+msgid "Client, year"
+msgstr "مشتری، سال"
+
+msgid "Name of a film project"
+msgstr "نام یک پروژه فیلم"
+
+msgid "Film"
+msgstr "فیلم"
+
+msgid "Name of a website project"
+msgstr "نام یک پروژه سایت"
+
+msgid "Web"
+msgstr "وب"
+
+msgid "Name of a poster series"
+msgstr "نام یک مجموعه پوستر"
+
+msgid "What are you planning?"
+msgstr "چه برنامه‌ای دارید؟"
+
+msgid "Send a short description, the date and a budget range."
+msgstr "توضیح کوتاه، تاریخ و محدوده بودجه را بفرستید."
+
+msgid "Tell us about it"
+msgstr "درباره‌اش بگویید"
+
+msgid "Creative agency"
+msgstr "آژانس خلاق"
+
+msgid "Very large type, a picture inside the title and big project photos."
+msgstr "حروف خیلی بزرگ، تصویر داخل عنوان و عکس‌های بزرگ از پروژه‌ها."
+
+msgid "Design, advertising, film and event agencies"
+msgstr "آژانس‌های طراحی، تبلیغات، فیلم و رویداد"
+
+msgid "Title filled with a picture"
+msgstr "عنوان پرشده با تصویر"
+
+msgid "Words that move while scrolling"
+msgstr "کلمه‌هایی که با اسکرول حرکت می‌کنند"
+
+msgid "Projects with a filter"
+msgstr "پروژه‌ها با فیلتر"
+
+msgid "Write here who works in the agency and what kind of projects you look for."
+msgstr "اینجا بنویسید چه کسانی در آژانس کار می‌کنند و دنبال چه پروژه‌هایی هستید."
+
+msgid "Start a project"
+msgstr "شروع پروژه"
+
+msgid "Our work"
+msgstr "کارهای ما"
+
+msgid "Journal"
+msgstr "مجله"
+
+msgid "Brands with a voice"
+msgstr "برندهایی که حرفی برای گفتن دارند"
+
+msgid "Sample text for an agency. We design brands, websites and films for companies that have something to say."
+msgstr "متن نمونه برای یک آژانس. برای شرکت‌هایی که حرفی برای گفتن دارند برند، سایت و فیلم می‌سازیم."
+
+msgid "See our work"
+msgstr "دیدن کارها"
+
+msgid "Brand\nWeb\nFilm\nCampaign"
+msgstr "برند\nوب\nفیلم\nکمپین"
+
+msgid "Selected *work*"
+msgstr "*کارهای* برگزیده"
+
+msgid "All projects"
+msgstr "همه پروژه‌ها"
+
+msgid "What we *take on*"
+msgstr "کارهایی که *می‌پذیریم*"
+
+msgid "Name, logo, colors and the rules for using them."
+msgstr "نام، لوگو، رنگ‌ها و قواعد استفاده از آن‌ها."
+
+msgid "Naming\nLogo\nGuidelines"
+msgstr "نام‌گذاری\nلوگو\nراهنمای برند"
+
+msgid "Website"
+msgstr "سایت"
+
+msgid "Design, text and development from one team."
+msgstr "طراحی، متن و برنامه‌نویسی در یک تیم."
+
+msgid "Concept\nWordPress\nShop"
+msgstr "ایده\nوردپرس\nفروشگاه"
+
+msgid "Short films for products, events and social networks."
+msgstr "فیلم کوتاه برای محصول، رویداد و شبکه‌های اجتماعی."
+
+msgid "Script\nShooting\nEditing"
+msgstr "فیلم‌نامه\nفیلم‌برداری\nتدوین"
+
+msgid "What clients *say*"
+msgstr "مشتریان چه *می‌گویند*"
+
+msgid "Put a real comment from a client here, with their permission."
+msgstr "اینجا نظر واقعی یک مشتری را با اجازه خودش بگذارید."
+
+msgid "Client name"
+msgstr "نام مشتری"
+
+msgid "A second comment on another kind of project works well here."
+msgstr "نظر دوم درباره پروژه‌ای از نوع دیگر اینجا مناسب است."
+
+msgid "Our *work*"
+msgstr "*کارهای* ما"
+
+msgid "Replace these pictures with your own projects."
+msgstr "این تصویرها را با پروژه‌های خودتان عوض کنید."
+
+msgid "Name of a packaging project"
+msgstr "نام یک پروژه بسته‌بندی"
+
+msgid "Name of a book cover"
+msgstr "نام یک جلد کتاب"
+
 msgid "Auto parts"
 msgstr "قطعات خودرو"
 
 msgid "A parts shop where customers search by car, part name or part number."
 msgstr "فروشگاه قطعه که مشتری در آن با نام خودرو، نام قطعه یا شماره فنی جستجو می‌کند."
+
+msgid "Spare parts and accessories for cars"
+msgstr "قطعات یدکی و لوازم جانبی خودرو"
+
+msgid "Large search in the header"
+msgstr "جستجوی بزرگ در سربرگ"
+
+msgid "Category icons"
+msgstr "آیکن دسته‌بندی‌ها"
+
+msgid "Sample products"
+msgstr "محصولات نمونه"
 
 msgid "Write here which car makes you cover, which brands you supply, and how long you have been in the trade."
 msgstr "اینجا بنویسید قطعات کدام خودروها را دارید، چه برندهایی عرضه می‌کنید و چند سال است در این کار هستید."
@@ -3097,9 +3448,6 @@ msgstr "لاستیک 185/65 R15"
 msgid "Combination wrench set, 12 pieces"
 msgstr "ست آچار یک‌سر رینگ، ۱۲ عددی"
 
-msgid "Shop"
-msgstr "فروشگاه"
-
 msgid "Repair guides"
 msgstr "راهنمای تعمیر"
 
@@ -3174,6 +3522,15 @@ msgstr "مشاوره"
 
 msgid "For consultants, coaches and trainers who sell sessions or packages."
 msgstr "برای مشاوران، مربیان و مدرسانی که جلسه یا بسته می‌فروشند."
+
+msgid "Consultants, coaches and trainers"
+msgstr "مشاوران، کوچ‌ها و مدرسان"
+
+msgid "Packages with prices"
+msgstr "بسته‌ها با قیمت"
+
+msgid "Appointment button in the header"
+msgstr "دکمه رزرو وقت در سربرگ"
 
 msgid "Write here what you have worked on, whom you help, and what a client can expect from you."
 msgstr "اینجا بنویسید روی چه کارهایی بوده‌اید، به چه کسانی کمک می‌کنید و مشتری از شما چه انتظاری می‌تواند داشته باشد."
@@ -3361,6 +3718,15 @@ msgstr "شرکتی"
 msgid "For manufacturers, contractors and larger companies."
 msgstr "برای تولیدکنندگان، پیمانکاران و شرکت‌های بزرگ‌تر."
 
+msgid "Manufacturers, contractors and engineering companies"
+msgstr "تولیدکنندگان، پیمانکاران و شرکت‌های مهندسی"
+
+msgid "Before and after comparison"
+msgstr "مقایسه قبل و بعد"
+
+msgid "Plans and team"
+msgstr "طرح‌ها و تیم"
+
 msgid "Write here what the company makes or builds, when it was founded, and in which markets it works."
 msgstr "اینجا بنویسید شرکت چه چیزی تولید می‌کند یا می‌سازد، کی تأسیس شده و در چه بازارهایی کار می‌کند."
 
@@ -3387,9 +3753,6 @@ msgstr "محل اجرا"
 
 msgid "Companies we work for"
 msgstr "شرکت‌هایی که با آن‌ها کار می‌کنیم"
-
-msgid "Client name"
-msgstr "نام مشتری"
 
 msgid "One team for *every stage*"
 msgstr "یک تیم برای *همه مراحل*"
@@ -3474,9 +3837,6 @@ msgstr "*پروژه‌های* انجام‌شده"
 
 msgid "Replace these photos with your own projects."
 msgstr "پروژه‌های خودتان را جای این عکس‌ها بگذارید."
-
-msgid "All projects"
-msgstr "همه پروژه‌ها"
 
 msgid "The company in *figures*"
 msgstr "شرکت به روایت *اعداد*"
@@ -3598,11 +3958,161 @@ msgstr "سرپرست کارگاه"
 msgid "Customer service"
 msgstr "خدمات مشتریان"
 
+msgid "3D product launch"
+msgstr "معرفی محصول سه‌بعدی"
+
+msgid "For one product, app or technology, with a 3D object that visitors can turn."
+msgstr "برای یک محصول، اپلیکیشن یا فناوری، با شیئی سه‌بعدی که بازدیدکننده می‌چرخاند."
+
+msgid "Apps, devices, software and new products"
+msgstr "اپلیکیشن، دستگاه، نرم‌افزار و محصول تازه"
+
+msgid "3D object drawn in the browser"
+msgstr "شیء سه‌بعدی که در مرورگر رسم می‌شود"
+
+msgid "Cards that stack while scrolling"
+msgstr "کارت‌هایی که با اسکرول روی هم می‌آیند"
+
+msgid "3D gallery"
+msgstr "گالری سه‌بعدی"
+
+msgid "Dark design"
+msgstr "طرح تیره"
+
+msgid "Write here who develops the product, how it started, and what comes next."
+msgstr "اینجا بنویسید محصول را چه کسی می‌سازد، چطور شروع شد و قدم بعدی چیست."
+
+msgid "Request a demo"
+msgstr "درخواست دمو"
+
+msgid "Features"
+msgstr "ویژگی‌ها"
+
+msgid "Gallery"
+msgstr "گالری"
+
+msgid "The name of your product and *what it does*"
+msgstr "نام محصول شما و *کاری که می‌کند*"
+
+msgid "One or two sentences on who needs it and what becomes easier with it."
+msgstr "در یک یا دو جمله بگویید چه کسی به آن نیاز دارد و چه کاری با آن ساده‌تر می‌شود."
+
+msgid "See the features"
+msgstr "دیدن ویژگی‌ها"
+
+msgid "Three reasons to *switch*"
+msgstr "سه دلیل برای *تغییر*"
+
+msgid "Ready in minutes"
+msgstr "آماده در چند دقیقه"
+
+msgid "Describe here how a new customer starts."
+msgstr "اینجا توضیح دهید مشتری تازه چطور شروع می‌کند."
+
+msgid "Your data stays yours"
+msgstr "داده‌ها مال خودتان است"
+
+msgid "Say where data is stored and who can see it."
+msgstr "بگویید داده‌ها کجا ذخیره می‌شود و چه کسی آن‌ها را می‌بیند."
+
+msgid "Help from people"
+msgstr "پشتیبانی انسانی"
+
+msgid "Give the hours and the ways to reach you."
+msgstr "ساعت‌ها و راه‌های تماس را بنویسید."
+
+msgid "How it *works*"
+msgstr "روش *کار*"
+
+msgid "Connect"
+msgstr "اتصال"
+
+msgid "Explain the first step and what the customer needs for it."
+msgstr "قدم اول و چیزهایی را که مشتری برای آن لازم دارد توضیح دهید."
+
+msgid "Setup guide\nNo extra hardware"
+msgstr "راهنمای راه‌اندازی\nبدون سخت‌افزار اضافه"
+
+msgid "Work together"
+msgstr "کار گروهی"
+
+msgid "Show what a team does with the product every day."
+msgstr "نشان دهید تیم‌ها هر روز با محصول چه می‌کنند."
+
+msgid "Roles and permissions\nComments\nHistory"
+msgstr "نقش‌ها و دسترسی‌ها\nنظرها\nتاریخچه"
+
+msgid "See the result"
+msgstr "دیدن نتیجه"
+
+msgid "Name the report or number that shows the product pays off."
+msgstr "گزارش یا عددی را نام ببرید که نشان می‌دهد محصول ارزشش را دارد."
+
+msgid "Weekly report\nExport to Excel"
+msgstr "گزارش هفتگی\nخروجی اکسل"
+
+msgid "Look at it *from all sides*"
+msgstr "*از همه طرف* ببینید"
+
+msgid "Use screenshots or product photos in portrait format."
+msgstr "از اسکرین‌شات یا عکس عمودی محصول استفاده کنید."
+
+msgid "First view"
+msgstr "نمای اول"
+
+msgid "Second view"
+msgstr "نمای دوم"
+
+msgid "Third view"
+msgstr "نمای سوم"
+
+msgid "Fourth view"
+msgstr "نمای چهارم"
+
+msgid "Fifth view"
+msgstr "نمای پنجم"
+
+msgid "Before you *decide*"
+msgstr "پیش از *تصمیم*"
+
+msgid "Is there a trial?"
+msgstr "نسخه آزمایشی دارد؟"
+
+msgid "Write here how long customers can try the product and what happens afterwards."
+msgstr "اینجا بنویسید مشتری تا چه مدت می‌تواند محصول را امتحان کند و بعد چه می‌شود."
+
+msgid "Which devices does it run on?"
+msgstr "روی چه دستگاه‌هایی اجرا می‌شود؟"
+
+msgid "List the systems and versions you support."
+msgstr "سیستم‌ها و نسخه‌های پشتیبانی‌شده را بنویسید."
+
+msgid "Can I cancel?"
+msgstr "می‌توانم لغو کنم؟"
+
+msgid "Write here the notice period and how to cancel."
+msgstr "مهلت و روش لغو را اینجا بنویسید."
+
+msgid "See it with your own data"
+msgstr "با داده‌های خودتان ببینید"
+
+msgid "We show you the product in a 30-minute call."
+msgstr "محصول را در یک تماس ۳۰ دقیقه‌ای نشان می‌دهیم."
+
 msgid "Clinic"
 msgstr "درمانگاه"
 
 msgid "For a clinic, practice or dentist, with doctors, services and working hours."
 msgstr "برای درمانگاه، مطب یا دندان‌پزشکی، با معرفی پزشکان، خدمات و ساعت کار."
+
+msgid "Clinics, dentists and doctors"
+msgstr "کلینیک‌ها، دندان‌پزشکان و پزشکان"
+
+msgid "Services with icons"
+msgstr "خدمات با آیکن"
+
+msgid "Opening hours and address"
+msgstr "ساعت کار و آدرس"
 
 msgid "Write here when the clinic opened, who leads it, and which licenses and equipment it has."
 msgstr "اینجا بنویسید درمانگاه از چه سالی باز شده، مدیر آن کیست و چه مجوزها و تجهیزاتی دارد."
@@ -3730,65 +4240,164 @@ msgstr "شنبه تا چهارشنبه، ۸ تا ۲۰\nپنجشنبه، ۸ تا 
 msgid "Tell us the service and the days that suit you."
 msgstr "خدمت موردنظر و روزهای مناسب خود را بنویسید."
 
+msgid "One page"
+msgstr "تک‌صفحه‌ای"
+
+msgid "The whole business on one page. The menu jumps to the sections and marks the one on the screen."
+msgstr "همه کسب‌وکار در یک صفحه. منو به بخش‌ها می‌پرد و بخش روی صفحه را مشخص می‌کند."
+
+msgid "Trades, small offices, events and campaigns"
+msgstr "خدمات فنی، دفترهای کوچک، رویدادها و کمپین‌ها"
+
+msgid "Menu that follows the scrolling"
+msgstr "منویی که با اسکرول همراه می‌شود"
+
+msgid "Pictures in 3D layers"
+msgstr "تصویرها در لایه‌های سه‌بعدی"
+
+msgid "Prices, questions and contact on one page"
+msgstr "قیمت، پرسش و تماس در یک صفحه"
+
+msgid "Contact"
+msgstr "تماس"
+
+msgid "Electrical work that is *finished on the agreed day*"
+msgstr "کار برق که *سر وعده تمام می‌شود*"
+
+msgid "Sample text for a trade business. Write here what you do and in which area you work."
+msgstr "متن نمونه برای یک کسب‌وکار فنی. اینجا بنویسید چه کاری و در چه محدوده‌ای انجام می‌دهید."
+
+msgid "New installations"
+msgstr "نصب جدید"
+
+msgid "Wiring, lighting and sockets for new buildings and renovations."
+msgstr "سیم‌کشی، روشنایی و پریز برای ساختمان نوساز و بازسازی."
+
+msgid "Repairs"
+msgstr "تعمیر"
+
+msgid "Fault finding and repair, also on short notice."
+msgstr "عیب‌یابی و تعمیر، در صورت نیاز فوری."
+
+msgid "Safety checks"
+msgstr "بازرسی ایمنی"
+
+msgid "Inspection with a written report."
+msgstr "بازرسی با گزارش کتبی."
+
+msgid "Recent *work*"
+msgstr "*کارهای* اخیر"
+
+msgid "Prices you *know beforehand*"
+msgstr "قیمت‌هایی که *از قبل می‌دانید*"
+
+msgid "Visit"
+msgstr "بازدید"
+
+msgid "For a fault or a first look."
+msgstr "برای رفع خرابی یا بررسی اولیه."
+
+msgid "Travel in the city\nFirst hour of work"
+msgstr "رفت‌وآمد در شهر\nساعت اول کار"
+
+msgid "Request a visit"
+msgstr "درخواست بازدید"
+
+msgid "Fixed price"
+msgstr "قیمت ثابت"
+
+msgid "For work we have seen."
+msgstr "برای کاری که از نزدیک دیده‌ایم."
+
+msgid "Material and work\nDate in the contract\nWritten warranty"
+msgstr "مواد و اجرا\nتاریخ در قرارداد\nضمانت کتبی"
+
+msgid "For offices and buildings."
+msgstr "برای دفترها و ساختمان‌ها."
+
+msgid "Regular visits\nReport after every visit"
+msgstr "بازدید دوره‌ای\nگزارش بعد از هر بازدید"
+
+msgid "Common *questions*"
+msgstr "پرسش‌های *رایج*"
+
+msgid "How soon can you come?"
+msgstr "چقدر طول می‌کشد بیایید؟"
+
+msgid "Write here your usual waiting time, and what you do in an emergency."
+msgstr "زمان انتظار معمول و کاری را که در موارد فوری می‌کنید اینجا بنویسید."
+
+msgid "Which areas do you serve?"
+msgstr "در چه مناطقی کار می‌کنید؟"
+
+msgid "List the cities or districts."
+msgstr "شهرها یا محله‌ها را بنویسید."
+
 msgid "For dogs and cats"
-msgstr ""
+msgstr "برای سگ و گربه"
 
 msgid "Dog and cat food"
-msgstr ""
+msgstr "غذای سگ و گربه"
 
 msgid "Food first, for two animals, with payment and shipping on the home page."
-msgstr ""
+msgstr "اول غذا، برای دو حیوان، با پرداخت و ارسال در صفحه اصلی."
+
+msgid "Shops for food and other supplies"
+msgstr "فروشگاه‌های غذا و لوازم دیگر"
+
+msgid "Shipping and payment sections"
+msgstr "بخش‌های ارسال و پرداخت"
 
 msgid "Good food for your dog and cat"
-msgstr ""
+msgstr "غذای خوب برای سگ و گربه شما"
 
 msgid "Choose by animal, then by the kind of food."
-msgstr ""
+msgstr "اول حیوان و بعد نوع غذا را انتخاب کنید."
 
 msgid "This week’s offers"
 msgstr "پیشنهادهای این هفته"
 
 msgid "Dog food"
-msgstr ""
+msgstr "غذای سگ"
 
 msgid "Dry food, cans and treats, for puppies and adult dogs"
-msgstr ""
+msgstr "غذای خشک، کنسرو و تشویقی، برای توله و سگ بالغ"
 
 msgid "A light-colored dog looking at the camera"
-msgstr ""
+msgstr "سگی روشن‌رنگ که به دوربین نگاه می‌کند"
 
 msgid "Dry food"
-msgstr ""
+msgstr "غذای خشک"
 
 msgid "Cans"
-msgstr ""
+msgstr "کنسرو"
 
 msgid "Treats"
-msgstr ""
+msgstr "تشویقی"
 
 msgid "Cat food"
-msgstr ""
+msgstr "غذای گربه"
 
 msgid "Dry food, pouches and cans, for kittens and adult cats"
-msgstr ""
+msgstr "غذای خشک، پوچ و کنسرو، برای بچه‌گربه و گربه بالغ"
 
 msgid "A white cat with blue eyes looking up"
-msgstr ""
+msgstr "گربه‌ای سفید با چشم‌های آبی که به بالا نگاه می‌کند"
 
 msgid "Pouches and cans"
-msgstr ""
+msgstr "پوچ و کنسرو"
 
 msgid "Litter"
-msgstr ""
+msgstr "خاک گربه"
 
 msgid "Shop by type of food"
-msgstr ""
+msgstr "خرید بر اساس نوع غذا"
 
 msgid "Dry dog food"
 msgstr "غذای خشک سگ"
 
 msgid "Choose the pack by the size and age of your dog"
-msgstr ""
+msgstr "بسته را بر اساس جثه و سن سگتان انتخاب کنید"
 
 msgid "See products"
 msgstr "دیدن محصولات"
@@ -3797,22 +4406,22 @@ msgid "Dry cat food"
 msgstr "غذای خشک گربه"
 
 msgid "For kittens and adult cats"
-msgstr ""
+msgstr "برای بچه‌گربه و گربه بالغ"
 
 msgid "Wet food for cats"
-msgstr ""
+msgstr "غذای تر گربه"
 
 msgid "Dog treats"
 msgstr "تشویقی سگ"
 
 msgid "For training and between meals"
-msgstr ""
+msgstr "برای آموزش و میان‌وعده"
 
 msgid "Litter and trays"
 msgstr "خاک و ظرف خاک"
 
 msgid "Heavy packs, brought to your door"
-msgstr ""
+msgstr "بسته‌های سنگین، تا در خانه شما"
 
 msgid "For dogs"
 msgstr "برای سگ"
@@ -3833,49 +4442,49 @@ msgid "All cat products"
 msgstr "همه محصولات گربه"
 
 msgid "How your order reaches you"
-msgstr ""
+msgstr "سفارش چطور به دستتان می‌رسد"
 
 msgid "The shipping cost is shown before you pay."
-msgstr ""
+msgstr "هزینه ارسال پیش از پرداخت نشان داده می‌شود."
 
 msgid "Your city"
-msgstr ""
+msgstr "شهر شما"
 
 msgid "Courier"
-msgstr ""
+msgstr "پیک"
 
 msgid "Sample text: write how long it takes and who pays."
-msgstr ""
+msgstr "متن نمونه: بنویسید چقدر طول می‌کشد و هزینه با کیست."
 
 msgid "Other cities"
-msgstr ""
+msgstr "شهرهای دیگر"
 
 msgid "Post or parcel service"
-msgstr ""
+msgstr "پست یا تیپاکس"
 
 msgid "Dispatch hours"
-msgstr ""
+msgstr "ساعت‌های ارسال"
 
 msgid "Sample hours. Write your own, and what happens to later orders."
-msgstr ""
+msgstr "ساعت‌ها نمونه است. ساعت‌های خودتان و وضعیت سفارش‌های دیرتر را بنویسید."
 
 msgid "Pay the way you prefer"
-msgstr ""
+msgstr "هر طور راحت‌ترید پرداخت کنید"
 
 msgid "You choose the method in the last step of the order."
-msgstr ""
+msgstr "روش پرداخت را در مرحله آخر سفارش انتخاب می‌کنید."
 
 msgid "Online payment"
-msgstr ""
+msgstr "پرداخت آنلاین"
 
 msgid "Sample text: write which cards you accept."
-msgstr ""
+msgstr "متن نمونه: بنویسید چه کارت‌هایی را می‌پذیرید."
 
 msgid "Bank transfer"
-msgstr ""
+msgstr "کارت به کارت"
 
 msgid "Sample text: write how a customer sends the receipt."
-msgstr ""
+msgstr "متن نمونه: بنویسید مشتری رسید را چطور بفرستد."
 
 msgid "Care guides"
 msgstr "راهنمای نگهداری"
@@ -3885,6 +4494,15 @@ msgstr "پت‌شاپ"
 
 msgid "Food, toys and care products, sorted by animal."
 msgstr "غذا، اسباب‌بازی و لوازم مراقبت، به تفکیک حیوان."
+
+msgid "Pet shops and shops with several departments"
+msgstr "فروشگاه‌های حیوانات خانگی و فروشگاه‌های چندبخشی"
+
+msgid "Photo categories"
+msgstr "دسته‌بندی تصویری"
+
+msgid "Offers with a countdown"
+msgstr "پیشنهادها با شمارش معکوس"
 
 msgid "Write here who runs the shop, which animals you know best, and where customers can visit you."
 msgstr "اینجا بنویسید فروشگاه را چه کسی اداره می‌کند، کدام حیوانات را بهتر می‌شناسید و مشتری کجا می‌تواند حضوری بیاید."
@@ -4138,11 +4756,209 @@ msgstr "مراجعه حضوری"
 msgid "Our shop"
 msgstr "فروشگاه ما"
 
+msgid "Name of the first work"
+msgstr "نام اثر اول"
+
+msgid "Illustration"
+msgstr "تصویرسازی"
+
+msgid "Name of the second work"
+msgstr "نام اثر دوم"
+
+msgid "Print"
+msgstr "چاپ"
+
+msgid "Name of the third work"
+msgstr "نام اثر سوم"
+
+msgid "Digital"
+msgstr "دیجیتال"
+
+msgid "Name of the fourth work"
+msgstr "نام اثر چهارم"
+
+msgid "Name of the fifth work"
+msgstr "نام اثر پنجم"
+
+msgid "Name of the sixth work"
+msgstr "نام اثر ششم"
+
+msgid "Name of the seventh work"
+msgstr "نام اثر هفتم"
+
+msgid "Name of the eighth work"
+msgstr "نام اثر هشتم"
+
+msgid "Your work on a turning 3D ring, then in a grid with a filter."
+msgstr "کارهای شما روی حلقه سه‌بعدی چرخان و بعد در یک شبکه با فیلتر."
+
+msgid "Illustrators, photographers, designers and architects"
+msgstr "تصویرسازان، عکاسان، طراحان و معماران"
+
+msgid "3D ring that visitors can turn"
+msgstr "حلقه سه‌بعدی که بازدیدکننده می‌چرخاند"
+
+msgid "Works filtered by kind"
+msgstr "فیلتر کارها بر اساس نوع"
+
+msgid "About page and journal"
+msgstr "صفحه درباره من و مجله"
+
+msgid "Work"
+msgstr "کارها"
+
+msgid "Your name draws *things that stay*"
+msgstr "نام شما چیزهایی می‌کشد که *می‌ماند*"
+
+msgid "Sample text. Say in one sentence what you make and for whom."
+msgstr "متن نمونه. در یک جمله بگویید چه می‌سازید و برای چه کسی."
+
+msgid "See the work"
+msgstr "دیدن کارها"
+
+msgid "Write to me"
+msgstr "به من بنویسید"
+
+msgid "Do you need a drawing?"
+msgstr "به طرحی نیاز دارید؟"
+
+msgid "Tell me what it is for and when you need it."
+msgstr "بگویید برای چه کاری است و چه زمانی لازمش دارید."
+
+msgid "About *me*"
+msgstr "درباره *من*"
+
+msgid "Write here how you work, where you studied and which clients you have worked for."
+msgstr "اینجا بنویسید چطور کار می‌کنید، کجا درس خوانده‌اید و برای چه مشتریانی کار کرده‌اید."
+
+msgid "From the idea to the *file*"
+msgstr "از ایده تا *فایل*"
+
+msgid "Talk"
+msgstr "گفتگو"
+
+msgid "We talk about the purpose, the size and the date."
+msgstr "درباره هدف، اندازه و تاریخ حرف می‌زنیم."
+
+msgid "Sketch"
+msgstr "اتود"
+
+msgid "You get two or three sketches to choose from."
+msgstr "دو یا سه اتود می‌گیرید و یکی را انتخاب می‌کنید."
+
+msgid "Final work"
+msgstr "کار نهایی"
+
+msgid "You receive the files for print and screen."
+msgstr "فایل‌های چاپ و نمایش را تحویل می‌گیرید."
+
+msgid "Resume"
+msgstr "رزومه"
+
+msgid "Profile, work experience, skills and projects of one person on one page."
+msgstr "معرفی، سوابق، مهارت‌ها و پروژه‌های یک نفر در یک صفحه."
+
+msgid "Job seekers, freelancers, teachers and researchers"
+msgstr "جویندگان کار، فریلنسرها، مدرسان و پژوهشگران"
+
+msgid "Experience and education by year"
+msgstr "سوابق کاری و تحصیلی به ترتیب سال"
+
+msgid "Skills and languages"
+msgstr "مهارت‌ها و زبان‌ها"
+
+msgid "Can be printed"
+msgstr "قابل چاپ"
+
+msgid "Available from May"
+msgstr "آماده همکاری از خرداد"
+
+msgid "Product designer"
+msgstr "طراح محصول"
+
+msgid "Your first and last name"
+msgstr "نام و نام خانوادگی شما"
+
+msgid "Sample text. Two or three sentences on what you do, for how long, and what you are looking for now."
+msgstr "متن نمونه. در دو یا سه جمله بگویید چه می‌کنید، چند سال سابقه دارید و حالا دنبال چه هستید."
+
+msgid "City"
+msgstr "شهر"
+
+msgid "See my projects"
+msgstr "دیدن پروژه‌ها"
+
+msgid "Experience"
+msgstr "سوابق کاری"
+
+msgid "2022 to today"
+msgstr "۱۴۰۱ تا امروز"
+
+msgid "Lead product designer"
+msgstr "طراح ارشد محصول"
+
+msgid "Company name, city"
+msgstr "نام شرکت، شهر"
+
+msgid "Name one result you are proud of, with a number if you have one."
+msgstr "یک نتیجه را که به آن افتخار می‌کنید، در صورت امکان با عدد بنویسید."
+
+msgid "2018 to 2022"
+msgstr "۱۳۹۷ تا ۱۴۰۱"
+
+msgid "Describe the team and your part in it."
+msgstr "تیم و سهم خودتان را در آن توضیح دهید."
+
+msgid "Education"
+msgstr "تحصیلات"
+
+msgid "2014 to 2018"
+msgstr "۱۳۹۳ تا ۱۳۹۷"
+
+msgid "Bachelor of Design"
+msgstr "کارشناسی طراحی"
+
+msgid "University name, city"
+msgstr "نام دانشگاه، شهر"
+
+msgid "Skills"
+msgstr "مهارت‌ها"
+
+msgid "User research\nInterface design\nPrototypes\nDesign systems\nHTML and CSS"
+msgstr "تحقیق کاربر\nطراحی رابط کاربری\nنمونه اولیه\nسیستم طراحی\nHTML و CSS"
+
+msgid "Persian | Native\nEnglish | Fluent\nGerman | Basic"
+msgstr "فارسی | زبان مادری\nانگلیسی | روان\nآلمانی | مقدماتی"
+
+msgid "Banking app"
+msgstr "اپلیکیشن بانکی"
+
+msgid "Icon set"
+msgstr "مجموعه آیکن"
+
+msgid "Museum signs"
+msgstr "تابلوهای موزه"
+
+msgid "Travel guide"
+msgstr "راهنمای سفر"
+
+msgid "I answer within two working days."
+msgstr "ظرف دو روز کاری جواب می‌دهم."
+
 msgid "Professional services"
 msgstr "خدمات تخصصی"
 
 msgid "For consultants, lawyers, accountants and agencies."
 msgstr "برای مشاوران، وکلا، حسابداران و شرکت‌های خدماتی."
+
+msgid "Law, accounting and advisory firms"
+msgstr "دفترهای حقوقی، حسابداری و مشاوره"
+
+msgid "Services page"
+msgstr "صفحه خدمات"
+
+msgid "Consultation button"
+msgstr "دکمه مشاوره"
 
 msgid "Write here what the firm specializes in, who the partners are, and which kinds of clients you work with."
 msgstr "اینجا بنویسید تخصص شرکت چیست، شرکا چه کسانی هستند و با چه مشتریانی کار می‌کنید."
@@ -4237,6 +5053,18 @@ msgstr "فروشگاه تخصصی"
 msgid "For shops with a small range, such as coffee, cosmetics or handicrafts."
 msgstr "برای فروشگاه‌هایی با محصولات محدود، مثل قهوه، لوازم آرایشی یا صنایع دستی."
 
+msgid "Small shops with a few selected products"
+msgstr "فروشگاه‌های کوچک با چند محصول منتخب"
+
+msgid "Categories with icons"
+msgstr "دسته‌بندی با آیکن"
+
+msgid "Steps from order to delivery"
+msgstr "مراحل سفارش تا تحویل"
+
+msgid "Articles on the home page"
+msgstr "مقاله‌ها در صفحه اصلی"
+
 msgid "Write here how you choose or make your products, and why you limit yourself to a small range."
 msgstr "اینجا بنویسید محصولاتتان را چطور انتخاب می‌کنید یا می‌سازید و چرا به چند محصول بسنده کرده‌اید."
 
@@ -4323,6 +5151,15 @@ msgstr "فروشگاه عمومی"
 
 msgid "Many kinds of products in one shop, with offers on the front page."
 msgstr "انواع کالا در یک فروشگاه، با پیشنهادها در صفحه اول."
+
+msgid "Shops with many categories"
+msgstr "فروشگاه‌هایی با دسته‌بندی‌های زیاد"
+
+msgid "Offers and new products"
+msgstr "پیشنهادها و محصولات تازه"
+
+msgid "Trust badges in the footer"
+msgstr "نشان‌های اعتماد در پابرگ"
 
 msgid "Digital devices"
 msgstr "کالای دیجیتال"

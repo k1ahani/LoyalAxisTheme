@@ -7,6 +7,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
+use LoyalAxisTheme\Admin\Screen;
 use LoyalAxisTheme\Preview;
 use LoyalAxisTheme\Settings\Options;
 use LoyalAxisTheme\Settings\Palettes;
@@ -14,6 +15,19 @@ use LoyalAxisTheme\Settings\Schema;
 use LoyalAxisTheme\Templates\Homepage;
 use LoyalAxisTheme\Templates\Importer;
 use LoyalAxisTheme\Templates\Registry;
+use LoyalAxisTheme\Templates\SectionLibrary;
+
+/**
+ * Prints the settings application and returns what the page has to load for it. For plugins that
+ * show the settings on a page of their own; see Screen::assets().
+ */
+function loyalaxis_settings_screen( bool $print = true ): array {
+	if ( $print ) {
+		Screen::root();
+	}
+
+	return Screen::assets();
+}
 
 /** One theme setting, or the default the schema gives it. */
 function loyalaxis_option( string $key ) {
@@ -49,6 +63,10 @@ function loyalaxis_api( string $method, array $args = array() ) {
 			return Preview::url( (string) ( $args['url'] ?? '' ), (string) ( $args['template'] ?? '' ) );
 		case 'templates':
 			return Registry::for_client();
+		case 'library':
+			return SectionLibrary::for_client();
+		case 'section_page':
+			return SectionLibrary::add_to_page( (string) ( $args['section'] ?? '' ), (int) ( $args['page_id'] ?? 0 ) );
 		case 'import':
 			return Importer::import( (string) ( $args['template'] ?? '' ), (array) ( $args['parts'] ?? array() ), (array) ( $args['pages'] ?? array() ) );
 		case 'undo_import':

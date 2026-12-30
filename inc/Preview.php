@@ -6,18 +6,23 @@ use LoyalAxisTheme\Settings\CoreOptions;
 use LoyalAxisTheme\Settings\Options;
 use LoyalAxisTheme\Settings\Schema;
 use LoyalAxisTheme\Templates\Registry;
+use LoyalAxisTheme\Templates\SectionLibrary;
 
 defined( 'ABSPATH' ) || exit;
 
 /**
  * Preview requests: ?la-preview=<nonce> shows the current user's unsaved settings, and
- * &la-template=<id> shows a website template before it is applied. Nothing is written.
+ * &la-template=<id> shows a website template before it is applied. ?la-section=<id>&la-preview=<nonce>
+ * shows one section of the library in the site's own colors. Nothing is written.
  */
 final class Preview {
 
 	const ARG = 'la-preview';
 
 	const TEMPLATE_ARG = 'la-template';
+
+	/** One section of the library. Open to everyone who writes pages, because Elementor shows it to them. */
+	const SECTION_ARG = 'la-section';
 
 	private static $active = false;
 
@@ -34,6 +39,11 @@ final class Preview {
 
 	public static function start(): void {
 		$nonce = isset( $_GET[ self::ARG ] ) ? sanitize_text_field( wp_unslash( $_GET[ self::ARG ] ) ) : '';
+		if ( $nonce !== '' && isset( $_GET[ self::SECTION_ARG ] ) ) {
+			self::start_section( $nonce, sanitize_text_field( wp_unslash( $_GET[ self::SECTION_ARG ] ) ) );
+
+			return;
+		}
 		if ( $nonce === '' || ! wp_verify_nonce( $nonce, self::ARG ) || ! self::can_manage() ) {
 			return;
 		}
@@ -57,11 +67,42 @@ final class Preview {
 			CoreOptions::preview( $draft );
 		}
 
+		self::isolate();
+		add_action( 'wp_enqueue_scripts', array( __CLASS__, 'enqueue' ), 30 );
+	}
+
+	private static function start_section( string $nonce, string $id ): void {
+		$item = wp_verify_nonce( $nonce, self::SECTION_ARG ) && current_user_can( 'edit_posts' ) ? SectionLibrary::get( $id ) : null;
+		if ( ! $item ) {
+			return;
+		}
+		self::$active   = true;
+		self::$template = array( 'id' => '', 'home' => array( $item['row'] ), 'settings' => array() ) + Registry::get( $item['template'] );
+		// tools/previews.js takes its pictures in the colors of the template.
+		if ( isset( $_GET['la-own-colors'] ) ) {
+			Options::overlay( Registry::get( $item['template'] )['settings'] );
+		}
+		add_filter( 'template_include', static function () {
+			return LOYALAXIS_DIR . '/template-parts/section-preview.php';
+		} );
+		self::isolate();
+		add_action( 'wp_enqueue_scripts', array( __CLASS__, 'enqueue' ), 30 );
+	}
+
+	private static function isolate(): void {
 		defined( 'DONOTCACHEPAGE' ) || define( 'DONOTCACHEPAGE', true );
 		nocache_headers();
-		add_filter( 'show_admin_bar', '__return_false' );
+		// The frame in the settings shows the page as visitors see it.
+		add_filter( 'show_admin_bar', array( __CLASS__, 'without_admin_bar' ) );
 		add_filter( 'wp_robots', 'wp_robots_no_robots' );
-		add_action( 'wp_enqueue_scripts', array( __CLASS__, 'enqueue' ), 30 );
+	}
+
+	public static function without_admin_bar(): bool {
+		return false;
+	}
+
+	public static function section_url( string $id ): string {
+		return add_query_arg( array( self::SECTION_ARG => $id, self::ARG => wp_create_nonce( self::SECTION_ARG ) ), home_url( '/' ) );
 	}
 
 	public static function active(): bool {

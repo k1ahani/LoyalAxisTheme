@@ -13,6 +13,8 @@ return array(
 	'name' => __( 'Professional services', 'loyalaxis' ),
 	'description' => __( 'For consultants, lawyers, accountants and agencies.', 'loyalaxis' ),
 	'type' => 'service',
+	'for' => __( 'Law, accounting and advisory firms', 'loyalaxis' ),
+	'features' => array( __( 'Services page', 'loyalaxis' ), __( 'Team', 'loyalaxis' ), __( 'Consultation button', 'loyalaxis' ) ),
 	'about' => __( 'Write here what the firm specializes in, who the partners are, and which kinds of clients you work with.', 'loyalaxis' ),
 	'settings' => array(
 		'palette_dark' => 'neutral',

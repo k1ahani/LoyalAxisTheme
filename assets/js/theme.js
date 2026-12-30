@@ -90,6 +90,19 @@
 		new ResizeObserver( () => document.documentElement.style.setProperty( '--la-sticky', `${ header.offsetHeight }px` ) ).observe( header );
 	}
 
+	/* One-page websites: the menu marks the section on the screen */
+	const places = [ ...document.querySelectorAll( '.la-menu a[href*="#"], .la-bottom-nav a[href*="#"]' ) ].map( ( link ) => {
+		const url = new URL( link.href, location.href );
+		return { link, target: url.pathname === location.pathname && url.hash.length > 1 ? document.getElementById( decodeURIComponent( url.hash.slice( 1 ) ) ) : null };
+	} ).filter( ( { target } ) => target );
+	if ( places.length ) {
+		// WordPress marks every link to the page itself as the current one.
+		places.forEach( ( { link } ) => link.parentElement.classList.remove( 'current-menu-item' ) );
+		new Set( places.map( ( { target } ) => target ) ).forEach( ( target ) => new IntersectionObserver( ( [ entry ] ) => {
+			places.filter( ( place ) => place.target === target ).forEach( ( { link } ) => link.parentElement.classList.toggle( 'current-menu-item', entry.isIntersecting ) );
+		}, { rootMargin: '-45% 0px -54% 0px' } ).observe( target ) );
+	}
+
 	/* Light and dark */
 	const scheme = window.loyalaxisScheme;
 	const switches = document.querySelectorAll( '[data-la-scheme-switch]' );

@@ -39,7 +39,9 @@ abstract class Section_Widget extends Widget_Base {
 	}
 
 	public function get_categories() {
-		return array( $this->section()->asset() === 'corporate' ? Integration::CATEGORY_COMPANY : Integration::CATEGORY );
+		$groups = array( 'corporate' => Integration::CATEGORY_COMPANY, 'studio' => Integration::CATEGORY_CREATIVE );
+
+		return array( $groups[ $this->section()->asset() ] ?? Integration::CATEGORY );
 	}
 
 	public function get_style_depends(): array {
@@ -272,3 +274,10 @@ class CorpPlans extends Section_Widget { const SECTION = 'corp-plans'; }
 class CorpTeam extends Section_Widget { const SECTION = 'corp-team'; }
 class CorpFaq extends Section_Widget { const SECTION = 'corp-faq'; }
 class CorpCta extends Section_Widget { const SECTION = 'corp-cta'; }
+class FxHero extends Section_Widget { const SECTION = 'fx-hero'; }
+class FxScene extends Section_Widget { const SECTION = 'fx-scene'; }
+class FxGallery extends Section_Widget { const SECTION = 'fx-gallery'; }
+class FxStack extends Section_Widget { const SECTION = 'fx-stack'; }
+class FxMarquee extends Section_Widget { const SECTION = 'fx-marquee'; }
+class FxProfile extends Section_Widget { const SECTION = 'fx-profile'; }
+class FxResume extends Section_Widget { const SECTION = 'fx-resume'; }

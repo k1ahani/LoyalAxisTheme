@@ -21,6 +21,9 @@ return array(
 	'name'        => __( 'Online courses', 'loyalaxis' ),
 	'description' => __( 'Courses with chapters and lessons from the LMS, played in the course player.', 'loyalaxis' ),
 	'type'        => 'shop',
+	'for'         => __( 'Online schools, teachers and training companies', 'loyalaxis' ),
+	'features'    => array( __( 'Course cards with chapters and lessons', 'loyalaxis' ), __( 'Course player', 'loyalaxis' ), __( 'Learning path', 'loyalaxis' ) ),
+	'group'       => 'courses',
 	'about'       => __( 'Write here who teaches, what your courses cover, and how students can ask questions.', 'loyalaxis' ),
 	'settings'    => array(
 		'palette_dark'     => 'blue',

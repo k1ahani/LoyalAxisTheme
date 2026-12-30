@@ -11,6 +11,8 @@ return array(
 	'name' => __( 'Specialty shop', 'loyalaxis' ),
 	'description' => __( 'For shops with a small range, such as coffee, cosmetics or handicrafts.', 'loyalaxis' ),
 	'type' => 'shop',
+	'for' => __( 'Small shops with a few selected products', 'loyalaxis' ),
+	'features' => array( __( 'Categories with icons', 'loyalaxis' ), __( 'Steps from order to delivery', 'loyalaxis' ), __( 'Articles on the home page', 'loyalaxis' ) ),
 	'about' => __( 'Write here how you choose or make your products, and why you limit yourself to a small range.', 'loyalaxis' ),
 	'settings' => array(
 		'palette_light' => 'earth',

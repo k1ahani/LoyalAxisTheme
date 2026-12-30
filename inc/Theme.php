@@ -23,11 +23,18 @@ final class Theme {
 		Preview::boot();
 		Assets::boot();
 		Scheme::boot();
-		Settings\Scripts::boot();
 		AccountMenu::boot();
-		Seo::boot();
-		Pwa::boot();
+		if ( Edition::full() ) {
+			Settings\Scripts::boot();
+			Seo::boot();
+			Pwa::boot();
+			Updates::boot();
+		}
 		Rest::boot();
+		Admin\Api::boot();
+		if ( is_admin() ) {
+			Admin\Screen::boot();
+		}
 		Elementor\Integration::boot();
 
 		if ( class_exists( 'WooCommerce' ) ) {

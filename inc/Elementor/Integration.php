@@ -14,6 +14,8 @@ final class Integration {
 	/** Sections for company home pages have a group of their own in the editor. */
 	const CATEGORY_COMPANY = 'loyalaxis-company';
 
+	const CATEGORY_CREATIVE = 'loyalaxis-creative';
+
 	/** Section id => widget class. Sections added by a filter bring their own widget class. */
 	const SECTIONS = array(
 		'hero'         => Widgets\Hero::class,
@@ -62,6 +64,13 @@ final class Integration {
 		'corp-team'     => Widgets\CorpTeam::class,
 		'corp-faq'      => Widgets\CorpFaq::class,
 		'corp-cta'      => Widgets\CorpCta::class,
+		'fx-hero'       => Widgets\FxHero::class,
+		'fx-scene'      => Widgets\FxScene::class,
+		'fx-gallery'    => Widgets\FxGallery::class,
+		'fx-stack'      => Widgets\FxStack::class,
+		'fx-marquee'    => Widgets\FxMarquee::class,
+		'fx-profile'    => Widgets\FxProfile::class,
+		'fx-resume'     => Widgets\FxResume::class,
 	);
 
 	public static function boot(): void {
@@ -71,8 +80,12 @@ final class Integration {
 		add_action( 'elementor/elements/categories_registered', static function ( $manager ) {
 			$manager->add_category( self::CATEGORY, array( 'title' => __( 'LoyalAxis', 'loyalaxis' ), 'icon' => 'eicon-site-identity' ) );
 			$manager->add_category( self::CATEGORY_COMPANY, array( 'title' => __( 'LoyalAxis: company website', 'loyalaxis' ), 'icon' => 'eicon-site-identity' ) );
+			$manager->add_category( self::CATEGORY_CREATIVE, array( 'title' => __( 'LoyalAxis: creative and personal', 'loyalaxis' ), 'icon' => 'eicon-site-identity' ) );
 		} );
 		add_action( 'elementor/widgets/register', array( __CLASS__, 'widgets' ) );
+		if ( did_action( 'elementor/loaded' ) ) {
+			LibrarySource::boot();
+		}
 	}
 
 	public static function widgets( $manager ): void {
@@ -104,7 +117,9 @@ final class Integration {
 						$values[ $key ] = $field[2] ?? '';
 					}
 				}
-				$data[] = self::container( array( self::widget( 'loyalaxis-' . $row[0], self::to_controls( $fields, $values ) ) ) );
+				$anchor = (string) ( $values[ Library::ANCHOR ] ?? '' );
+				unset( $values[ Library::ANCHOR ] );
+				$data[] = self::container( array( self::widget( 'loyalaxis-' . $row[0], self::to_controls( $fields, $values ) ) ), $anchor !== '' ? array( '_element_id' => $anchor ) : array() );
 			}
 		}
 

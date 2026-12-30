@@ -71,7 +71,7 @@ final class Elements {
 		if ( $template && ! empty( $template['menus'][ $location ] ) ) {
 			echo '<ul class="' . esc_attr( $class ) . '">';
 			foreach ( $template['menus'][ $location ] as $item ) {
-				echo '<li class="menu-item"><a href="#">' . esc_html( $item['title'] ) . '</a></li>';
+				echo '<li class="menu-item"><a href="' . esc_url( strpos( $item['link'] ?? '', '#' ) === 0 ? $item['link'] : '#' ) . '">' . esc_html( $item['title'] ) . '</a></li>';
 			}
 			echo '</ul>';
 

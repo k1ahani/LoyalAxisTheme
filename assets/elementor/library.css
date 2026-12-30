@@ -1,0 +1,6 @@
+/* Pictures of the theme's sections in Elementor's template library. */
+#elementor-template-library-templates[data-template-source="loyalaxis"] #elementor-template-library-templates-container{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px;align-items:start}
+#elementor-template-library-templates[data-template-source="loyalaxis"] .elementor-template-library-template{width:auto;margin:0}
+.elementor-template-library-template-loyalaxis .elementor-template-library-template-body{min-height:110px;background:#f3f5f8}
+.elementor-template-library-template-loyalaxis .elementor-template-library-template-body img:not([src=""]){display:block;width:100%;height:auto}
+.elementor-template-library-template-loyalaxis .elementor-template-library-template-body img[src=""]{visibility:hidden}

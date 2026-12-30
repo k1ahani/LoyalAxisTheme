@@ -11,7 +11,7 @@ msgstr ""
 msgid "LoyalAxis"
 msgstr ""
 
-msgid "Lightweight theme for service businesses and WooCommerce stores. Works with Elementor and has ready-made website templates, header and footer designs, a multi-step checkout and full RTL support."
+msgid "Theme for company websites, WooCommerce stores, courses and portfolios. Choose one of fifteen designs and change colors, fonts, header, footer and shop pages beside a preview. Includes dark mode, a section library for Elementor, a multi-step checkout and full right-to-left support."
 msgstr ""
 
 msgid "This page does not exist"
@@ -44,6 +44,42 @@ msgid "That did not work. Please try again."
 msgstr ""
 
 msgid "Enter a valid phone number."
+msgstr ""
+
+msgid "Something went wrong. The error was written to the log."
+msgstr ""
+
+msgid "No file was received. Choose a file and try again."
+msgstr ""
+
+msgid "The image is larger than %s."
+msgstr ""
+
+msgid "This file is not a valid image."
+msgstr ""
+
+msgid "You do not have permission to install or activate plugins."
+msgstr ""
+
+msgid "Another plugin is being installed. Try again when it has finished."
+msgstr ""
+
+msgid "The plugin could not be installed."
+msgstr ""
+
+msgid "WordPress cannot write to the plugins folder on this server. Install the plugin from the Plugins screen of WordPress."
+msgstr ""
+
+msgid "The installation was interrupted. Try again."
+msgstr ""
+
+msgid "Invalid request."
+msgstr ""
+
+msgid "Theme Settings"
+msgstr ""
+
+msgid "The settings need JavaScript."
 msgstr ""
 
 msgid "Nothing found for “%s”"
@@ -96,6 +132,21 @@ msgstr ""
 
 msgid "LoyalAxis: company website"
 msgstr "LoyalAxis: موقع شركة"
+
+msgid "LoyalAxis: creative and personal"
+msgstr ""
+
+msgid "LoyalAxis sections"
+msgstr ""
+
+msgid "All categories"
+msgstr ""
+
+msgid "This section does not exist."
+msgstr ""
+
+msgid "The sections of the theme cannot be changed. Save your version as a template of your own."
+msgstr ""
 
 msgid "Style"
 msgstr ""
@@ -855,6 +906,117 @@ msgstr ""
 msgid "Icons and text"
 msgstr ""
 
+msgid "Creative: 3D gallery"
+msgstr ""
+
+msgid "Pictures"
+msgstr ""
+
+msgid "Width of the pictures"
+msgstr ""
+
+msgid "Creative: opening"
+msgstr ""
+
+msgid "Pictures in layers that tilt with the pointer"
+msgstr ""
+
+msgid "Pictures on a turning 3D ring"
+msgstr ""
+
+msgid "Very large title filled with a picture"
+msgstr ""
+
+msgid "Picture lit by the pointer"
+msgstr ""
+
+msgid "Pictures. Layers use the first three, the large title and the light only the first."
+msgstr ""
+
+msgid "Creative: moving words"
+msgstr ""
+
+msgid "Words, one per line"
+msgstr ""
+
+msgid "Design\nBrand\nFilm\nWeb"
+msgstr ""
+
+msgid "Every second word as an outline"
+msgstr ""
+
+msgid "Personal: profile"
+msgstr ""
+
+msgid "Short note on the photo, such as \"Free from May\""
+msgstr ""
+
+msgid "Contact details and facts"
+msgstr ""
+
+msgid "Personal: resume"
+msgstr ""
+
+msgid "Jobs and education"
+msgstr ""
+
+msgid "Period"
+msgstr ""
+
+msgid "Position or degree"
+msgstr ""
+
+msgid "Company or school"
+msgstr ""
+
+msgid "Heading of the group, such as Experience"
+msgstr ""
+
+msgid "Title of the skills"
+msgstr ""
+
+msgid "Skills, one per line"
+msgstr ""
+
+msgid "Title of the second list"
+msgstr ""
+
+msgid "Second list, such as languages. One per line: name | level"
+msgstr ""
+
+msgid "Creative: 3D object"
+msgstr ""
+
+msgid "Object"
+msgstr ""
+
+msgid "Knot"
+msgstr ""
+
+msgid "Crystal"
+msgstr ""
+
+msgid "Soft shape that moves"
+msgstr ""
+
+msgid "Rings"
+msgstr ""
+
+msgid "Position of the object"
+msgstr ""
+
+msgid "Beside the text"
+msgstr ""
+
+msgid "Behind the text"
+msgstr ""
+
+msgid "Color of the object. Empty: the main color."
+msgstr ""
+
+msgid "Creative: stacked cards"
+msgstr ""
+
 msgid "Opening banner"
 msgstr ""
 
@@ -1521,6 +1683,12 @@ msgstr ""
 msgid "Turn this off if a plugin that extends the product list stops working."
 msgstr ""
 
+msgid "Custom CSS"
+msgstr ""
+
+msgid "CSS"
+msgstr ""
+
 msgid "App (PWA)"
 msgstr ""
 
@@ -1531,12 +1699,6 @@ msgid "Needs the LoyalAxis PWA module. The app name and icons are set in that mo
 msgstr ""
 
 msgid "Show the install banner"
-msgstr ""
-
-msgid "Custom CSS"
-msgstr ""
-
-msgid "CSS"
 msgstr ""
 
 msgid "Custom JavaScript"
@@ -2131,6 +2293,51 @@ msgstr ""
 msgid "LoyalAxis footer"
 msgstr ""
 
+msgid "Creative and one-page websites"
+msgstr ""
+
+msgid "Portfolio and resume"
+msgstr ""
+
+msgid "Online stores"
+msgstr ""
+
+msgid "Courses and training"
+msgstr ""
+
+msgid "Companies and services"
+msgstr ""
+
+msgid "Openings"
+msgstr ""
+
+msgid "Services and features"
+msgstr ""
+
+msgid "Portfolio"
+msgstr ""
+
+msgid "Shop"
+msgstr ""
+
+msgid "Courses"
+msgstr ""
+
+msgid "Clients, figures and team"
+msgstr ""
+
+msgid "Prices"
+msgstr ""
+
+msgid "Contact and questions"
+msgstr ""
+
+msgid "Text and articles"
+msgstr ""
+
+msgid "Sections cannot be added to this page."
+msgstr ""
+
 msgid "Main menu"
 msgstr ""
 
@@ -2390,9 +2597,6 @@ msgid "Only products in stock"
 msgstr ""
 
 msgid "Only products on sale"
-msgstr ""
-
-msgid "All categories"
 msgstr ""
 
 msgid "From"
@@ -2737,6 +2941,12 @@ msgstr ""
 msgid "Courses with chapters and lessons from the LMS, played in the course player."
 msgstr ""
 
+msgid "Online schools, teachers and training companies"
+msgstr ""
+
+msgid "Course cards with chapters and lessons"
+msgstr ""
+
 msgid "Write here who teaches, what your courses cover, and how students can ask questions."
 msgstr ""
 
@@ -2998,10 +3208,151 @@ msgstr ""
 msgid "Read the articles"
 msgstr ""
 
+msgid "Name of a brand project"
+msgstr ""
+
+msgid "Brand"
+msgstr ""
+
+msgid "Client, year"
+msgstr ""
+
+msgid "Name of a film project"
+msgstr ""
+
+msgid "Film"
+msgstr ""
+
+msgid "Name of a website project"
+msgstr ""
+
+msgid "Web"
+msgstr ""
+
+msgid "Name of a poster series"
+msgstr ""
+
+msgid "What are you planning?"
+msgstr ""
+
+msgid "Send a short description, the date and a budget range."
+msgstr ""
+
+msgid "Tell us about it"
+msgstr ""
+
+msgid "Creative agency"
+msgstr ""
+
+msgid "Very large type, a picture inside the title and big project photos."
+msgstr ""
+
+msgid "Design, advertising, film and event agencies"
+msgstr ""
+
+msgid "Title filled with a picture"
+msgstr ""
+
+msgid "Words that move while scrolling"
+msgstr ""
+
+msgid "Projects with a filter"
+msgstr ""
+
+msgid "Write here who works in the agency and what kind of projects you look for."
+msgstr ""
+
+msgid "Start a project"
+msgstr ""
+
+msgid "Our work"
+msgstr ""
+
+msgid "Journal"
+msgstr ""
+
+msgid "Brands with a voice"
+msgstr ""
+
+msgid "Sample text for an agency. We design brands, websites and films for companies that have something to say."
+msgstr ""
+
+msgid "See our work"
+msgstr ""
+
+msgid "Brand\nWeb\nFilm\nCampaign"
+msgstr ""
+
+msgid "Selected *work*"
+msgstr ""
+
+msgid "All projects"
+msgstr "كل المشاريع"
+
+msgid "What we *take on*"
+msgstr ""
+
+msgid "Name, logo, colors and the rules for using them."
+msgstr ""
+
+msgid "Naming\nLogo\nGuidelines"
+msgstr ""
+
+msgid "Website"
+msgstr ""
+
+msgid "Design, text and development from one team."
+msgstr ""
+
+msgid "Concept\nWordPress\nShop"
+msgstr ""
+
+msgid "Short films for products, events and social networks."
+msgstr ""
+
+msgid "Script\nShooting\nEditing"
+msgstr ""
+
+msgid "What clients *say*"
+msgstr ""
+
+msgid "Put a real comment from a client here, with their permission."
+msgstr ""
+
+msgid "Client name"
+msgstr "اسم العميل"
+
+msgid "A second comment on another kind of project works well here."
+msgstr ""
+
+msgid "Our *work*"
+msgstr ""
+
+msgid "Replace these pictures with your own projects."
+msgstr ""
+
+msgid "Name of a packaging project"
+msgstr ""
+
+msgid "Name of a book cover"
+msgstr ""
+
 msgid "Auto parts"
 msgstr ""
 
 msgid "A parts shop where customers search by car, part name or part number."
+msgstr ""
+
+msgid "Spare parts and accessories for cars"
+msgstr ""
+
+msgid "Large search in the header"
+msgstr ""
+
+msgid "Category icons"
+msgstr ""
+
+msgid "Sample products"
 msgstr ""
 
 msgid "Write here which car makes you cover, which brands you supply, and how long you have been in the trade."
@@ -3097,9 +3448,6 @@ msgstr ""
 msgid "Combination wrench set, 12 pieces"
 msgstr ""
 
-msgid "Shop"
-msgstr ""
-
 msgid "Repair guides"
 msgstr ""
 
@@ -3173,6 +3521,15 @@ msgid "Consulting"
 msgstr ""
 
 msgid "For consultants, coaches and trainers who sell sessions or packages."
+msgstr ""
+
+msgid "Consultants, coaches and trainers"
+msgstr ""
+
+msgid "Packages with prices"
+msgstr ""
+
+msgid "Appointment button in the header"
 msgstr ""
 
 msgid "Write here what you have worked on, whom you help, and what a client can expect from you."
@@ -3361,6 +3718,15 @@ msgstr "شركة"
 msgid "For manufacturers, contractors and larger companies."
 msgstr "للمصنّعين والمقاولين والشركات الكبيرة."
 
+msgid "Manufacturers, contractors and engineering companies"
+msgstr ""
+
+msgid "Before and after comparison"
+msgstr ""
+
+msgid "Plans and team"
+msgstr ""
+
 msgid "Write here what the company makes or builds, when it was founded, and in which markets it works."
 msgstr "اكتب هنا ما تصنعه الشركة أو تبنيه، ومتى تأسست، وفي أي أسواق تعمل."
 
@@ -3387,9 +3753,6 @@ msgstr "موقع البناء"
 
 msgid "Companies we work for"
 msgstr "شركات نعمل معها"
-
-msgid "Client name"
-msgstr "اسم العميل"
 
 msgid "One team for *every stage*"
 msgstr "فريق واحد *لكل المراحل*"
@@ -3474,9 +3837,6 @@ msgstr "*مشاريع* منجزة"
 
 msgid "Replace these photos with your own projects."
 msgstr "ضع مشاريعك مكان هذه الصور."
-
-msgid "All projects"
-msgstr "كل المشاريع"
 
 msgid "The company in *figures*"
 msgstr "الشركة *بالأرقام*"
@@ -3598,10 +3958,160 @@ msgstr "مدير الموقع"
 msgid "Customer service"
 msgstr "خدمة العملاء"
 
+msgid "3D product launch"
+msgstr ""
+
+msgid "For one product, app or technology, with a 3D object that visitors can turn."
+msgstr ""
+
+msgid "Apps, devices, software and new products"
+msgstr ""
+
+msgid "3D object drawn in the browser"
+msgstr ""
+
+msgid "Cards that stack while scrolling"
+msgstr ""
+
+msgid "3D gallery"
+msgstr ""
+
+msgid "Dark design"
+msgstr ""
+
+msgid "Write here who develops the product, how it started, and what comes next."
+msgstr ""
+
+msgid "Request a demo"
+msgstr ""
+
+msgid "Features"
+msgstr ""
+
+msgid "Gallery"
+msgstr ""
+
+msgid "The name of your product and *what it does*"
+msgstr ""
+
+msgid "One or two sentences on who needs it and what becomes easier with it."
+msgstr ""
+
+msgid "See the features"
+msgstr ""
+
+msgid "Three reasons to *switch*"
+msgstr ""
+
+msgid "Ready in minutes"
+msgstr ""
+
+msgid "Describe here how a new customer starts."
+msgstr ""
+
+msgid "Your data stays yours"
+msgstr ""
+
+msgid "Say where data is stored and who can see it."
+msgstr ""
+
+msgid "Help from people"
+msgstr ""
+
+msgid "Give the hours and the ways to reach you."
+msgstr ""
+
+msgid "How it *works*"
+msgstr ""
+
+msgid "Connect"
+msgstr ""
+
+msgid "Explain the first step and what the customer needs for it."
+msgstr ""
+
+msgid "Setup guide\nNo extra hardware"
+msgstr ""
+
+msgid "Work together"
+msgstr ""
+
+msgid "Show what a team does with the product every day."
+msgstr ""
+
+msgid "Roles and permissions\nComments\nHistory"
+msgstr ""
+
+msgid "See the result"
+msgstr ""
+
+msgid "Name the report or number that shows the product pays off."
+msgstr ""
+
+msgid "Weekly report\nExport to Excel"
+msgstr ""
+
+msgid "Look at it *from all sides*"
+msgstr ""
+
+msgid "Use screenshots or product photos in portrait format."
+msgstr ""
+
+msgid "First view"
+msgstr ""
+
+msgid "Second view"
+msgstr ""
+
+msgid "Third view"
+msgstr ""
+
+msgid "Fourth view"
+msgstr ""
+
+msgid "Fifth view"
+msgstr ""
+
+msgid "Before you *decide*"
+msgstr ""
+
+msgid "Is there a trial?"
+msgstr ""
+
+msgid "Write here how long customers can try the product and what happens afterwards."
+msgstr ""
+
+msgid "Which devices does it run on?"
+msgstr ""
+
+msgid "List the systems and versions you support."
+msgstr ""
+
+msgid "Can I cancel?"
+msgstr ""
+
+msgid "Write here the notice period and how to cancel."
+msgstr ""
+
+msgid "See it with your own data"
+msgstr ""
+
+msgid "We show you the product in a 30-minute call."
+msgstr ""
+
 msgid "Clinic"
 msgstr ""
 
 msgid "For a clinic, practice or dentist, with doctors, services and working hours."
+msgstr ""
+
+msgid "Clinics, dentists and doctors"
+msgstr ""
+
+msgid "Services with icons"
+msgstr ""
+
+msgid "Opening hours and address"
 msgstr ""
 
 msgid "Write here when the clinic opened, who leads it, and which licenses and equipment it has."
@@ -3730,6 +4240,99 @@ msgstr ""
 msgid "Tell us the service and the days that suit you."
 msgstr ""
 
+msgid "One page"
+msgstr ""
+
+msgid "The whole business on one page. The menu jumps to the sections and marks the one on the screen."
+msgstr ""
+
+msgid "Trades, small offices, events and campaigns"
+msgstr ""
+
+msgid "Menu that follows the scrolling"
+msgstr ""
+
+msgid "Pictures in 3D layers"
+msgstr ""
+
+msgid "Prices, questions and contact on one page"
+msgstr ""
+
+msgid "Contact"
+msgstr ""
+
+msgid "Electrical work that is *finished on the agreed day*"
+msgstr ""
+
+msgid "Sample text for a trade business. Write here what you do and in which area you work."
+msgstr ""
+
+msgid "New installations"
+msgstr ""
+
+msgid "Wiring, lighting and sockets for new buildings and renovations."
+msgstr ""
+
+msgid "Repairs"
+msgstr ""
+
+msgid "Fault finding and repair, also on short notice."
+msgstr ""
+
+msgid "Safety checks"
+msgstr ""
+
+msgid "Inspection with a written report."
+msgstr ""
+
+msgid "Recent *work*"
+msgstr ""
+
+msgid "Prices you *know beforehand*"
+msgstr ""
+
+msgid "Visit"
+msgstr ""
+
+msgid "For a fault or a first look."
+msgstr ""
+
+msgid "Travel in the city\nFirst hour of work"
+msgstr ""
+
+msgid "Request a visit"
+msgstr ""
+
+msgid "Fixed price"
+msgstr ""
+
+msgid "For work we have seen."
+msgstr ""
+
+msgid "Material and work\nDate in the contract\nWritten warranty"
+msgstr ""
+
+msgid "For offices and buildings."
+msgstr ""
+
+msgid "Regular visits\nReport after every visit"
+msgstr ""
+
+msgid "Common *questions*"
+msgstr ""
+
+msgid "How soon can you come?"
+msgstr ""
+
+msgid "Write here your usual waiting time, and what you do in an emergency."
+msgstr ""
+
+msgid "Which areas do you serve?"
+msgstr ""
+
+msgid "List the cities or districts."
+msgstr ""
+
 msgid "For dogs and cats"
 msgstr ""
 
@@ -3737,6 +4340,12 @@ msgid "Dog and cat food"
 msgstr ""
 
 msgid "Food first, for two animals, with payment and shipping on the home page."
+msgstr ""
+
+msgid "Shops for food and other supplies"
+msgstr ""
+
+msgid "Shipping and payment sections"
 msgstr ""
 
 msgid "Good food for your dog and cat"
@@ -3884,6 +4493,15 @@ msgid "Pet shop"
 msgstr ""
 
 msgid "Food, toys and care products, sorted by animal."
+msgstr ""
+
+msgid "Pet shops and shops with several departments"
+msgstr ""
+
+msgid "Photo categories"
+msgstr ""
+
+msgid "Offers with a countdown"
 msgstr ""
 
 msgid "Write here who runs the shop, which animals you know best, and where customers can visit you."
@@ -4138,10 +4756,208 @@ msgstr ""
 msgid "Our shop"
 msgstr ""
 
+msgid "Name of the first work"
+msgstr ""
+
+msgid "Illustration"
+msgstr ""
+
+msgid "Name of the second work"
+msgstr ""
+
+msgid "Print"
+msgstr ""
+
+msgid "Name of the third work"
+msgstr ""
+
+msgid "Digital"
+msgstr ""
+
+msgid "Name of the fourth work"
+msgstr ""
+
+msgid "Name of the fifth work"
+msgstr ""
+
+msgid "Name of the sixth work"
+msgstr ""
+
+msgid "Name of the seventh work"
+msgstr ""
+
+msgid "Name of the eighth work"
+msgstr ""
+
+msgid "Your work on a turning 3D ring, then in a grid with a filter."
+msgstr ""
+
+msgid "Illustrators, photographers, designers and architects"
+msgstr ""
+
+msgid "3D ring that visitors can turn"
+msgstr ""
+
+msgid "Works filtered by kind"
+msgstr ""
+
+msgid "About page and journal"
+msgstr ""
+
+msgid "Work"
+msgstr ""
+
+msgid "Your name draws *things that stay*"
+msgstr ""
+
+msgid "Sample text. Say in one sentence what you make and for whom."
+msgstr ""
+
+msgid "See the work"
+msgstr ""
+
+msgid "Write to me"
+msgstr ""
+
+msgid "Do you need a drawing?"
+msgstr ""
+
+msgid "Tell me what it is for and when you need it."
+msgstr ""
+
+msgid "About *me*"
+msgstr ""
+
+msgid "Write here how you work, where you studied and which clients you have worked for."
+msgstr ""
+
+msgid "From the idea to the *file*"
+msgstr ""
+
+msgid "Talk"
+msgstr ""
+
+msgid "We talk about the purpose, the size and the date."
+msgstr ""
+
+msgid "Sketch"
+msgstr ""
+
+msgid "You get two or three sketches to choose from."
+msgstr ""
+
+msgid "Final work"
+msgstr ""
+
+msgid "You receive the files for print and screen."
+msgstr ""
+
+msgid "Resume"
+msgstr ""
+
+msgid "Profile, work experience, skills and projects of one person on one page."
+msgstr ""
+
+msgid "Job seekers, freelancers, teachers and researchers"
+msgstr ""
+
+msgid "Experience and education by year"
+msgstr ""
+
+msgid "Skills and languages"
+msgstr ""
+
+msgid "Can be printed"
+msgstr ""
+
+msgid "Available from May"
+msgstr ""
+
+msgid "Product designer"
+msgstr ""
+
+msgid "Your first and last name"
+msgstr ""
+
+msgid "Sample text. Two or three sentences on what you do, for how long, and what you are looking for now."
+msgstr ""
+
+msgid "City"
+msgstr ""
+
+msgid "See my projects"
+msgstr ""
+
+msgid "Experience"
+msgstr ""
+
+msgid "2022 to today"
+msgstr ""
+
+msgid "Lead product designer"
+msgstr ""
+
+msgid "Company name, city"
+msgstr ""
+
+msgid "Name one result you are proud of, with a number if you have one."
+msgstr ""
+
+msgid "2018 to 2022"
+msgstr ""
+
+msgid "Describe the team and your part in it."
+msgstr ""
+
+msgid "Education"
+msgstr ""
+
+msgid "2014 to 2018"
+msgstr ""
+
+msgid "Bachelor of Design"
+msgstr ""
+
+msgid "University name, city"
+msgstr ""
+
+msgid "Skills"
+msgstr ""
+
+msgid "User research\nInterface design\nPrototypes\nDesign systems\nHTML and CSS"
+msgstr ""
+
+msgid "Persian | Native\nEnglish | Fluent\nGerman | Basic"
+msgstr ""
+
+msgid "Banking app"
+msgstr ""
+
+msgid "Icon set"
+msgstr ""
+
+msgid "Museum signs"
+msgstr ""
+
+msgid "Travel guide"
+msgstr ""
+
+msgid "I answer within two working days."
+msgstr ""
+
 msgid "Professional services"
 msgstr ""
 
 msgid "For consultants, lawyers, accountants and agencies."
+msgstr ""
+
+msgid "Law, accounting and advisory firms"
+msgstr ""
+
+msgid "Services page"
+msgstr ""
+
+msgid "Consultation button"
 msgstr ""
 
 msgid "Write here what the firm specializes in, who the partners are, and which kinds of clients you work with."
@@ -4237,6 +5053,18 @@ msgstr ""
 msgid "For shops with a small range, such as coffee, cosmetics or handicrafts."
 msgstr ""
 
+msgid "Small shops with a few selected products"
+msgstr ""
+
+msgid "Categories with icons"
+msgstr ""
+
+msgid "Steps from order to delivery"
+msgstr ""
+
+msgid "Articles on the home page"
+msgstr ""
+
 msgid "Write here how you choose or make your products, and why you limit yourself to a small range."
 msgstr ""
 
@@ -4322,6 +5150,15 @@ msgid "General store"
 msgstr ""
 
 msgid "Many kinds of products in one shop, with offers on the front page."
+msgstr ""
+
+msgid "Shops with many categories"
+msgstr ""
+
+msgid "Offers and new products"
+msgstr ""
+
+msgid "Trust badges in the footer"
 msgstr ""
 
 msgid "Digital devices"

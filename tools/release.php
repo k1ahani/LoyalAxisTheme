@@ -4,12 +4,17 @@
  *
  *   composer release                       builds the current version
  *   composer release -- version=1.1.0      sets a new version first
- *   composer release -- protect=0          leaves the files in protected-files.txt readable
+ *   composer release -- protect=1          encodes the files in protected-files.txt
+ *   composer release -- build=0            keeps the settings application as it was built last
+ *   composer wporg                         builds the package for the WordPress.org theme directory
  *   composer check                         compares the manifests with the built package
  *
  * The package goes to <WordPress>/info/themes/loyalaxis.zip. The version, size and checksum are
  * written to the "loyalaxis-theme" entry of info/update.json and info/update_fa_IR.json, where
  * la24core reads them.
+ *
+ * The package for WordPress.org goes to build/loyalaxis.zip and changes no manifest. It leaves out the
+ * features that the directory's rules reserve for plugins; see docs/standards-and-release.md.
  */
 
 if ( PHP_SAPI !== 'cli' ) {
@@ -19,8 +24,14 @@ if ( PHP_SAPI !== 'cli' ) {
 const THEME_SLUG   = 'loyalaxis';
 const MANIFEST_KEY = 'loyalaxis-theme';
 
-// Not part of the package.
-const LEFT_OUT = '#^(tools|docs|vendor|node_modules|languages/work|\.git|\.idea)(/|$)|^(website-templates/README\.md|composer\.(json|lock)|\.gitignore)$#';
+// Not part of the package. A name with a dot in front never is.
+const LEFT_OUT = '#^(tools|docs|vendor|build|node_modules|languages/work)(/|$)|(^|/)\.|^(website-templates/README\.md|README\.md|composer\.(json|lock)|x)$#';
+
+// The settings application's source is needed only where the package is the one place to find it.
+const LEFT_OUT_FULL = '#^(src(/|$)|package(-lock)?\.json$|webpack\.config\.js$)#';
+
+// Plugin features by the rules of the WordPress.org directory, and a font without a free license.
+const LEFT_OUT_WPORG = '#^(child-theme(/|$)|assets/fonts/iransans-|inc/(Pwa|Updates)\.php$|inc/Settings/Scripts\.php$|inc/Templates/ProductImport\.php$|inc/Woo/Installments(Product)?\.php$)#';
 
 $root    = dirname( __DIR__ );
 $plugin  = dirname( $root, 2 ) . '/plugins/la24core';
@@ -30,6 +41,10 @@ $args    = array();
 foreach ( array_slice( $argv, 1 ) as $arg ) {
 	list( $name, $value )       = array_pad( explode( '=', ltrim( $arg, '-' ), 2 ), 2, true );
 	$args[ $name ] = $value;
+}
+$wporg = isset( $args['wporg'] );
+if ( $wporg ) {
+	$package = $root . '/build/' . THEME_SLUG . '.zip';
 }
 
 function fail( $message ) {
@@ -86,7 +101,7 @@ function write_manifest( $file, $data ) {
 	}
 }
 
-$manifests = array( $info . '/update.json', $info . '/update_fa_IR.json' );
+$manifests = $wporg ? array() : array( $info . '/update.json', $info . '/update_fa_IR.json' );
 foreach ( $manifests as $file ) {
 	if ( ! is_file( $file ) || ! isset( json_decode( file_get_contents( $file ), true )['update']['la24-core'] ) ) {
 		fail( 'Not a release manifest: ' . $file );
@@ -127,6 +142,17 @@ $version = style_header( $style, 'Version' );
 if ( strpos( file_get_contents( $root . '/functions.php' ), "'LOYALAXIS_VERSION', '$version'" ) === false ) {
 	fail( 'style.css and functions.php have different versions.' );
 }
+if ( preg_match( '/^Stable tag:\s*(\S+)/m', file_get_contents( $root . '/readme.txt' ), $m ) && $m[1] !== $version ) {
+	file_put_contents( $root . '/readme.txt', preg_replace( '/^(Stable tag:\s*)\S+/m', '${1}' . $version, file_get_contents( $root . '/readme.txt' ) ) );
+}
+
+if ( ( $args['build'] ?? '' ) !== '0' ) {
+	chdir( $root );
+	run( 'composer run-script build' );
+}
+if ( ! is_file( $root . '/assets/settings/settings.min.js' ) ) {
+	fail( 'The settings application is not built. Run `composer build`.' );
+}
 
 run( escapeshellarg( PHP_BINARY ) . ' ' . escapeshellarg( __DIR__ . '/make-pot.php' ) );
 run( escapeshellarg( PHP_BINARY ) . ' ' . escapeshellarg( __DIR__ . '/make-mo.php' ) );
@@ -134,9 +160,12 @@ run( escapeshellarg( PHP_BINARY ) . ' ' . escapeshellarg( __DIR__ . '/make-mo.ph
 // The minified copies are made outside the theme folder, so the working copy keeps using the sources.
 $work = sys_get_temp_dir() . '/loyalaxis-theme-' . getmypid();
 $files = array();
+if ( is_dir( $work ) ) {
+	fail( 'Left over from a build that stopped: ' . $work );
+}
 foreach ( new RecursiveIteratorIterator( new RecursiveDirectoryIterator( $root, FilesystemIterator::SKIP_DOTS ) ) as $file ) {
 	$path = str_replace( '\\', '/', substr( $file->getPathname(), strlen( $root ) + 1 ) );
-	if ( preg_match( LEFT_OUT, $path ) || strpos( $path, '.min.' ) !== false ) {
+	if ( preg_match( LEFT_OUT, $path ) || preg_match( $wporg ? LEFT_OUT_WPORG : LEFT_OUT_FULL, $path ) || preg_match( '#^assets/(css|js)/.*\.min\.#', $path ) ) {
 		continue;
 	}
 	$target = $work . '/' . $path;
@@ -144,9 +173,24 @@ foreach ( new RecursiveIteratorIterator( new RecursiveDirectoryIterator( $root, 
 		mkdir( dirname( $target ), 0777, true );
 	}
 	copy( $file->getPathname(), $target );
+	// The directory accepts one style of line endings per file.
+	if ( $wporg && preg_match( '/\.(php|css|js|json|txt|md|po|pot)$/', $path ) ) {
+		file_put_contents( $target, str_replace( "\r\n", "\n", file_get_contents( $target ) ) );
+	}
 }
-run( 'node ' . escapeshellarg( __DIR__ . '/minify.js' ) . ' ' . escapeshellarg( $work . '/assets' ) . ' ' . escapeshellarg( $plugin . '/node_modules' ) );
-if ( ( $args['protect'] ?? '' ) !== '0' ) {
+if ( $wporg ) {
+	$edition = file_get_contents( $work . '/inc/Edition.php' );
+	file_put_contents( $work . '/inc/Edition.php', str_replace( "NAME = 'full'", "NAME = 'wporg'", $edition, $changed ) );
+	if ( $changed !== 1 ) {
+		fail( 'inc/Edition.php does not name the edition.' );
+	}
+	// A plain picture of a website, 1200 x 900. The directory refuses artwork.
+	copy( __DIR__ . '/wporg/screenshot.png', $work . '/screenshot.png' );
+	// Only for copies that come from elsewhere.
+	file_put_contents( $work . '/style.css', preg_replace( '/^Update URI:.*\n/m', '', file_get_contents( $work . '/style.css' ) ) );
+}
+run( 'node ' . escapeshellarg( __DIR__ . '/minify.js' ) . ' ' . escapeshellarg( $work . '/assets' ) . ' ' . escapeshellarg( $root . '/node_modules' ) );
+if ( ! $wporg && ( $args['protect'] ?? '' ) === '1' ) {
 	run( escapeshellarg( PHP_BINARY ) . ' ' . escapeshellarg( __DIR__ . '/protect.php' ) . ' ' . escapeshellarg( $work ) );
 }
 
@@ -180,7 +224,9 @@ if ( $stray = stray_files( $package ) ) {
 	fail( 'Development files in the package: ' . implode( ', ', $stray ) );
 }
 
-require_once $plugin . '/tools/release/JalaliDate.php';
+if ( $manifests ) {
+	require_once $plugin . '/tools/release/JalaliDate.php';
+}
 $today = ( new DateTime( 'now', new DateTimeZone( 'Asia/Tehran' ) ) )->format( 'Y-m-d' );
 $hash  = hash_file( 'sha256', $package );
 foreach ( $manifests as $file ) {
@@ -206,4 +252,4 @@ foreach ( $manifests as $file ) {
 	write_manifest( $file, $data );
 }
 
-echo "loyalaxis.zip {$version}: " . count( $files ) . ' files, ' . round( filesize( $package ) / 1024 ) . " KB\n";
+echo ( $wporg ? 'build/' : '' ) . "loyalaxis.zip {$version}: " . count( $files ) . ' files, ' . round( filesize( $package ) / 1024 ) . " KB\n";

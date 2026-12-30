@@ -15,6 +15,9 @@ final class Library {
 
 	const META = '_loyalaxis_sections';
 
+	/** Setting of any section: the name a menu link such as #work jumps to. In Elementor it is the CSS ID of the container. */
+	const ANCHOR = '_anchor';
+
 	/** Sections that need the course styles and script. */
 	const COURSES = array( 'course-hero', 'courses', 'course-focus', 'course-player', 'learning-path' );
 
@@ -23,7 +26,7 @@ final class Library {
 	/** @return array<string,Section> */
 	public static function all(): array {
 		if ( self::$sections === null ) {
-			$classes = array( Hero::class, Features::class, Banners::class, Services::class, Steps::class, Stats::class, Team::class, Testimonials::class, Faq::class, Cta::class, Posts::class, Contact::class, Pricing::class, Text::class, Story::class, Timeline::class, Channels::class, Locations::class, PolicyHead::class, Policy::class, DataUse::class, Duo::class, Shipping::class, Payments::class, Corp\Hero::class, Corp\Clients::class, Corp\Services::class, Corp\Benefits::class, Corp\Explorer::class, Corp\Projects::class, Corp\Compare::class, Corp\Figures::class, Corp\Process::class, Corp\Quotes::class, Corp\Plans::class, Corp\Team::class, Corp\Faq::class, Corp\Cta::class );
+			$classes = array( Hero::class, Features::class, Banners::class, Services::class, Steps::class, Stats::class, Team::class, Testimonials::class, Faq::class, Cta::class, Posts::class, Contact::class, Pricing::class, Text::class, Story::class, Timeline::class, Channels::class, Locations::class, PolicyHead::class, Policy::class, DataUse::class, Duo::class, Shipping::class, Payments::class, Corp\Hero::class, Corp\Clients::class, Corp\Services::class, Corp\Benefits::class, Corp\Explorer::class, Corp\Projects::class, Corp\Compare::class, Corp\Figures::class, Corp\Process::class, Corp\Quotes::class, Corp\Plans::class, Corp\Team::class, Corp\Faq::class, Corp\Cta::class, Fx\Hero::class, Fx\Scene::class, Fx\Gallery::class, Fx\Stack::class, Fx\Marquee::class, Fx\Profile::class, Fx\Resume::class );
 			if ( class_exists( 'WooCommerce' ) ) {
 				$classes = array_merge( $classes, array( Categories::class, Products::class, Spotlight::class, CourseHero::class, Courses::class, CourseFocus::class, CoursePlayer::class, LearningPath::class ) );
 			}
@@ -79,7 +82,14 @@ final class Library {
 		foreach ( $list as $i => $row ) {
 			$section = self::get( (string) ( $row[0] ?? '' ) );
 			if ( $section ) {
-				$section->output( (array) ( $row[1] ?? array() ), $i === 0 );
+				$settings = (array) ( $row[1] ?? array() );
+				if ( empty( $settings[ self::ANCHOR ] ) ) {
+					$section->output( $settings, $i === 0 );
+					continue;
+				}
+				ob_start();
+				$section->output( $settings, $i === 0 );
+				echo preg_replace( '/<section /', '<section id="' . esc_attr( $settings[ self::ANCHOR ] ) . '" ', (string) ob_get_clean(), 1 ); // phpcs:ignore WordPress.Security.EscapeOutput
 			}
 		}
 	}

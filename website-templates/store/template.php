@@ -13,6 +13,8 @@ return array(
 	'name' => __( 'General store', 'loyalaxis' ),
 	'description' => __( 'Many kinds of products in one shop, with offers on the front page.', 'loyalaxis' ),
 	'type' => 'shop',
+	'for' => __( 'Shops with many categories', 'loyalaxis' ),
+	'features' => array( __( 'Large search in the header', 'loyalaxis' ), __( 'Offers and new products', 'loyalaxis' ), __( 'Trust badges in the footer', 'loyalaxis' ) ),
 	'about' => __( 'Write here what the shop sells, where the products come from, and who answers when a customer calls.', 'loyalaxis' ),
 	'settings' => array(
 		'palette_dark' => 'blue',

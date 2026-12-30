@@ -391,6 +391,8 @@ body:has(dialog[open]){overflow:hidden}
 @media (max-width:767px){
 	.la-bar{min-height:58px;gap:6px}
 	.la-logo img{max-height:44px;max-width:44vw}
+	.la-header .la-logo{flex:0 1 auto;min-width:0}
+	.la-header .la-logo-text{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 	:root{--la-float:80px}
 	.la-header-floating{padding-block:8px}
 	.la-header-floating .la-bar{padding-inline:8px}
@@ -437,6 +439,7 @@ body:has(dialog[open]){overflow:hidden}
 [dir="rtl"] .la-pager.is-next .la-icon,html:not([dir="rtl"]) .la-pager.is-prev .la-icon{transform:scaleX(-1)}
 .la-slider.is-row>.is-next{inset-inline-end:-14px}
 .la-slider.is-row>.is-prev{inset-inline-start:-14px}
+@media (max-width:767px){.la-slider.is-row>.is-next{inset-inline-end:0}.la-slider.is-row>.is-prev{inset-inline-start:0}}
 .la-slider.is-short>.la-pager{display:none}
 .la-dots{display:flex;align-items:center;justify-content:center;margin-top:10px}
 .la-dots button{display:grid;place-items:center;width:30px;height:32px;padding:0;border:0;background:none;color:var(--la-text)}

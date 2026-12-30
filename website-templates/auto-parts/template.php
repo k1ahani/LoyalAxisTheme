@@ -13,6 +13,8 @@ return array(
 	'name' => __( 'Auto parts', 'loyalaxis' ),
 	'description' => __( 'A parts shop where customers search by car, part name or part number.', 'loyalaxis' ),
 	'type' => 'shop',
+	'for' => __( 'Spare parts and accessories for cars', 'loyalaxis' ),
+	'features' => array( __( 'Large search in the header', 'loyalaxis' ), __( 'Category icons', 'loyalaxis' ), __( 'Sample products', 'loyalaxis' ) ),
 	'about' => __( 'Write here which car makes you cover, which brands you supply, and how long you have been in the trade.', 'loyalaxis' ),
 	'settings' => array(
 		'palette_dark' => 'corporate',

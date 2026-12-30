@@ -7,6 +7,7 @@
 
 namespace LoyalAxisTheme\Elementor\Widgets;
 
+use LoyalAxisTheme\Edition;
 use Elementor\Controls_Manager;
 use Elementor\Group_Control_Typography;
 use Elementor\Widget_Base;
@@ -438,7 +439,7 @@ class Product_Installments extends Part {
 	}
 
 	protected function render() {
-		if ( Installments::enabled() ) {
+		if ( Edition::full() && Installments::enabled() ) {
 			Installments::product();
 		}
 	}

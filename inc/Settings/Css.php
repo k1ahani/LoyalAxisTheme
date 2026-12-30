@@ -34,9 +34,8 @@ final class Css {
 		if ( $script === '' || Options::get( 'digits' ) !== 'local' ) {
 			return '';
 		}
-		$data = file_get_contents( LOYALAXIS_DIR . '/assets/fonts/digits-' . $script . '.woff' );
 
-		return $data ? '@font-face{font-family:"LA Digits";src:url(data:font/woff;base64,' . base64_encode( $data ) . ') format("woff");font-weight:100 900;unicode-range:U+30-39}' : '';
+		return '@font-face{font-family:"LA Digits";src:url("' . esc_url_raw( LOYALAXIS_URI . '/assets/fonts/digits-' . $script . '.woff' ) . '") format("woff");font-weight:100 900;font-display:swap;unicode-range:U+30-39}';
 	}
 
 	/**
@@ -77,6 +76,11 @@ final class Css {
 	}
 
 	/** @return array{face:string,stack:string,preload:string} */
+	/** IRANSans has a commercial license, so not every package of the theme contains it. */
+	public static function has_iransans(): bool {
+		return is_file( LOYALAXIS_DIR . '/assets/fonts/iransans-regular.woff2' );
+	}
+
 	public static function font(): array {
 		$system = 'system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",Tahoma,sans-serif';
 		$choice = Options::get( Theme::digits() !== '' ? 'font_fa' : 'font_latin' );
@@ -90,7 +94,7 @@ final class Css {
 
 			return array( 'face' => $face( 'Vazirmatn', $url, '100 900' ), 'stack' => 'Vazirmatn,' . $system, 'preload' => $url );
 		}
-		if ( $choice === 'iransans' ) {
+		if ( $choice === 'iransans' && self::has_iransans() ) {
 			$url = $dir . 'iransans-regular.woff2';
 
 			return array(
