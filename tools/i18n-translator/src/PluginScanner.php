@@ -65,11 +65,31 @@ final class PluginScanner
     public function scan(): array
     {
         $this->skippedDynamicCount = 0;
-        $results = [];
+        $results = $this->scanThemeHeader();
 
         foreach ($this->findFiles() as $file) {
             foreach ($this->scanFile($file) as $string) {
                 $results[] = $string;
+            }
+        }
+
+        return $results;
+    }
+
+    /**
+     * WordPress translates these style.css headers on the Themes screen.
+     *
+     * @return ScannedString[]
+     */
+    private function scanThemeHeader(): array
+    {
+        $path = $this->config->pluginPath() . '/style.css';
+        $css = is_file($path) ? (string) file_get_contents($path) : '';
+        $results = [];
+
+        foreach (['Theme Name', 'Description'] as $field) {
+            if (preg_match('/^' . $field . ':[ \t]*(\S.*?)\s*$/m', $css, $m)) {
+                $results[] = new ScannedString(null, $m[1], null, 'style.css', [$field . ' of the theme']);
             }
         }
 

@@ -78,9 +78,12 @@ final class PoGenerator
 
                 if ($merged->msgidPlural === null && $potEntry->msgidPlural !== null) {
                     $merged->msgidPlural = $potEntry->msgidPlural;
-                    if (count($merged->msgstr) < 2) {
-                        $merged->msgstr = array_pad($merged->msgstr, PluralForms::npluralsFor($languageCode), '');
-                    }
+                }
+
+                // A file from another tool can have fewer forms than the language needs;
+                // the missing ones become empty, so the entry counts as untranslated.
+                if ($merged->isPlural()) {
+                    $merged->msgstr = array_pad($merged->msgstr, PluralForms::npluralsFor($languageCode), '');
                 }
 
                 $po->addEntry($merged);

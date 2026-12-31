@@ -25,7 +25,7 @@ const THEME_SLUG   = 'loyalaxis';
 const MANIFEST_KEY = 'loyalaxis-theme';
 
 // Not part of the package. A name with a dot in front never is.
-const LEFT_OUT = '#^(tools|docs|vendor|build|node_modules|languages/work)(/|$)|(^|/)\.|^(website-templates/README\.md|README\.md|composer\.(json|lock)|x)$#';
+const LEFT_OUT = '#^(tools|docs|vendor|build|node_modules)(/|$)|^languages/.*\.(bak|csv|json|pending\.po)$|(^|/)\.|^(website-templates/README\.md|README\.md|composer\.(json|lock)|x)$#';
 
 // The settings application's source is needed only where the package is the one place to find it.
 const LEFT_OUT_FULL = '#^(src(/|$)|package(-lock)?\.json$|webpack\.config\.js$)#';
@@ -161,8 +161,10 @@ if ( ! is_file( $root . '/assets/settings/settings.min.js' ) ) {
 	fail( 'The settings application is not built. Run `composer build`.' );
 }
 
-run( escapeshellarg( PHP_BINARY ) . ' ' . escapeshellarg( __DIR__ . '/make-pot.php' ) );
-run( escapeshellarg( PHP_BINARY ) . ' ' . escapeshellarg( __DIR__ . '/make-mo.php' ) );
+// Without --keep-review, "compile" would take over translations nobody has reviewed yet.
+$translator = escapeshellarg( PHP_BINARY ) . ' ' . escapeshellarg( __DIR__ . '/i18n-translator/bin/translate' );
+run( $translator . ' po' );
+run( $translator . ' compile --keep-review' );
 
 // The minified copies are made outside the theme folder, so the working copy keeps using the sources.
 $work = sys_get_temp_dir() . '/loyalaxis-theme-' . getmypid();

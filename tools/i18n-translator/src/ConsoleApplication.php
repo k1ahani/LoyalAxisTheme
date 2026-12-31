@@ -84,7 +84,8 @@ final class ConsoleApplication
                 continue;
             }
 
-            $command ??= $arg;
+            // A second command is an error, not something to ignore: `translate compile` must not start a translation.
+            $command = $command === null ? $arg : "{$command} {$arg}";
         }
 
         return [$command, $options];
@@ -244,6 +245,11 @@ final class ConsoleApplication
 
             $this->reportMerge($lang, $result, $dryRun);
 
+            $awaiting = $force ? null : $this->awaitingReview($config, $lang, $po);
+            $awaitingPending = count(array_filter(
+                $awaiting?->entries() ?? [],
+                static fn (PoEntry $e) => (bool) $po->getEntry($e->key())?->needsTranslation()
+            ));
             $alreadyTranslated = count(array_filter(
                 $po->entries(),
                 static fn (PoEntry $e) => $e->isTranslated() && !$e->isFuzzy()
@@ -251,12 +257,32 @@ final class ConsoleApplication
 
             $row = [
                 'lang' => $lang, 'total' => $result->totalEntries, 'already' => $alreadyTranslated,
-                'translated' => 0, 'awaiting' => 0, 'pending' => $result->totalEntries - $alreadyTranslated,
-                'po' => $config->poPath($lang), 'mo' => null, 'csv' => null,
+                'translated' => 0, 'awaiting' => $awaitingPending,
+                'pending' => $result->totalEntries - $alreadyTranslated - $awaitingPending,
+                'po' => $config->poPath($lang), 'mo' => null,
+                'csv' => $awaiting !== null ? (new TranslationCsv($config))->reviewPath($lang) : null,
             ];
 
             if ($dryRun) {
                 $this->console->info("(dry-run) skipped Claude invocation for {$lang}.");
+                $summaryRows[] = $row;
+                continue;
+            }
+
+            if ($awaiting !== null && $autoApprove) {
+                // No review wanted: take over what waits for it instead of translating it again.
+                $this->mergeReviewCsv($config, $lang, $po, new TranslationCsv($config));
+                $po->save($config->poPath($lang));
+                (new MoCompiler($config))->compileLanguage($lang);
+                $awaiting = null;
+                $row['already'] += $awaitingPending;
+                $row['awaiting'] = 0;
+                $row['csv'] = null;
+                $row['mo'] = $config->moPath($lang);
+            }
+
+            if ($row['pending'] === 0 && !$force) {
+                $this->console->info("{$lang}: nothing new to translate, Claude was not invoked.");
                 $summaryRows[] = $row;
                 continue;
             }
@@ -272,13 +298,37 @@ final class ConsoleApplication
 
             $this->console->step("Invoking Claude AI CLI for {$lang}...");
 
-            $outcome = (new ClaudeTranslator($config))->translate($lang, $autoApprove, $this->sink());
+            $outcome = (new ClaudeTranslator($config))->translate($lang, $autoApprove, $this->sink(), awaiting: $awaiting);
             $summaryRows[] = $this->reportTranslation($config, $lang, $outcome, $autoApprove, $row);
         }
 
         $this->printSummary($strings, $scanner->getSkippedDynamicCount(), $pot->count(), $summaryRows);
 
         return 0;
+    }
+
+    /**
+     * The finished rows of the language's review CSV, or null. Rows that are
+     * still blank, or whose string is no longer in the source, are left out.
+     */
+    private function awaitingReview(Config $config, string $lang, PoFile $po): ?PoFile
+    {
+        $csv = new TranslationCsv($config);
+
+        if (!$csv->exists($lang)) {
+            return null;
+        }
+
+        $awaiting = PoFile::createEmpty();
+        $awaiting->headers = $po->headers;
+
+        foreach ($csv->import($lang)->entries() as $entry) {
+            if (!$entry->needsTranslation() && $po->getEntry($entry->key()) !== null) {
+                $awaiting->addEntry($entry);
+            }
+        }
+
+        return $awaiting->count() > 0 ? $awaiting : null;
     }
 
     private function sink(): callable
@@ -368,7 +418,8 @@ final class ConsoleApplication
                 $outcome['awaitingReview'],
                 $csv->reviewPath($lang)
             ));
-            $row['awaiting'] = $outcome['awaitingReview'];
+            $row['awaiting'] += $outcome['awaitingReview'];
+            $row['pending'] = max(0, $row['pending'] - $outcome['awaitingReview']);
             $row['csv'] = $csv->reviewPath($lang);
         }
 
@@ -503,6 +554,7 @@ final class ConsoleApplication
     private function commandCompile(Config $config, array $options, bool $mergeReviewed = true): int
     {
         $dryRun = !empty($options['dry-run']);
+        $mergeReviewed = $mergeReviewed && empty($options['keep-review']);
         $languages = $this->targetLanguages($config, $options);
         $compiler = new MoCompiler($config);
         $csv = new TranslationCsv($config);
@@ -923,7 +975,6 @@ final class ConsoleApplication
 
             Usage:
               php tools/i18n-translator/bin/translate <command> [options]
-              composer run i18n:<command> -- [options]
 
             Commands:
               scan        Scan the plugin source and report translatable strings found.
@@ -932,6 +983,7 @@ final class ConsoleApplication
               translate   po, then ask Claude AI CLI to fill in pending translations.
                           Exports the result to a "{po file}.review.csv" spreadsheet for
                           human review unless --auto-approve is given (see below).
+                          Finished rows of a CSV that still waits are not translated again.
               csv-export  Export every language's still-pending (untranslated/fuzzy)
                           entries straight from the master .po to a "{po file}.review.csv"
                           spreadsheet, without asking Claude. Used for fully manual
@@ -969,19 +1021,20 @@ final class ConsoleApplication
               --force              (csv-export) Regenerate the CSV even if one is already awaiting compile
               --mode=inline|file   (translate) inline: strings in the prompt, JSON answer, no tools
                                    (default, config: claude_mode); file: Claude edits the pending .po
+              --keep-review        (compile) Leave a review CSV alone and compile the .po as it is
               --no-claude          (all, terms) Skip the Claude translation step
               --verbose            (terms) List every entry that does not use the terminology
               --dry-run            Print what would happen without writing files or invoking Claude
 
             Typical AI-assisted review workflow:
-              composer i18n:translate   # scan, generate .po, ask Claude, export review CSV
+              composer translate          # scan, generate .po, ask Claude, export review CSV
               # ... open the CSV in a spreadsheet, review/edit translations ...
-              composer i18n:compile     # merge the reviewed CSV into .po, compile .mo
+              composer translate-compile  # merge the reviewed CSV into .po, compile .mo
 
             Typical fully-manual workflow (no Claude account needed):
-              composer run translate-manual-step1   # scan, generate .po, export review CSV
+              composer translate-manual   # scan, generate .po, export review CSV
               # ... open the CSV in a spreadsheet, fill in translations ...
-              composer run translate-manual-step2   # merge the CSV into .po, compile .mo
+              composer translate-compile  # merge the CSV into .po, compile .mo
             TXT);
 
         return 0;

@@ -211,7 +211,8 @@ More detailed guides are in [`docs/`](docs/README.md).
 
 ## Development setup
 
-You need PHP 7.4+, Composer, Node.js 18+ and a local WordPress.
+You need PHP 7.4+, Composer, Node.js 18+ and a local WordPress. The translation and release commands need PHP 8.1+ on the
+command line.
 
 ```bash
 cd wp-content/themes
@@ -252,7 +253,10 @@ the package, not into the source folder. `inc/Assets.php` decides which page loa
 | `composer wporg` | Builds `build/loyalaxis.zip` for WordPress.org |
 | `composer check` | Compares the update manifests with the package |
 | `composer i18n` | Collects the strings and compiles the translations |
-| `composer translate` | Translates missing strings; needs la24core beside the theme |
+| `composer translate` | Translates new and changed strings with Claude, into a review file |
+| `composer translate-manual` | Writes the untranslated strings to a review file, to fill in by hand |
+| `composer translate-compile` | Takes over the review files and compiles the translations |
+| `composer translate-status` | Counts translated, waiting and new strings; changes nothing |
 
 `composer release` writes to the folder `info/` in the WordPress root, where LoyalAxis keeps the files of its update server.
 Most contributors need only `composer build` and `composer wporg`.
@@ -266,17 +270,28 @@ The theme has two sets of texts.
 
 **PHP texts** (website, setting labels, templates) are in `languages/`, text domain `loyalaxis`.
 
-1. For a new language, copy `loyalaxis.pot` to `<locale>.po`, for example `de_DE.po`.
-2. Translate the `.po` file, for example with Poedit.
-3. Run `composer i18n`. It compiles the `.mo` files. After you change texts in the code, it also adds the new strings to
-   the `.pot` file and every `.po` file.
+1. For a new language, add its WordPress locale, for example `de_DE`, to `tools/i18n-translator/languages.txt`.
+2. Run `composer translate`. It needs the [Claude Code](https://claude.com/claude-code) command `claude`, signed in. Without it,
+   run `composer translate-manual` and fill in the `translation` columns yourself.
+3. Check the translations in `languages/<locale>.po.review.csv`. The file opens in Excel.
+4. Run `composer translate-compile`. It moves the translations to the `.po` file, compiles the `.mo` file and deletes the
+   review file.
+
+Repeat steps 2 to 4 after you change texts in the code. Only new and changed strings are translated: those with a translation in
+the `.po` file or in a review file are skipped. For one language, add `-- --lang=de_DE` to a command.
+
+You can also edit a `.po` file directly, for example with Poedit. Run `composer i18n` afterwards. It adds new strings, compiles
+the `.mo` files and leaves review files alone.
+
+More options are in [standards-and-release.md](docs/standards-and-release.md#text-and-translation).
 
 **Settings screen texts** are in `src/settings/locales/<language>.json`. The English text is the key.
 
 1. Copy `en.json` to `de.json` and translate the values. Keep placeholders such as `{{name}}`.
 2. Run `composer build`.
 
-English, Persian and Arabic are included. The PHP texts of the Arabic translation are not complete yet.
+English, Persian and Arabic are included. The PHP texts of the Arabic translation are not complete yet:
+most of them wait for review in `languages/ar.po.review.csv`.
 
 ## Extending the theme
 

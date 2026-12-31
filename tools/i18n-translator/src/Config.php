@@ -78,6 +78,7 @@ final class Config
             'languages_file' => $toolRoot . '/languages.txt',
             'output_dir' => $pluginRoot . '/languages',
             'pot_filename' => null,
+            'catalog_filename' => '{domain}-{locale}', // .po/.mo base name; a theme needs '{locale}'
             'scan_extensions' => ['php'],
             'scan_exclude_dirs' => [
                 '.git', 'vendor', 'node_modules', 'tests', 'dist', 'build',
@@ -190,12 +191,17 @@ final class Config
 
     public function poPath(string $languageCode): string
     {
-        return rtrim($this->outputDir(), '/\\') . '/' . $this->textDomain() . '-' . $languageCode . '.po';
+        return rtrim($this->outputDir(), '/\\') . '/' . $this->catalogName($languageCode) . '.po';
     }
 
     public function moPath(string $languageCode): string
     {
-        return rtrim($this->outputDir(), '/\\') . '/' . $this->textDomain() . '-' . $languageCode . '.mo';
+        return rtrim($this->outputDir(), '/\\') . '/' . $this->catalogName($languageCode) . '.mo';
+    }
+
+    private function catalogName(string $languageCode): string
+    {
+        return strtr((string) $this->values['catalog_filename'], ['{domain}' => $this->textDomain(), '{locale}' => $languageCode]);
     }
 
     /**
@@ -417,7 +423,7 @@ final class Config
     {
         $dir = $this->glossaryReferenceDir();
 
-        return $dir !== null ? rtrim($dir, '/\\') . '/' . $this->textDomain() . '-' . $languageCode . '.po' : null;
+        return $dir !== null ? rtrim($dir, '/\\') . '/' . $this->catalogName($languageCode) . '.po' : null;
     }
 
     /** @return string[] Globs, relative to plugin_path, of folders holding en.json + {lang}.json files. */

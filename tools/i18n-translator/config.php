@@ -13,10 +13,11 @@ return [
     'project_name'    => 'LoyalAxis',
     'project_version' => $version[1] ?? '',
 
-    'languages_file'  => dirname(__DIR__) . '/languages.txt',
-    // Files here are named loyalaxis-<locale>.po; WordPress loads languages/<locale>.mo.
-    'output_dir'      => $root . '/languages/work',
-    'terminology_dir' => __DIR__ . '/terminology',
+    'languages_file'   => __DIR__ . '/languages.txt',
+    'output_dir'       => $root . '/languages',
+    // WordPress loads languages/<locale>.mo in a theme, without the text domain in the name.
+    'catalog_filename' => '{locale}',
+    'terminology_dir'  => __DIR__ . '/terminology',
 
     'scan_extensions'   => ['php'],
     'scan_exclude_dirs' => ['.git', 'vendor', 'node_modules', 'build', 'tools', 'docs', 'languages', 'assets', 'child-theme'],

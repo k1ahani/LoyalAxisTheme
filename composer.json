@@ -15,18 +15,27 @@
         "wporg": "@php tools/release.php wporg",
         "check": "@php tools/release.php check",
         "i18n": [
-            "@php tools/make-pot.php",
-            "@php tools/make-mo.php"
+            "@php tools/i18n-translator/bin/translate po",
+            "@php tools/i18n-translator/bin/translate compile --keep-review"
         ],
-        "translate": "@php tools/translate.php"
+        "translate": "@php tools/i18n-translator/bin/translate translate",
+        "translate-status": "@php tools/i18n-translator/bin/translate translate --dry-run",
+        "translate-manual": [
+            "@php tools/i18n-translator/bin/translate po",
+            "@php tools/i18n-translator/bin/translate csv-export"
+        ],
+        "translate-compile": "@php tools/i18n-translator/bin/translate compile"
     },
     "scripts-descriptions": {
         "build": "Install the npm packages and build the settings application",
         "release": "Build info/themes/loyalaxis.zip and publish its version in the update manifests",
         "wporg": "Build build/loyalaxis.zip for the WordPress.org theme directory",
         "check": "Compare the update manifests with the built package",
-        "i18n": "Collect the strings and compile the translations",
-        "translate": "Translate the missing strings with la24core's i18n translator"
+        "i18n": "Collect the strings and compile the translations, without taking over a review file",
+        "translate": "Translate new and changed strings with Claude and write them to a review file",
+        "translate-status": "Count translated, waiting and new strings; changes nothing",
+        "translate-manual": "Write the untranslated strings to a review file to fill in by hand",
+        "translate-compile": "Take over the review files and compile the translations"
     },
     "config": {
         "process-timeout": 0

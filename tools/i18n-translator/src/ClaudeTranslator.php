@@ -346,6 +346,9 @@ final class ClaudeTranslator
      * entries from a translation memory and save the .po); $afterBatch runs
      * after each auto-approved batch is merged.
      *
+     * $awaiting holds finished translations of an earlier run that still wait
+     * for review: they are not sent again and are kept in the result.
+     *
      * @return array{
      *     invoked: bool,
      *     pendingBefore: int,
@@ -366,12 +369,13 @@ final class ClaudeTranslator
         bool $autoApprove = false,
         ?callable $outputSink = null,
         ?callable $beforeBatch = null,
-        ?callable $afterBatch = null
+        ?callable $afterBatch = null,
+        ?PoFile $awaiting = null
     ): array {
         $batchSize = $this->config->translateBatchSize();
         $tempPath = $this->config->poPath($languageCode) . '.pending.po';
-        $combined = null;
-        $skipKeys = [];
+        $combined = $awaiting;
+        $skipKeys = array_fill_keys(array_map(static fn (PoEntry $e) => $e->key(), $awaiting?->entries() ?? []), true);
         $outcome = [
             'invoked' => false, 'pendingBefore' => 0, 'awaitingReview' => 0, 'tempPath' => null,
             'glossaryTerms' => 0, 'batches' => 0, 'applied' => false, 'translated' => 0,
@@ -452,7 +456,7 @@ final class ClaudeTranslator
             }
         }
 
-        if ($combined !== null) {
+        if ($combined !== null && $outcome['awaitingReview'] > 0) {
             $combined->save($tempPath);
             $outcome['tempPath'] = $tempPath;
         }

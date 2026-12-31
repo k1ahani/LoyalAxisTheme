@@ -26,13 +26,34 @@ has placeholders.
 
 ```
 composer i18n                          # collects the strings, updates and compiles languages/*.po
-composer translate -- --lang=fa_IR     # translates missing strings with la24core's i18n translator
-composer translate -- compile          # takes over the reviewed CSV file
+composer translate-status              # counts translated, waiting and new strings; changes nothing
+composer translate                     # translates new and changed strings, into a review file
+composer translate-manual              # the same review file, with empty translations to fill in
+composer translate-compile             # takes over the review files and compiles
 ```
 
-`composer translate` needs a development copy of la24core beside the theme and an AI provider set up for
-its translator. To start a language, add its locale to `tools/languages.txt` and run
-`composer translate -- po`.
+The translator is in `tools/i18n-translator/`. It needs PHP 8.1 or newer, and `composer translate` also needs
+the Claude Code command `claude`, signed in. la24core is not needed.
+
+- `config.php` has the settings, `languages.txt` the locales. To start a language, add its locale there and
+  run `composer translate`.
+- `terminology/<locale>.json` has the fixed terms. Every translation is asked to use them.
+- The review file is `languages/<locale>.po.review.csv`. Its finished rows are not translated again, so
+  `composer translate` can run several times before `composer translate-compile`. Empty rows are.
+- A changed English text is a new string. The translation of the old text stays at the end of the `.po` file as
+  an obsolete entry.
+- `composer i18n` and `composer release` do not take over a review file.
+
+Options go after `--`, for example `composer translate -- --lang=ar`:
+
+| Option | Result |
+|---|---|
+| `--lang=ar,fa_IR` | Only these languages |
+| `--max-batches=1` | Stops after one batch of 200 strings; run it again to continue |
+| `--auto-approve` | Without review: takes over a waiting review file, translates the rest and compiles |
+| `--force` | Translates every string again and replaces a waiting review file |
+
+`php tools/i18n-translator/bin/translate help` lists all commands.
 
 ## Before a release
 

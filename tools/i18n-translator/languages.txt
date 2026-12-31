@@ -1,0 +1,3 @@
+# WordPress locales to translate, one per line. Add one to start a new language.
+fa_IR
+ar
