@@ -140,7 +140,7 @@ if ( ! empty( $args['version'] ) ) {
 	if ( ! preg_match( '/^\d+\.\d+\.\d+$/', $new ) || version_compare( $new, style_header( $style, 'Version' ), '<' ) ) {
 		fail( 'The version must look like 1.2.3 and must not be lower than the current one.' );
 	}
-	$style = preg_replace( '/^(Version:\s*).+?$/m', '${1}' . $new, $style );
+	$style = preg_replace( '/^(Version:\s*)\S+/m', '${1}' . $new, $style );
 	file_put_contents( $root . '/style.css', $style );
 	$functions = file_get_contents( $root . '/functions.php' );
 	file_put_contents( $root . '/functions.php', preg_replace( "/(LOYALAXIS_VERSION', ')[^']+/", '${1}' . $new, $functions ) );
