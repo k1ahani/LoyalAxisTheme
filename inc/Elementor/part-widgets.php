@@ -31,7 +31,10 @@ abstract class Part extends Widget_Base {
 	public static function classes(): array {
 		$classes = array( Header_Design::class, Footer_Design::class, Logo::class, Menu::class, Search_Box::class, Account_Link::class, Phone_Link::class, Contact_List::class, Social_Links::class, Breadcrumb::class, Scheme_Switch::class, Newsletter::class, Trust_Badges::class, Copyright_Line::class, Tagline::class, Post_List::class, Post_Page::class );
 		if ( class_exists( 'WooCommerce' ) ) {
-			$classes = array_merge( $classes, array( Cart_Link::class, Product_Archive::class, Product_Page::class, Product_Installments::class ) );
+			$classes = array_merge( $classes, array( Cart_Link::class, Product_Archive::class, Product_Page::class ) );
+			if ( Edition::full() ) {
+				$classes[] = Product_Installments::class;
+			}
 		}
 
 		return $classes;

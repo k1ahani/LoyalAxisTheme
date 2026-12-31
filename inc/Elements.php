@@ -116,17 +116,33 @@ final class Elements {
 	}
 
 	public static function search( string $id = 'la-search' ): void {
-		$scope = Options::get( 'search_scope' ) === 'product' && class_exists( 'WooCommerce' ) ? 'product' : '';
-		?>
-		<form class="la-search" role="search" method="get" action="<?php echo esc_url( home_url( '/' ) ); ?>" data-la-search>
-			<label class="screen-reader-text" for="<?php echo esc_attr( $id ); ?>"><?php esc_html_e( 'Search', 'loyalaxis' ); ?></label>
-			<?php echo Icons::get( 'search', 20 ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
-			<input id="<?php echo esc_attr( $id ); ?>" type="search" name="s" value="<?php echo esc_attr( get_search_query( false ) ); ?>" placeholder="<?php echo esc_attr( $scope ? __( 'Search products, brands and categories', 'loyalaxis' ) : __( 'Search', 'loyalaxis' ) ); ?>" autocomplete="off" enterkeyhint="search">
-			<?php if ( $scope ) : ?>
-				<input type="hidden" name="post_type" value="product">
-			<?php endif; ?>
-		</form>
-		<?php
+		get_search_form( array( 'loyalaxis_id' => $id ) );
+	}
+
+	/** The about text of the footer. */
+	public static function about(): void {
+		$text = (string) Options::get( 'footer_about' );
+		if ( $text !== '' ) {
+			$align = (string) Options::get( 'footer_about_align' );
+			echo '<p' . ( $align !== '' ? ' class="is-' . esc_attr( $align ) . '"' : '' ) . '>' . nl2br( esc_html( $text ) ) . '</p>';
+		}
+	}
+
+	/** The slogan above the footer. */
+	public static function slogan(): void {
+		$text = trim( (string) Options::get( 'slogan_text' ) );
+		if ( $text === '' ) {
+			return;
+		}
+		$class = 'la-slogan is-' . Options::get( 'slogan_align' ) . ' font-' . Options::get( 'slogan_font' ) . ' color-' . Options::get( 'slogan_color' ) . ( Options::get( 'slogan_italic' ) ? ' is-italic' : '' );
+		$html  = esc_html( $text );
+		if ( Options::get( 'slogan_line' ) ) {
+			$class .= ' line-' . Options::get( 'slogan_line_style' ) . ' line-color-' . Options::get( 'slogan_line_color' );
+			$mark   = esc_html( trim( (string) Options::get( 'slogan_mark' ) ) );
+			$at     = $mark !== '' ? strpos( $html, $mark ) : false;
+			$html   = $at === false ? '<span class="la-slogan-mark">' . $html . '</span>' : substr( $html, 0, $at ) . '<span class="la-slogan-mark">' . $mark . '</span>' . substr( $html, $at + strlen( $mark ) );
+		}
+		echo '<section class="' . esc_attr( $class ) . '" aria-label="' . esc_attr__( 'Slogan', 'loyalaxis' ) . '"><div class="la-container"><p>' . nl2br( $html ) . '</p></div></section>'; // phpcs:ignore WordPress.Security.EscapeOutput -- escaped above
 	}
 
 	public static function has_cart(): bool {
@@ -261,7 +277,7 @@ final class Elements {
 
 	public static function copyright(): void {
 		$text = (string) Options::get( 'footer_copyright' );
-		echo '<p class="la-copyright">' . esc_html( $text !== '' ? $text : '© ' . wp_date( 'Y' ) . ' ' . get_bloginfo( 'name' ) ) . '</p>';
+		echo '<p class="la-copyright">' . esc_html( $text !== '' ? $text : '© ' . Dates::year() . ' ' . get_bloginfo( 'name' ) ) . '</p>';
 	}
 
 	/** Bottom navigation bar on phones. */

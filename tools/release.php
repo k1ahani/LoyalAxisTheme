@@ -30,8 +30,8 @@ const LEFT_OUT = '#^(tools|docs|vendor|build|node_modules|languages/work)(/|$)|(
 // The settings application's source is needed only where the package is the one place to find it.
 const LEFT_OUT_FULL = '#^(src(/|$)|package(-lock)?\.json$|webpack\.config\.js$)#';
 
-// Plugin features by the rules of the WordPress.org directory, and a font without a free license.
-const LEFT_OUT_WPORG = '#^(child-theme(/|$)|assets/fonts/iransans-|inc/(Pwa|Updates)\.php$|inc/Settings/Scripts\.php$|inc/Templates/ProductImport\.php$|inc/Woo/Installments(Product)?\.php$)#';
+// Plugin features by the rules of the WordPress.org directory, and what only LoyalAxis ERP uses.
+const LEFT_OUT_WPORG = '#^(child-theme(/|$)|la24(woopanel)?-page\.php$|assets/img/pay(/|$)|inc/(Pwa|SeoData|Updates)\.php$|inc/Settings/Scripts\.php$|inc/Templates/ProductImport\.php$|inc/Woo/Installments(Product)?\.php$|src/settings/(Promo|Snippets)\.js$)#';
 
 $root    = dirname( __DIR__ );
 $plugin  = dirname( $root, 2 ) . '/plugins/la24core';
@@ -50,6 +50,13 @@ if ( $wporg ) {
 function fail( $message ) {
 	fwrite( STDERR, $message . "\n" );
 	exit( 1 );
+}
+
+/** Texts of the settings application, as arguments of t(). */
+function app_texts( $files ) {
+	preg_match_all( "/\bt\(\s*'((?:[^'\\\\]|\\\\.)*)'/", implode( "\n", array_map( 'file_get_contents', $files ) ), $m );
+
+	return array_map( 'stripslashes', $m[1] );
 }
 
 function run( $command ) {
@@ -183,6 +190,18 @@ if ( $wporg ) {
 	file_put_contents( $work . '/inc/Edition.php', str_replace( "NAME = 'full'", "NAME = 'wporg'", $edition, $changed ) );
 	if ( $changed !== 1 ) {
 		fail( 'inc/Edition.php does not name the edition.' );
+	}
+	// The settings application without the parts of the full edition and without their texts.
+	$app  = glob( $root . '/src/settings/*.js' );
+	$kept = glob( $work . '/src/settings/*.js' );
+	$only = array_diff( app_texts( array_filter( $app, static function ( $file ) use ( $work ) {
+		return ! is_file( $work . '/src/settings/' . basename( $file ) );
+	} ) ), app_texts( $kept ) );
+	foreach ( glob( $work . '/src/settings/locales/*.json' ) as $file ) {
+		file_put_contents( $file, json_encode( array_diff_key( json_decode( file_get_contents( $file ), true ), array_flip( $only ) ), JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES ) . "\n" );
+	}
+	foreach ( array( 'development', 'production' ) as $mode ) {
+		run( 'node ' . escapeshellarg( $root . '/node_modules/webpack/bin/webpack.js' ) . ' --config ' . escapeshellarg( $root . '/webpack.config.js' ) . ' --mode ' . $mode . ' --stats errors-only --env source=' . escapeshellarg( $work . '/src/settings' ) . ' --output-path ' . escapeshellarg( $work . '/assets/settings' ) );
 	}
 	// A plain picture of a website, 1200 x 900. The directory refuses artwork.
 	copy( __DIR__ . '/wporg/screenshot.png', $work . '/screenshot.png' );

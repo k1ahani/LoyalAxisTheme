@@ -2,6 +2,8 @@
 
 namespace LoyalAxisTheme\Settings;
 
+use LoyalAxisTheme\Templates\Importer;
+
 defined( 'ABSPATH' ) || exit;
 
 /**
@@ -88,7 +90,8 @@ final class Options {
 		$defaults = Schema::defaults();
 		$values   = array_diff_key( $values, CoreOptions::fields() );
 		// Settings that are not offered right now, such as those of a deactivated plugin, stay as they were.
-		$changed  = $values ? array_diff_key( (array) get_option( self::OPTION, array() ), $defaults ) : array();
+		$stored   = (array) get_option( self::OPTION, array() );
+		$changed  = $values ? array_diff_key( $stored, $defaults ) : array_intersect_key( $stored, array( Importer::STATE => 1 ) );
 		foreach ( $values as $key => $value ) {
 			if ( ! array_key_exists( $key, $defaults ) || $value !== $defaults[ $key ] ) {
 				$changed[ $key ] = $value;

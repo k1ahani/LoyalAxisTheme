@@ -92,13 +92,9 @@ final class Preview {
 	private static function isolate(): void {
 		defined( 'DONOTCACHEPAGE' ) || define( 'DONOTCACHEPAGE', true );
 		nocache_headers();
-		// The frame in the settings shows the page as visitors see it.
-		add_filter( 'show_admin_bar', array( __CLASS__, 'without_admin_bar' ) );
+		// The page is shown in a frame of the settings screen, and WordPress prints no toolbar in frames.
+		defined( 'IFRAME_REQUEST' ) || define( 'IFRAME_REQUEST', true );
 		add_filter( 'wp_robots', 'wp_robots_no_robots' );
-	}
-
-	public static function without_admin_bar(): bool {
-		return false;
 	}
 
 	public static function section_url( string $id ): string {

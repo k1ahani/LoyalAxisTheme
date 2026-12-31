@@ -26,6 +26,8 @@ final class CoreOptions {
 			$value = self::raw( $field['option'] );
 			if ( $field['type'] === 'media' ) {
 				$values[ $key ] = self::media( (int) $value );
+			} elseif ( $field['type'] === 'number' ) {
+				$values[ $key ] = (int) $value;
 			} elseif ( is_array( $field['default'] ) ) {
 				$values[ $key ] = is_array( $value ) ? $value : $field['default'];
 			} else {
@@ -85,7 +87,7 @@ final class CoreOptions {
 			if ( $field['type'] === 'snippets' ) {
 				continue;
 			}
-			$value = $field['type'] === 'media' ? $value['id'] : esc_html( $value );
+			$value = $field['type'] === 'media' ? $value['id'] : esc_html( (string) $value );
 			add_filter( 'pre_option_' . $field['option'], static function () use ( $value ) {
 				return $value;
 			}, 99 );

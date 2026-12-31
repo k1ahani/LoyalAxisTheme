@@ -262,7 +262,36 @@ body:has(dialog[open]){overflow:hidden}
 .la-footer a:hover{text-decoration:underline}
 .la-footer-cols{display:grid;grid-template-columns:1.6fr 1fr 1fr 1.4fr;gap:32px}
 .la-footer-about p{margin:14px 0;opacity:.8}
-.la-footer-about p:empty{display:none}
+.la-footer-about p.is-start{text-align:start}
+.la-footer-about p.is-center{text-align:center}
+/* The last line keeps the direction of the language. */
+.la-footer-about p.is-justify{text-align:justify;text-align-last:start;text-justify:inter-word;hyphens:auto}
+
+/* Slogan above the footer. Left and right are the sides of the screen in every language. */
+.la-slogan{--line:var(--la-accent);padding-block:clamp(40px,6vw,88px);overflow:hidden}
+.la-slogan p{margin:0;font-size:clamp(1.35rem,calc(var(--la-slogan-size)*.42 + 2.2vw),var(--la-slogan-size));font-weight:var(--la-slogan-weight);line-height:1.35;letter-spacing:-.015em;text-wrap:balance}
+.la-slogan p:is(:lang(fa),:lang(ar),:lang(ur),:lang(ckb)){line-height:1.7;letter-spacing:0}
+.la-slogan.is-left{text-align:left}
+.la-slogan.is-center{text-align:center}
+.la-slogan.is-right{text-align:right}
+.la-slogan.is-italic{font-style:italic}
+.la-slogan.font-archivo{font-family:Archivo,var(--la-font)}
+.la-slogan.font-serif{font-family:Charter,"Bitstream Charter","Sitka Text",Cambria,Georgia,var(--la-font)}
+.la-slogan.color-primary{color:var(--la-primary)}
+.la-slogan.line-color-primary{--line:var(--la-primary)}
+.la-slogan.line-color-text{--line:var(--la-text)}
+.la-slogan-mark{text-decoration-line:underline;text-decoration-color:var(--line);text-decoration-thickness:var(--la-slogan-line);text-underline-offset:var(--la-slogan-gap);text-decoration-skip-ink:none}
+.line-wavy .la-slogan-mark{text-decoration-style:wavy}
+.line-double .la-slogan-mark{text-decoration-style:double}
+.line-dashed .la-slogan-mark{text-decoration-style:dashed}
+.line-dotted .la-slogan-mark{text-decoration-style:dotted}
+.line-marker .la-slogan-mark{padding-inline:.12em;text-decoration:none;background:linear-gradient(color-mix(in srgb,var(--line) 45%,transparent) 0 0) 0 88%/100% calc(var(--la-slogan-line)*2) no-repeat;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+@supports (background-clip:text){
+	.la-slogan.color-gradient p{width:fit-content;max-width:100%;background:linear-gradient(100deg,var(--la-primary),var(--la-secondary));background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+	.la-slogan.color-gradient.is-center p{margin-inline:auto}
+	.la-slogan.color-gradient.is-right p{margin-left:auto;margin-right:0}
+	.la-slogan.color-gradient.is-left p{margin-left:0;margin-right:auto}
+}
 .la-footer-menu li{padding-block:4px}
 .la-footer-menu a{opacity:.85}
 .la-footer-contact{list-style:none;margin:0;padding:0}
@@ -327,18 +356,43 @@ body:has(dialog[open]){overflow:hidden}
 .wp-caption{max-width:100%}
 .wp-caption-text,figcaption{font-size:.86rem;color:var(--la-muted);text-align:center;margin-top:.5em}
 .la-tags a{display:inline-block;padding:.2em .9em;margin-inline-end:.3em;background:var(--la-surface);border-radius:99px;font-size:.88rem;text-decoration:none}
-.la-posts{display:grid;gap:24px}
-.la-posts-grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr))}
-.la-post{min-width:0}
-.la-post-media img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:var(--la-radius)}
-.la-post-body{padding-top:12px}
-.la-post-title{font-size:1.08rem;margin-bottom:.25em}
+.la-list-head{margin-bottom:clamp(24px,3.4vw,44px)}
+.la-list-head h1{font-size:clamp(1.8rem,1.3rem + 2.2vw,3rem);line-height:1.25}
+.la-list-head .la-lead{max-width:68ch;color:var(--la-muted)}
+.la-posts{display:grid;gap:clamp(18px,2vw,28px)}
+/* At most --la-post-cols columns, and fewer where a card would get narrower than 250px. */
+.la-posts-grid{--gap:clamp(18px,2vw,28px);grid-template-columns:repeat(auto-fill,minmax(min(100%,max(250px,(100% - (var(--la-post-cols,3) - 1)*var(--gap))/var(--la-post-cols,3))),1fr))}
+.la-post{display:flex;flex-direction:column;min-width:0;overflow:hidden;border:1px solid var(--la-line);border-radius:calc(var(--la-radius)*1.2);background:var(--la-card);transition:border-color .2s,box-shadow .2s,transform .2s}
+.la-post:hover{border-color:color-mix(in srgb,var(--la-primary) 40%,var(--la-line));box-shadow:0 14px 34px -18px rgb(0 0 0/.35);transform:translateY(-3px)}
+.la-post:focus-within{border-color:var(--la-primary)}
+.la-post-media{display:grid;place-items:center;flex:none;aspect-ratio:16/10;overflow:hidden;background:linear-gradient(135deg,color-mix(in srgb,var(--la-primary) 16%,var(--la-surface)),color-mix(in srgb,var(--la-accent) 16%,var(--la-surface)));color:color-mix(in srgb,var(--la-primary) 55%,var(--la-surface))}
+.la-post-media img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.la-post:hover .la-post-media img{transform:scale(1.04)}
+.la-post-body{display:flex;flex:1;flex-direction:column;align-items:flex-start;gap:10px;padding:clamp(16px,1.6vw,22px)}
+.la-post-body>*{margin:0}
+.la-post-cats{display:flex;flex-wrap:wrap;gap:6px}
+.la-post-cats a{padding:.15em .85em;border-radius:99px;background:color-mix(in srgb,var(--la-primary) 11%,var(--la-card));color:var(--la-text);font-size:.8rem;font-weight:600;text-decoration:none}
+.la-post-cats a:hover{background:var(--la-primary);color:var(--la-primary-ink)}
+.la-post-title{font-size:1.16rem;line-height:1.5}
 .la-post-title a{color:inherit;text-decoration:none}
 .la-post-title a:hover{color:var(--la-primary)}
-.la-post-body>p:last-child{margin:.5em 0 0;color:var(--la-muted);font-size:.94rem}
-.la-posts-list .la-post{display:grid;grid-template-columns:260px 1fr;gap:22px;align-items:start;padding-bottom:24px;border-bottom:1px solid var(--la-line)}
-.la-posts-list .la-post:not(.has-post-thumbnail){grid-template-columns:1fr}
-.la-posts-list .la-post-body{padding:0}
+.la-post-text{color:var(--la-muted);font-size:.95rem}
+.la-post-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;width:100%;margin-top:auto;padding-top:8px}
+.la-post-foot .la-meta{font-size:.84rem}
+.la-post-more{display:inline-flex;align-items:center;gap:5px;font-size:.9rem;font-weight:700;text-decoration:none}
+.la-post-more:not(.la-btn):hover{text-decoration:underline}
+.la-post-more.la-btn{min-height:40px;padding-block:.3em}
+.la-post.sticky{border-color:color-mix(in srgb,var(--la-primary) 45%,var(--la-line))}
+.la-posts-grid .la-post.is-featured{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
+.la-post.is-featured .la-post-media{height:100%;aspect-ratio:16/9}
+.la-post.is-featured .la-post-body{justify-content:center;gap:14px;padding:clamp(20px,3.4vw,46px)}
+.la-post.is-featured .la-post-title{font-size:clamp(1.3rem,1rem + 1.3vw,2rem);line-height:1.4}
+.la-post.is-featured .la-post-foot{margin-top:6px}
+.la-post.is-featured.has-no-media{grid-template-columns:1fr}
+.la-posts-list .la-post{display:grid;grid-template-columns:minmax(200px,32%) minmax(0,1fr)}
+.la-posts-list .la-post.has-no-media{grid-template-columns:1fr}
+.la-posts-list .la-post-media{height:100%}
+@media (prefers-reduced-motion:reduce){.la-post,.la-post-media img{transition:none}.la-post:hover,.la-post:hover .la-post-media img{transform:none}}
 .la-page[class*="has-sidebar"]{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:40px}
 .la-page.has-sidebar-start .la-sidebar{order:-1}
 .la-page.has-sidebar-start{grid-template-columns:290px minmax(0,1fr)}
@@ -401,9 +455,11 @@ body:has(dialog[open]){overflow:hidden}
 	.la-mobile-search .la-search{max-width:none}
 	.la-footer-cols{gap:24px}
 	.la-footer-cols>:first-child,.la-footer-cols>:last-child{grid-column:1/-1}
-	.la-posts-list .la-post{grid-template-columns:110px 1fr;gap:14px}
-	.la-posts-list .la-post-body>p:last-child{display:none}
-	.la-posts-list .la-post-media img{aspect-ratio:1}
+	.la-posts-grid .la-post.is-featured{display:flex}
+	.la-post.is-featured .la-post-media{height:auto;aspect-ratio:16/10}
+	.la-posts-list .la-post:not(.has-no-media){grid-template-columns:116px minmax(0,1fr)}
+	.la-posts-list .la-post-body{padding:12px 14px}
+	.la-posts-list .la-post-text,.la-posts-list .la-post-more{display:none}
 	.has-la-bottom-nav{padding-bottom:calc(62px + env(safe-area-inset-bottom))}
 	.has-la-bottom-nav .la-header .la-cart,.has-la-bottom-nav .la-header .la-account{display:none}
 	.la-bottom-nav{position:fixed;inset-block-end:0;inset-inline:0;z-index:55;display:flex;padding-bottom:env(safe-area-inset-bottom);background:var(--la-card);border-top:1px solid var(--la-line)}

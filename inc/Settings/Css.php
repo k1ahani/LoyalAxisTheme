@@ -22,7 +22,7 @@ final class Css {
 		$digits = self::digits();
 		$stack  = ( $digits !== '' ? '"LA Digits",' : '' ) . $font['stack'];
 
-		return $digits . $font['face'] . ':root{' . $rules . '--la-font:' . $stack . '}' . Palettes::css() . self::elementor() . trim( (string) Options::get( 'custom_css' ) );
+		return $digits . $font['face'] . self::slogan_font( $font['face'] ) . ':root{' . $rules . '--la-font:' . $stack . '}' . Palettes::css() . self::elementor() . trim( (string) Options::get( 'custom_css' ) );
 	}
 
 	/**
@@ -63,6 +63,15 @@ final class Css {
 		return $rules === '' ? '' : 'body[class*="elementor-kit-"]{' . $rules . '}';
 	}
 
+	/** Archivo for the slogan, unless the whole website uses it already. */
+	private static function slogan_font( string $loaded ): string {
+		if ( Options::get( 'slogan_font' ) !== 'archivo' || trim( (string) Options::get( 'slogan_text' ) ) === '' || strpos( $loaded, '"Archivo"' ) !== false ) {
+			return '';
+		}
+
+		return self::archivo()['face'];
+	}
+
 	/** Style attribute of a panel in a color of its own, with a text color that is readable on it. */
 	public static function panel( string $color ): string {
 		$color = sanitize_hex_color( $color );
@@ -75,51 +84,48 @@ final class Css {
 		return Palettes::ink( $hex );
 	}
 
-	/** @return array{face:string,stack:string,preload:string} */
-	/** IRANSans has a commercial license, so not every package of the theme contains it. */
-	public static function has_iransans(): bool {
-		return is_file( LOYALAXIS_DIR . '/assets/fonts/iransans-regular.woff2' );
+	private static function face( string $family, string $url, string $weight ): string {
+		return '@font-face{font-family:"' . $family . '";src:url("' . esc_url_raw( $url ) . '") format("woff2");font-weight:' . $weight . ';font-style:normal;font-display:swap}';
 	}
 
+	/** @return array{face:string,stack:string,preload:string} */
+	private static function archivo( string $system = 'sans-serif' ): array {
+		$dir   = LOYALAXIS_URI . '/assets/fonts/';
+		$url   = $dir . 'archivo-latin.woff2';
+		$range = static function ( $face, $range ) {
+			return str_replace( 'font-display:swap', 'font-display:swap;unicode-range:' . $range, $face );
+		};
+
+		return array(
+			'face'    => $range( self::face( 'Archivo', $url, '400 800' ), 'U+0-FF,U+131,U+152-153,U+2BB-2BC,U+2C6,U+2DA,U+2DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD' )
+				. $range( self::face( 'Archivo', $dir . 'archivo-latin-ext.woff2', '400 800' ), 'U+100-130,U+132-151,U+154-2BA,U+2BD-2C5,U+2C7-2CC,U+2CE-2D7,U+2DD-2FF,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+20A0-20AB,U+20AD-20C4,U+2113' ),
+			'stack'   => 'Archivo,' . $system,
+			'preload' => $url,
+		);
+	}
+
+	/** @return array{face:string,stack:string,preload:string} */
 	public static function font(): array {
 		$system = 'system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",Tahoma,sans-serif';
 		$choice = Options::get( Theme::digits() !== '' ? 'font_fa' : 'font_latin' );
+		// A font that an earlier version offered and this one no longer has.
+		if ( Theme::digits() !== '' && $choice !== 'system' ) {
+			$choice = 'vazirmatn';
+		}
 		$dir    = LOYALAXIS_URI . '/assets/fonts/';
-		$face   = static function ( $family, $url, $weight ) {
-			return '@font-face{font-family:"' . $family . '";src:url("' . esc_url_raw( $url ) . '") format("woff2");font-weight:' . $weight . ';font-style:normal;font-display:swap}';
-		};
 
 		if ( $choice === 'vazirmatn' ) {
 			$url = $dir . 'vazirmatn-variable.woff2';
 
-			return array( 'face' => $face( 'Vazirmatn', $url, '100 900' ), 'stack' => 'Vazirmatn,' . $system, 'preload' => $url );
-		}
-		if ( $choice === 'iransans' && self::has_iransans() ) {
-			$url = $dir . 'iransans-regular.woff2';
-
-			return array(
-				'face'    => $face( 'IRANSans', $url, '100 500' ) . $face( 'IRANSans', $dir . 'iransans-bold.woff2', '600 900' ),
-				'stack'   => 'IRANSans,' . $system,
-				'preload' => $url,
-			);
+			return array( 'face' => self::face( 'Vazirmatn', $url, '100 900' ), 'stack' => 'Vazirmatn,' . $system, 'preload' => $url );
 		}
 		if ( $choice === 'archivo' ) {
-			$url   = $dir . 'archivo-latin.woff2';
-			$range = static function ( $face, $range ) {
-				return str_replace( 'font-display:swap', 'font-display:swap;unicode-range:' . $range, $face );
-			};
-
-			return array(
-				'face'    => $range( $face( 'Archivo', $url, '400 800' ), 'U+0-FF,U+131,U+152-153,U+2BB-2BC,U+2C6,U+2DA,U+2DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD' )
-					. $range( $face( 'Archivo', $dir . 'archivo-latin-ext.woff2', '400 800' ), 'U+100-130,U+132-151,U+154-2BA,U+2BD-2C5,U+2C7-2CC,U+2CE-2D7,U+2DD-2FF,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+20A0-20AB,U+20AD-20C4,U+2113' ),
-				'stack'   => 'Archivo,' . $system,
-				'preload' => $url,
-			);
+			return self::archivo( $system );
 		}
 		if ( $choice === 'custom' && Options::get( 'font_custom_url' ) ) {
 			$url = Options::get( 'font_custom_url' );
 
-			return array( 'face' => $face( 'LoyalAxis Custom', $url, '100 900' ), 'stack' => '"LoyalAxis Custom",' . $system, 'preload' => $url );
+			return array( 'face' => self::face( 'LoyalAxis Custom', $url, '100 900' ), 'stack' => '"LoyalAxis Custom",' . $system, 'preload' => $url );
 		}
 		if ( $choice === 'serif' ) {
 			return array( 'face' => '', 'stack' => 'Charter,"Bitstream Charter","Sitka Text",Cambria,Georgia,serif', 'preload' => '' );

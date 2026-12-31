@@ -65,7 +65,7 @@ final class CourseHero extends Section {
 			echo '<p>' . esc_html( $s['text'] ) . '</p>';
 		}
 		if ( $s['search'] ) {
-			echo '<form class="la-ch-search" role="search" action="' . esc_url( home_url( '/' ) ) . '"><label class="screen-reader-text" for="la-ch-search">' . esc_html__( 'Search the courses', 'loyalaxis' ) . '</label>' . Icons::get( 'search', 22 ) . '<input id="la-ch-search" type="search" name="s" placeholder="' . esc_attr__( 'What do you want to learn?', 'loyalaxis' ) . '" enterkeyhint="search"><input type="hidden" name="post_type" value="product"><button class="la-btn" type="submit">' . esc_html__( 'Search', 'loyalaxis' ) . '</button></form>'; // phpcs:ignore WordPress.Security.EscapeOutput
+			get_search_form( array( 'loyalaxis_design' => 'courses' ) );
 		}
 		$chips = Courses::categories( (array) $s['ids'] );
 		if ( $chips ) {

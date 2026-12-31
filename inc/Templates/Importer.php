@@ -18,7 +18,11 @@ defined( 'ABSPATH' ) || exit;
  */
 final class Importer {
 
-	const STATE = 'loyalaxis_import';
+	/** Where the state is kept in the option of the theme. */
+	const STATE = '_applied_template';
+
+	/** Option that held the state in earlier versions. */
+	const OLD_STATE = 'loyalaxis_import';
 
 	/** Marks content a template created. */
 	const FLAG = '_loyalaxis_template';
@@ -32,7 +36,13 @@ final class Importer {
 	const PAGE = '_loyalaxis_template_page';
 
 	public static function state(): array {
-		return (array) get_option( self::STATE, array() );
+		return (array) ( get_option( Options::OPTION, array() )[ self::STATE ] ?? get_option( self::OLD_STATE, array() ) );
+	}
+
+	private static function keep_state( array $state ): void {
+		delete_option( self::OLD_STATE );
+		$options = (array) get_option( Options::OPTION, array() );
+		update_option( Options::OPTION, $state ? array( self::STATE => $state ) + $options : array_diff_key( $options, array( self::STATE => 1 ) ), true );
 	}
 
 	/** Where the menus of a template show a page: primary, footer, both or none. */
@@ -78,7 +88,7 @@ final class Importer {
 		$state    = array(
 			'template' => $id,
 			'before'   => $previous['before'] ?? array(
-				'options'        => (array) get_option( Options::OPTION, array() ),
+				'options'        => array_diff_key( (array) get_option( Options::OPTION, array() ), array( self::STATE => 1 ) ),
 				'show_on_front'  => get_option( 'show_on_front' ),
 				'page_on_front'  => (int) get_option( 'page_on_front' ),
 				'page_for_posts' => (int) get_option( 'page_for_posts' ),
@@ -115,7 +125,7 @@ final class Importer {
 		foreach ( $created as $type => $ids ) {
 			$state['created'][ $type ] = array_values( array_unique( array_merge( $state['created'][ $type ] ?? array(), $ids ) ) );
 		}
-		update_option( self::STATE, $state, false );
+		self::keep_state( $state );
 		do_action( 'loyalaxis_template_applied', $id, $created );
 
 		return array( 'pages_and_products' => count( $created['posts'] ), 'categories' => count( $created['terms'] ), 'menus' => count( $created['menus'] ) );
@@ -170,7 +180,7 @@ final class Importer {
 			return new WP_Error( 'loyalaxis_undo', __( 'There is no applied template to undo.', 'loyalaxis' ) );
 		}
 		$before = $state['before'];
-		update_option( Options::OPTION, $before['options'], true );
+		update_option( Options::OPTION, array( self::STATE => $state ) + $before['options'], true );
 		foreach ( array( 'show_on_front', 'page_on_front', 'page_for_posts', 'wp_page_for_privacy_policy' ) as $option ) {
 			if ( isset( $before[ $option ] ) ) {
 				update_option( $option, $before[ $option ] );
@@ -214,7 +224,7 @@ final class Importer {
 				wc_delete_attribute( $attribute_id );
 			}
 		}
-		delete_option( self::STATE );
+		self::keep_state( array() );
 
 		return array( 'kept' => $kept );
 	}

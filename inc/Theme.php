@@ -24,9 +24,10 @@ final class Theme {
 		Assets::boot();
 		Scheme::boot();
 		AccountMenu::boot();
+		Dates::boot();
 		if ( Edition::full() ) {
 			Settings\Scripts::boot();
-			Seo::boot();
+			SeoData::boot();
 			Pwa::boot();
 			Updates::boot();
 		}
