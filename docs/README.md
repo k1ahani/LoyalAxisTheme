@@ -9,6 +9,7 @@
 | Change shop, product, cart or checkout pages | [woocommerce.md](woocommerce.md) |
 | Course pages and the LMS | [courses.md](courses.md) |
 | Code rules, translations, release | [standards-and-release.md](standards-and-release.md) |
+| Submit the theme to WordPress.org | [wordpress-org-listing.md](wordpress-org-listing.md) |
 
 This folder and `tools/` are not part of the package. How la24core installs the theme and shows its
 settings screen in the panel is described in `la24core/docs/development/WEBSITE_THEME.md`.
