@@ -4,10 +4,44 @@ LoyalAxis is a WordPress theme for stores, companies, courses, portfolios and on
 one of 15 ready-made websites, change its design beside a live preview, and publish. It works with
 WooCommerce and Elementor, and also without them.
 
+It is also fully compatible with LoyalAxis, a [WordPress CRM and ERP plugin](https://la24crm.com/). Together they put your
+website, orders, customers and accounts in one WordPress installation. The plugin is optional.
+
+[About the theme](https://la24crm.com/wordpress-website-theme-builder/) · **[Try LoyalAxis ERP free for 15 days](https://la24crm.com/trial/)** · [Knowledge base](https://la24crm.com/knowledge/)
+
 ![The 15 website templates](docs/images/templates.webp)
 
+- [Website and business in one WordPress](#website-and-business-in-one-wordpress): what LoyalAxis ERP adds to the theme
 - [User guide](#user-guide): install the theme, choose a template, change the design
 - [Developer guide](#developer-guide): structure, build, translations, release
+
+---
+
+# Website and business in one WordPress
+
+The theme gives you the website. LoyalAxis adds the work behind it: when a customer orders in your shop, the order, the stock
+and the customer's history are in the same WordPress admin. You can use the theme alone for as long as you like and add
+the plugin later. Your pages, products and theme settings stay as they are.
+
+| With LoyalAxis you can | Feature |
+|---|---|
+| Record invoices, expenses and bank accounts, and read financial reports | [WordPress accounting software](https://la24crm.com/accounting-plugin-wordpress/) |
+| Track the stock of your products in one or more warehouses | [WooCommerce inventory management](https://la24crm.com/woocommerce-inventory-management-plugin/) |
+| Answer customers in tickets and pass them to the right person | [WordPress helpdesk and ticketing system](https://la24crm.com/customer-support-ticketing-system/) |
+| Send order updates and campaigns as text messages | [SMS marketing for WooCommerce](https://la24crm.com/wordpress-sms-plugin-woocommerce-bulk-sms/) |
+| Design emails and send them to groups of customers | [Email marketing in WordPress](https://la24crm.com/email-marketing/) |
+| See the orders, calls and messages of each customer | [Customer profiles](https://la24crm.com/comprehensive-profile/) |
+| Follow each deal from first contact to sale | [Sales pipeline management](https://la24crm.com/sales-pipeline-management-software/) |
+| Start tasks and messages when something happens, such as a new order | [Workflow automation](https://la24crm.com/automated-workflows/) |
+
+These features belong to the plugin, not to the theme.
+
+### Try it free for 15 days
+
+You can test the complete [WordPress business management system](https://la24crm.com/) for 15 days, with no commitment. If you decide
+against it, the theme keeps working without the plugin.
+
+**[Start your free 15-day trial](https://la24crm.com/trial/)**
 
 ---
 
@@ -22,7 +56,7 @@ WooCommerce and Elementor, and also without them.
 - **Six headers, five footers**, and a bottom menu for phones
 - **Light and dark mode** with color palettes and a warning when text is hard to read
 - **Right-to-left languages** and Persian or Arabic digits
-- **Small pages**: each page loads only the styles and scripts it uses. The theme's own scripts do not need jQuery.
+- **Small pages**: each page loads only the styles and scripts it uses. Apart from the checkout, the theme's scripts do not need jQuery.
 - **For search engines**: one main heading per page, breadcrumbs, structured data
 
 ## Requirements
@@ -33,7 +67,7 @@ WooCommerce and Elementor, and also without them.
 | PHP | 7.4 or later |
 | WooCommerce | Optional. Needed for the store templates and shop pages |
 | Elementor | Optional, recommended. The free version is enough |
-| LoyalAxis ERP | Optional |
+| LoyalAxis ERP | Optional. See the [installation guide](https://la24crm.com/knowledge/install/) |
 
 ## Install
 
@@ -78,6 +112,8 @@ Pages you have edited since then are kept.
 
 The texts and photos are samples. Replace them before you publish.
 
+More: [Website templates and home page editor](https://la24crm.com/knowledge/website-templates-home-page/)
+
 ## Settings
 
 ![Color settings with the preview](docs/images/settings-colors.webp)
@@ -97,7 +133,10 @@ desktop and phone, and between light and dark mode. The search field looks throu
 | Search, Blog | Search suggestions, article list and article design |
 | SEO, Speed | Structured data, loading options |
 | Custom CSS, Custom JavaScript | Your own code. JavaScript is for administrators only |
-| App (PWA) | Lets visitors install the website as an app. Needs the PWA module of LoyalAxis ERP |
+| App (PWA) | Lets visitors install the website as an app. Needs the [PWA module](https://la24crm.com/knowledge/pwa/) of LoyalAxis ERP |
+
+More: [Colors, dark mode and fonts](https://la24crm.com/knowledge/website-theme-colors-fonts/) and [header, footer and menus](https://la24crm.com/knowledge/website-header-footer-menus/).
+The online guides show the settings in the LoyalAxis panel. The screen is the same without the plugin.
 
 ## Section library and Elementor
 
@@ -115,6 +154,8 @@ choose the tab **LoyalAxis sections**:
 Without Elementor, the settings, header, footer, blog, shop and home page sections still work. With Elementor Pro, you can
 also edit the header, footer, shop and product pages in its Theme Builder.
 
+More: [Elementor and the LoyalAxis theme](https://la24crm.com/knowledge/website-theme-elementor/)
+
 ## WooCommerce
 
 ![Shop, product, cart and checkout](docs/images/woocommerce.webp)
@@ -125,12 +166,21 @@ also edit the header, footer, shop and product pages in its Theme Builder.
 - Side cart with a free shipping progress bar
 - Checkout in steps
 
+More: [Shop and product page design](https://la24crm.com/knowledge/woocommerce-shop-product-page-design/) and [cart and checkout](https://la24crm.com/knowledge/woocommerce-cart-checkout-installments/).
+To process the orders, LoyalAxis ERP has [WooCommerce order management](https://la24crm.com/woocommerce-sales-order-management-automation/)
+with printed invoices and payment links.
+
 ![Templates on a phone](docs/images/phones.webp)
+
+## Online courses
+
+A product linked to a course in the LMS of LoyalAxis ERP gets a course page, with its chapters, free lessons and
+instructor. The LMS also [encrypts course videos](https://la24crm.com/protect-video/), so that only enrolled students can play them.
 
 ## Updates
 
-A theme installed from WordPress.org is updated by WordPress.org. The package from GitHub or [la24crm.com](https://la24crm.com) has the header
-`Update URI` and gets its updates from [la24crm.com]([la24crm.com](https://la24crm.com)), on the same **Updates** screen of WordPress.
+A theme installed from WordPress.org is updated by WordPress.org. The package from GitHub or la24crm.com has the header
+`Update URI` and gets its updates from la24crm.com, on the same **Updates** screen of WordPress.
 
 An update replaces the theme folder. Keep your own code in a child theme.
 
@@ -243,6 +293,8 @@ php tools/check-palettes.php                 # contrast of the palettes
 php tools/test-settings.php /path/to/wp      # settings outside the theme option
 php tools/test-plugins.php /path/to/wp       # Elementor and WooCommerce recommendations
 ```
+
+Texts and checks for the WordPress.org listing are in [wordpress-org-listing.md](docs/wordpress-org-listing.md).
 
 For the WordPress.org package, also run the [Theme Check](https://wordpress.org/plugins/theme-check/) plugin on the
 unpacked `build/loyalaxis.zip`.
