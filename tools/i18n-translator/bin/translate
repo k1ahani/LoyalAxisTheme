@@ -1,0 +1,41 @@
+#!/usr/bin/env php
+<?php
+
+declare(strict_types=1);
+
+// tools/i18n-translator/bin/translate -> plugin root is three levels up.
+$pluginRoot = dirname(__DIR__, 3);
+$autoloaders = [
+    $pluginRoot . '/vendor/autoload.php',
+    dirname(__DIR__) . '/vendor/autoload.php',
+];
+
+foreach ($autoloaders as $autoload) {
+    if (is_file($autoload)) {
+        require $autoload;
+        break;
+    }
+}
+
+// Fallback PSR-4 autoloader, registered after Composer's: the tool still runs
+// when the vendor autoloader was dumped without the dev autoload (e.g. after
+// `composer install --no-dev`) or `composer install` has not run at all.
+spl_autoload_register(static function (string $class): void {
+    $prefix = 'LoyalAxis\\I18nTranslator\\';
+
+    if (!str_starts_with($class, $prefix)) {
+        return;
+    }
+
+    $relative = substr($class, strlen($prefix));
+    $path = dirname(__DIR__) . '/src/' . str_replace('\\', '/', $relative) . '.php';
+
+    if (is_file($path)) {
+        require $path;
+    }
+});
+
+use LoyalAxis\I18nTranslator\ConsoleApplication;
+
+$app = new ConsoleApplication($argv);
+exit($app->run());
