@@ -12,7 +12,7 @@ msgid "LoyalAxis"
 msgstr ""
 
 msgid "LoyalAxis is a fast, responsive theme for WooCommerce stores, company websites, online courses, portfolios and landing pages. Choose one of 15 designs and change colors, fonts, header, footer and shop pages beside a live preview. With the free Elementor plugin, you can build pages from 126 ready-made sections and 74 widgets. For WooCommerce there are three shop layouts, three product pages, product filters, a side cart and a checkout in steps. Light and dark mode, full right-to-left support and translation ready. Each page loads only the styles and scripts it uses. Elementor and WooCommerce are optional."
-msgstr "لويال أكسيس قالب سريع ومتجاوب لمتاجر ووكومرس ومواقع الشركات والدورات عبر الإنترنت ومعارض الأعمال وصفحات الهبوط. اختر واحدًا من 15 تصميمًا وغيّر الألوان والخط والترويسة والتذييل وصفحات المتجر بجانب معاينة حية. مع إضافة إليمنتور المجانية يمكنك بناء الصفحات من 126 قسمًا جاهزًا و74 ودجة. لووكومرس ثلاثة تخطيطات للمتجر وثلاث صفحات للمنتج وتصفية للمنتجات وسلة جانبية وإتمام طلب على خطوات. وضع فاتح ووضع داكن ودعم كامل للكتابة من اليمين إلى اليسار وجاهز للترجمة. تحمّل كل صفحة ما تستخدمه فقط من الأنماط والسكربتات. إليمنتور وووكومرس اختياريان."
+msgstr ""
 
 msgid "This page does not exist"
 msgstr ""

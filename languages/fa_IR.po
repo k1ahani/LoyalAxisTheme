@@ -12,7 +12,7 @@ msgid "LoyalAxis"
 msgstr "LoyalAxis"
 
 msgid "LoyalAxis is a fast, responsive theme for WooCommerce stores, company websites, online courses, portfolios and landing pages. Choose one of 15 designs and change colors, fonts, header, footer and shop pages beside a live preview. With the free Elementor plugin, you can build pages from 126 ready-made sections and 74 widgets. For WooCommerce there are three shop layouts, three product pages, product filters, a side cart and a checkout in steps. Light and dark mode, full right-to-left support and translation ready. Each page loads only the styles and scripts it uses. Elementor and WooCommerce are optional."
-msgstr "لویال‌اکسیس قالبی سریع و واکنش‌گرا برای فروشگاه‌های ووکامرس، سایت‌های شرکتی، دوره‌های آنلاین، نمونه‌کار و صفحه‌های فرود است. یکی از ۱۵ طرح را انتخاب کنید و رنگ‌ها، فونت، هدر، فوتر و صفحه‌های فروشگاه را کنار پیش‌نمایش زنده تغییر دهید. با افزونهٔ رایگان المنتور می‌توانید صفحه‌ها را با ۱۲۶ بخش آماده و ۷۴ ویجت بسازید. برای ووکامرس سه چیدمان فروشگاه، سه صفحهٔ محصول، فیلتر محصولات، سبد خرید کناری و پرداخت مرحله‌ای دارد. حالت روشن و تیره، پشتیبانی کامل از راست‌به‌چپ و آمادهٔ ترجمه. هر صفحه فقط استایل‌ها و اسکریپت‌های مورد نیاز خود را بارگذاری می‌کند. المنتور و ووکامرس اختیاری‌اند."
+msgstr ""
 
 msgid "This page does not exist"
 msgstr "این صفحه وجود ندارد"
