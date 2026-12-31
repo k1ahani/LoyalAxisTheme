@@ -30,13 +30,13 @@ final class Elements {
 		$name  = get_bloginfo( 'name' );
 		echo '<a class="la-logo" href="' . esc_url( home_url( '/' ) ) . '" rel="home">';
 		if ( $light !== '' && $light === $dark ) {
-			self::logo_image( $light, $name, '', ! $footer );
+			self::logo_image( $light, $name, '', $footer ? 'loading="lazy"' : 'fetchpriority="high"' );
 		} elseif ( $light . $dark !== '' ) {
-			// The style sheet shows one of the two. The hidden one is lazy, so it is fetched only when a visitor switches.
+			// The style sheet shows one of the two. In the header both are loaded, so the other one is there when a visitor switches.
 			$start = Options::get( 'scheme_default' ) === 'dark' ? 'dark' : 'light';
 			foreach ( array( 'light' => $light, 'dark' => $dark ) as $scheme => $url ) {
 				if ( $url !== '' ) {
-					self::logo_image( $url, $name, 'la-logo-' . $scheme, ! $footer && $scheme === $start );
+					self::logo_image( $url, $name, 'la-logo-' . $scheme, $footer ? 'loading="lazy"' : ( $scheme === $start ? 'fetchpriority="high"' : 'fetchpriority="low"' ) );
 				} else {
 					echo '<span class="la-logo-text la-logo-' . esc_attr( $scheme ) . '">' . esc_html( $name ) . '</span>';
 				}
@@ -48,8 +48,8 @@ final class Elements {
 		echo '</a>';
 	}
 
-	private static function logo_image( string $url, string $name, string $class, bool $first ): void {
-		echo '<img' . ( $class !== '' ? ' class="' . esc_attr( $class ) . '"' : '' ) . ' src="' . esc_url( $url ) . '" alt="' . esc_attr( $name ) . '"' . self::image_size( $url ) . ( $first ? ' fetchpriority="high"' : ' loading="lazy"' ) . ' decoding="async">'; // phpcs:ignore WordPress.Security.EscapeOutput
+	private static function logo_image( string $url, string $name, string $class, string $loading ): void {
+		echo '<img' . ( $class !== '' ? ' class="' . esc_attr( $class ) . '"' : '' ) . ' src="' . esc_url( $url ) . '" alt="' . esc_attr( $name ) . '"' . self::image_size( $url ) . ' ' . $loading . ' decoding="async">'; // phpcs:ignore WordPress.Security.EscapeOutput
 	}
 
 	/** width and height attributes of a logo from the media library, so it reserves its space. */

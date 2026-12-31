@@ -130,7 +130,7 @@ return array(
 	'pages'       => array(
 		'blog'    => array( 'title' => __( 'Care guides', 'loyalaxis' ) ),
 		'about'   => array( 'title' => __( 'About us', 'loyalaxis' ), 'sections' => array(
-			array( 'story', array( 'kicker' => __( 'About us', 'loyalaxis' ), 'title' => __( 'Who runs this shop', 'loyalaxis' ), 'text' => __( 'Write here who runs the shop, which animals you know best, and where customers can visit you.', 'loyalaxis' ), 'button' => __( 'Go to the shop', 'loyalaxis' ), 'url' => '@shop', 'image' => $loyalaxis_img . 'walk.webp', 'image2' => $loyalaxis_img . 'cat-sitting.webp', 'image3' => $loyalaxis_img . 'puppy.webp', 'badge' => __( 'For dogs, cats, birds and fish', 'loyalaxis' ), 'icon' => 'paw', 'main' => true ) ),
+			array( 'story', array( 'kicker' => __( 'About us', 'loyalaxis' ), 'title' => __( 'Who runs this shop', 'loyalaxis' ), 'text' => __( 'Write here who runs the shop, which animals you know best, and where customers can visit you.', 'loyalaxis' ), 'button' => __( 'Go to the shop', 'loyalaxis' ), 'url' => '@shop', 'image' => $loyalaxis_img . 'cat.webp', 'image2' => $loyalaxis_img . 'bird.webp', 'image3' => $loyalaxis_img . 'puppy.webp', 'badge' => __( 'For dogs, cats, birds and fish', 'loyalaxis' ), 'icon' => 'paw', 'main' => true ) ),
 			array( 'features', array( 'title' => __( 'How we choose products', 'loyalaxis' ), 'tint' => true, 'layout' => 'cards', 'items' => array(
 				array( 'icon' => 'bowl', 'title' => __( 'Ingredients first', 'loyalaxis' ), 'text' => __( 'Sample text: write what you check on a food label.', 'loyalaxis' ) ),
 				array( 'icon' => 'calendar', 'title' => __( 'Expiry dates', 'loyalaxis' ), 'text' => __( 'Sample text: write how you store and check food.', 'loyalaxis' ) ),

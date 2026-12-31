@@ -2,6 +2,16 @@
 
 ## Unreleased
 
+- New blog list: cards with category, short description, date, author, comments and "Read more". Settings for columns,
+  articles per page, the parts of a card and a large first article.
+- Slogan above the footer with settings for alignment, font, size, weight, color and underline.
+- Setting for the alignment of the about text in the footer, also justified.
+- Jalali dates on Persian websites for articles, comments, archives and WooCommerce orders. Stored dates stay the same.
+- The logo for the other mode is loaded with the page, so it appears at once when a visitor switches.
+- The font IRANSans is gone. Websites that used it now show Vazirmatn.
+- The Arabic digits come from Noto Sans Arabic.
+- The WordPress.org package contains no analytics addresses, no page templates for LoyalAxis ERP and one database option.
+- `Theme URI` and `Author URI` have different addresses.
 - The settings screen is part of the theme and works without la24core. With la24core it opens in the panel as before.
 - Five website templates: 3D product launch, one page, creative agency, portfolio and resume.
 - Seven creative sections and Elementor widgets, usable on every page.

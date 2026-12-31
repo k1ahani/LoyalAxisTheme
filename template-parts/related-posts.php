@@ -21,7 +21,7 @@ if ( ! $loyalaxis_related->have_posts() ) {
 ?>
 <section class="la-related">
 	<h2><?php esc_html_e( 'Related articles', 'loyalaxis' ); ?></h2>
-	<div class="la-posts la-posts-grid">
+	<div class="la-posts la-posts-grid" style="--la-post-cols:3">
 		<?php
 		while ( $loyalaxis_related->have_posts() ) {
 			$loyalaxis_related->the_post();

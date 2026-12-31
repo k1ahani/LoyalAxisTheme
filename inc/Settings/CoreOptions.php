@@ -26,7 +26,7 @@ final class CoreOptions {
 			$value = self::raw( $field['option'] );
 			if ( $field['type'] === 'media' ) {
 				$values[ $key ] = self::media( (int) $value );
-			} elseif ( $field['type'] === 'number' ) {
+			} elseif ( is_int( $field['default'] ) ) {
 				$values[ $key ] = (int) $value;
 			} elseif ( is_array( $field['default'] ) ) {
 				$values[ $key ] = is_array( $value ) ? $value : $field['default'];

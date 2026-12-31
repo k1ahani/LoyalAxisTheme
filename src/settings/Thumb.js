@@ -47,7 +47,7 @@ const DRAWINGS = {
     'btn_shape:pill': [['a', 18, 20, 60, 20, 10]],
 };
 
-const FONTS = { vazirmatn: 'Vazirmatn', iransans: 'IRANSans, "IRANSansX"', system: 'Tahoma, sans-serif' };
+const FONTS = { vazirmatn: 'Vazirmatn', system: 'Tahoma, sans-serif' };
 
 export default function Thumb({ field, value }) {
     if (field === 'font_fa') {

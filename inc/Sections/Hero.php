@@ -63,7 +63,7 @@ final class Hero extends Section {
 		}
 		$multi = $s['layout'] === 'slides' && count( $slides ) > 1;
 		$this->open( 'is-' . $s['layout'] );
-		echo '<div class="la-hero-track"' . ( $multi ? ' data-la-autoplay="' . max( 0, (int) $s['autoplay'] ) . '" tabindex="0" role="region" aria-label="' . esc_attr__( 'Banners', 'loyalaxis' ) . '"' : '' ) . '>';
+		echo '<div class="la-hero-track"' . ( $multi ? ' data-la-autoplay="' . esc_attr( (string) max( 0, (int) $s['autoplay'] ) ) . '" tabindex="0" role="region" aria-label="' . esc_attr__( 'Banners', 'loyalaxis' ) . '"' : '' ) . '>';
 		foreach ( $slides as $i => $slide ) {
 			$slide += array_fill_keys( array( 'title', 'text', 'button', 'url', 'button2', 'url2', 'image', 'shape', 'motif', 'color' ), '' );
 			$tag    = $this->first && $i === 0 ? 'h1' : 'h2';

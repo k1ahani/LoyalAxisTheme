@@ -43,13 +43,11 @@ model to copy.
 
 | Point | Why | What to do |
 |---|---|---|
-| `Theme URI` is `https://la24crm.com/` | The address must be about the theme itself | Use `https://la24crm.com/wordpress-website-theme-builder/`, after that page describes this free theme and offers its download. On 31 December 2026 it had no download link |
-| The full package contains the font IRANSans | An author may only distribute themes that are 100% GPL-compatible, also outside WordPress.org. IRANSans is a commercial font | Remove it from the full package, or get written confirmation that its license allows this |
+| The page behind `Theme URI` had no download link on 31 December 2026 | The address must be about the theme itself | Describe this free theme on the page and offer its download |
 | "Section library" can create a draft page | Creating pages is allowed with the user's consent, but demo imports are not | Keep it to one section per click. Ask themes@wordpress.org if the reviewer objects |
-| `website-templates/pet-shop/walk.webp` shows two children | Pictures of children with recognizable features are not permitted | Replace the photo |
-| `la24-page.php` and `la24woopanel-page.php` are in the package | They are page templates for LoyalAxis ERP, and a reviewer may ask about them | Leave them out of this edition. LoyalAxis ERP uses its own copy of `la24-page.php` when the theme has none, and its PHP code doesn't mention the other file. Test the plugin once without them |
 | `Contributors: loyalaxis` | It must be one existing WordPress.org user name | Check that the account is yours and submit from it |
-| The files of the settings screen contain addresses of Google Tag Manager and Microsoft Clarity | They belong to Custom JavaScript, which this edition doesn't offer. Analytics is plugin territory, and code not meant for this version must be removed | Leave that part out when building the WordPress.org package |
+| 13 photos from rawpixel | Their CC0 license could not be checked automatically | Open the source addresses in the `CREDITS.md` files and look for "CC0" or "Public domain" |
+| The Elementor widgets | The rules don't mention widgets for page builders, but a reviewer may see them as a function for a plugin | Ask themes@wordpress.org if the reviewer objects |
 | The settings screen has its own design | Admin pages should generally match the WordPress admin | Be ready to explain it. The rules allow React screens and custom styles |
 | `Unreleased` in `CHANGELOG.md` | The version in the ZIP must be final | Close the changelog for the version you submit |
 
@@ -155,8 +153,10 @@ The theme works on its own. Elementor and WooCommerce are optional.
 * Six headers, five footers and a bottom menu for phones
 * Color palettes, single colors, and a warning when text would be hard to read
 * Light and dark mode, chosen by you or by each visitor
-* Separate logos for light and dark mode
-* Grid or list for the blog, three article designs, optional sidebar
+* Separate logos for light and dark mode, in the header and in the footer
+* Blog as a grid or a list, with one to four columns and a choice of what each card shows
+* Three article designs and an optional sidebar
+* A slogan above the footer, with its own font, size, color and underline
 
 = Elementor =
 
@@ -177,6 +177,7 @@ The theme works on its own. Elementor and WooCommerce are optional.
 * Styles and scripts load only on the pages that use them
 * Fonts and pictures are part of the theme and are not loaded from other servers
 * Right-to-left layout, and Persian and Arabic digits without changing the stored values
+* Jalali dates on Persian websites
 * Translation ready
 
 == Installation ==
@@ -257,7 +258,7 @@ purchase bar that stays visible on product pages.
 **Search engines.** The theme shows breadcrumbs and leaves titles, descriptions and structured data to
 your SEO plugin.
 
-**Customization.** Colors, fonts, page width, corners, buttons, header, footer, blog and shop pages have their own settings, and a
+**Customization.** Colors, fonts, page width, corners, buttons, header, footer, slogan, blog and shop pages have their own settings, and a
 search field finds them. Your own CSS has its place too.
 
 ### Who it is for
@@ -327,14 +328,15 @@ Highlights for a graphic or a list:
 | Support after publication | https://wordpress.org/support/theme/loyalaxis/ |
 | Demo | None yet. https://demo.la24crm.com/ shows LoyalAxis ERP, not this theme |
 
-- The GitHub address answered 404 to visitors on 31 December 2026. Make the repository public before you link to it.
+- GitHub and download addresses do not appear in the package yet. Add them when they are final.
 - The front end may show one credit link, and only to `Theme URI` or `Author URI`.
 
 ## Submit the theme
 
 1. Work through [Fix before you submit](#fix-before-you-submit).
 2. Paste the header into `style.css`, but keep `Update URI`. Paste the text into `readme.txt`.
-3. Run `composer wporg`. It writes `build/loyalaxis.zip`.
+3. Run `composer wporg`. It writes `build/loyalaxis.zip`. Upload that file. `info/themes/loyalaxis.zip` is the full edition
+   and will be rejected.
 4. Install that ZIP on an empty WordPress with `WP_DEBUG` on. Run the
    [Theme Check](https://wordpress.org/plugins/theme-check/) plugin and import the
    [theme test data](https://github.com/WordPress/theme-test-data).

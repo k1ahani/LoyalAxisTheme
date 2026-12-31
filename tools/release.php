@@ -31,7 +31,7 @@ const LEFT_OUT = '#^(tools|docs|vendor|build|node_modules|languages/work)(/|$)|(
 const LEFT_OUT_FULL = '#^(src(/|$)|package(-lock)?\.json$|webpack\.config\.js$)#';
 
 // Plugin features by the rules of the WordPress.org directory, and what only LoyalAxis ERP uses.
-const LEFT_OUT_WPORG = '#^(child-theme(/|$)|la24(woopanel)?-page\.php$|assets/img/pay(/|$)|inc/(Pwa|SeoData|Updates)\.php$|inc/Settings/Scripts\.php$|inc/Templates/ProductImport\.php$|inc/Woo/Installments(Product)?\.php$|src/settings/(Promo|Snippets)\.js$)#';
+const LEFT_OUT_WPORG = '#^(CHANGELOG\.md$|child-theme(/|$)|la24(woopanel)?-page\.php$|assets/img/pay(/|$)|inc/(Pwa|SeoData|Updates)\.php$|inc/Settings/Scripts\.php$|inc/Templates/ProductImport\.php$|inc/Woo/Installments(Product)?\.php$|src/settings/(Promo|Snippets)\.js$)#';
 
 $root    = dirname( __DIR__ );
 $plugin  = dirname( $root, 2 ) . '/plugins/la24core';
@@ -228,8 +228,15 @@ if ( $zip->open( $package . '.tmp', ZipArchive::CREATE | ZipArchive::OVERWRITE )
 foreach ( $files as $path ) {
 	$zip->addFile( $work . '/' . $path, THEME_SLUG . '/' . $path );
 }
-if ( ! $zip->close() || ! rename( $package . '.tmp', $package ) ) {
-	fail( 'Could not write ' . $package );
+if ( ! $zip->close() ) {
+	fail( 'Could not create ' . $package );
+}
+// Windows refuses to rename over a file that another program has open, such as a browser after an upload.
+if ( ! @rename( $package . '.tmp', $package ) ) {
+	if ( ! copy( $package . '.tmp', $package ) ) {
+		fail( 'Could not write ' . $package );
+	}
+	unlink( $package . '.tmp' );
 }
 foreach ( new RecursiveIteratorIterator( new RecursiveDirectoryIterator( $work, FilesystemIterator::SKIP_DOTS ), RecursiveIteratorIterator::CHILD_FIRST ) as $file ) {
 	$file->isDir() ? rmdir( $file->getPathname() ) : unlink( $file->getPathname() );

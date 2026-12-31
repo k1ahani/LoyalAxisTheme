@@ -1056,6 +1056,18 @@ function ListInput({
   const {
     t
   } = (0,react_i18next__WEBPACK_IMPORTED_MODULE_5__.useTranslation)();
+  if (field.fixed) {
+    const toggle = key => onChange(field.choices.map(c => c.value).filter(k => k === key !== value.includes(k)));
+    return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement("ul", {
+      className: "wth-list"
+    }, field.choices.map(c => /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement("li", {
+      key: c.value
+    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement("label", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().createElement("input", {
+      type: "checkbox",
+      checked: value.includes(c.value),
+      onChange: () => toggle(c.value)
+    }), " ", c.label))));
+  }
   const label = key => field.choices.find(c => c.value === key)?.label || key;
   const off = field.choices.filter(c => !value.includes(c.value));
   const full = field.max_items && value.length >= field.max_items;
@@ -3047,7 +3059,6 @@ const DRAWINGS = {
 };
 const FONTS = {
   vazirmatn: 'Vazirmatn',
-  iransans: 'IRANSans, "IRANSansX"',
   system: 'Tahoma, sans-serif'
 };
 function Thumb({

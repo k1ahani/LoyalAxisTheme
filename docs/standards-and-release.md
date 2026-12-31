@@ -73,11 +73,16 @@ One source, two packages. `Edition::NAME` in `inc/Edition.php` says which one is
 | Settings | Own menu item | Under Appearance |
 | Template import | Everything, also pages, menus and products | Colors, header, footer and blog design |
 | App (PWA), Custom JavaScript, installments, meta description | Yes | No |
-| LoyalAxis ERP banner, child theme, IRANSans font | Yes | No |
+| LoyalAxis ERP banner, child theme, page templates for LoyalAxis ERP | Yes | No |
 | React source in the package | No, it is on GitHub | Yes |
 
 WordPress.org reserves functions that create content or belong to a plugin for plugins, so its edition leaves them out.
 Put such a feature behind `Edition::full()`, and add files that only it needs to `LEFT_OUT_WPORG` in `tools/release.php`.
+A React component that only the full edition has goes into `FULL_ONLY` in `webpack.config.js` too: the script builds the
+settings screen again without it.
+
+Both packages may contain only fonts and pictures with a GPL-compatible license. List each of them in `readme.txt` or in the
+`CREDITS.md` of its template. Photos may not show children who can be recognized.
 
 Keep `Update URI` in the full edition. Without it WordPress would offer the theme of the same name on WordPress.org as an
 update, and the full edition would be replaced by the smaller one.

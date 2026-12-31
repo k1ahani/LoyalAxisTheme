@@ -9,9 +9,13 @@
 
 defined( 'ABSPATH' ) || exit;
 
+use LoyalAxisTheme\Settings\Options;
+
 global $wp_query;
+
+$loyalaxis_large = $args['design'] === 'grid' && Options::get( 'blog_featured' ) && (int) Options::get( 'blog_columns' ) > 1 && $wp_query->post_count > 2;
 ?>
-<header class="la-page-head">
+<header class="la-page-head la-list-head">
 	<h1>
 		<?php
 		if ( is_search() ) {
@@ -31,7 +35,7 @@ global $wp_query;
 		<?php
 		while ( have_posts() ) {
 			the_post();
-			get_template_part( 'template-parts/post-card', null, array( 'eager' => $wp_query->current_post === 0 ) );
+			get_template_part( 'template-parts/post-card', null, array( 'eager' => $wp_query->current_post === 0, 'featured' => $loyalaxis_large && $wp_query->current_post === 0 ) );
 		}
 		?>
 	</div>

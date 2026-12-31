@@ -3,10 +3,10 @@
  * The text of the page keeps ordinary digits, so forms, scripts and payments are not affected.
  *
  *   node tools/make-digit-fonts.mjs persian <vazir.ttf>
- *   node tools/make-digit-fonts.mjs arabic <DejaVuSans.ttf>
+ *   node tools/make-digit-fonts.mjs arabic <NotoSansArabic-Regular.ttf>
  *
- * Sources: Vazir by Saber Rastikerdar (SIL Open Font License 1.1) and DejaVu Sans (Bitstream Vera
- * license). Vazir draws the Arabic digits in their Persian shape, so it cannot be used for both.
+ * Sources: Vazir by Saber Rastikerdar (SIL Open Font License 1.1) and Noto Sans Arabic (SIL Open Font
+ * License 1.1). Vazir draws the Arabic digits in their Persian shape, so it cannot be used for both.
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -15,7 +15,7 @@ import { fileURLToPath } from 'node:url';
 
 const KINDS = {
 	persian: [ 0x06F0, 'LA Digits Persian', 'SIL Open Font License 1.1. Digits of Vazir by Saber Rastikerdar.' ],
-	arabic: [ 0x0660, 'LA Digits Arabic', 'Digits of DejaVu Sans, Bitstream Vera license.' ],
+	arabic: [ 0x0660, 'LA Digits Arabic', 'SIL Open Font License 1.1. Digits of Noto Sans Arabic, The Noto Project Authors.' ],
 };
 const [ , , kind, source ] = process.argv;
 if ( ! KINDS[ kind ] || ! source ) {

@@ -3,6 +3,7 @@
 namespace LoyalAxisTheme;
 
 use LoyalAxisTheme\Settings\Options;
+use LoyalAxisTheme\Woo\Course;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -11,6 +12,7 @@ final class SeoData {
 
 	public static function boot(): void {
 		add_action( 'wp_head', array( __CLASS__, 'head' ), 5 );
+		add_action( 'wp_head', array( __CLASS__, 'courses' ), 6 );
 	}
 
 	/** Whether another plugin prints this data. The LoyalAxis SEO module answers through the filter. */
@@ -91,5 +93,30 @@ final class SeoData {
 		$text = trim( preg_replace( '/\s+/u', ' ', wp_strip_all_tags( (string) $text ) ) );
 
 		return $text === '' ? '' : wp_html_excerpt( $text, 155, '…' );
+	}
+
+	/** Course data for search engines; WooCommerce prints the product itself. */
+	public static function courses(): void {
+		$courses = class_exists( 'WooCommerce' ) ? Course::current() : array();
+		if ( ! $courses || ! Options::get( 'seo_schema' ) ) {
+			return;
+		}
+		$graph = array();
+		foreach ( $courses as $course ) {
+			$text    = trim( wp_strip_all_tags( $course['description'] !== '' ? $course['description'] : get_the_excerpt( get_queried_object_id() ) ) );
+			$graph[] = array_filter( array(
+				'@type'             => 'Course',
+				'name'              => $course['title'],
+				'description'       => wp_html_excerpt( $text !== '' ? $text : $course['title'], 300, '…' ),
+				'url'               => get_permalink( get_queried_object_id() ),
+				'provider'          => array( '@type' => 'Organization', 'name' => get_bloginfo( 'name' ), 'url' => home_url( '/' ) ),
+				'hasCourseInstance' => array_filter( array(
+					'@type'          => 'CourseInstance',
+					'courseMode'     => 'Online',
+					'courseWorkload' => $course['duration'] ? 'PT' . max( 1, (int) ceil( $course['duration'] / 60 ) ) . 'M' : '',
+				) ),
+			) );
+		}
+		echo '<script type="application/ld+json">' . wp_json_encode( array( '@context' => 'https://schema.org', '@graph' => $graph ), JSON_UNESCAPED_UNICODE | JSON_HEX_TAG ) . "</script>\n";
 	}
 }

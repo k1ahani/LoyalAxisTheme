@@ -80,7 +80,7 @@ $check( 'a footer logo of its own wins in both modes', array_slice( $urls(), 2 )
 Options::save( array( 'logo_footer_dark' => 'https://example.com/fd.png' ) );
 $check( 'four separate logos', $urls() === array( 'https://example.com/l.png', 'https://example.com/d.png', 'https://example.com/fl.png', 'https://example.com/fd.png' ) );
 $header = $html();
-$check( 'both images, the hidden one is lazy', substr_count( $header, '<img' ) === 2 && preg_match( '/la-logo-dark"[^>]+loading="lazy"/', $header ) && preg_match( '/la-logo-light"[^>]+fetchpriority="high"/', $header ) );
+$check( 'both images, the hidden one with low priority', substr_count( $header, '<img' ) === 2 && preg_match( '/la-logo-dark"[^>]+fetchpriority="low"/', $header ) && preg_match( '/la-logo-light"[^>]+fetchpriority="high"/', $header ) );
 
 // Site icon.
 require_once ABSPATH . 'wp-admin/includes/image.php';

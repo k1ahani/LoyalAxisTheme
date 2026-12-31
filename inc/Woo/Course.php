@@ -23,7 +23,6 @@ final class Course {
 		add_filter( 'body_class', array( __CLASS__, 'body_class' ), 20 );
 		add_action( 'wp_enqueue_scripts', array( __CLASS__, 'register' ), 5 );
 		add_action( 'wp_enqueue_scripts', array( __CLASS__, 'enqueue' ), 25 );
-		add_action( 'wp_head', array( __CLASS__, 'structured_data' ), 6 );
 	}
 
 	/** @return array[] Courses a product sells, as described in docs/courses.md. */
@@ -42,7 +41,7 @@ final class Course {
 	}
 
 	/** The courses of the product page being viewed, when it uses the course design. */
-	private static function current(): array {
+	public static function current(): array {
 		return is_product() && Options::get( 'course_page' ) ? self::of( wc_get_product( get_queried_object_id() ) ) : array();
 	}
 
@@ -278,30 +277,5 @@ final class Course {
 		$body = '<span class="la-lesson-icon" title="' . esc_attr( $name ) . '">' . Icons::get( $icon, 18 ) . '<span class="screen-reader-text">' . esc_html( $name ) . '</span></span><span class="la-lesson-name">' . esc_html( $lesson['title'] ) . '</span>' . $state . ( $lesson['duration'] ? '<span class="la-lesson-time">' . esc_html( self::duration( (int) $lesson['duration'] ) ) . '</span>' : '' );
 
 		return '<li>' . ( $web ? '<button type="button" class="la-lesson" data-la-lesson="' . (int) $lesson['id'] . '" aria-haspopup="dialog">' . $body . '</button>' : '<div class="la-lesson">' . $body . '</div>' ) . '</li>';
-	}
-
-	/** Course data for search engines; WooCommerce prints the product itself. */
-	public static function structured_data(): void {
-		$courses = self::current();
-		if ( ! $courses || ! Options::get( 'seo_schema' ) ) {
-			return;
-		}
-		$graph = array();
-		foreach ( $courses as $course ) {
-			$text    = trim( wp_strip_all_tags( $course['description'] !== '' ? $course['description'] : get_the_excerpt( get_queried_object_id() ) ) );
-			$graph[] = array_filter( array(
-				'@type'             => 'Course',
-				'name'              => $course['title'],
-				'description'       => wp_html_excerpt( $text !== '' ? $text : $course['title'], 300, '…' ),
-				'url'               => get_permalink( get_queried_object_id() ),
-				'provider'          => array( '@type' => 'Organization', 'name' => get_bloginfo( 'name' ), 'url' => home_url( '/' ) ),
-				'hasCourseInstance' => array_filter( array(
-					'@type'          => 'CourseInstance',
-					'courseMode'     => 'Online',
-					'courseWorkload' => $course['duration'] ? 'PT' . max( 1, (int) ceil( $course['duration'] / 60 ) ) . 'M' : '',
-				) ),
-			) );
-		}
-		echo '<script type="application/ld+json">' . wp_json_encode( array( '@context' => 'https://schema.org', '@graph' => $graph ), JSON_UNESCAPED_UNICODE | JSON_HEX_TAG ) . "</script>\n";
 	}
 }

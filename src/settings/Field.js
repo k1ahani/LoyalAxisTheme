@@ -80,6 +80,18 @@ function IconInput({ value, onChange, label }) {
 /** Items that are on come first, in their order; the others follow and can be switched on. */
 function ListInput({ field, value, onChange }) {
     const { t } = useTranslation();
+    if (field.fixed) {
+        const toggle = (key) => onChange(field.choices.map((c) => c.value).filter((k) => (k === key) !== value.includes(k)));
+        return (
+            <ul className="wth-list">
+                {field.choices.map((c) => (
+                    <li key={c.value}>
+                        <label><input type="checkbox" checked={value.includes(c.value)} onChange={() => toggle(c.value)} /> {c.label}</label>
+                    </li>
+                ))}
+            </ul>
+        );
+    }
     const label = (key) => field.choices.find((c) => c.value === key)?.label || key;
     const off = field.choices.filter((c) => !value.includes(c.value));
     const full = field.max_items && value.length >= field.max_items;

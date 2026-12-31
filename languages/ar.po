@@ -11,8 +11,8 @@ msgstr ""
 msgid "LoyalAxis"
 msgstr ""
 
-msgid "Theme for company websites, WooCommerce stores, courses and portfolios. Choose one of fifteen designs and change colors, fonts, header, footer and shop pages beside a preview. Includes dark mode, a section library for Elementor, a multi-step checkout and full right-to-left support."
-msgstr ""
+msgid "LoyalAxis is a fast, responsive theme for WooCommerce stores, company websites, online courses, portfolios and landing pages. Choose one of 15 designs and change colors, fonts, header, footer and shop pages beside a live preview. With the free Elementor plugin, you can build pages from 126 ready-made sections and 74 widgets. For WooCommerce there are three shop layouts, three product pages, product filters, a side cart and a checkout in steps. Light and dark mode, full right-to-left support and translation ready. Each page loads only the styles and scripts it uses. Elementor and WooCommerce are optional."
+msgstr "لويال أكسيس قالب سريع ومتجاوب لمتاجر ووكومرس ومواقع الشركات والدورات عبر الإنترنت ومعارض الأعمال وصفحات الهبوط. اختر واحدًا من 15 تصميمًا وغيّر الألوان والخط والترويسة والتذييل وصفحات المتجر بجانب معاينة حية. مع إضافة إليمنتور المجانية يمكنك بناء الصفحات من 126 قسمًا جاهزًا و74 ودجة. لووكومرس ثلاثة تخطيطات للمتجر وثلاث صفحات للمنتج وتصفية للمنتجات وسلة جانبية وإتمام طلب على خطوات. وضع فاتح ووضع داكن ودعم كامل للكتابة من اليمين إلى اليسار وجاهز للترجمة. تحمّل كل صفحة ما تستخدمه فقط من الأنماط والسكربتات. إليمنتور وووكومرس اختياريان."
 
 msgid "This page does not exist"
 msgstr ""
@@ -129,6 +129,9 @@ msgstr ""
 
 msgid "See all results"
 msgstr ""
+
+msgid "%1$s to %2$s"
+msgstr "%1$s إلى %2$s"
 
 msgid "LoyalAxis: company website"
 msgstr "LoyalAxis: موقع شركة"
@@ -295,16 +298,16 @@ msgstr "اتصل بنا"
 msgid "Your address"
 msgstr ""
 
-msgid "Search"
-msgstr ""
-
-msgid "Search products, brands and categories"
-msgstr ""
+msgid "Slogan"
+msgstr "الشعار"
 
 msgid "Cart"
 msgstr ""
 
 msgid "Account"
+msgstr ""
+
+msgid "Search"
 msgstr ""
 
 msgid "Instagram"
@@ -819,12 +822,6 @@ msgstr ""
 msgid "First lessons of a featured course beside the image"
 msgstr ""
 
-msgid "Search the courses"
-msgstr ""
-
-msgid "What do you want to learn?"
-msgstr ""
-
 msgid "Course player"
 msgstr ""
 
@@ -1218,9 +1215,6 @@ msgstr ""
 msgid "Other places"
 msgstr ""
 
-msgid "%1$s to %2$s"
-msgstr ""
-
 msgid "Orders are leaving now: %s"
 msgstr ""
 
@@ -1446,9 +1440,6 @@ msgstr ""
 msgid "Vazirmatn"
 msgstr ""
 
-msgid "IRANSans"
-msgstr ""
-
 msgid "Device font"
 msgstr ""
 
@@ -1563,6 +1554,93 @@ msgstr ""
 msgid "Search box under the mobile header"
 msgstr ""
 
+msgid "Slogan above the footer"
+msgstr "الشعار فوق التذييل"
+
+msgid "Shown above the footer on every page. Without a text, nothing is shown."
+msgstr "يظهر فوق التذييل في كل الصفحات. إذا لم تكتب نصًا فلن يظهر شيء."
+
+msgid "Alignment"
+msgstr "المحاذاة"
+
+msgid "Left"
+msgstr "يسار"
+
+msgid "Center"
+msgstr "وسط"
+
+msgid "Right"
+msgstr "يمين"
+
+msgid "Font"
+msgstr "الخط"
+
+msgid "Same as the website"
+msgstr "خط الموقع نفسه"
+
+msgid "Serif"
+msgstr "Serif"
+
+msgid "Persian and Arabic letters always use the font of the website."
+msgstr "تظهر الحروف العربية والفارسية دائمًا بخط الموقع."
+
+msgid "Text size on wide screens"
+msgstr "حجم النص على الشاشات العريضة"
+
+msgid "Text weight"
+msgstr "سُمك النص"
+
+msgid "Italic"
+msgstr "مائل"
+
+msgid "Text color"
+msgstr "لون النص"
+
+msgid "Text color of the palette"
+msgstr "لون النص في لوحة الألوان"
+
+msgid "Gradient of the main and second color"
+msgstr "تدرج بين اللون الأساسي واللون الثاني"
+
+msgid "Underline"
+msgstr "تسطير"
+
+msgid "Underlined words"
+msgstr "الكلمات المسطرة"
+
+msgid "A part of the slogan, exactly as written above. Empty: the whole slogan."
+msgstr "جزء من الشعار كما كتبته أعلاه تمامًا. إذا تُرك فارغًا يُسطَّر الشعار كله."
+
+msgid "Underline style"
+msgstr "نمط التسطير"
+
+msgid "Line"
+msgstr "خط"
+
+msgid "Marker"
+msgstr "قلم تحديد"
+
+msgid "Wave"
+msgstr "متموج"
+
+msgid "Double line"
+msgstr "خط مزدوج"
+
+msgid "Dashes"
+msgstr "شرطات"
+
+msgid "Dots"
+msgstr "نقاط"
+
+msgid "Underline color"
+msgstr "لون التسطير"
+
+msgid "Underline thickness"
+msgstr "سُمك التسطير"
+
+msgid "Space between text and underline"
+msgstr "المسافة بين النص والخط"
+
 msgid "Footer"
 msgstr ""
 
@@ -1586,6 +1664,18 @@ msgstr ""
 
 msgid "About text"
 msgstr ""
+
+msgid "Alignment of the about text"
+msgstr "محاذاة النص التعريفي"
+
+msgid "As in the footer design"
+msgstr "كما في تصميم التذييل"
+
+msgid "Start of the line"
+msgstr "بداية السطر"
+
+msgid "Justified"
+msgstr "ضبط من الجانبين"
 
 msgid "Trust badges (HTML)"
 msgstr ""
@@ -1629,6 +1719,51 @@ msgstr ""
 msgid "List"
 msgstr ""
 
+msgid "Columns of the grid"
+msgstr "عدد الأعمدة"
+
+msgid "The most columns on a wide screen. Tablets and phones show fewer."
+msgstr "أكبر عدد من الأعمدة على الشاشة العريضة. يقل العدد على الأجهزة اللوحية والهواتف."
+
+msgid "Show the first article large"
+msgstr "عرض المقال الأول بحجم كبير"
+
+msgid "Articles per page"
+msgstr "عدد المقالات في الصفحة"
+
+msgid "Also changes the number of blog posts in the WordPress settings under Reading."
+msgstr "يغيّر أيضًا عدد التدوينات في إعدادات ووردبريس ضمن «قراءة»."
+
+msgid "Shown in article cards"
+msgstr "ما يظهر في بطاقة المقال"
+
+msgid "Featured image"
+msgstr "الصورة البارزة"
+
+msgid "Short description"
+msgstr "الوصف المختصر"
+
+msgid "Author name"
+msgstr ""
+
+msgid "Number of comments"
+msgstr "عدد التعليقات"
+
+msgid "Read more"
+msgstr "اقرأ المزيد"
+
+msgid "Words in the short description"
+msgstr "عدد كلمات الوصف المختصر"
+
+msgid "“Read more” looks like"
+msgstr "شكل «اقرأ المزيد»"
+
+msgid "A link with an arrow"
+msgstr "رابط مع سهم"
+
+msgid "A button"
+msgstr "زر"
+
 msgid "Article design"
 msgstr ""
 
@@ -1650,8 +1785,8 @@ msgstr ""
 msgid "At the end"
 msgstr ""
 
-msgid "Author name"
-msgstr ""
+msgid "Author name on the article page"
+msgstr "اسم الكاتب في صفحة المقال"
 
 msgid "Related articles"
 msgstr ""
@@ -2801,6 +2936,15 @@ msgstr ""
 msgid "Price and stock last updated on %s."
 msgstr ""
 
+msgid "Search the courses"
+msgstr ""
+
+msgid "What do you want to learn?"
+msgstr ""
+
+msgid "Search products, brands and categories"
+msgstr ""
+
 msgid "Email code"
 msgstr ""
 
@@ -2928,6 +3072,9 @@ msgstr ""
 
 msgid "Back to cart"
 msgstr ""
+
+msgid "Untitled"
+msgstr "بدون عنوان"
 
 msgid "Search results for “%s”"
 msgstr ""

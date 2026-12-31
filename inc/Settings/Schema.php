@@ -263,7 +263,7 @@ final class Schema {
 					'blog_layout'  => array( 'type' => 'visual', 'label' => __( 'List design', 'loyalaxis' ), 'default' => 'grid', 'choices' => array( 'grid' => __( 'Grid', 'loyalaxis' ), 'list' => __( 'List', 'loyalaxis' ) ), 'target' => '.la-posts' ),
 					'blog_columns' => array( 'type' => 'range', 'label' => __( 'Columns of the grid', 'loyalaxis' ), 'default' => 3, 'min' => 1, 'max' => 4, 'css' => '--la-post-cols', 'show_if' => array( 'blog_layout', 'grid' ), 'target' => '.la-posts', 'desc' => __( 'The most columns on a wide screen. Tablets and phones show fewer.', 'loyalaxis' ) ),
 					'blog_featured' => array( 'type' => 'toggle', 'label' => __( 'Show the first article large', 'loyalaxis' ), 'default' => true, 'show_if' => array( 'blog_layout', 'grid' ), 'target' => '.la-post' ),
-					'blog_per_page' => array( 'type' => 'number', 'label' => __( 'Articles per page', 'loyalaxis' ), 'default' => 10, 'min' => 1, 'max' => 60, 'option' => 'posts_per_page', 'target' => '.la-posts', 'desc' => __( 'Also changes the number of blog posts in the WordPress settings under Reading.', 'loyalaxis' ) ),
+					'blog_per_page' => array( 'type' => 'range', 'label' => __( 'Articles per page', 'loyalaxis' ), 'default' => 10, 'min' => 1, 'max' => 60, 'option' => 'posts_per_page', 'target' => '.la-posts', 'desc' => __( 'Also changes the number of blog posts in the WordPress settings under Reading.', 'loyalaxis' ) ),
 					'blog_card'    => array( 'type' => 'list', 'fixed' => true, 'label' => __( 'Shown in article cards', 'loyalaxis' ), 'default' => array( 'image', 'categories', 'title', 'excerpt', 'date', 'author', 'more' ), 'choices' => array( 'image' => __( 'Featured image', 'loyalaxis' ), 'categories' => __( 'Categories', 'loyalaxis' ), 'title' => __( 'Title', 'loyalaxis' ), 'excerpt' => __( 'Short description', 'loyalaxis' ), 'date' => __( 'Date', 'loyalaxis' ), 'author' => __( 'Author name', 'loyalaxis' ), 'comments' => __( 'Number of comments', 'loyalaxis' ), 'more' => __( 'Read more', 'loyalaxis' ) ), 'target' => '.la-post' ),
 					'blog_excerpt' => array( 'type' => 'range', 'label' => __( 'Words in the short description', 'loyalaxis' ), 'default' => 22, 'min' => 8, 'max' => 60, 'target' => '.la-post-text' ),
 					'blog_more'    => array( 'type' => 'select', 'label' => __( '“Read more” looks like', 'loyalaxis' ), 'default' => 'link', 'choices' => array( 'link' => __( 'A link with an arrow', 'loyalaxis' ), 'button' => __( 'A button', 'loyalaxis' ) ), 'target' => '.la-post-more' ),
@@ -274,7 +274,7 @@ final class Schema {
 				),
 			),
 			'seo'         => array(
-				'title'  => __( 'SEO', 'loyalaxis' ),
+				'title'  => Edition::full() ? __( 'SEO', 'loyalaxis' ) : __( 'Breadcrumbs', 'loyalaxis' ),
 				'icon'   => 'trending-up',
 				'fields' => array(
 					'seo_breadcrumbs' => array( 'type' => 'toggle', 'label' => __( 'Breadcrumbs', 'loyalaxis' ), 'default' => true, 'target' => '.la-breadcrumb' ),

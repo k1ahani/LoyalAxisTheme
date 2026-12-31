@@ -13,4 +13,3 @@ All photos are in the public domain (CC0). They were resized; the two dogs were 
 | `fish-reef.webp` | https://www.rawpixel.com/image/5922264/photo-image-public-domain-ocean-wave |
 | `puppy.webp` | https://www.rawpixel.com/image/5924311/photo-image-background-public-domain-green |
 | `rabbit.webp` | https://commons.wikimedia.org/wiki/File:Bobby_9_ans.jpg |
-| `walk.webp` | https://stocksnap.io/photo/family-portrait-LNN5HBYIRT |

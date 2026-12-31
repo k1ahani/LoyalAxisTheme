@@ -2,8 +2,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: LoyalAxis 1.0.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-31 00:02+0100\n"
-"PO-Revision-Date: 2026-12-31 00:02+0100\n"
+"POT-Creation-Date: 2026-12-31 02:02+0100\n"
+"PO-Revision-Date: 2026-12-31 02:02+0100\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "Language: fa_IR\n"
@@ -15,7 +15,7 @@ msgstr ""
 "X-Domain: loyalaxis\n"
 
 #. 1: hours, 2: minutes, for example "3 hours and 20 min"
-#: inc/Woo/Course.php:159
+#: inc/Woo/Course.php:158
 msgid "%1$s and %2$s"
 msgstr "%1$s و %2$s"
 
@@ -25,12 +25,13 @@ msgid "%1$s installments of %2$s"
 msgstr "%1$s قسط %2$s"
 
 #. 1: finished lessons, 2: all lessons
-#: inc/Woo/Course.php:253
+#: inc/Woo/Course.php:252
 msgid "%1$s of %2$s done"
 msgstr "%1$s از %2$s انجام شده"
 
+#. 1: first date, 2: last date
 #. 1: start, 2: end of a time range, for example 12 to 15
-#: inc/Sections/Shipping.php:127
+#: inc/Dates.php:123 inc/Sections/Shipping.php:127
 msgid "%1$s to %2$s"
 msgstr "%1$s تا %2$s"
 
@@ -45,49 +46,49 @@ msgid "%1$s: amount of each (%2$s)"
 msgstr "%1$s: مبلغ هر قسط (%2$s)"
 
 #. %s: number of PDF files
-#: inc/Woo/Course.php:184
+#: inc/Woo/Course.php:183
 msgid "%s PDF"
 msgid_plural "%s PDFs"
 msgstr[0] "%s فایل PDF"
 msgstr[1] ""
 
 #. %s: number of audio lessons
-#: inc/Woo/Course.php:181
+#: inc/Woo/Course.php:180
 msgid "%s audio lesson"
 msgid_plural "%s audio lessons"
 msgstr[0] "%s درس صوتی"
 msgstr[1] ""
 
 #. %s: number of chapters
-#: inc/Woo/Course.php:169
+#: inc/Woo/Course.php:168
 msgid "%s chapter"
 msgid_plural "%s chapters"
 msgstr[0] "%s فصل"
 msgstr[1] ""
 
 #. %s: number of comments
-#: comments.php:19
+#: comments.php:19 template-parts/post-card.php:65
 msgid "%s comment"
 msgid_plural "%s comments"
 msgstr[0] "%s دیدگاه"
 msgstr[1] ""
 
 #. %s: number of exercises
-#: inc/Woo/Course.php:190
+#: inc/Woo/Course.php:189
 msgid "%s exercise"
 msgid_plural "%s exercises"
 msgstr[0] "%s تمرین"
 msgstr[1] ""
 
 #. %s: number of files
-#: inc/Woo/Course.php:193
+#: inc/Woo/Course.php:192
 msgid "%s file"
 msgid_plural "%s files"
 msgstr[0] "%s فایل"
 msgstr[1] ""
 
 #. %s: number of hours
-#: inc/Woo/Course.php:156
+#: inc/Woo/Course.php:155
 msgid "%s hour"
 msgid_plural "%s hours"
 msgstr[0] "%s ساعت"
@@ -120,14 +121,14 @@ msgid "%s left until free shipping"
 msgstr "%s تا ارسال رایگان"
 
 #. %s: number of lessons
-#: inc/Woo/Course.php:164
+#: inc/Woo/Course.php:163
 msgid "%s lesson"
 msgid_plural "%s lessons"
 msgstr[0] "%s درس"
 msgstr[1] ""
 
 #. %s: number of minutes
-#: inc/Woo/Course.php:151
+#: inc/Woo/Course.php:150
 msgid "%s min"
 msgstr "%s دقیقه"
 
@@ -156,7 +157,7 @@ msgid "%s on LinkedIn"
 msgstr "%s در لینکدین"
 
 #. %s: number of quizzes
-#: inc/Woo/Course.php:187
+#: inc/Woo/Course.php:186
 msgid "%s quiz"
 msgid_plural "%s quizzes"
 msgstr[0] "%s آزمون"
@@ -175,14 +176,14 @@ msgid "%s stars"
 msgstr "%s ستاره"
 
 #. %s: number of videos
-#: inc/Woo/Course.php:178
+#: inc/Woo/Course.php:177
 msgid "%s video"
 msgid_plural "%s videos"
 msgstr[0] "%s ویدیو"
 msgstr[1] ""
 
 #. %s: number of written lessons
-#: inc/Woo/Course.php:196
+#: inc/Woo/Course.php:195
 msgid "%s written lesson"
 msgid_plural "%s written lessons"
 msgstr[0] "%s درس متنی"
@@ -259,7 +260,11 @@ msgid "3D ring that visitors can turn"
 msgstr ""
 "حلقه سه‌بعدی که بازدیدکننده می‌چرخاند"
 
-#: inc/Settings/Schema.php:346
+#: inc/Settings/Schema.php:269
+msgid "A button"
+msgstr "دکمه"
+
+#: inc/Settings/Schema.php:372
 msgid ""
 "A button on the product page that opens the text in a window. Without a text "
 "here, the refund page chosen in WooCommerce is used."
@@ -289,9 +294,21 @@ msgid "A light-colored dog looking at the camera"
 msgstr ""
 "سگی روشن‌رنگ که به دوربین نگاه می‌کند"
 
-#: inc/Settings/Schema.php:366
+#: inc/Settings/Schema.php:269
+msgid "A link with an arrow"
+msgstr "پیوند با فلش"
+
+#: inc/Settings/Schema.php:392
 msgid "A panel below the icon"
 msgstr "پنلی زیر آیکون"
+
+#: inc/Settings/Schema.php:220
+msgid ""
+"A part of the slogan, exactly as written above. Empty: the whole slogan."
+msgstr ""
+"بخشی از شعار، دقیقاً همان‌طور که بالا "
+"نوشته‌اید. اگر خالی باشد، زیر کل شعار خط "
+"کشیده می‌شود."
 
 #: website-templates/auto-parts/template.php:14
 msgid ""
@@ -304,7 +321,7 @@ msgstr ""
 msgid "A schedule you can check"
 msgstr "زمان‌بندی قابل پیگیری"
 
-#: inc/Settings/Schema.php:234
+#: inc/Settings/Schema.php:254
 msgid "A search for \"red\" also finds products that have a red variation."
 msgstr ""
 "مثلاً جستجوی «قرمز» محصولاتی را هم که "
@@ -322,7 +339,7 @@ msgstr ""
 "نظر دوم، برای مثال درباره زمان‌بندی یا "
 "تحویل."
 
-#: inc/Settings/Schema.php:366
+#: inc/Settings/Schema.php:392
 msgid "A side panel"
 msgstr "پنل کناری"
 
@@ -352,7 +369,7 @@ msgstr "درباره من"
 msgid "About page and journal"
 msgstr "صفحه درباره من و مجله"
 
-#: inc/Settings/Schema.php:213
+#: inc/Settings/Schema.php:232
 msgid "About text"
 msgstr "متن درباره ما"
 
@@ -393,7 +410,7 @@ msgstr "درباره ما"
 msgid "Above the products"
 msgstr "بالای محصولات"
 
-#: inc/Settings/Palettes.php:50
+#: inc/Settings/Palettes.php:50 inc/Settings/Schema.php:222
 msgid "Accent color"
 msgstr "رنگ تأکید"
 
@@ -409,12 +426,12 @@ msgstr[1] ""
 msgid "Access without a time limit"
 msgstr "دسترسی بدون محدودیت زمانی"
 
-#: inc/Elements.php:152 inc/Elements.php:154 inc/Elements.php:278
+#: inc/Elements.php:168 inc/Elements.php:170 inc/Elements.php:294
 #: inc/Settings/Schema.php:204
 msgid "Account"
 msgstr "حساب کاربری"
 
-#: inc/Elementor/part-widgets.php:187 inc/Settings/Schema.php:189
+#: inc/Elementor/part-widgets.php:190 inc/Settings/Schema.php:189
 msgid "Account link"
 msgstr "پیوند حساب کاربری"
 
@@ -439,7 +456,7 @@ msgid "Adding to your cart…"
 msgstr "در حال افزودن به سبد خرید…"
 
 #: inc/Sections/Contact.php:28 inc/Sections/Locations.php:30
-#: inc/Settings/Schema.php:214 inc/Templates/CommonPages.php:111
+#: inc/Settings/Schema.php:234 inc/Templates/CommonPages.php:111
 #: inc/Woo/Checkout.php:118
 msgid "Address"
 msgstr "آدرس"
@@ -468,7 +485,7 @@ msgstr "آدرس لینک سریع ۳"
 msgid "Address of that link"
 msgstr "آدرس این پیوند"
 
-#: inc/Settings/Schema.php:362
+#: inc/Settings/Schema.php:388
 msgid ""
 "Address, delivery and payment on separate steps. Replaces the block versions "
 "of the cart and checkout."
@@ -503,7 +520,7 @@ msgstr "مشاوره پیش از خرید"
 msgid "After"
 msgstr "بعد"
 
-#: inc/Settings/Schema.php:367
+#: inc/Settings/Schema.php:393
 msgid "After a product is added"
 msgstr "بعد از افزودن محصول"
 
@@ -511,7 +528,7 @@ msgstr "بعد از افزودن محصول"
 msgid "After an order was placed"
 msgstr "بعد از ثبت سفارش"
 
-#: inc/Woo/Course.php:276
+#: inc/Woo/Course.php:275
 msgid "After purchase"
 msgstr "پس از خرید"
 
@@ -528,6 +545,14 @@ msgid "Agenda, roles and notes for teams of any size."
 msgstr ""
 "دستور جلسه، نقش‌ها و یادداشت‌برداری "
 "برای تیم‌های کوچک و بزرگ."
+
+#: inc/Settings/Schema.php:213
+msgid "Alignment"
+msgstr "تراز"
+
+#: inc/Settings/Schema.php:233
+msgid "Alignment of the about text"
+msgstr "تراز متن معرفی"
 
 #: inc/Sections/Corp/Projects.php:52 inc/Sections/Courses.php:106
 msgid "All"
@@ -584,12 +609,20 @@ msgstr "همه پروژه‌ها"
 msgid "All services"
 msgstr "همه خدمات"
 
-#: inc/Settings/Schema.php:234
+#: inc/Settings/Schema.php:266
+msgid ""
+"Also changes the number of blog posts in the WordPress settings under "
+"Reading."
+msgstr ""
+"تعداد نوشته‌ها در بخش «خواندن» تنظیمات "
+"وردپرس هم تغییر می‌کند."
+
+#: inc/Settings/Schema.php:254
 msgid "Also search product codes, variations and attributes"
 msgstr ""
 "جستجو در کد محصول، متغیرها و ویژگی‌ها"
 
-#: inc/Settings/Schema.php:385
+#: inc/Settings/Schema.php:411
 msgid ""
 "Also shows the terms of the LoyalAxis installment module while it sells in "
 "the online store."
@@ -644,7 +677,7 @@ msgid "Apartment buildings, from the foundation to the keys."
 msgstr ""
 "ساختمان‌های مسکونی، از پی تا تحویل کلید."
 
-#: inc/Settings/Schema.php:294
+#: inc/Settings/Schema.php:320
 msgid "App (PWA)"
 msgstr "اپلیکیشن (PWA)"
 
@@ -652,7 +685,7 @@ msgstr "اپلیکیشن (PWA)"
 msgid "Appearance"
 msgstr "ظاهر"
 
-#: inc/Settings/Schema.php:342
+#: inc/Settings/Schema.php:368
 msgid "Applies on desktop, when the whole gallery fits on the screen."
 msgstr ""
 "در دسکتاپ و وقتی همه گالری در صفحه جا شود."
@@ -690,7 +723,7 @@ msgid "Apps, devices, software and new products"
 msgstr ""
 "اپلیکیشن، دستگاه، نرم‌افزار و محصول تازه"
 
-#: inc/Settings/Schema.php:166
+#: inc/Settings/Schema.php:166 inc/Settings/Schema.php:214
 msgid "Archivo"
 msgstr "Archivo"
 
@@ -698,11 +731,11 @@ msgstr "Archivo"
 msgid "Are the sessions online?"
 msgstr "جلسه‌ها آنلاین است؟"
 
-#: inc/Elementor/part-widgets.php:345
+#: inc/Elementor/part-widgets.php:348
 msgid "Article"
 msgstr "مقاله"
 
-#: inc/Settings/Schema.php:244
+#: inc/Settings/Schema.php:270
 msgid "Article design"
 msgstr "طرح مقاله"
 
@@ -722,6 +755,14 @@ msgstr "نوشته‌ها"
 #: website-templates/specialty/template.php:15
 msgid "Articles on the home page"
 msgstr "مقاله‌ها در صفحه اصلی"
+
+#: inc/Settings/Schema.php:266
+msgid "Articles per page"
+msgstr "تعداد مقاله در هر صفحه"
+
+#: inc/Settings/Schema.php:233
+msgid "As in the footer design"
+msgstr "مطابق طرح فوتر"
 
 #: inc/Sections/Hero.php:49
 msgid "As it is"
@@ -751,7 +792,7 @@ msgstr ""
 msgid "Ask us about food and size"
 msgstr "درباره غذا و اندازه بپرسید"
 
-#: inc/Settings/Schema.php:245
+#: inc/Settings/Schema.php:271
 msgid "At the end"
 msgstr "در انتهای سطر"
 
@@ -759,7 +800,7 @@ msgstr "در انتهای سطر"
 msgid "At the end of the page"
 msgstr "انتهای صفحه"
 
-#: inc/Elementor/section-widgets.php:118 inc/Settings/Schema.php:245
+#: inc/Elementor/section-widgets.php:118 inc/Settings/Schema.php:271
 msgid "At the start"
 msgstr "در ابتدای سطر"
 
@@ -767,18 +808,22 @@ msgstr "در ابتدای سطر"
 msgid "At the start of the page"
 msgstr "ابتدای صفحه"
 
-#: inc/Settings/Schema.php:328
+#: inc/Settings/Schema.php:354
 msgid "Attributes"
 msgstr "ویژگی‌ها"
 
 #. %s: number of audio lessons
-#: inc/Woo/Course.php:181
+#: inc/Woo/Course.php:180
 msgid "Audio"
 msgstr "صوتی"
 
-#: inc/Settings/Schema.php:246
+#: inc/Settings/Schema.php:267
 msgid "Author name"
 msgstr "نام نویسنده"
+
+#: inc/Settings/Schema.php:272
+msgid "Author name on the article page"
+msgstr "نام نویسنده در صفحهٔ مقاله"
 
 #: website-templates/auto-parts/template.php:13
 msgid "Auto parts"
@@ -931,7 +976,7 @@ msgid "Black"
 msgstr "مشکی"
 
 #. %s: search phrase
-#: inc/Seo.php:142 inc/Settings/Schema.php:239 template-parts/post-list.php:23
+#: inc/Seo.php:58 inc/Settings/Schema.php:259 template-parts/post-list.php:27
 #: website-templates/medical/template.php:123
 #: website-templates/medical/template.php:48
 #: website-templates/medical/template.php:56
@@ -948,11 +993,11 @@ msgstr "وبلاگ"
 msgid "Blog and articles"
 msgstr "وبلاگ و مقاله‌ها"
 
-#: inc/Elementor/part-widgets.php:328
+#: inc/Elementor/part-widgets.php:331
 msgid "Blog list"
 msgstr "فهرست وبلاگ"
 
-#: inc/Theme.php:77
+#: inc/Theme.php:78
 msgid "Blog sidebar"
 msgstr "ستون کناری وبلاگ"
 
@@ -1044,11 +1089,12 @@ msgstr "برندهایی که حرفی برای گفتن دارند"
 msgid "Bread and pastry for beginners"
 msgstr "نان و شیرینی برای تازه‌کارها"
 
-#: inc/Seo.php:106
+#: inc/Seo.php:22
 msgid "Breadcrumb"
 msgstr "مسیر صفحه"
 
-#: inc/Elementor/part-widgets.php:243 inc/Settings/Schema.php:254
+#: inc/Elementor/part-widgets.php:246 inc/Settings/Schema.php:277
+#: inc/Settings/Schema.php:280
 msgid "Breadcrumbs"
 msgstr "مسیر صفحه"
 
@@ -1131,7 +1177,7 @@ msgstr "با تلفن و پیام"
 msgid "By quote"
 msgstr "با پیش‌فاکتور"
 
-#: inc/Settings/Schema.php:272
+#: inc/Settings/Schema.php:298
 msgid "CSS"
 msgstr "CSS"
 
@@ -1139,11 +1185,11 @@ msgstr "CSS"
 msgid "Cages"
 msgstr "قفس"
 
-#: inc/Settings/Schema.php:402
+#: inc/Settings/Schema.php:428
 msgid "Calculation"
 msgstr "روش محاسبه"
 
-#: inc/Elements.php:280 inc/Settings/Schema.php:204
+#: inc/Elements.php:296 inc/Settings/Schema.php:204
 msgid "Call"
 msgstr "تماس"
 
@@ -1237,17 +1283,17 @@ msgstr "مراقبت از شما و خانواده، نزدیک خانه"
 msgid "Care guides"
 msgstr "راهنمای نگهداری"
 
-#: inc/Elements.php:141 inc/Elements.php:276 inc/Elements.php:325
+#: inc/Elements.php:157 inc/Elements.php:292 inc/Elements.php:341
 #: inc/Settings/Schema.php:191 inc/Settings/Schema.php:204
 #: inc/Woo/Checkout.php:117
 msgid "Cart"
 msgstr "سبد خرید"
 
-#: inc/Settings/Schema.php:358 inc/Settings/Scripts.php:62
+#: inc/Settings/Schema.php:384 inc/Settings/Scripts.php:62
 msgid "Cart and checkout"
 msgstr "سبد خرید و تسویه‌حساب"
 
-#: inc/Elementor/part-widgets.php:394
+#: inc/Elementor/part-widgets.php:397
 msgid "Cart with panel"
 msgstr "سبد خرید با پنل"
 
@@ -1263,11 +1309,12 @@ msgstr "پوچ گربه، تن در ژله، ۸۵ گرم"
 msgid "Cat pouches and cans"
 msgstr "پوچ و کنسرو گربه"
 
-#: inc/Elements.php:274 inc/Elements.php:321 inc/Sections/Categories.php:31
+#: inc/Elements.php:290 inc/Elements.php:337 inc/Sections/Categories.php:31
 #: inc/Sections/Courses.php:106 inc/Sections/Courses.php:31
 #: inc/Sections/Spotlight.php:29 inc/Settings/Schema.php:204
-#: inc/Settings/Schema.php:328 inc/Woo/Filters.php:207
-#: template-parts/header/market.php:20 website-templates/store/template.php:143
+#: inc/Settings/Schema.php:267 inc/Settings/Schema.php:354
+#: inc/Woo/Filters.php:207 template-parts/header/market.php:20
+#: website-templates/store/template.php:143
 msgid "Categories"
 msgstr "دسته‌ها"
 
@@ -1288,7 +1335,7 @@ msgstr "دسته‌بندی با آیکن"
 msgid "Category icons"
 msgstr "آیکن دسته‌بندی‌ها"
 
-#: inc/Settings/Schema.php:327
+#: inc/Settings/Schema.php:353
 msgid "Category row above the products"
 msgstr "ردیف دسته‌ها بالای محصولات"
 
@@ -1304,7 +1351,11 @@ msgstr "گربه"
 msgid "Cells with thin lines"
 msgstr "خانه‌ها با خط نازک"
 
-#: inc/Settings/Schema.php:212
+#: inc/Settings/Schema.php:213 inc/Settings/Schema.php:233
+msgid "Center"
+msgstr "وسط"
+
+#: inc/Settings/Schema.php:231
 msgid "Centered"
 msgstr "وسط‌چین"
 
@@ -1384,7 +1435,7 @@ msgstr "معاینه، پرکردن و ترمیم."
 msgid "Checkout"
 msgstr "تسویه‌حساب"
 
-#: inc/Settings/Schema.php:362
+#: inc/Settings/Schema.php:388
 msgid "Checkout in steps"
 msgstr "تسویه‌حساب مرحله‌ای"
 
@@ -1410,7 +1461,7 @@ msgid "Choose by animal, then by the kind of food."
 msgstr ""
 "اول حیوان و بعد نوع غذا را انتخاب کنید."
 
-#: inc/Settings/Schema.php:364
+#: inc/Settings/Schema.php:390
 msgid "Choose from saved addresses"
 msgstr "انتخاب از آدرس‌های ذخیره‌شده"
 
@@ -1418,7 +1469,7 @@ msgstr "انتخاب از آدرس‌های ذخیره‌شده"
 msgid "Choose on the map"
 msgstr "انتخاب روی نقشه"
 
-#: inc/Elements.php:329
+#: inc/Elements.php:345
 msgid "Choose options"
 msgstr "انتخاب گزینه‌ها"
 
@@ -1428,7 +1479,7 @@ msgstr ""
 "انتخاب پالتی که هم روی نمایشگر و هم در چاپ "
 "خوانا بماند."
 
-#: inc/Settings/Schema.php:365
+#: inc/Settings/Schema.php:391
 msgid "Choose the address on a map"
 msgstr "انتخاب آدرس روی نقشه"
 
@@ -1521,12 +1572,12 @@ msgstr "درمانگاه"
 msgid "Clinics, dentists and doctors"
 msgstr "کلینیک‌ها، دندان‌پزشکان و پزشکان"
 
-#: inc/Elements.php:294 inc/Woo/Archive.php:24 inc/Woo/Course.php:83
+#: inc/Elements.php:310 inc/Woo/Archive.php:24 inc/Woo/Course.php:82
 #: inc/Woo/Integration.php:163 inc/Woo/ProductInfo.php:42
 msgid "Close"
 msgstr "بستن"
 
-#: inc/Woo/Course.php:89
+#: inc/Woo/Course.php:88
 msgid "Close all chapters"
 msgstr "بستن همه فصل‌ها"
 
@@ -1588,15 +1639,19 @@ msgstr "رنگ‌ها"
 msgid "Colors in dark mode"
 msgstr "رنگ‌ها در حالت تاریک"
 
-#: inc/Settings/Schema.php:212
+#: inc/Settings/Schema.php:231
 msgid "Columns"
 msgstr "ستونی"
 
-#: inc/Settings/Schema.php:320
+#: inc/Settings/Schema.php:264
+msgid "Columns of the grid"
+msgstr "تعداد ستون‌ها"
+
+#: inc/Settings/Schema.php:346
 msgid "Columns on desktop"
 msgstr "تعداد ستون در دسکتاپ"
 
-#: inc/Settings/Schema.php:321
+#: inc/Settings/Schema.php:347
 msgid "Columns on mobile"
 msgstr "تعداد ستون در موبایل"
 
@@ -1625,7 +1680,7 @@ msgstr "پرسش‌های *رایج*"
 msgid "Common questions"
 msgstr "پرسش‌های رایج"
 
-#: inc/Settings/Schema.php:319
+#: inc/Settings/Schema.php:345
 msgid "Compact with add button"
 msgstr "جمع‌وجور با دکمه افزودن"
 
@@ -1765,7 +1820,7 @@ msgstr "تماس و پرسش‌ها"
 msgid "Contact bar on top"
 msgstr "نوار تماس در بالا"
 
-#: inc/Elementor/part-widgets.php:217
+#: inc/Elementor/part-widgets.php:220
 msgid "Contact details"
 msgstr "اطلاعات تماس"
 
@@ -1881,7 +1936,7 @@ msgstr "کوکی‌ها"
 msgid "Cooking"
 msgstr "آشپزی"
 
-#: inc/Woo/Course.php:90
+#: inc/Woo/Course.php:89
 msgid "Copied"
 msgstr "کپی شد"
 
@@ -1889,7 +1944,7 @@ msgstr "کپی شد"
 msgid "Copy"
 msgstr "کپی"
 
-#: inc/Elementor/part-widgets.php:302 inc/Settings/Schema.php:226
+#: inc/Elementor/part-widgets.php:305 inc/Settings/Schema.php:246
 msgid "Copyright line"
 msgstr "خط حق نشر"
 
@@ -1913,7 +1968,7 @@ msgstr "پیک"
 msgid "Course cards with chapters and lessons"
 msgstr "کارت دوره با فصل‌ها و درس‌ها"
 
-#: inc/Settings/Schema.php:337
+#: inc/Settings/Schema.php:363
 msgid "Course page for products with an LMS course"
 msgstr ""
 "صفحه دوره برای محصولات متصل به دوره LMS"
@@ -1990,11 +2045,11 @@ msgstr "خلاقانه: کارت‌های روی هم"
 msgid "Crystal"
 msgstr "بلور"
 
-#: inc/Settings/Schema.php:269
+#: inc/Settings/Schema.php:295
 msgid "Custom CSS"
 msgstr "CSS سفارشی"
 
-#: inc/Settings/Schema.php:302
+#: inc/Settings/Schema.php:328
 msgid "Custom JavaScript"
 msgstr "جاوااسکریپت سفارشی"
 
@@ -2006,7 +2061,7 @@ msgstr "نظر مشتریان"
 msgid "Customer service"
 msgstr "خدمات مشتریان"
 
-#: inc/Settings/Schema.php:352 inc/Woo/ProductInfo.php:31
+#: inc/Settings/Schema.php:378 inc/Woo/ProductInfo.php:31
 msgid "Customer support"
 msgstr "پشتیبانی مشتریان"
 
@@ -2014,7 +2069,7 @@ msgstr "پشتیبانی مشتریان"
 msgid "Dark"
 msgstr "تیره"
 
-#: inc/Elements.php:308 inc/Scheme.php:59
+#: inc/Elements.php:324 inc/Scheme.php:59
 msgid "Dark appearance"
 msgstr "ظاهر تیره"
 
@@ -2030,7 +2085,11 @@ msgstr "پالت تیره"
 msgid "Dark, in both modes"
 msgstr "تیره، در هر دو حالت"
 
-#: inc/Sections/Timeline.php:27
+#: inc/Settings/Schema.php:221
+msgid "Dashes"
+msgstr "خط‌چین"
+
+#: inc/Sections/Timeline.php:27 inc/Settings/Schema.php:267
 msgid "Date"
 msgstr "تاریخ"
 
@@ -2107,11 +2166,11 @@ msgstr ""
 msgid "Describe the team and your part in it."
 msgstr "تیم و سهم خودتان را در آن توضیح دهید."
 
-#: inc/Settings/Schema.php:338
+#: inc/Settings/Schema.php:364
 msgid "Description and reviews"
 msgstr "توضیحات و نظرها"
 
-#: inc/Elementor/part-widgets.php:82 inc/Sections/Banners.php:27
+#: inc/Elementor/part-widgets.php:85 inc/Sections/Banners.php:27
 #: inc/Sections/Categories.php:30 inc/Sections/Contact.php:27
 #: inc/Sections/Corp/Benefits.php:26 inc/Sections/Corp/Clients.php:26
 #: inc/Sections/Corp/Hero.php:30 inc/Sections/Corp/Projects.php:24
@@ -2200,7 +2259,7 @@ msgid "Directions"
 msgstr "مسیریابی"
 
 #. %s: currency symbol
-#: inc/Settings/Schema.php:407 inc/Woo/InstallmentsProduct.php:53
+#: inc/Settings/Schema.php:433 inc/Woo/InstallmentsProduct.php:53
 msgid "Discount (%)"
 msgstr "تخفیف (٪)"
 
@@ -2293,9 +2352,17 @@ msgstr "تشویقی سگ"
 msgid "Dogs"
 msgstr "سگ"
 
-#: inc/Woo/Course.php:270
+#: inc/Woo/Course.php:269
 msgid "Done"
 msgstr "انجام شد"
+
+#: inc/Settings/Schema.php:221
+msgid "Dots"
+msgstr "نقطه‌چین"
+
+#: inc/Settings/Schema.php:221
+msgid "Double line"
+msgstr "دو خط"
 
 #: website-templates/academy/template.php:80
 msgid "Dough, shapes and four sauces."
@@ -2306,11 +2373,11 @@ msgstr "خمیر، فرم‌دادن و چهار سس."
 msgid "Down payment"
 msgstr "پیش‌پرداخت"
 
-#: inc/Settings/Schema.php:404
+#: inc/Settings/Schema.php:430
 msgid "Down payment (%)"
 msgstr "پیش‌پرداخت (٪)"
 
-#: inc/Settings/Schema.php:402
+#: inc/Settings/Schema.php:428
 msgid "Down payment, then monthly parts"
 msgstr "پیش‌پرداخت، سپس قسط ماهانه"
 
@@ -2435,7 +2502,7 @@ msgstr ""
 msgid "Each installment"
 msgstr "هر قسط"
 
-#: inc/Settings/Schema.php:395
+#: inc/Settings/Schema.php:421
 msgid ""
 "Each product can have its own number of installments, amount and discount: "
 "see the Installments tab of the product. The discount is taken off the order "
@@ -2479,7 +2546,7 @@ msgstr ""
 "ویرایش آن را دارید یا نه."
 
 #: inc/Sections/Contact.php:30 inc/Sections/Corp/Team.php:32
-#: inc/Settings/Schema.php:216 template-parts/account-menu.php:85
+#: inc/Settings/Schema.php:236 template-parts/account-menu.php:85
 msgid "Email"
 msgstr "ایمیل"
 
@@ -2522,7 +2589,7 @@ msgstr ""
 "خالی: لوگوی پابرگ در حالت روشن، در حالت "
 "تاریک هم به کار می‌رود."
 
-#: inc/Elementor/part-widgets.php:275
+#: inc/Elementor/part-widgets.php:278
 msgid "Empty: the form from the theme settings."
 msgstr "خالی: فرمی که در تنظیمات پوسته است."
 
@@ -2532,13 +2599,13 @@ msgstr ""
 "خالی: لوگوی حالت روشن در حالت تاریک هم به "
 "کار می‌رود."
 
-#: inc/Elementor/part-widgets.php:204
+#: inc/Elementor/part-widgets.php:207
 msgid "Empty: the number from the theme settings."
 msgstr ""
 "اگر خالی باشد، شماره تنظیمات پوسته نمایش "
 "داده می‌شود."
 
-#: inc/Settings/Schema.php:226
+#: inc/Settings/Schema.php:246
 msgid "Empty: the year and the site title."
 msgstr ""
 "اگر خالی باشد، سال و عنوان سایت نمایش داده "
@@ -2556,7 +2623,7 @@ msgstr "روغن موتور 10W-40، چهار لیتری"
 msgid "English vocabulary in context"
 msgstr "واژه‌های انگلیسی در متن"
 
-#: inc/Settings/Schema.php:341
+#: inc/Settings/Schema.php:367
 msgid "Enlarge the image under the mouse"
 msgstr "بزرگ شدن تصویر زیر نشانگر ماوس"
 
@@ -2582,11 +2649,11 @@ msgstr ""
 "آدرس را وارد کنید تا روش‌های ارسال نمایش "
 "داده شود."
 
-#: inc/Settings/Schema.php:402
+#: inc/Settings/Schema.php:428
 msgid "Equal parts, the first after a month"
 msgstr "قسط‌های برابر، قسط اول یک ماه بعد"
 
-#: inc/Settings/Schema.php:402
+#: inc/Settings/Schema.php:428
 msgid "Equal parts, the first when ordering"
 msgstr "قسط‌های برابر، قسط اول هنگام سفارش"
 
@@ -2635,7 +2702,7 @@ msgid "Examination, prescription and referral."
 msgstr "معاینه، نسخه و ارجاع."
 
 #. %s: number of exercises
-#: inc/Woo/Course.php:190
+#: inc/Woo/Course.php:189
 msgid "Exercise"
 msgstr "تمرین"
 
@@ -2694,11 +2761,15 @@ msgstr "عیب‌یابی و تعمیر، در صورت نیاز فوری."
 msgid "Featured"
 msgstr "ویژه"
 
+#: inc/Settings/Schema.php:267
+msgid "Featured image"
+msgstr "تصویر شاخص"
+
 #: website-templates/launch/template.php:39
 msgid "Features"
 msgstr "ویژگی‌ها"
 
-#: inc/Settings/Schema.php:406
+#: inc/Settings/Schema.php:432
 msgid "Fee applies"
 msgstr "محاسبه کارمزد"
 
@@ -2720,7 +2791,7 @@ msgid "Figures"
 msgstr "آمار"
 
 #. %s: number of files
-#: inc/Woo/Course.php:193
+#: inc/Woo/Course.php:192
 msgid "File"
 msgstr "فایل"
 
@@ -2741,19 +2812,19 @@ msgstr "فیلتر بر اساس نوع"
 msgid "Filter coffee, light roast"
 msgstr "قهوه دمی، برشته‌کاری روشن"
 
-#: inc/Settings/Schema.php:328 inc/Woo/Archive.php:23 inc/Woo/Archive.php:34
+#: inc/Settings/Schema.php:354 inc/Woo/Archive.php:23 inc/Woo/Archive.php:34
 msgid "Filters"
 msgstr "فیلترها"
 
-#: inc/Settings/Schema.php:318
+#: inc/Settings/Schema.php:344
 msgid "Filters at the end"
 msgstr "فیلترها در انتهای سطر"
 
-#: inc/Settings/Schema.php:318
+#: inc/Settings/Schema.php:344
 msgid "Filters at the start"
 msgstr "فیلترها در ابتدای سطر"
 
-#: inc/Settings/Schema.php:318
+#: inc/Settings/Schema.php:344
 msgid "Filters in a drawer"
 msgstr "فیلترها در پنل کشویی"
 
@@ -2846,6 +2917,10 @@ msgstr "غذای پولکی ماهی گرمسیری"
 msgid "Floating bar"
 msgstr "نوار شناور"
 
+#: inc/Settings/Schema.php:214
+msgid "Font"
+msgstr "فونت"
+
 #: inc/Settings/Schema.php:167
 msgid "Font file address (WOFF2)"
 msgstr "آدرس فایل فونت (WOFF2)"
@@ -2897,9 +2972,9 @@ msgid "Food, treats, and what you need for the daily walk."
 msgstr ""
 "غذا، تشویقی و وسایل پیاده‌روی روزانه."
 
-#: inc/Settings/Schema.php:209 template-parts/footer/centered.php:11
-#: template-parts/footer/columns.php:15 template-parts/footer/simple.php:9
-#: template-parts/footer/statement.php:20 template-parts/footer/store.php:15
+#: inc/Settings/Schema.php:228 template-parts/footer/centered.php:10
+#: template-parts/footer/columns.php:14 template-parts/footer/simple.php:9
+#: template-parts/footer/statement.php:15 template-parts/footer/store.php:14
 msgid "Footer"
 msgstr "پابرگ"
 
@@ -2907,7 +2982,7 @@ msgstr "پابرگ"
 msgid "Footer background"
 msgstr "پس‌زمینه پابرگ"
 
-#: inc/Settings/Schema.php:212
+#: inc/Settings/Schema.php:231
 msgid "Footer design"
 msgstr "طرح پابرگ"
 
@@ -2919,16 +2994,16 @@ msgstr "لوگوی پابرگ در حالت تاریک"
 msgid "Footer logo, light mode"
 msgstr "لوگوی پابرگ در حالت روشن"
 
-#: inc/Theme.php:65
+#: inc/Theme.php:66
 msgid "Footer, first column"
 msgstr "پابرگ، ستون اول"
 
-#: template-parts/footer/columns.php:16 template-parts/footer/statement.php:21
-#: template-parts/footer/store.php:16
+#: template-parts/footer/columns.php:15 template-parts/footer/statement.php:16
+#: template-parts/footer/store.php:15
 msgid "Footer, more links"
 msgstr "پابرگ، پیوندهای بیشتر"
 
-#: inc/Theme.php:66
+#: inc/Theme.php:67
 msgid "Footer, second column"
 msgstr "پابرگ، ستون دوم"
 
@@ -2985,7 +3060,7 @@ msgstr ""
 "مثلاً «گرفتن نوبت». اگر خالی باشد، "
 "دکمه‌ای نمایش داده نمی‌شود."
 
-#: inc/Settings/Schema.php:326
+#: inc/Settings/Schema.php:352
 msgid "For example sizes or colors. A click opens the option chooser."
 msgstr ""
 "مثل سایز یا رنگ. با کلیک، پنجره انتخاب "
@@ -3060,7 +3135,7 @@ msgstr "برای خانه"
 msgid "Forgot your password?"
 msgstr "رمز عبور را فراموش کرده‌اید؟"
 
-#: inc/Elementor/part-widgets.php:275 inc/Sections/Contact.php:35
+#: inc/Elementor/part-widgets.php:278 inc/Sections/Contact.php:35
 msgid "Form shortcode"
 msgstr "کد کوتاه فرم"
 
@@ -3088,7 +3163,7 @@ msgstr ""
 msgid "Fourth view"
 msgstr "نمای چهارم"
 
-#: inc/Settings/Schema.php:319
+#: inc/Settings/Schema.php:345
 msgid "Framed with full button"
 msgstr "قاب‌دار با دکمه کامل"
 
@@ -3099,7 +3174,7 @@ msgstr ""
 "روی موبایل دارید."
 
 #. %s: amount of money
-#: inc/Woo/Course.php:272 inc/Woo/ProductInfo.php:80
+#: inc/Woo/Course.php:271 inc/Woo/ProductInfo.php:80
 msgid "Free"
 msgstr "رایگان"
 
@@ -3108,7 +3183,7 @@ msgstr "رایگان"
 msgid "Free from %s"
 msgstr "رایگان از %s"
 
-#: inc/Woo/Course.php:274
+#: inc/Woo/Course.php:273
 msgid "Free in the player"
 msgstr "رایگان در پخش‌کننده"
 
@@ -3194,11 +3269,11 @@ msgstr "ساعت‌ها و راه‌های تماس را بنویسید."
 msgid "Go on where you stopped"
 msgstr "ادامه از همان‌جا که ماندید"
 
-#: inc/Settings/Schema.php:367
+#: inc/Settings/Schema.php:393
 msgid "Go to checkout"
 msgstr "به تسویه‌حساب برود"
 
-#: inc/Settings/Schema.php:367
+#: inc/Settings/Schema.php:393
 msgid "Go to the cart page"
 msgstr "به صفحه سبد خرید برود"
 
@@ -3222,9 +3297,13 @@ msgstr "هدف‌های سه‌ماهه و بازبینی هفتگی."
 msgid "Good food for your dog and cat"
 msgstr "غذای خوب برای سگ و گربه شما"
 
+#: inc/Settings/Schema.php:218
+msgid "Gradient of the main and second color"
+msgstr "گرادیان رنگ اصلی و رنگ دوم"
+
 #: inc/Sections/Corp/Clients.php:26 inc/Sections/Corp/Projects.php:24
 #: inc/Sections/Corp/Team.php:26 inc/Sections/Products.php:27
-#: inc/Settings/Schema.php:243
+#: inc/Settings/Schema.php:263
 msgid "Grid"
 msgstr "شبکه‌ای"
 
@@ -3357,15 +3436,15 @@ msgstr "پشتیبانی انسانی"
 msgid "Herbal infusion with lemon balm"
 msgstr "دمنوش بادرنجبویه"
 
-#: inc/Settings/Schema.php:363
+#: inc/Settings/Schema.php:389
 msgid "Hide menus during checkout"
 msgstr "پنهان‌کردن منوها هنگام تسویه‌حساب"
 
-#: inc/Settings/Schema.php:410
+#: inc/Settings/Schema.php:436
 msgid "Highest price (0: no limit)"
 msgstr "بیشترین قیمت (۰: بدون سقف)"
 
-#: inc/Settings/Schema.php:410
+#: inc/Settings/Schema.php:436
 msgid "Highest price (toman)"
 msgstr "بیشترین قیمت (تومان)"
 
@@ -3381,9 +3460,9 @@ msgstr "نکته برجسته"
 msgid "Hiring, roles and meetings."
 msgstr "استخدام، نقش‌ها و جلسه‌ها."
 
-#: inc/Elements.php:273 inc/Seo.php:115 inc/Seo.php:124
-#: inc/Settings/Schema.php:204 inc/Templates/Importer.php:149
-#: inc/Templates/Importer.php:275 inc/Templates/Registry.php:78
+#: inc/Elements.php:289 inc/Seo.php:31 inc/Seo.php:40
+#: inc/Settings/Schema.php:204 inc/Templates/Importer.php:159
+#: inc/Templates/Importer.php:285 inc/Templates/Registry.php:78
 msgid "Home"
 msgstr "خانه"
 
@@ -3459,10 +3538,6 @@ msgstr "سفارش چطور به دستتان می‌رسد"
 msgid "I answer within two working days."
 msgstr "ظرف دو روز کاری جواب می‌دهم."
 
-#: inc/Settings/Schema.php:165
-msgid "IRANSans"
-msgstr "ایران‌سنس"
-
 #: inc/Sections/Channels.php:29 inc/Sections/Corp/Benefits.php:28
 #: inc/Sections/Corp/Explorer.php:27 inc/Sections/Corp/Services.php:28
 #: inc/Sections/CoursePlayer.php:30 inc/Sections/DataUse.php:29
@@ -3506,11 +3581,11 @@ msgstr ""
 #: inc/Sections/Locations.php:33 inc/Sections/Services.php:29
 #: inc/Sections/Spotlight.php:30 inc/Sections/Team.php:28
 #: inc/Sections/Text.php:27 inc/Sections/Timeline.php:30
-#: inc/Settings/Schema.php:223
+#: inc/Settings/Schema.php:243
 msgid "Image"
 msgstr "تصویر"
 
-#: inc/Settings/Schema.php:336
+#: inc/Settings/Schema.php:362
 msgid "Image beside details"
 msgstr "تصویر کنار مشخصات"
 
@@ -3522,7 +3597,7 @@ msgstr "تصویر روی کامپیوتر"
 msgid "Image on the phone"
 msgstr "تصویر روی موبایل"
 
-#: inc/Settings/Schema.php:323
+#: inc/Settings/Schema.php:349
 msgid "Image shape"
 msgstr "شکل تصویر"
 
@@ -3534,7 +3609,7 @@ msgstr "در قاب گرد نامنظم"
 msgid "In an arch"
 msgstr "در قاب طاقی"
 
-#: inc/Settings/Schema.php:328 inc/Woo/Filters.php:131 inc/Woo/Product.php:93
+#: inc/Settings/Schema.php:354 inc/Woo/Filters.php:131 inc/Woo/Product.php:93
 msgid "In stock"
 msgstr "موجود"
 
@@ -3582,7 +3657,7 @@ msgstr "اول مواد تشکیل‌دهنده"
 msgid "Inspection with a written report."
 msgstr "بازرسی با گزارش کتبی."
 
-#: inc/Elements.php:211 inc/Settings/Schema.php:217
+#: inc/Elements.php:227 inc/Settings/Schema.php:237
 msgid "Instagram"
 msgstr "اینستاگرام"
 
@@ -3613,15 +3688,15 @@ msgstr ""
 msgid "Installment discount, %s"
 msgstr "تخفیف خرید قسطی، %s"
 
-#: inc/Settings/Schema.php:381
+#: inc/Settings/Schema.php:407
 msgid "Installment payment"
 msgstr "پرداخت اقساطی"
 
-#: inc/Elementor/part-widgets.php:438
+#: inc/Elementor/part-widgets.php:441
 msgid "Installment plan"
 msgstr "برنامه اقساط"
 
-#: inc/Settings/Schema.php:403
+#: inc/Settings/Schema.php:429
 msgid "Installments"
 msgstr "تعداد قسط"
 
@@ -3669,6 +3744,10 @@ msgstr ""
 "شاید جابه‌جا یا حذف شده باشد. آنچه را لازم "
 "دارید جستجو کنید یا به صفحه اصلی برگردید."
 
+#: inc/Settings/Schema.php:217
+msgid "Italic"
+msgstr "کج (ایتالیک)"
+
 #: inc/Sections/Corp/Benefits.php:27 inc/Sections/Features.php:28
 msgid "Items"
 msgstr "موارد"
@@ -3691,6 +3770,10 @@ msgstr "سوابق کاری و تحصیلی"
 msgid "Journal"
 msgstr "مجله"
 
+#: inc/Settings/Schema.php:233
+msgid "Justified"
+msgstr "تراز از دو طرف"
+
 #: inc/Templates/Homepage.php:87
 msgid "Keep at least one section on the home page."
 msgstr ""
@@ -3700,7 +3783,7 @@ msgstr ""
 msgid "Keep the header visible while scrolling"
 msgstr "سربرگ هنگام پیمایش بماند"
 
-#: inc/Settings/Schema.php:342
+#: inc/Settings/Schema.php:368
 msgid "Keep the image visible while the details scroll"
 msgstr ""
 "تصویر هنگام پیمایش مشخصات در دید بماند"
@@ -3762,7 +3845,7 @@ msgstr "آزمایشگاه"
 msgid "Lahijan black tea, 500 g"
 msgstr "چای سیاه لاهیجان، ۵۰۰ گرم"
 
-#: inc/Settings/Schema.php:323
+#: inc/Settings/Schema.php:349
 msgid "Landscape"
 msgstr "افقی"
 
@@ -3775,11 +3858,11 @@ msgstr "زبان"
 msgid "Large"
 msgstr "بزرگ"
 
-#: inc/Settings/Schema.php:212
+#: inc/Settings/Schema.php:231
 msgid "Large closing line"
 msgstr "جمله پایانی درشت"
 
-#: inc/Settings/Schema.php:319
+#: inc/Settings/Schema.php:345
 msgid "Large image, no frame"
 msgstr "تصویر بزرگ، بدون قاب"
 
@@ -3847,6 +3930,10 @@ msgid "Leave empty to hide the bar."
 msgstr ""
 "اگر خالی باشد، نوار نمایش داده نمی‌شود."
 
+#: inc/Settings/Schema.php:213
+msgid "Left"
+msgstr "چپ"
+
 #: inc/Sections/PolicyHead.php:18
 msgid "Legal page: header"
 msgstr "صفحه حقوقی: سربرگ"
@@ -3865,7 +3952,7 @@ msgstr ""
 "درس‌هایی که در صفحه دوره برچسب «رایگان» "
 "دارند بدون حساب کاربری باز می‌شوند."
 
-#: inc/Settings/Schema.php:297
+#: inc/Settings/Schema.php:323
 msgid "Let visitors install the website as an app"
 msgstr ""
 "بازدیدکننده بتواند وب‌سایت را مثل "
@@ -3881,7 +3968,7 @@ msgstr ""
 msgid "Light"
 msgstr "روشن"
 
-#: inc/Elementor/part-widgets.php:256
+#: inc/Elementor/part-widgets.php:259
 msgid "Light and dark switch"
 msgstr "دکمه حالت روشن و تیره"
 
@@ -3897,6 +3984,10 @@ msgstr "روشنایی"
 msgid "Lights"
 msgstr "چراغ"
 
+#: inc/Settings/Schema.php:221
+msgid "Line"
+msgstr "خط ساده"
+
 #: website-templates/store/template.php:114
 msgid "Linen shirt"
 msgstr "پیراهن لینن"
@@ -3911,7 +4002,7 @@ msgstr "خط‌ها"
 #: inc/Sections/Fx/Base.php:21 inc/Sections/Fx/Profile.php:39
 #: inc/Sections/Fx/Stack.php:28 inc/Sections/LearningPath.php:33
 #: inc/Sections/PolicyHead.php:39 inc/Sections/Services.php:32
-#: inc/Sections/Team.php:31 inc/Settings/Schema.php:223
+#: inc/Sections/Team.php:31 inc/Settings/Schema.php:243
 msgid "Link"
 msgstr "پیوند"
 
@@ -3934,8 +4025,8 @@ msgstr ""
 "لینک، وقتی متن بالا شماره تلفن یا ایمیل "
 "نیست"
 
-#: inc/Elements.php:211 inc/Sections/Corp/Team.php:33
-#: inc/Settings/Schema.php:220
+#: inc/Elements.php:227 inc/Sections/Corp/Team.php:33
+#: inc/Settings/Schema.php:240
 msgid "LinkedIn"
 msgstr "لینکدین"
 
@@ -3951,7 +4042,7 @@ msgstr "لینک صفحه‌های حقوقی"
 msgid "Links to the subcategories"
 msgstr "لینک زیردسته‌ها"
 
-#: inc/Settings/Schema.php:243
+#: inc/Settings/Schema.php:263
 msgid "List"
 msgstr "فهرستی"
 
@@ -3959,7 +4050,7 @@ msgstr "فهرستی"
 msgid "List beside the title"
 msgstr "فهرست کنار عنوان"
 
-#: inc/Settings/Schema.php:243
+#: inc/Settings/Schema.php:263
 msgid "List design"
 msgstr "طرح فهرست"
 
@@ -3987,19 +4078,19 @@ msgstr "خاک گربه"
 msgid "Litter and trays"
 msgstr "خاک و ظرف خاک"
 
-#: inc/Settings/Schema.php:265
+#: inc/Settings/Schema.php:291
 msgid "Load WooCommerce scripts only where they are used"
 msgstr ""
 "بارگذاری اسکریپت‌های ووکامرس فقط در "
 "صفحه‌هایی که لازم است"
 
-#: inc/Settings/Schema.php:264
+#: inc/Settings/Schema.php:290
 msgid "Load block editor styles only on pages with blocks"
 msgstr ""
 "بارگذاری استایل ویرایشگر بلوکی فقط در "
 "صفحه‌های بلوک‌دار"
 
-#: inc/Settings/Schema.php:262
+#: inc/Settings/Schema.php:288
 msgid "Load the main font first"
 msgstr "بارگذاری فونت اصلی پیش از بقیه"
 
@@ -4013,7 +4104,7 @@ msgstr ""
 "کف مناسب بار سنگین\n"
 "سامانه دود و حریق"
 
-#: inc/Woo/Course.php:84
+#: inc/Woo/Course.php:83
 msgid "Loading the lesson…"
 msgstr "در حال باز کردن درس…"
 
@@ -4025,7 +4116,7 @@ msgstr "در حال بارگذاری نقشه…"
 msgid "Log in"
 msgstr "ورود"
 
-#: inc/Settings/Schema.php:401
+#: inc/Settings/Schema.php:427
 msgid "Logo"
 msgstr "لوگو"
 
@@ -4033,7 +4124,7 @@ msgstr "لوگو"
 msgid "Logo instead of the icon"
 msgstr "لوگو به‌جای آیکن"
 
-#: inc/Elementor/part-widgets.php:131 inc/Settings/Schema.php:151
+#: inc/Elementor/part-widgets.php:134 inc/Settings/Schema.php:151
 msgid "Logo width"
 msgstr "عرض لوگو"
 
@@ -4057,11 +4148,11 @@ msgstr "*از همه طرف* ببینید"
 msgid "Look inside a course"
 msgstr "نگاهی به داخل یک دوره"
 
-#: inc/Settings/Schema.php:409
+#: inc/Settings/Schema.php:435
 msgid "Lowest price"
 msgstr "کمترین قیمت"
 
-#: inc/Settings/Schema.php:409
+#: inc/Settings/Schema.php:435
 msgid "Lowest price (toman)"
 msgstr "کمترین قیمت (تومان)"
 
@@ -4069,23 +4160,23 @@ msgstr "کمترین قیمت (تومان)"
 msgid "LoyalAxis"
 msgstr "LoyalAxis"
 
-#: inc/Templates/Importer.php:438
+#: inc/Templates/Importer.php:448
 msgid "LoyalAxis article"
 msgstr "مقاله لویال اکسیس"
 
-#: inc/Templates/Importer.php:437
+#: inc/Templates/Importer.php:447
 msgid "LoyalAxis blog list"
 msgstr "فهرست وبلاگ لویال اکسیس"
 
-#: inc/Templates/Importer.php:522
+#: inc/Templates/Importer.php:532
 msgid "LoyalAxis footer"
 msgstr "پابرگ لویال اکسیس"
 
-#: inc/Templates/Importer.php:522
+#: inc/Templates/Importer.php:532
 msgid "LoyalAxis header"
 msgstr "سربرگ لویال اکسیس"
 
-#: inc/Templates/Importer.php:439
+#: inc/Templates/Importer.php:449
 msgid "LoyalAxis product page"
 msgstr "صفحه محصول لویال اکسیس"
 
@@ -4093,7 +4184,7 @@ msgstr "صفحه محصول لویال اکسیس"
 msgid "LoyalAxis sections"
 msgstr "بخش‌های LoyalAxis"
 
-#: inc/Templates/Importer.php:440
+#: inc/Templates/Importer.php:450
 msgid "LoyalAxis shop"
 msgstr "فروشگاه لویال اکسیس"
 
@@ -4123,8 +4214,9 @@ msgstr ""
 "برق و هوای فشرده\n"
 "اجرا بدون توقف تولید"
 
-#: inc/Elementor/part-widgets.php:71 inc/Elementor/section-widgets.php:74
-#: inc/Settings/Palettes.php:48
+#: inc/Elementor/part-widgets.php:74 inc/Elementor/section-widgets.php:74
+#: inc/Settings/Palettes.php:48 inc/Settings/Schema.php:218
+#: inc/Settings/Schema.php:222
 msgid "Main color"
 msgstr "رنگ اصلی"
 
@@ -4132,7 +4224,7 @@ msgstr "رنگ اصلی"
 msgid "Main heading of the page"
 msgstr "عنوان اصلی صفحه"
 
-#: inc/Theme.php:62 template-parts/header/centered.php:16
+#: inc/Theme.php:63 template-parts/header/centered.php:16
 #: template-parts/header/floating.php:12 template-parts/header/market.php:24
 #: template-parts/header/stacked.php:28 template-parts/header/standard.php:12
 msgid "Main menu"
@@ -4142,7 +4234,7 @@ msgstr "منوی اصلی"
 msgid "Main points"
 msgstr "نکات اصلی"
 
-#: inc/Settings/Schema.php:343
+#: inc/Settings/Schema.php:369
 msgid "Main specifications next to the image"
 msgstr "مشخصات اصلی کنار تصویر"
 
@@ -4192,6 +4284,10 @@ msgstr ""
 "تیره است. خالی: لوگوهای سربرگ به کار "
 "می‌روند."
 
+#: inc/Settings/Schema.php:221
+msgid "Marker"
+msgstr "ماژیک هایلایت"
+
 #: website-templates/onepage/template.php:90
 msgid ""
 "Material and work\n"
@@ -4217,8 +4313,8 @@ msgstr "متوسط"
 msgid "Men"
 msgstr "مردانه"
 
-#: inc/Elementor/part-widgets.php:150 inc/Elements.php:189 inc/Elements.php:279
-#: inc/Elements.php:303 inc/Settings/Schema.php:204
+#: inc/Elementor/part-widgets.php:153 inc/Elements.php:205 inc/Elements.php:295
+#: inc/Elements.php:319 inc/Settings/Schema.php:204
 msgid "Menu"
 msgstr "منو"
 
@@ -4243,7 +4339,7 @@ msgstr ""
 msgid "Minimal"
 msgstr "ساده"
 
-#: inc/Theme.php:64
+#: inc/Theme.php:65
 msgid "Mobile menu"
 msgstr "منوی موبایل"
 
@@ -4349,7 +4445,7 @@ msgstr "سفارش‌های من"
 #: inc/Sections/Corp/Quotes.php:29 inc/Sections/Corp/Team.php:29
 #: inc/Sections/Locations.php:29 inc/Sections/Pricing.php:29
 #: inc/Sections/Team.php:29 inc/Sections/Testimonials.php:29
-#: inc/Settings/Schema.php:223 inc/Settings/Schema.php:397
+#: inc/Settings/Schema.php:243 inc/Settings/Schema.php:423
 #: website-templates/corporate/template.php:214
 #: website-templates/corporate/template.php:215
 #: website-templates/corporate/template.php:216
@@ -4480,7 +4576,7 @@ msgstr ""
 msgid "Navigation bar at the bottom of the screen"
 msgstr "نوار ناوبری پایین صفحه"
 
-#: inc/Settings/Schema.php:297
+#: inc/Settings/Schema.php:323
 msgid ""
 "Needs the LoyalAxis PWA module. The app name and icons are set in that "
 "module."
@@ -4523,20 +4619,20 @@ msgstr "تازه‌ترین"
 msgid "News"
 msgstr "خبرها"
 
-#: inc/Elementor/part-widgets.php:269
+#: inc/Elementor/part-widgets.php:272
 msgid "Newsletter form"
 msgstr "فرم خبرنامه"
 
-#: inc/Settings/Schema.php:225
+#: inc/Settings/Schema.php:245
 msgid "Newsletter form (shortcode)"
 msgstr "فرم خبرنامه (شورت‌کد)"
 
-#: inc/Settings/Schema.php:224
+#: inc/Settings/Schema.php:244
 msgid "Newsletter title"
 msgstr "عنوان خبرنامه"
 
 #: inc/Assets.php:84 inc/Sections/Fx/Gallery.php:50
-#: template-parts/post-list.php:38
+#: template-parts/post-list.php:42
 msgid "Next"
 msgstr "بعدی"
 
@@ -4572,7 +4668,7 @@ msgstr ""
 msgid "No installments"
 msgstr "بدون قسط"
 
-#: inc/Settings/Schema.php:245
+#: inc/Settings/Schema.php:271
 msgid "No sidebar"
 msgstr "بدون ستون کناری"
 
@@ -4606,7 +4702,7 @@ msgstr ""
 "یادداشت کنار قیمت دوم، مثل «دو ماه "
 "رایگان»"
 
-#: inc/Settings/Schema.php:411
+#: inc/Settings/Schema.php:437
 msgid "Note for the customer"
 msgstr "توضیح برای مشتری"
 
@@ -4615,7 +4711,7 @@ msgstr "توضیح برای مشتری"
 msgid "Nothing found for “%s”"
 msgstr "نتیجه‌ای برای «%s» پیدا نشد"
 
-#: template-parts/post-list.php:40
+#: template-parts/post-list.php:44
 msgid "Nothing was found. Try another word."
 msgstr ""
 "چیزی پیدا نشد. واژه دیگری را امتحان کنید."
@@ -4627,6 +4723,10 @@ msgstr "تعداد نوشته‌ها"
 #: inc/Sections/Corp/Base.php:46
 msgid "Number of columns"
 msgstr "تعداد ستون‌ها"
+
+#: inc/Settings/Schema.php:267
+msgid "Number of comments"
+msgstr "تعداد دیدگاه‌ها"
 
 #: inc/Sections/Courses.php:33
 msgid "Number of courses"
@@ -4660,7 +4760,7 @@ msgstr "شیء"
 msgid "Ocean Blue"
 msgstr "آبی اقیانوسی"
 
-#: inc/Settings/Schema.php:398
+#: inc/Settings/Schema.php:424
 msgid "Off"
 msgstr "خاموش"
 
@@ -4715,7 +4815,7 @@ msgstr "فیلتر روغن، هوا و سوخت"
 msgid "Oils and fluids"
 msgstr "روغن و مایعات"
 
-#: inc/Settings/Schema.php:398
+#: inc/Settings/Schema.php:424
 msgid "On"
 msgstr "روشن"
 
@@ -4723,7 +4823,7 @@ msgstr "روشن"
 msgid "On both sides of a line"
 msgstr "دو طرف یک خط"
 
-#: inc/Sections/Products.php:38 inc/Settings/Schema.php:328
+#: inc/Sections/Products.php:38 inc/Settings/Schema.php:354
 #: inc/Woo/Filters.php:134
 msgid "On sale"
 msgstr "تخفیف‌دار"
@@ -4732,15 +4832,15 @@ msgstr "تخفیف‌دار"
 msgid "On this page"
 msgstr "در این صفحه"
 
-#: inc/Settings/Schema.php:398
+#: inc/Settings/Schema.php:424
 msgid "On while its gateway is active"
 msgstr "روشن، وقتی درگاه آن فعال است"
 
-#: inc/Settings/Schema.php:406
+#: inc/Settings/Schema.php:432
 msgid "Once"
 msgstr "یک بار"
 
-#: inc/Settings/Schema.php:338
+#: inc/Settings/Schema.php:364
 msgid "One after another"
 msgstr "زیر هم"
 
@@ -4770,7 +4870,7 @@ msgstr "یک قرارداد برای کل پروژه."
 msgid "One course with its chapters"
 msgstr "یک دوره با فصل‌هایش"
 
-#: inc/Elementor/part-widgets.php:151
+#: inc/Elementor/part-widgets.php:154
 msgid "One item per line"
 msgstr "هر مورد در یک خط"
 
@@ -4782,7 +4882,7 @@ msgstr "آخرین مرحله: نامتان را بنویسید."
 msgid "One less"
 msgstr "یکی کمتر"
 
-#: inc/Settings/Schema.php:212
+#: inc/Settings/Schema.php:231
 msgid "One line"
 msgstr "یک‌خطی"
 
@@ -4868,11 +4968,11 @@ msgid "Open a menu with login from the account link"
 msgstr ""
 "باز شدن منوی ورود از پیوند حساب کاربری"
 
-#: inc/Woo/Course.php:88 template-parts/course.php:176
+#: inc/Woo/Course.php:87 template-parts/course.php:176
 msgid "Open all chapters"
 msgstr "باز کردن همه فصل‌ها"
 
-#: inc/Settings/Schema.php:340
+#: inc/Settings/Schema.php:366
 msgid "Open images full screen"
 msgstr "بازشدن تصویر به‌صورت تمام‌صفحه"
 
@@ -4884,11 +4984,11 @@ msgstr "باز کردن حساب من"
 msgid "Open my orders"
 msgstr "سفارش‌های من"
 
-#: inc/Woo/Course.php:87
+#: inc/Woo/Course.php:86
 msgid "Open the PDF"
 msgstr "باز کردن PDF"
 
-#: inc/Settings/Schema.php:367
+#: inc/Settings/Schema.php:393
 msgid "Open the cart panel"
 msgstr "پنل سبد خرید باز شود"
 
@@ -4920,7 +5020,7 @@ msgstr "یا از فروشگاه تحویل بگیرید."
 msgid "Order it online"
 msgstr "آنلاین سفارش دهید"
 
-#: inc/Elements.php:277 inc/Settings/Schema.php:204
+#: inc/Elements.php:293 inc/Settings/Schema.php:204
 #: inc/Templates/CommonPages.php:112 inc/Templates/CommonPages.php:89
 msgid "Orders"
 msgstr "سفارش‌ها"
@@ -5010,7 +5110,7 @@ msgid "Oxygen sensor"
 msgstr "سنسور اکسیژن"
 
 #. %s: number of PDF files
-#: inc/Woo/Course.php:184
+#: inc/Woo/Course.php:183
 msgid "PDF"
 msgstr "PDF"
 
@@ -5035,11 +5135,11 @@ msgstr "بسته‌ها با قیمت"
 msgid "Page background"
 msgstr "پس‌زمینه صفحه"
 
-#: inc/Settings/Schema.php:318 inc/Settings/Schema.php:336
+#: inc/Settings/Schema.php:344 inc/Settings/Schema.php:362
 msgid "Page design"
 msgstr "طرح صفحه"
 
-#: inc/Seo.php:144
+#: inc/Seo.php:60
 msgid "Page not found"
 msgstr "صفحه پیدا نشد"
 
@@ -5071,7 +5171,7 @@ msgstr "بخش‌هایی که با کلیک باز می‌شوند"
 msgid "Password"
 msgstr "رمز عبور"
 
-#: inc/Settings/Schema.php:305
+#: inc/Settings/Schema.php:331
 msgid ""
 "Paste the code as the service gives it, with or without script tags. It runs "
 "on the website, not in the preview or in the management panel."
@@ -5080,7 +5180,7 @@ msgstr ""
 "کنید، با تگ script یا بدون آن. کد در سایت اجرا "
 "می‌شود، نه در پیش‌نمایش یا پنل مدیریت."
 
-#: inc/Settings/Schema.php:222
+#: inc/Settings/Schema.php:242
 msgid "Paste the image and link code of your trust seals."
 msgstr ""
 "کد تصویر و پیوند نمادهای اعتماد را اینجا "
@@ -5099,7 +5199,7 @@ msgstr "هر طور راحت‌ترید پرداخت کنید"
 msgid "Payment"
 msgstr "پرداخت"
 
-#: inc/Settings/Schema.php:400
+#: inc/Settings/Schema.php:426
 msgid "Payment gateway"
 msgstr "درگاه پرداخت"
 
@@ -5107,7 +5207,7 @@ msgstr "درگاه پرداخت"
 msgid "Payment methods"
 msgstr "روش‌های پرداخت"
 
-#: inc/Settings/Schema.php:389
+#: inc/Settings/Schema.php:415
 msgid "Payment services"
 msgstr "سرویس‌های پرداخت"
 
@@ -5124,7 +5224,7 @@ msgstr "افراد"
 msgid "People on the team"
 msgstr "نفر همکار"
 
-#: inc/Settings/Schema.php:406
+#: inc/Settings/Schema.php:432
 msgid "Per installment"
 msgstr "به ازای هر قسط"
 
@@ -5145,6 +5245,12 @@ msgstr ""
 #: inc/Settings/Schema.php:165
 msgid "Persian and Arabic font"
 msgstr "فونت فارسی و عربی"
+
+#: inc/Settings/Schema.php:214
+msgid "Persian and Arabic letters always use the font of the website."
+msgstr ""
+"حروف فارسی و عربی همیشه با فونت سایت نمایش "
+"داده می‌شوند."
 
 #: inc/Settings/Schema.php:168
 msgid "Persian or Arabic, by language"
@@ -5196,10 +5302,10 @@ msgstr "تلفن"
 msgid "Phone advice"
 msgstr "مشاوره تلفنی"
 
-#: inc/Elementor/part-widgets.php:200 inc/Elementor/part-widgets.php:204
+#: inc/Elementor/part-widgets.php:203 inc/Elementor/part-widgets.php:207
 #: inc/Sections/Contact.php:29 inc/Sections/Corp/Faq.php:35
 #: inc/Sections/Cta.php:27 inc/Sections/Locations.php:31
-#: inc/Settings/Schema.php:194 inc/Settings/Schema.php:215
+#: inc/Settings/Schema.php:194 inc/Settings/Schema.php:235
 #: template-parts/account-menu.php:30 template-parts/account-menu.php:51
 msgid "Phone number"
 msgstr "شماره تلفن"
@@ -5332,7 +5438,7 @@ msgstr "نمونه‌کارها"
 msgid "Portfolio and resume"
 msgstr "نمونه‌کار و رزومه"
 
-#: inc/Settings/Schema.php:323
+#: inc/Settings/Schema.php:349
 msgid "Portrait"
 msgstr "عمودی"
 
@@ -5373,7 +5479,7 @@ msgid "Practice"
 msgstr "تمرین"
 
 #: inc/Assets.php:85 inc/Sections/Fx/Gallery.php:50
-#: template-parts/post-list.php:38
+#: template-parts/post-list.php:42
 msgid "Previous"
 msgstr "قبلی"
 
@@ -5382,7 +5488,7 @@ msgid "Previous image"
 msgstr "تصویر قبلی"
 
 #: inc/Sections/Corp/Plans.php:29 inc/Sections/Corp/Plans.php:56
-#: inc/Sections/Pricing.php:30 inc/Settings/Schema.php:328
+#: inc/Sections/Pricing.php:30 inc/Settings/Schema.php:354
 #: inc/Woo/Filters.php:237 inc/Woo/Product.php:87
 msgid "Price"
 msgstr "قیمت"
@@ -5444,7 +5550,7 @@ msgstr "حریم خصوصی: اطلاعات ذخیره‌شده"
 msgid "Product"
 msgstr "محصول"
 
-#: inc/Settings/Schema.php:319
+#: inc/Settings/Schema.php:345
 msgid "Product card"
 msgstr "کارت محصول"
 
@@ -5457,11 +5563,11 @@ msgstr "دسته‌های محصول"
 msgid "Product designer"
 msgstr "طراح محصول"
 
-#: inc/Elementor/part-widgets.php:407
+#: inc/Elementor/part-widgets.php:410
 msgid "Product list with filters"
 msgstr "فهرست محصولات با فیلتر"
 
-#: inc/Elementor/part-widgets.php:368 inc/Settings/Schema.php:332
+#: inc/Elementor/part-widgets.php:371 inc/Settings/Schema.php:358
 msgid "Product page"
 msgstr "صفحه محصول"
 
@@ -5474,7 +5580,7 @@ msgstr ""
 
 #. %s: number of the slide
 #. %s: number of pieces in the cart
-#: inc/Assets.php:90 inc/Sections/Products.php:14 inc/Settings/Schema.php:235
+#: inc/Assets.php:90 inc/Sections/Products.php:14 inc/Settings/Schema.php:255
 #: inc/Woo/CartPage.php:72
 msgid "Products"
 msgstr "محصولات"
@@ -5483,7 +5589,7 @@ msgstr "محصولات"
 msgid "Products in stock"
 msgstr "محصول موجود"
 
-#: inc/Settings/Schema.php:322
+#: inc/Settings/Schema.php:348
 msgid "Products per page"
 msgstr "تعداد محصول در هر صفحه"
 
@@ -5521,7 +5627,7 @@ msgstr "پروژه‌ها"
 msgid "Projects with a filter"
 msgstr "پروژه‌ها با فیلتر"
 
-#: inc/Settings/Schema.php:339
+#: inc/Settings/Schema.php:365
 msgid "Purchase bar at the bottom on mobile"
 msgstr "نوار خرید پایین صفحه در موبایل"
 
@@ -5571,12 +5677,12 @@ msgstr "لینک سریع ۲"
 msgid "Quick link 3"
 msgstr "لینک سریع ۳"
 
-#: inc/Elements.php:282
+#: inc/Elements.php:298
 msgid "Quick navigation"
 msgstr "دسترسی سریع"
 
 #. %s: number of quizzes
-#: inc/Woo/Course.php:187
+#: inc/Woo/Course.php:186
 msgid "Quiz"
 msgstr "آزمون"
 
@@ -5590,11 +5696,11 @@ msgstr "خرگوش و همستر"
 msgid "Rated %s out of 5"
 msgstr "امتیاز %s از ۵"
 
-#: inc/Settings/Schema.php:328 inc/Woo/Filters.php:178
+#: inc/Settings/Schema.php:354 inc/Woo/Filters.php:178
 msgid "Rating"
 msgstr "امتیاز"
 
-#: inc/Settings/Schema.php:324
+#: inc/Settings/Schema.php:350
 msgid "Rating on the card"
 msgstr "امتیاز روی کارت"
 
@@ -5603,6 +5709,10 @@ msgid "Read files, clean tables and draw charts with Python."
 msgstr ""
 "خواندن فایل، مرتب کردن جدول و رسم نمودار "
 "با پایتون."
+
+#: inc/Settings/Schema.php:267 template-parts/post-card.php:72
+msgid "Read more"
+msgstr "ادامهٔ مطلب"
 
 #: website-templates/academy/template.php:144
 msgid "Read the articles"
@@ -5640,11 +5750,11 @@ msgstr "در حال خواندن آدرس…"
 msgid "Ready in minutes"
 msgstr "آماده در چند دقیقه"
 
-#: inc/Elementor/part-widgets.php:108
+#: inc/Elementor/part-widgets.php:111
 msgid "Ready-made footer"
 msgstr "پابرگ آماده"
 
-#: inc/Elementor/part-widgets.php:91
+#: inc/Elementor/part-widgets.php:94
 msgid "Ready-made header"
 msgstr "سربرگ آماده"
 
@@ -5687,11 +5797,11 @@ msgstr ""
 msgid "Regular visits and repairs."
 msgstr "بازدید دوره‌ای و تعمیر."
 
-#: inc/Settings/Schema.php:247 template-parts/related-posts.php:23
+#: inc/Settings/Schema.php:273 template-parts/related-posts.php:23
 msgid "Related articles"
 msgstr "نوشته‌های مرتبط"
 
-#: inc/Settings/Schema.php:344
+#: inc/Settings/Schema.php:370
 msgid "Related products"
 msgstr "محصولات مرتبط"
 
@@ -5704,7 +5814,7 @@ msgstr "حذف"
 msgid "Remove filter: %s"
 msgstr "حذف فیلتر: %s"
 
-#: inc/Settings/Schema.php:263
+#: inc/Settings/Schema.php:289
 msgid "Remove the WordPress emoji script"
 msgstr "حذف اسکریپت ایموجی وردپرس"
 
@@ -5768,7 +5878,7 @@ msgstr "مسکونی"
 msgid "Resume"
 msgstr "رزومه"
 
-#: inc/Settings/Schema.php:346
+#: inc/Settings/Schema.php:372
 msgid "Return and refund policy"
 msgstr "شرایط مرجوعی و بازگشت وجه"
 
@@ -5782,6 +5892,10 @@ msgstr "بازگشت کالا"
 #: inc/Woo/ProductInfo.php:29
 msgid "Returns and refunds"
 msgstr "مرجوعی و بازگشت وجه"
+
+#: inc/Settings/Schema.php:213
+msgid "Right"
+msgstr "راست"
 
 #: inc/Sections/Fx/Scene.php:32
 msgid "Rings"
@@ -5822,11 +5936,11 @@ msgstr ""
 "نظرها\n"
 "تاریخچه"
 
-#: inc/Settings/Schema.php:408
+#: inc/Settings/Schema.php:434
 msgid "Round up to"
 msgstr "گرد کردن رو به بالا"
 
-#: inc/Settings/Schema.php:408
+#: inc/Settings/Schema.php:434
 msgid "Round up to (toman)"
 msgstr "گرد کردن رو به بالا (تومان)"
 
@@ -5858,7 +5972,7 @@ msgstr "توپ دندانی لاستیکی"
 msgid "Run meetings that end on time"
 msgstr "جلسه‌هایی که سر وقت تمام می‌شوند"
 
-#: inc/Settings/Schema.php:251
+#: inc/Settings/Schema.php:277
 msgid "SEO"
 msgstr "سئو"
 
@@ -5878,6 +5992,10 @@ msgstr "فروش"
 #: inc/Settings/Schema.php:118
 msgid "Same as the device"
 msgstr "مطابق دستگاه"
+
+#: inc/Settings/Schema.php:214
+msgid "Same as the website"
+msgstr "همان فونت سایت"
 
 #: website-templates/pet-shop/template.php:139
 msgid "Sample events. Replace them with your own."
@@ -6055,14 +6173,14 @@ msgstr ""
 "فیلم‌برداری\n"
 "تدوین"
 
-#: inc/Settings/Schema.php:305
+#: inc/Settings/Schema.php:331
 msgid "Scripts"
 msgstr "اسکریپت‌ها"
 
-#: inc/Elements.php:122 inc/Elements.php:124 inc/Elements.php:193
-#: inc/Elements.php:275 inc/Elements.php:314 inc/Sections/CourseHero.php:68
+#: inc/Elements.php:209 inc/Elements.php:291 inc/Elements.php:330
 #: inc/Settings/Schema.php:188 inc/Settings/Schema.php:204
-#: inc/Settings/Schema.php:230
+#: inc/Settings/Schema.php:250 searchform.php:20 searchform.php:30
+#: searchform.php:32
 msgid "Search"
 msgstr "جستجو"
 
@@ -6080,29 +6198,29 @@ msgstr ""
 msgid "Search for a street or neighborhood"
 msgstr "جستجوی خیابان یا محله"
 
-#: inc/Settings/Schema.php:235
+#: inc/Settings/Schema.php:255
 msgid "Search in"
 msgstr "جستجو در"
 
-#: inc/Elements.php:124
+#: searchform.php:32
 msgid "Search products, brands and categories"
 msgstr "جستجوی محصول، برند و دسته"
 
 #. %s: search phrase
-#: template-parts/post-list.php:19
+#: template-parts/post-list.php:23
 msgid "Search results for “%s”"
 msgstr "نتیجه جستجوی «%s»"
 
-#: inc/Sections/CourseHero.php:68
+#: searchform.php:16
 msgid "Search the courses"
 msgstr "جستجوی دوره‌ها"
 
-#: inc/Elementor/part-widgets.php:174
+#: inc/Elementor/part-widgets.php:177
 msgid "Search with suggestions"
 msgstr "جستجو با پیشنهاد"
 
 #. %s: search phrase
-#: inc/Seo.php:140
+#: inc/Seo.php:56
 msgid "Search: %s"
 msgstr "جستجو: %s"
 
@@ -6346,15 +6464,19 @@ msgstr "ارسال سفارش"
 msgid "Sensors"
 msgstr "سنسور"
 
-#: inc/Settings/Schema.php:336
+#: inc/Settings/Schema.php:362
 msgid "Separate purchase box"
 msgstr "کادر خرید جدا"
+
+#: inc/Settings/Schema.php:214
+msgid "Serif"
+msgstr "سریف"
 
 #: inc/Settings/Schema.php:166
 msgid "Serif (no download)"
 msgstr "سریف (بدون دانلود)"
 
-#: inc/Settings/Schema.php:399
+#: inc/Settings/Schema.php:425
 msgid "Service"
 msgstr "سرویس"
 
@@ -6362,7 +6484,7 @@ msgstr "سرویس"
 msgid "Service after handover"
 msgstr "خدمات پس از تحویل"
 
-#: inc/Settings/Schema.php:405
+#: inc/Settings/Schema.php:431
 msgid "Service fee (%)"
 msgstr "کارمزد (٪)"
 
@@ -6404,7 +6526,7 @@ msgstr "شامپو و برس"
 msgid "Shipping and delivery"
 msgstr "ارسال و تحویل"
 
-#: inc/Settings/Schema.php:349
+#: inc/Settings/Schema.php:375
 msgid "Shipping and delivery methods"
 msgstr "روش‌های ارسال و تحویل"
 
@@ -6441,7 +6563,7 @@ msgstr "مناطق ارسال ووکامرس"
 msgid "Shop"
 msgstr "فروشگاه"
 
-#: inc/Settings/Schema.php:314
+#: inc/Settings/Schema.php:340
 msgid "Shop and categories"
 msgstr "فروشگاه و دسته‌ها"
 
@@ -6453,11 +6575,11 @@ msgstr "خرید بر اساس بخش خودرو"
 msgid "Shop by type of food"
 msgstr "خرید بر اساس نوع غذا"
 
-#: inc/Theme.php:63
+#: inc/Theme.php:64
 msgid "Shop categories"
 msgstr "دسته‌های فروشگاه"
 
-#: inc/Theme.php:78
+#: inc/Theme.php:79
 msgid "Shop sidebar, below the filters"
 msgstr "ستون کناری فروشگاه، زیر فیلترها"
 
@@ -6473,6 +6595,10 @@ msgstr "فروشگاه‌های غذا و لوازم دیگر"
 msgid "Shops with many categories"
 msgstr ""
 "فروشگاه‌هایی با دسته‌بندی‌های زیاد"
+
+#: inc/Settings/Schema.php:267
+msgid "Short description"
+msgstr "خلاصه"
 
 #: inc/Settings/Schema.php:141
 msgid "Short description (tagline)"
@@ -6510,7 +6636,7 @@ msgstr "نکته‌های کوتاه، هر کدام در یک خط"
 msgid "Short reads between lessons"
 msgstr "خواندنی‌های کوتاه بین درس‌ها"
 
-#: inc/Settings/Schema.php:225
+#: inc/Settings/Schema.php:245
 msgid ""
 "Shortcode of the form from your newsletter or form plugin. The theme does "
 "not store email addresses itself."
@@ -6527,17 +6653,17 @@ msgstr "نمایش"
 msgid "Show a print button"
 msgstr "نمایش دکمه چاپ"
 
-#: inc/Settings/Schema.php:367
+#: inc/Settings/Schema.php:393
 msgid "Show a short message"
 msgstr "پیام کوتاهی نمایش داده شود"
 
-#: inc/Settings/Schema.php:325
+#: inc/Settings/Schema.php:351
 msgid "Show how many are left when stock is low"
 msgstr ""
 "نمایش تعداد باقی‌مانده وقتی موجودی کم "
 "است"
 
-#: inc/Settings/Schema.php:385
+#: inc/Settings/Schema.php:411
 msgid "Show installments on product pages"
 msgstr "نمایش اقساط در صفحه محصول"
 
@@ -6553,20 +6679,24 @@ msgstr "نمایش بیشتر"
 msgid "Show products"
 msgstr "نمایش محصولات"
 
-#: inc/Settings/Schema.php:233
+#: inc/Settings/Schema.php:253
 msgid "Show results while typing"
 msgstr "نمایش نتیجه هنگام تایپ"
 
-#: inc/Settings/Schema.php:368
+#: inc/Settings/Schema.php:394
 msgid "Show the amount left until free shipping"
 msgstr ""
 "نمایش مبلغ باقی‌مانده تا ارسال رایگان"
 
-#: inc/Settings/Schema.php:298
+#: inc/Settings/Schema.php:265
+msgid "Show the first article large"
+msgstr "نمایش بزرگ اولین مقاله"
+
+#: inc/Settings/Schema.php:324
 msgid "Show the install banner"
 msgstr "نمایش بنر نصب"
 
-#: inc/Settings/Schema.php:386
+#: inc/Settings/Schema.php:412
 msgid "Show the installment amount on product cards"
 msgstr "نمایش مبلغ قسط روی کارت محصول"
 
@@ -6574,12 +6704,12 @@ msgstr "نمایش مبلغ قسط روی کارت محصول"
 msgid "Show the map"
 msgstr "نمایش نقشه"
 
-#: inc/Settings/Schema.php:326
+#: inc/Settings/Schema.php:352
 msgid "Show the options of variable products on the card"
 msgstr ""
 "نمایش گزینه‌های محصول متغیر روی کارت"
 
-#: inc/Elementor/part-widgets.php:413
+#: inc/Elementor/part-widgets.php:416
 msgid "Show the title and description"
 msgstr "نمایش عنوان و توضیح"
 
@@ -6593,10 +6723,22 @@ msgstr ""
 msgid "Show when the page was last changed"
 msgstr "نمایش تاریخ آخرین تغییر صفحه"
 
-#: inc/Settings/Schema.php:345
+#: inc/Settings/Schema.php:371
 msgid "Show when the price and stock last changed"
 msgstr ""
 "نمایش تاریخ آخرین تغییر قیمت و موجودی"
+
+#: inc/Settings/Schema.php:212
+msgid ""
+"Shown above the footer on every page. Without a text, nothing is shown."
+msgstr ""
+"در همهٔ صفحه‌ها بالای فوتر دیده می‌شود. "
+"اگر متنی ننویسید، چیزی نمایش داده "
+"نمی‌شود."
+
+#: inc/Settings/Schema.php:267
+msgid "Shown in article cards"
+msgstr "بخش‌های کارت مقاله"
 
 #: inc/Settings/Schema.php:140
 msgid ""
@@ -6605,7 +6747,7 @@ msgstr ""
 "در تب مرورگر و نتایج جستجو دیده می‌شود و "
 "اگر لوگو نباشد، جای آن می‌آید."
 
-#: inc/Settings/Schema.php:337
+#: inc/Settings/Schema.php:363
 msgid ""
 "Shows the chapters and lessons registered in the LMS module of LoyalAxis, "
 "free lessons and the player downloads."
@@ -6618,7 +6760,7 @@ msgstr ""
 msgid "Side by side"
 msgstr "کنار هم"
 
-#: inc/Settings/Schema.php:245
+#: inc/Settings/Schema.php:271
 msgid "Sidebar"
 msgstr "ستون کناری"
 
@@ -6653,7 +6795,7 @@ msgstr "هویت سایت"
 msgid "Site icon (favicon)"
 msgstr "آیکون سایت (فاوآیکون)"
 
-#: inc/Elementor/part-widgets.php:125
+#: inc/Elementor/part-widgets.php:128
 msgid "Site logo"
 msgstr "لوگوی سایت"
 
@@ -6661,7 +6803,7 @@ msgstr "لوگوی سایت"
 msgid "Site manager"
 msgstr "سرپرست کارگاه"
 
-#: inc/Elementor/part-widgets.php:145
+#: inc/Elementor/part-widgets.php:148
 msgid "Site menu"
 msgstr "منوی سایت"
 
@@ -6710,6 +6852,14 @@ msgstr "اسلاید %s"
 msgid "Slides"
 msgstr "اسلایدها"
 
+#: inc/Elements.php:145 inc/Settings/Schema.php:212
+msgid "Slogan"
+msgstr "شعار"
+
+#: inc/Settings/Schema.php:209
+msgid "Slogan above the footer"
+msgstr "شعار بالای فوتر"
+
 #: website-templates/pet-shop/template.php:78
 msgid "Small"
 msgstr "کوچک"
@@ -6734,7 +6884,7 @@ msgstr "متن کوچک بالای عنوان"
 msgid "SnappPay"
 msgstr "اسنپ‌پی"
 
-#: inc/Elementor/part-widgets.php:230
+#: inc/Elementor/part-widgets.php:233
 msgid "Social links"
 msgstr "شبکه‌های اجتماعی"
 
@@ -6759,6 +6909,10 @@ msgstr "بر اساس بودجه"
 msgid "Space above and below"
 msgstr "فاصله بالا و پایین"
 
+#: inc/Settings/Schema.php:224
+msgid "Space between text and underline"
+msgstr "فاصلهٔ متن تا خط"
+
 #: inc/Sections/Corp/Base.php:47
 msgid "Space between the items"
 msgstr "فاصله بین موارد"
@@ -6779,7 +6933,7 @@ msgstr "فروشگاه تخصصی"
 msgid "Specifications"
 msgstr "مشخصات"
 
-#: inc/Settings/Schema.php:259
+#: inc/Settings/Schema.php:285
 msgid "Speed"
 msgstr "سرعت"
 
@@ -6787,7 +6941,7 @@ msgstr "سرعت"
 msgid "Square"
 msgstr "گوشه‌تیز"
 
-#: inc/Settings/Schema.php:323
+#: inc/Settings/Schema.php:349
 msgctxt "image shape"
 msgid "Square"
 msgstr "مربع"
@@ -6808,7 +6962,11 @@ msgstr "ستاره، ۱ تا ۵ (۰: بدون ستاره)"
 msgid "Start a project"
 msgstr "شروع پروژه"
 
-#: inc/Settings/Schema.php:398
+#: inc/Settings/Schema.php:233
+msgid "Start of the line"
+msgstr "ابتدای خط"
+
+#: inc/Settings/Schema.php:424
 msgid "Status"
 msgstr "وضعیت"
 
@@ -6850,7 +7008,7 @@ msgstr "نگهداری و ارسال کالا"
 msgid "Store with large search"
 msgstr "فروشگاهی با جستجوی بزرگ"
 
-#: inc/Settings/Schema.php:212
+#: inc/Settings/Schema.php:231
 msgid "Store with trust badges"
 msgstr "فروشگاهی با نماد اعتماد"
 
@@ -6861,7 +7019,7 @@ msgstr ""
 "اسکلت، نما و نازک‌کاری با سرپرست کارگاه "
 "خودمان."
 
-#: inc/Settings/Schema.php:255
+#: inc/Settings/Schema.php:281
 msgid "Structured data for search engines"
 msgstr ""
 "داده ساختاریافته برای موتورهای جستجو"
@@ -6870,7 +7028,7 @@ msgstr ""
 msgid "Studio photography basics"
 msgstr "مبانی عکاسی در استودیو"
 
-#: inc/Elementor/part-widgets.php:69 inc/Elementor/section-widgets.php:75
+#: inc/Elementor/part-widgets.php:72 inc/Elementor/section-widgets.php:75
 msgid "Style"
 msgstr "ظاهر"
 
@@ -6900,7 +7058,7 @@ msgstr "کلید: نام قیمت اول"
 msgid "Switch: name of the second price"
 msgstr "کلید: نام قیمت دوم"
 
-#: inc/Settings/Schema.php:255
+#: inc/Settings/Schema.php:281
 msgid "Switches itself off while an SEO plugin provides this data."
 msgstr ""
 "اگر افزونه سئو این داده را بسازد، این "
@@ -6914,11 +7072,11 @@ msgstr "نشان روی کارت"
 msgid "Table of contents beside the text"
 msgstr "فهرست کنار متن"
 
-#: inc/Settings/Schema.php:338
+#: inc/Settings/Schema.php:364
 msgid "Tabs"
 msgstr "زبانه‌ای"
 
-#: inc/Elementor/part-widgets.php:315
+#: inc/Elementor/part-widgets.php:318
 msgid "Tagline with button"
 msgstr "شعار سایت با دکمه"
 
@@ -6974,7 +7132,7 @@ msgstr "چای و دمنوش"
 msgid "Team"
 msgstr "تیم"
 
-#: inc/Elements.php:211 inc/Settings/Schema.php:218 inc/Woo/ProductInfo.php:103
+#: inc/Elements.php:227 inc/Settings/Schema.php:238 inc/Woo/ProductInfo.php:103
 msgid "Telegram"
 msgstr "تلگرام"
 
@@ -7024,7 +7182,7 @@ msgid "Terms and time limit"
 msgstr "شرایط و مهلت"
 
 #. %s: number of written lessons
-#: inc/Elementor/part-widgets.php:70 inc/Elementor/section-widgets.php:74
+#: inc/Elementor/part-widgets.php:73 inc/Elementor/section-widgets.php:74
 #: inc/Sections/Banners.php:26 inc/Sections/Banners.php:30
 #: inc/Sections/Categories.php:29 inc/Sections/Channels.php:27
 #: inc/Sections/Channels.php:31 inc/Sections/Contact.php:26
@@ -7049,7 +7207,7 @@ msgstr "شرایط و مهلت"
 #: inc/Sections/Steps.php:29 inc/Sections/Story.php:28 inc/Sections/Team.php:26
 #: inc/Sections/Testimonials.php:26 inc/Sections/Text.php:15
 #: inc/Sections/Timeline.php:24 inc/Sections/Timeline.php:29
-#: inc/Settings/Palettes.php:54 inc/Woo/Course.php:196
+#: inc/Settings/Palettes.php:54 inc/Woo/Course.php:195
 msgid "Text"
 msgstr "متن"
 
@@ -7064,6 +7222,14 @@ msgstr "متن کنار عکس"
 #: inc/Sections/Hero.php:29
 msgid "Text beside image"
 msgstr "متن کنار تصویر"
+
+#: inc/Settings/Schema.php:218
+msgid "Text color"
+msgstr "رنگ متن"
+
+#: inc/Settings/Schema.php:218 inc/Settings/Schema.php:222
+msgid "Text color of the palette"
+msgstr "رنگ متن پالت"
 
 #: inc/Sections/Policy.php:36
 msgid "Text of the contact box"
@@ -7089,6 +7255,14 @@ msgstr "فقط متن"
 msgid "Text size"
 msgstr "اندازه متن"
 
+#: inc/Settings/Schema.php:215
+msgid "Text size on wide screens"
+msgstr "اندازهٔ متن در نمایشگرهای بزرگ"
+
+#: inc/Settings/Schema.php:216
+msgid "Text weight"
+msgstr "ضخامت متن"
+
 #: inc/Sections/Text.php:26
 msgid "Text. An empty line starts a new paragraph."
 msgstr "متن. خط خالی، پاراگراف تازه می‌سازد."
@@ -7099,15 +7273,15 @@ msgstr ""
 "متن. خط‌هایی که با خط تیره شروع شوند به "
 "فهرست تبدیل می‌شوند."
 
-#: inc/Settings/Schema.php:348
+#: inc/Settings/Schema.php:374
 msgid "Text: returns"
 msgstr "متن: مرجوعی"
 
-#: inc/Settings/Schema.php:351
+#: inc/Settings/Schema.php:377
 msgid "Text: shipping"
 msgstr "متن: ارسال"
 
-#: inc/Settings/Schema.php:354
+#: inc/Settings/Schema.php:380
 msgid "Text: support"
 msgstr "متن: پشتیبانی"
 
@@ -7124,7 +7298,7 @@ msgstr ""
 "مبلغ هر قسط را در متغیرها تعیین کنید، چون "
 "قیمت آنها فرق دارد."
 
-#: inc/Elementor/part-widgets.php:355
+#: inc/Elementor/part-widgets.php:358
 msgid "The article being viewed appears here."
 msgstr ""
 "مقاله‌ای که باز شده اینجا نمایش داده "
@@ -7145,11 +7319,11 @@ msgstr ""
 "مرورگر موقعیت شما را اعلام نکرد. نشانگر را "
 "خودتان جابه‌جا کنید."
 
-#: inc/Settings/Schema.php:366
+#: inc/Settings/Schema.php:392
 msgid "The cart icon opens"
 msgstr "آیکن سبد خرید باز کند"
 
-#: inc/Settings/Schema.php:366
+#: inc/Settings/Schema.php:392
 msgid "The cart page"
 msgstr "صفحه سبد خرید"
 
@@ -7179,7 +7353,7 @@ msgid "The installation was interrupted. Try again."
 msgstr ""
 "نصب نیمه‌کاره ماند. دوباره امتحان کنید."
 
-#: inc/Woo/Course.php:85
+#: inc/Woo/Course.php:84
 msgid "The lesson could not be opened. Try again later."
 msgstr ""
 "درس باز نشد. کمی بعد دوباره امتحان کنید."
@@ -7212,6 +7386,12 @@ msgstr ""
 msgid "The map could not be loaded. Type the address instead."
 msgstr "نقشه بارگذاری نشد. آدرس را بنویسید."
 
+#: inc/Settings/Schema.php:264
+msgid "The most columns on a wide screen. Tablets and phones show fewer."
+msgstr ""
+"بیشترین تعداد ستون در نمایشگر بزرگ. در "
+"تبلت و موبایل کمتر می‌شود."
+
 #: website-templates/launch/template.php:56
 msgid "The name of your product and *what it does*"
 msgstr "نام محصول شما و *کاری که می‌کند*"
@@ -7228,7 +7408,7 @@ msgstr "سرویس پرداخت"
 msgid "The people who *run* your project"
 msgstr "کسانی که پروژه شما را *پیش می‌برند*"
 
-#: inc/Settings/Schema.php:352
+#: inc/Settings/Schema.php:378
 msgid ""
 "The phone numbers, email, address and social links of the header and footer "
 "settings are listed below your text."
@@ -7262,13 +7442,13 @@ msgstr ""
 "می‌بینید. هزینه ارسال جدا حساب می‌شود و "
 "پیش از پرداخت نمایش داده می‌شود."
 
-#: inc/Elementor/part-widgets.php:379
+#: inc/Elementor/part-widgets.php:382
 msgid "The product being viewed appears here."
 msgstr ""
 "محصولی که باز شده اینجا نمایش داده "
 "می‌شود."
 
-#: inc/Elementor/part-widgets.php:421
+#: inc/Elementor/part-widgets.php:424
 msgid "The products of the shop or category appear here."
 msgstr ""
 "محصولات فروشگاه یا دسته اینجا نمایش داده "
@@ -7301,7 +7481,7 @@ msgstr ""
 "هزینه ارسال پیش از پرداخت نشان داده "
 "می‌شود."
 
-#: inc/Settings/Schema.php:349
+#: inc/Settings/Schema.php:375
 msgid "The shipping methods of WooCommerce are listed below your text."
 msgstr ""
 "روش‌های ارسال ووکامرس زیر متن شما فهرست "
@@ -7333,11 +7513,11 @@ msgstr ""
 "همه کسب‌وکار در یک صفحه. منو به بخش‌ها "
 "می‌پرد و بخش روی صفحه را مشخص می‌کند."
 
-#: inc/Settings/Schema.php:235
+#: inc/Settings/Schema.php:255
 msgid "The whole site"
 msgstr "کل سایت"
 
-#: inc/Templates/Importer.php:478
+#: inc/Templates/Importer.php:488
 msgid "Theme Builder is part of Elementor Pro. Activate it first."
 msgstr ""
 "سازنده پوسته بخشی از المنتور پرو است. اول "
@@ -7347,7 +7527,7 @@ msgstr ""
 msgid "Theme Settings"
 msgstr "تنظیمات پوسته"
 
-#: inc/Templates/Importer.php:170
+#: inc/Templates/Importer.php:180
 msgid "There is no applied template to undo."
 msgstr "قالبی اعمال نشده که برگردانده شود."
 
@@ -7359,7 +7539,7 @@ msgstr "عکس سوم"
 msgid "Third view"
 msgstr "نمای سوم"
 
-#: inc/Woo/Course.php:86
+#: inc/Woo/Course.php:85
 msgid ""
 "This browser cannot play the file. The lesson also opens in the course "
 "player."
@@ -7367,7 +7547,7 @@ msgstr ""
 "این مرورگر نمی‌تواند فایل را پخش کند. درس "
 "در پخش‌کننده دوره هم باز می‌شود."
 
-#: inc/Templates/Importer.php:434 inc/Templates/Importer.php:501
+#: inc/Templates/Importer.php:444 inc/Templates/Importer.php:511
 msgid "This design does not exist."
 msgstr "این طرح وجود ندارد."
 
@@ -7401,13 +7581,13 @@ msgstr ""
 msgid "This section does not exist."
 msgstr "این بخش وجود ندارد."
 
-#: inc/Templates/Importer.php:67
+#: inc/Templates/Importer.php:77
 msgid "This template needs WooCommerce. Activate it first."
 msgstr ""
 "این قالب به ووکامرس نیاز دارد. اول آن را "
 "فعال کنید."
 
-#: inc/Templates/Importer.php:64
+#: inc/Templates/Importer.php:74
 msgid "This website template does not exist."
 msgstr "این قالب وب‌سایت وجود ندارد."
 
@@ -7476,7 +7656,7 @@ msgstr "لاستیک 185/65 R15"
 msgid "Tires and wheels"
 msgstr "لاستیک و رینگ"
 
-#: inc/Elementor/part-widgets.php:274 inc/Sections/Banners.php:25
+#: inc/Elementor/part-widgets.php:277 inc/Sections/Banners.php:25
 #: inc/Sections/Banners.php:29 inc/Sections/Categories.php:28
 #: inc/Sections/Channels.php:26 inc/Sections/Channels.php:30
 #: inc/Sections/Contact.php:25 inc/Sections/Corp/Benefits.php:29
@@ -7501,10 +7681,11 @@ msgstr "لاستیک و رینگ"
 #: inc/Sections/Steps.php:28 inc/Sections/Story.php:27 inc/Sections/Team.php:25
 #: inc/Sections/Testimonials.php:25 inc/Sections/Text.php:24
 #: inc/Sections/Timeline.php:23 inc/Sections/Timeline.php:28
+#: inc/Settings/Schema.php:267
 msgid "Title"
 msgstr "عنوان"
 
-#: inc/Settings/Schema.php:244
+#: inc/Settings/Schema.php:270
 msgid "Title above the image"
 msgstr "عنوان بالای تصویر"
 
@@ -7532,7 +7713,7 @@ msgstr "عنوان فهرست دوم"
 msgid "Title of the skills"
 msgstr "عنوان مهارت‌ها"
 
-#: inc/Settings/Schema.php:244
+#: inc/Settings/Schema.php:270
 msgid "Title on the image"
 msgstr "عنوان روی تصویر"
 
@@ -7542,15 +7723,15 @@ msgstr ""
 "عنوان. واژه‌های بین دو *ستاره* برجسته "
 "می‌شوند."
 
-#: inc/Settings/Schema.php:347
+#: inc/Settings/Schema.php:373
 msgid "Title: returns"
 msgstr "عنوان: مرجوعی"
 
-#: inc/Settings/Schema.php:350
+#: inc/Settings/Schema.php:376
 msgid "Title: shipping"
 msgstr "عنوان: ارسال"
 
-#: inc/Settings/Schema.php:353
+#: inc/Settings/Schema.php:379
 msgid "Title: support"
 msgstr "عنوان: پشتیبانی"
 
@@ -7612,15 +7793,15 @@ msgstr ""
 msgid "Treats"
 msgstr "تشویقی"
 
-#: inc/Settings/Schema.php:223
+#: inc/Settings/Schema.php:243
 msgid "Trust badge images"
 msgstr "تصویر نمادهای اعتماد"
 
-#: inc/Elementor/part-widgets.php:289
+#: inc/Elementor/part-widgets.php:292
 msgid "Trust badges"
 msgstr "نمادهای اعتماد"
 
-#: inc/Settings/Schema.php:222
+#: inc/Settings/Schema.php:242
 msgid "Trust badges (HTML)"
 msgstr "نمادهای اعتماد (HTML)"
 
@@ -7638,7 +7819,7 @@ msgstr ""
 "کوک کردن، آکوردهای باز و ریتم‌های ساده "
 "برای شروع."
 
-#: inc/Settings/Schema.php:265
+#: inc/Settings/Schema.php:291
 msgid ""
 "Turn this off if a plugin that extends the product list stops working."
 msgstr ""
@@ -7658,6 +7839,26 @@ msgstr "دو تصویر با دستگیره بین آن‌ها"
 msgid "Two-level scratching post"
 msgstr "اسکرچر دوطبقه"
 
+#: inc/Settings/Schema.php:219
+msgid "Underline"
+msgstr "خط زیر متن"
+
+#: inc/Settings/Schema.php:222
+msgid "Underline color"
+msgstr "رنگ خط زیر متن"
+
+#: inc/Settings/Schema.php:221
+msgid "Underline style"
+msgstr "نوع خط زیر متن"
+
+#: inc/Settings/Schema.php:223
+msgid "Underline thickness"
+msgstr "ضخامت خط زیر متن"
+
+#: inc/Settings/Schema.php:220
+msgid "Underlined words"
+msgstr "کلمه‌های خط‌دار"
+
 #: inc/Sections/Corp/Plans.php:32
 msgid "Unit of the second price"
 msgstr "واحد قیمت دوم"
@@ -7669,6 +7870,10 @@ msgstr "واحد، مثلاً «ماهانه»"
 #: website-templates/resume/template.php:65
 msgid "University name, city"
 msgstr "نام دانشگاه، شهر"
+
+#: template-parts/post-card.php:47
+msgid "Untitled"
+msgstr "بدون عنوان"
 
 #: inc/Settings/Schema.php:142
 msgid ""
@@ -7685,7 +7890,7 @@ msgstr ""
 "از اسکرین‌شات یا عکس عمودی محصول استفاده "
 "کنید."
 
-#: inc/Elementor/part-widgets.php:130
+#: inc/Elementor/part-widgets.php:133
 msgid "Use the footer logo"
 msgstr "استفاده از لوگوی پابرگ"
 
@@ -7736,7 +7941,7 @@ msgid "Vibrant E-commerce"
 msgstr "فروشگاهی پررنگ"
 
 #. %s: number of videos
-#: inc/Woo/Course.php:178
+#: inc/Woo/Course.php:177
 msgid "Video"
 msgstr "ویدیو"
 
@@ -7785,6 +7990,10 @@ msgstr "تماشا در پخش‌کننده"
 #: template-parts/course.php:191
 msgid "Watch the lessons in the course player"
 msgstr "درس‌ها را در پخش‌کننده دوره ببینید"
+
+#: inc/Settings/Schema.php:221
+msgid "Wave"
+msgstr "موج‌دار"
 
 #: inc/Sections/Channels.php:17
 msgid "Ways to contact us"
@@ -7891,7 +8100,7 @@ msgstr "مشتریان چه *می‌گویند*"
 msgid "What do you need for a first price?"
 msgstr "برای برآورد اولیه چه چیزی لازم است؟"
 
-#: inc/Sections/CourseHero.php:68 website-templates/academy/template.php:106
+#: searchform.php:18 website-templates/academy/template.php:106
 msgid "What do you want to learn?"
 msgstr "می‌خواهید چه چیزی یاد بگیرید؟"
 
@@ -7962,7 +8171,7 @@ msgstr "چه چیزی نگه می‌داریم"
 msgid "What you get"
 msgstr "با این دوره چه دریافت می‌کنید"
 
-#: inc/Elements.php:211 inc/Settings/Schema.php:219 inc/Woo/ProductInfo.php:103
+#: inc/Elements.php:227 inc/Settings/Schema.php:239 inc/Woo/ProductInfo.php:103
 msgid "WhatsApp"
 msgstr "واتساپ"
 
@@ -8007,7 +8216,7 @@ msgstr "چه کسی آن را می‌بیند"
 msgid "Who teaches here"
 msgstr "چه کسی اینجا تدریس می‌کند"
 
-#: inc/Settings/Schema.php:336
+#: inc/Settings/Schema.php:362
 msgid "Wide image"
 msgstr "تصویر پهن"
 
@@ -8029,7 +8238,7 @@ msgstr ""
 msgid "With a card on how to brew it."
 msgstr "همراه با کارت راهنمای دم‌آوری."
 
-#: inc/Settings/Schema.php:244
+#: inc/Settings/Schema.php:270
 msgid "With sidebar"
 msgstr "با ستون کناری"
 
@@ -8059,6 +8268,10 @@ msgstr ""
 "وردپرس روی این سرور نمی‌تواند در پوشه "
 "افزونه‌ها بنویسد. افزونه را از صفحه "
 "افزونه‌های وردپرس نصب کنید."
+
+#: inc/Settings/Schema.php:268
+msgid "Words in the short description"
+msgstr "تعداد کلمه‌های خلاصه"
 
 #: inc/Sections/CourseHero.php:32
 msgid "Words of the title to highlight"
@@ -8387,7 +8600,7 @@ msgstr "پیشنهاد کتبی"
 msgid "Written warranty"
 msgstr "ضمانت کتبی"
 
-#: inc/Elements.php:211 inc/Settings/Schema.php:221
+#: inc/Elements.php:227 inc/Settings/Schema.php:241
 msgid "X"
 msgstr "ایکس"
 
@@ -8632,5 +8845,9 @@ msgstr ""
 "«%s» طولانی است. کد را در یک فایل بگذارید و "
 "آن فایل را بارگذاری کنید."
 
-#~ msgid "Theme for company websites, WooCommerce stores, courses and portfolios. Choose one of fifteen designs and change colors, fonts, header, footer and shop pages beside a preview. Includes dark mode, a section library for Elementor, a multi-step checkout and full right-to-left support."
-#~ msgstr "پوسته‌ای برای سایت شرکتی، فروشگاه ووکامرس، دوره آموزشی و نمونه‌کار. یکی از پانزده طرح را انتخاب کنید و رنگ، فونت، سربرگ، پابرگ و صفحه‌های فروشگاه را کنار پیش‌نمایش تغییر دهید. حالت تیره، کتابخانه بخش‌ها برای المنتور، تسویه‌حساب چندمرحله‌ای و پشتیبانی کامل از راست‌به‌چپ دارد."
+#: inc/Settings/Schema.php:269
+msgid "“Read more” looks like"
+msgstr "شکل «ادامهٔ مطلب»"
+
+#~ msgid "LoyalAxis is a fast, responsive theme for WooCommerce stores, company websites, online courses, portfolios and landing pages. Choose one of 15 designs and change colors, fonts, header, footer and shop pages beside a live preview. With the free Elementor plugin, you can build pages from 126 ready-made sections and 74 widgets. For WooCommerce there are three shop layouts, three product pages, product filters, a side cart and a checkout in steps. Light and dark mode, full right-to-left support and translation ready. Each page loads only the styles and scripts it uses. Elementor and WooCommerce are optional."
+#~ msgstr "لویال‌اکسیس قالبی سریع و واکنش‌گرا برای فروشگاه‌های ووکامرس، سایت‌های شرکتی، دوره‌های آنلاین، نمونه‌کار و صفحه‌های فرود است. یکی از ۱۵ طرح را انتخاب کنید و رنگ‌ها، فونت، هدر، فوتر و صفحه‌های فروشگاه را کنار پیش‌نمایش زنده تغییر دهید. با افزونهٔ رایگان المنتور می‌توانید صفحه‌ها را با ۱۲۶ بخش آماده و ۷۴ ویجت بسازید. برای ووکامرس سه چیدمان فروشگاه، سه صفحهٔ محصول، فیلتر محصولات، سبد خرید کناری و پرداخت مرحله‌ای دارد. حالت روشن و تیره، پشتیبانی کامل از راست‌به‌چپ و آمادهٔ ترجمه. هر صفحه فقط استایل‌ها و اسکریپت‌های مورد نیاز خود را بارگذاری می‌کند. المنتور و ووکامرس اختیاری‌اند."

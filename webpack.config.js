@@ -1,3 +1,4 @@
+const fs = require('fs');
 const path = require('path');
 const webpack = require('webpack');
 const MiniCssExtractPlugin = require('mini-css-extract-plugin');
@@ -9,15 +10,22 @@ const CssMinimizerPlugin = require('css-minimizer-webpack-plugin');
  * A production build writes settings.min.js and settings.min.css beside them.
  *
  * React comes from WordPress (script handles "react" and "react-dom") and is not bundled.
+ *
+ * The package for WordPress.org leaves out the files in FULL_ONLY, and the build puts Nothing.js in
+ * their place. `--env source=<folder>` builds from another copy of src/settings.
  */
+const FULL_ONLY = ['Promo', 'Snippets'];
+
 module.exports = (env, argv) => {
     const isProduction = argv.mode === 'production';
     const suffix = isProduction ? '.min' : '';
+    const source = path.resolve(__dirname, (env && env.source) || 'src/settings');
+    const absent = FULL_ONLY.filter((name) => !fs.existsSync(path.join(source, `${name}.js`)));
 
     return {
         mode: isProduction ? 'production' : 'development',
         entry: {
-            settings: './src/settings/index.js',
+            settings: path.join(source, 'index.js'),
         },
         output: {
             path: path.resolve(__dirname, 'assets/settings'),
@@ -28,12 +36,16 @@ module.exports = (env, argv) => {
             'react-dom': 'ReactDOM',
             'react-dom/client': 'ReactDOM',
         },
+        resolve: { modules: [path.join(__dirname, 'node_modules'), 'node_modules'] },
         module: {
             rules: [
                 {
                     test: /\.js$/,
                     exclude: /node_modules/,
-                    use: 'babel-loader',
+                    use: {
+                        loader: 'babel-loader',
+                        options: { babelrc: false, presets: [require.resolve('@babel/preset-env'), require.resolve('@babel/preset-react')] },
+                    },
                 },
                 {
                     test: /\.css$/,
@@ -46,6 +58,7 @@ module.exports = (env, argv) => {
             ],
         },
         plugins: [
+            ...absent.map((name) => new webpack.NormalModuleReplacementPlugin(new RegExp(`^\\./${name}$`), './Nothing')),
             new MiniCssExtractPlugin({ filename: `[name]${suffix}.css` }),
             new webpack.optimize.LimitChunkCountPlugin({ maxChunks: 1 }),
         ],

@@ -4,17 +4,12 @@
 defined( 'ABSPATH' ) || exit;
 
 use LoyalAxisTheme\Elements;
-use LoyalAxisTheme\Settings\Options;
-
-$loyalaxis_about = (string) Options::get( 'footer_about' );
 ?>
 <?php Elements::statement(); ?>
 <div class="la-footer-cols">
 	<div class="la-footer-about">
 		<?php Elements::logo( true ); ?>
-		<?php if ( $loyalaxis_about !== '' ) : ?>
-			<p><?php echo nl2br( esc_html( $loyalaxis_about ) ); ?></p>
-		<?php endif; ?>
+		<?php Elements::about(); ?>
 		<?php Elements::social(); ?>
 	</div>
 	<nav aria-label="<?php esc_attr_e( 'Footer', 'loyalaxis' ); ?>"><?php Elements::menu( 'footer-1', 'la-footer-menu', 1 ); ?></nav>

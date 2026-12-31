@@ -35,7 +35,8 @@ final class Posts extends Section {
 		$blog = (int) get_option( 'page_for_posts' );
 		$this->open( '', $s );
 		$this->head( $s, __( 'All articles', 'loyalaxis' ), $blog ? get_permalink( $blog ) : '' );
-		echo '<div class="la-posts la-posts-grid">';
+		// As many columns as articles, up to four.
+		echo '<div class="la-posts la-posts-grid" style="--la-post-cols:' . ( (int) $s['count'] % 4 === 0 ? 4 : 3 ) . '">';
 		while ( $query->have_posts() ) {
 			$query->the_post();
 			get_template_part( 'template-parts/post-card' );

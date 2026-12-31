@@ -7,36 +7,77 @@ Stable tag: 1.3.0
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
-A theme for company websites, WooCommerce stores, courses and portfolios, with designs you choose in a settings screen.
+Responsive theme for WooCommerce stores, companies, courses and portfolios, with 15 designs, dark mode and sections for Elementor.
 
 == Description ==
 
-LoyalAxis has fifteen designs with matching colors, header and footer. Choose one in Appearance > Theme Settings and change it beside a preview of your website. The theme works on its own. With Elementor you can edit its sections visually and insert them on any page from the template library. With WooCommerce it adds designs for the shop, the product page, the cart and the checkout.
+LoyalAxis is a theme for online stores, company websites, course websites, portfolios and landing pages. You choose one of 15 designs and adjust it beside a preview of your own website. Visitors see the changes after you save.
 
+The theme works on its own. Elementor and WooCommerce are optional.
+
+= Design =
+
+* 15 designs with matching colors, header and footer
+* Six headers, five footers and a bottom menu for phones
+* Color palettes, single colors, and a warning when text would be hard to read
 * Light and dark mode, chosen by you or by each visitor
-* Color palettes with a warning when text would be hard to read
-* Header, footer, menu, blog and shop designs
-* Section library with openings, galleries, price tables, resumes and more
-* Right-to-left layout, and Persian and Arabic digits without changing the stored values
-* Styles and scripts load only on the pages that use them
+* Separate logos for light and dark mode, in the header and in the footer
+* Blog as a grid or a list, with one to four columns and a choice of what each card shows
+* Three article designs and an optional sidebar
+* A slogan above the footer, with its own font, size, color and underline
 
-Elementor and WooCommerce are optional.
+= Elementor =
+
+* 126 ready-made sections in the Elementor template library
+* 74 widgets for products, prices, teams, galleries, contact details and more
+* Works with the free version of Elementor
+
+= WooCommerce =
+
+* Three shop layouts and three product page designs
+* Filters for category, price, attributes, rating, stock and sale
+* Quick add on product cards, also for products with options
+* Side cart with the amount left until free shipping
+* Checkout in steps: address, delivery and payment
+
+= Speed and languages =
+
+* Styles and scripts load only on the pages that use them
+* Fonts and pictures are part of the theme and are not loaded from other servers
+* Right-to-left layout, and Persian and Arabic digits without changing the stored values
+* Jalali dates on Persian websites
+* Translation ready
 
 == Installation ==
 
 1. In your admin panel, go to Appearance > Themes and click Add New Theme.
 2. Search for LoyalAxis, click Install and then Activate.
-3. Go to Appearance > Theme Settings, choose a design and save.
+3. Go to Appearance > Theme Settings and open Website templates.
+4. Choose a design, check it in the preview and apply it. Your pages and products stay as they are.
+5. Add your logo, colors and contact details, and save.
+6. Optional: install Elementor to edit the sections visually, and WooCommerce to sell products.
 
 == Frequently Asked Questions ==
 
 = Do I need Elementor? =
 
-No. The settings, the header and footer designs, the blog and the shop work without it. You need Elementor to edit the ready-made sections visually.
+No. The settings, the header and footer designs, the blog and the shop work without it. You need Elementor to edit the ready-made sections visually. The free version is enough.
+
+= Do I need WooCommerce? =
+
+Only if you want to sell products. The shop designs need it.
+
+= Does choosing a design change my content? =
+
+No. It changes colors, fonts, header, footer and blog design. You can undo it.
 
 = Does the theme send data anywhere? =
 
-No. Fonts and pictures are part of the theme. WordPress contacts WordPress.org when you install a recommended plugin.
+No. Fonts and pictures are part of the theme. WordPress contacts WordPress.org when you install a recommended plugin. A map at checkout appears only if a plugin provides one, and then loads from the service that plugin uses.
+
+= Do I need the LoyalAxis plugin? =
+
+No. LoyalAxis also makes a CRM and ERP plugin, and the theme is compatible with it. Every function described here works without it.
 
 = Where is the source of the settings screen? =
 
@@ -48,6 +89,9 @@ In the folder src/settings. Run `npm install` and `npm run build` in the theme f
 * The settings are part of the theme and no longer need a plugin.
 * Five new designs: 3D product launch, one page, creative agency, portfolio and resume.
 * Section library in the settings and in the Elementor template library.
+* New blog list with settings for columns, articles per page and the parts of a card.
+* Slogan above the footer, and a setting for the alignment of the footer text.
+* Jalali dates for articles, comments, archives and orders on Persian websites.
 
 == Copyright ==
 
@@ -70,9 +114,9 @@ Digits of Vazir in assets/fonts/digits-persian.woff, by Saber Rastikerdar
 License: SIL Open Font License 1.1, https://openfontlicense.org
 Source: https://github.com/rastikerdar/vazirmatn
 
-Digits of DejaVu Sans in assets/fonts/digits-arabic.woff, Copyright 2003 Bitstream, Inc.; DejaVu changes are in the public domain
-License: Bitstream Vera Fonts License, https://dejavu-fonts.github.io/License.html
-Source: https://github.com/dejavu-fonts/dejavu-fonts
+Digits of Noto Sans Arabic in assets/fonts/digits-arabic.woff, Copyright 2022 The Noto Project Authors
+License: SIL Open Font License 1.1, https://openfontlicense.org
+Source: https://github.com/notofonts/arabic
 
 Archivo font, Copyright 2020 The Archivo Project Authors
 License: SIL Open Font License 1.1, https://openfontlicense.org
@@ -153,5 +197,4 @@ website-templates/pet-shop
 * fish-reef.webp: https://www.rawpixel.com/image/5922264/photo-image-public-domain-ocean-wave
 * puppy.webp: https://www.rawpixel.com/image/5924311/photo-image-background-public-domain-green
 * rabbit.webp: https://commons.wikimedia.org/wiki/File:Bobby_9_ans.jpg
-* walk.webp: https://stocksnap.io/photo/family-portrait-LNN5HBYIRT
 

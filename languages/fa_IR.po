@@ -11,8 +11,8 @@ msgstr ""
 msgid "LoyalAxis"
 msgstr "LoyalAxis"
 
-msgid "Theme for company websites, WooCommerce stores, courses and portfolios. Choose one of fifteen designs and change colors, fonts, header, footer and shop pages beside a preview. Includes dark mode, a section library for Elementor, a multi-step checkout and full right-to-left support."
-msgstr ""
+msgid "LoyalAxis is a fast, responsive theme for WooCommerce stores, company websites, online courses, portfolios and landing pages. Choose one of 15 designs and change colors, fonts, header, footer and shop pages beside a live preview. With the free Elementor plugin, you can build pages from 126 ready-made sections and 74 widgets. For WooCommerce there are three shop layouts, three product pages, product filters, a side cart and a checkout in steps. Light and dark mode, full right-to-left support and translation ready. Each page loads only the styles and scripts it uses. Elementor and WooCommerce are optional."
+msgstr "لویال‌اکسیس قالبی سریع و واکنش‌گرا برای فروشگاه‌های ووکامرس، سایت‌های شرکتی، دوره‌های آنلاین، نمونه‌کار و صفحه‌های فرود است. یکی از ۱۵ طرح را انتخاب کنید و رنگ‌ها، فونت، هدر، فوتر و صفحه‌های فروشگاه را کنار پیش‌نمایش زنده تغییر دهید. با افزونهٔ رایگان المنتور می‌توانید صفحه‌ها را با ۱۲۶ بخش آماده و ۷۴ ویجت بسازید. برای ووکامرس سه چیدمان فروشگاه، سه صفحهٔ محصول، فیلتر محصولات، سبد خرید کناری و پرداخت مرحله‌ای دارد. حالت روشن و تیره، پشتیبانی کامل از راست‌به‌چپ و آمادهٔ ترجمه. هر صفحه فقط استایل‌ها و اسکریپت‌های مورد نیاز خود را بارگذاری می‌کند. المنتور و ووکامرس اختیاری‌اند."
 
 msgid "This page does not exist"
 msgstr "این صفحه وجود ندارد"
@@ -129,6 +129,9 @@ msgstr "نوشته‌ها"
 
 msgid "See all results"
 msgstr "دیدن همه نتیجه‌ها"
+
+msgid "%1$s to %2$s"
+msgstr "%1$s تا %2$s"
 
 msgid "LoyalAxis: company website"
 msgstr "LoyalAxis: سایت شرکتی"
@@ -295,17 +298,17 @@ msgstr "تماس با ما"
 msgid "Your address"
 msgstr "آدرس شما"
 
-msgid "Search"
-msgstr "جستجو"
-
-msgid "Search products, brands and categories"
-msgstr "جستجوی محصول، برند و دسته"
+msgid "Slogan"
+msgstr "شعار"
 
 msgid "Cart"
 msgstr "سبد خرید"
 
 msgid "Account"
 msgstr "حساب کاربری"
+
+msgid "Search"
+msgstr "جستجو"
 
 msgid "Instagram"
 msgstr "اینستاگرام"
@@ -819,12 +822,6 @@ msgstr "متن برگه یادداشت"
 msgid "First lessons of a featured course beside the image"
 msgstr "درس‌های اول یک دوره ویژه کنار تصویر"
 
-msgid "Search the courses"
-msgstr "جستجوی دوره‌ها"
-
-msgid "What do you want to learn?"
-msgstr "می‌خواهید چه چیزی یاد بگیرید؟"
-
 msgid "Course player"
 msgstr "پخش‌کننده دوره"
 
@@ -1218,9 +1215,6 @@ msgstr "توضیح زیر ساعت‌ها"
 msgid "Other places"
 msgstr "مناطق دیگر"
 
-msgid "%1$s to %2$s"
-msgstr "%1$s تا %2$s"
-
 msgid "Orders are leaving now: %s"
 msgstr "سفارش‌ها همین حالا ارسال می‌شوند: %s"
 
@@ -1446,9 +1440,6 @@ msgstr "فونت فارسی و عربی"
 msgid "Vazirmatn"
 msgstr "وزیرمتن"
 
-msgid "IRANSans"
-msgstr "ایران‌سنس"
-
 msgid "Device font"
 msgstr "فونت دستگاه"
 
@@ -1563,6 +1554,93 @@ msgstr "موارد نوار"
 msgid "Search box under the mobile header"
 msgstr "کادر جستجو زیر سربرگ موبایل"
 
+msgid "Slogan above the footer"
+msgstr "شعار بالای فوتر"
+
+msgid "Shown above the footer on every page. Without a text, nothing is shown."
+msgstr "در همهٔ صفحه‌ها بالای فوتر دیده می‌شود. اگر متنی ننویسید، چیزی نمایش داده نمی‌شود."
+
+msgid "Alignment"
+msgstr "تراز"
+
+msgid "Left"
+msgstr "چپ"
+
+msgid "Center"
+msgstr "وسط"
+
+msgid "Right"
+msgstr "راست"
+
+msgid "Font"
+msgstr "فونت"
+
+msgid "Same as the website"
+msgstr "همان فونت سایت"
+
+msgid "Serif"
+msgstr "سریف"
+
+msgid "Persian and Arabic letters always use the font of the website."
+msgstr "حروف فارسی و عربی همیشه با فونت سایت نمایش داده می‌شوند."
+
+msgid "Text size on wide screens"
+msgstr "اندازهٔ متن در نمایشگرهای بزرگ"
+
+msgid "Text weight"
+msgstr "ضخامت متن"
+
+msgid "Italic"
+msgstr "کج (ایتالیک)"
+
+msgid "Text color"
+msgstr "رنگ متن"
+
+msgid "Text color of the palette"
+msgstr "رنگ متن پالت"
+
+msgid "Gradient of the main and second color"
+msgstr "گرادیان رنگ اصلی و رنگ دوم"
+
+msgid "Underline"
+msgstr "خط زیر متن"
+
+msgid "Underlined words"
+msgstr "کلمه‌های خط‌دار"
+
+msgid "A part of the slogan, exactly as written above. Empty: the whole slogan."
+msgstr "بخشی از شعار، دقیقاً همان‌طور که بالا نوشته‌اید. اگر خالی باشد، زیر کل شعار خط کشیده می‌شود."
+
+msgid "Underline style"
+msgstr "نوع خط زیر متن"
+
+msgid "Line"
+msgstr "خط ساده"
+
+msgid "Marker"
+msgstr "ماژیک هایلایت"
+
+msgid "Wave"
+msgstr "موج‌دار"
+
+msgid "Double line"
+msgstr "دو خط"
+
+msgid "Dashes"
+msgstr "خط‌چین"
+
+msgid "Dots"
+msgstr "نقطه‌چین"
+
+msgid "Underline color"
+msgstr "رنگ خط زیر متن"
+
+msgid "Underline thickness"
+msgstr "ضخامت خط زیر متن"
+
+msgid "Space between text and underline"
+msgstr "فاصلهٔ متن تا خط"
+
 msgid "Footer"
 msgstr "پابرگ"
 
@@ -1586,6 +1664,18 @@ msgstr "یک‌خطی"
 
 msgid "About text"
 msgstr "متن درباره ما"
+
+msgid "Alignment of the about text"
+msgstr "تراز متن معرفی"
+
+msgid "As in the footer design"
+msgstr "مطابق طرح فوتر"
+
+msgid "Start of the line"
+msgstr "ابتدای خط"
+
+msgid "Justified"
+msgstr "تراز از دو طرف"
 
 msgid "Trust badges (HTML)"
 msgstr "نمادهای اعتماد (HTML)"
@@ -1629,6 +1719,51 @@ msgstr "طرح فهرست"
 msgid "List"
 msgstr "فهرستی"
 
+msgid "Columns of the grid"
+msgstr "تعداد ستون‌ها"
+
+msgid "The most columns on a wide screen. Tablets and phones show fewer."
+msgstr "بیشترین تعداد ستون در نمایشگر بزرگ. در تبلت و موبایل کمتر می‌شود."
+
+msgid "Show the first article large"
+msgstr "نمایش بزرگ اولین مقاله"
+
+msgid "Articles per page"
+msgstr "تعداد مقاله در هر صفحه"
+
+msgid "Also changes the number of blog posts in the WordPress settings under Reading."
+msgstr "تعداد نوشته‌ها در بخش «خواندن» تنظیمات وردپرس هم تغییر می‌کند."
+
+msgid "Shown in article cards"
+msgstr "بخش‌های کارت مقاله"
+
+msgid "Featured image"
+msgstr "تصویر شاخص"
+
+msgid "Short description"
+msgstr "خلاصه"
+
+msgid "Author name"
+msgstr "نام نویسنده"
+
+msgid "Number of comments"
+msgstr "تعداد دیدگاه‌ها"
+
+msgid "Read more"
+msgstr "ادامهٔ مطلب"
+
+msgid "Words in the short description"
+msgstr "تعداد کلمه‌های خلاصه"
+
+msgid "“Read more” looks like"
+msgstr "شکل «ادامهٔ مطلب»"
+
+msgid "A link with an arrow"
+msgstr "پیوند با فلش"
+
+msgid "A button"
+msgstr "دکمه"
+
 msgid "Article design"
 msgstr "طرح مقاله"
 
@@ -1650,8 +1785,8 @@ msgstr "بدون ستون کناری"
 msgid "At the end"
 msgstr "در انتهای سطر"
 
-msgid "Author name"
-msgstr "نام نویسنده"
+msgid "Author name on the article page"
+msgstr "نام نویسنده در صفحهٔ مقاله"
 
 msgid "Related articles"
 msgstr "نوشته‌های مرتبط"
@@ -2801,6 +2936,15 @@ msgstr "دیدگاه شما بعد از بررسی برای دیگران نما�
 msgid "Price and stock last updated on %s."
 msgstr "قیمت و موجودی در %s به‌روزرسانی شده است."
 
+msgid "Search the courses"
+msgstr "جستجوی دوره‌ها"
+
+msgid "What do you want to learn?"
+msgstr "می‌خواهید چه چیزی یاد بگیرید؟"
+
+msgid "Search products, brands and categories"
+msgstr "جستجوی محصول، برند و دسته"
+
 msgid "Email code"
 msgstr "کد ایمیلی"
 
@@ -2928,6 +3072,9 @@ msgstr "پابرگ، پیوندهای بیشتر"
 
 msgid "Back to cart"
 msgstr "بازگشت به سبد خرید"
+
+msgid "Untitled"
+msgstr "بدون عنوان"
 
 msgid "Search results for “%s”"
 msgstr "نتیجه جستجوی «%s»"

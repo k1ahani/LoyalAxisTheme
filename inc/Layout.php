@@ -48,6 +48,9 @@ final class Layout {
 		if ( ! $inline && Theme::is_focus_page() ) {
 			return;
 		}
+		if ( ! $inline ) {
+			Elements::slogan();
+		}
 		if ( $inline || ! self::builder( 'footer' ) ) {
 			$design = $inline ? $design : (string) Options::get( 'footer_layout' );
 			echo '<footer class="la-footer la-footer-' . esc_attr( $design ) . '"><div class="la-container">';
