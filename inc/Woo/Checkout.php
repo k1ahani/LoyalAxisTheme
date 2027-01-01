@@ -77,6 +77,14 @@ final class Checkout {
 					'failed'    => __( 'That did not work. Please try again.', 'loyalaxis' ),
 					'required'  => __( 'Fill in this field', 'loyalaxis' ),
 					'email'     => __( 'Enter a valid email address', 'loyalaxis' ),
+					'choose'    => __( 'Choose an option', 'loyalaxis' ),
+					'tick'      => __( 'Tick this box to continue', 'loyalaxis' ),
+					'phone'     => __( 'Enter a valid phone number', 'loyalaxis' ),
+					'postcode'  => __( 'Enter a valid postcode', 'loyalaxis' ),
+					'incomplete' => __( 'Complete these fields to continue:', 'loyalaxis' ),
+					'shipping'  => __( 'Choose a delivery method to continue.', 'loyalaxis' ),
+					'noShipping' => __( 'There is no delivery method for this address. Check the address or contact us.', 'loyalaxis' ),
+					'pointSaved' => __( 'The point is saved with your order. Type the address in the form below.', 'loyalaxis' ),
 					'locating'  => __( 'Finding your location…', 'loyalaxis' ),
 					'denied'    => __( 'The browser did not share your location. Place the pin yourself.', 'loyalaxis' ),
 					'looking'   => __( 'Reading the address…', 'loyalaxis' ),
@@ -137,6 +145,27 @@ final class Checkout {
 		}
 	}
 
+	/**
+	 * Address fields a plugin makes required although the settings of the country do not.
+	 * WooCommerce's address script follows only those settings and would show them as optional.
+	 */
+	public static function forced_fields(): string {
+		$locale = WC()->countries->get_country_locale();
+		$names  = array();
+		foreach ( array( 'billing', 'shipping' ) as $type ) {
+			$country = (string) WC()->checkout()->get_value( $type . '_country' );
+			foreach ( (array) WC()->checkout()->get_checkout_fields( $type ) as $name => $field ) {
+				$key  = substr( $name, strlen( $type ) + 1 );
+				$rule = array_merge( $locale['default'][ $key ] ?? array(), $locale[ $country ][ $key ] ?? array() );
+				if ( ! empty( $field['required'] ) && empty( $rule['required'] ) && empty( $rule['hidden'] ) ) {
+					$names[] = $name;
+				}
+			}
+		}
+
+		return implode( ',', $names );
+	}
+
 	/** Saved addresses above the form fields. */
 	public static function address_picker(): void {
 		// Some plugins take the address out of the checkout, for example for downloads and services.
@@ -162,6 +191,7 @@ final class Checkout {
 		}
 		if ( self::map_available() ) {
 			echo '<button type="button" class="la-btn is-outline la-map-open" data-la-map>' . Icons::get( 'pin', 20 ) . esc_html__( 'Choose on the map', 'loyalaxis' ) . '</button>'; // phpcs:ignore WordPress.Security.EscapeOutput
+			echo '<div class="la-map-done" data-la-map-done hidden><span class="la-map-done-mark">' . Icons::get( 'check', 20 ) . '</span><div tabindex="-1"><strong>' . esc_html__( 'Location saved on the map', 'loyalaxis' ) . '</strong><span data-la-map-place></span></div><button type="button" class="la-btn is-outline" data-la-map>' . esc_html__( 'Change location', 'loyalaxis' ) . '</button></div>'; // phpcs:ignore WordPress.Security.EscapeOutput
 		}
 		echo '<input type="hidden" name="la_lat"><input type="hidden" name="la_lng">';
 	}
@@ -202,7 +232,7 @@ final class Checkout {
 	/** Shipping methods on the delivery step, refreshed together with the order summary. */
 	public static function shipping(): string {
 		ob_start();
-		echo '<div class="la-shipping">';
+		echo '<div class="la-shipping"' . ( WC()->cart->needs_shipping() ? ' data-needs' : '' ) . '>';
 		if ( WC()->cart->needs_shipping() && WC()->cart->show_shipping() ) {
 			echo '<table>';
 			do_action( 'woocommerce_review_order_before_shipping' );

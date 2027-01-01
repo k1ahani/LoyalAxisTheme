@@ -2,8 +2,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: LoyalAxis 1.4.1\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-31 11:17+0100\n"
-"PO-Revision-Date: 2026-12-31 11:17+0100\n"
+"POT-Creation-Date: 2027-01-01 22:59+0100\n"
+"PO-Revision-Date: 2027-01-01 22:59+0100\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "Language: fa_IR\n"
@@ -457,7 +457,7 @@ msgstr "در حال افزودن به سبد خرید…"
 
 #: inc/Sections/Contact.php:28 inc/Sections/Locations.php:30
 #: inc/Settings/Schema.php:234 inc/Templates/CommonPages.php:111
-#: inc/Woo/Checkout.php:118
+#: inc/Woo/Checkout.php:126
 msgid "Address"
 msgstr "آدرس"
 
@@ -690,7 +690,7 @@ msgid "Applies on desktop, when the whole gallery fits on the screen."
 msgstr ""
 "در دسکتاپ و وقتی همه گالری در صفحه جا شود."
 
-#: inc/Woo/Checkout.php:198 inc/Woo/Filters.php:245
+#: inc/Woo/Checkout.php:228 inc/Woo/Filters.php:245
 msgid "Apply"
 msgstr "اعمال"
 
@@ -1285,7 +1285,7 @@ msgstr "راهنمای نگهداری"
 
 #: inc/Elements.php:157 inc/Elements.php:292 inc/Elements.php:341
 #: inc/Settings/Schema.php:191 inc/Settings/Schema.php:204
-#: inc/Woo/Checkout.php:117
+#: inc/Woo/Checkout.php:125
 msgid "Cart"
 msgstr "سبد خرید"
 
@@ -1375,9 +1375,13 @@ msgstr "تابه سرامیکی، ۲۸ سانتی‌متر"
 msgid "Certificate at the end of the course"
 msgstr "گواهی پایان دوره"
 
-#: inc/Woo/Checkout.php:86
+#: inc/Woo/Checkout.php:94
 msgid "Change address"
 msgstr "تغییر آدرس"
+
+#: inc/Woo/Checkout.php:194
+msgid "Change location"
+msgstr "تغییر موقعیت"
 
 #: template-parts/account-menu.php:76
 msgid "Change the number or email"
@@ -1452,9 +1456,17 @@ msgstr "انتخاب"
 msgid "Choose a course"
 msgstr "یک دوره انتخاب کنید"
 
+#: inc/Woo/Checkout.php:85
+msgid "Choose a delivery method to continue."
+msgstr "برای ادامه، یک روش ارسال انتخاب کنید."
+
 #: inc/Woo/Integration.php:147
 msgid "Choose all options first"
 msgstr "اول همه گزینه‌ها را انتخاب کنید"
+
+#: inc/Woo/Checkout.php:80
+msgid "Choose an option"
+msgstr "یک گزینه را انتخاب کنید"
 
 #: website-templates/pet-food/template.php:41
 msgid "Choose by animal, then by the kind of food."
@@ -1465,7 +1477,7 @@ msgstr ""
 msgid "Choose from saved addresses"
 msgstr "انتخاب از آدرس‌های ذخیره‌شده"
 
-#: inc/Woo/Checkout.php:164 inc/Woo/Checkout.php:179
+#: inc/Woo/Checkout.php:193 inc/Woo/Checkout.php:209
 msgid "Choose on the map"
 msgstr "انتخاب روی نقشه"
 
@@ -1765,6 +1777,10 @@ msgstr "شرکتی: تیم"
 #: inc/Sections/Corp/Quotes.php:17
 msgid "Company: what clients say"
 msgstr "شرکتی: نظر مشتریان"
+
+#: inc/Woo/Checkout.php:84
+msgid "Complete these fields to continue:"
+msgstr "برای ادامه، این موارد را کامل کنید:"
 
 #: website-templates/agency/template.php:75
 msgid ""
@@ -2094,20 +2110,20 @@ msgid "Date"
 msgstr "تاریخ"
 
 #. %s: name of a saved address
-#: inc/Woo/Checkout.php:158
+#: inc/Woo/Checkout.php:187
 msgid "Delete %s"
 msgstr "حذف %s"
 
-#: inc/Woo/Checkout.php:88
+#: inc/Woo/Checkout.php:96
 msgid "Delete this address?"
 msgstr "این آدرس حذف شود؟"
 
-#: inc/Woo/Checkout.php:149
+#: inc/Woo/Checkout.php:178
 msgid "Deliver to"
 msgstr "ارسال به"
 
 #: inc/Templates/CommonPages.php:86 inc/Templates/CommonPages.php:91
-#: inc/Woo/Checkout.php:119 woocommerce/checkout/form-checkout.php:48
+#: inc/Woo/Checkout.php:127 woocommerce/checkout/form-checkout.php:48
 #: woocommerce/checkout/review-order.php:91
 msgid "Delivery"
 msgstr "ارسال"
@@ -2263,7 +2279,7 @@ msgstr "مسیریابی"
 msgid "Discount (%)"
 msgstr "تخفیف (٪)"
 
-#: inc/Woo/Checkout.php:198
+#: inc/Woo/Checkout.php:228
 msgid "Discount code"
 msgstr "کد تخفیف"
 
@@ -2631,9 +2647,17 @@ msgstr "بزرگ شدن تصویر زیر نشانگر ماوس"
 msgid "Enter a valid email address"
 msgstr "یک ایمیل درست وارد کنید"
 
+#: inc/Woo/Checkout.php:82
+msgid "Enter a valid phone number"
+msgstr "شماره تلفن معتبر وارد کنید"
+
 #: inc/AccountMenu.php:44
 msgid "Enter a valid phone number."
 msgstr "شماره تلفن معتبر وارد کنید."
+
+#: inc/Woo/Checkout.php:83
+msgid "Enter a valid postcode"
+msgstr "کد پستی معتبر وارد کنید"
 
 #: template-parts/course.php:194
 msgid "Enter the address of this website:"
@@ -2643,7 +2667,7 @@ msgstr "آدرس این سایت را وارد کنید:"
 msgid "Enter the code we sent you."
 msgstr "کدی را که برایتان فرستادیم وارد کنید."
 
-#: inc/Woo/Checkout.php:213
+#: inc/Woo/Checkout.php:243
 msgid "Enter your address to see the delivery options."
 msgstr ""
 "آدرس را وارد کنید تا روش‌های ارسال نمایش "
@@ -2836,7 +2860,7 @@ msgstr "کار نهایی"
 msgid "Find the right part for your car"
 msgstr "قطعه مناسب خودروی خود را پیدا کنید"
 
-#: inc/Woo/Checkout.php:80
+#: inc/Woo/Checkout.php:88
 msgid "Finding your location…"
 msgstr "در حال یافتن موقعیت شما…"
 
@@ -3474,7 +3498,7 @@ msgstr "خانه و آشپزخانه"
 msgid "Home page"
 msgstr "صفحه اصلی"
 
-#: inc/Woo/Checkout.php:171
+#: inc/Woo/Checkout.php:201
 msgid "Home, office…"
 msgstr "خانه، محل کار…"
 
@@ -4108,9 +4132,13 @@ msgstr ""
 msgid "Loading the lesson…"
 msgstr "در حال باز کردن درس…"
 
-#: inc/Woo/Checkout.php:87
+#: inc/Woo/Checkout.php:95
 msgid "Loading the map…"
 msgstr "در حال بارگذاری نقشه…"
+
+#: inc/Woo/Checkout.php:194
+msgid "Location saved on the map"
+msgstr "موقعیت شما روی نقشه ثبت شد"
 
 #: template-parts/account-menu.php:35 template-parts/account-menu.php:63
 msgid "Log in"
@@ -4191,6 +4219,23 @@ msgid ""
 "ready. Each page loads only the styles and scripts it uses. Elementor and "
 "WooCommerce are optional."
 msgstr ""
+"LoyalAxis پوسته‌ای سریع و واکنش‌گرا برای "
+"فروشگاه‌های ووکامرس، وب‌سایت‌های "
+"شرکتی، دوره‌های آنلاین، نمونه‌کارها و "
+"صفحه‌های فرود است. یکی از ۱۵ طرح را انتخاب "
+"کنید و رنگ‌ها، فونت‌ها، سربرگ، پابرگ و "
+"صفحه‌های فروشگاه را در کنار پیش‌نمایش "
+"زنده تغییر دهید. با افزونهٔ رایگان "
+"المنتور می‌توانید صفحه‌ها را با ۱۲۶ بخش "
+"آماده و ۷۴ ابزارک بسازید. برای ووکامرس، سه "
+"چیدمان فروشگاه، سه صفحهٔ محصول، فیلترهای "
+"محصول، سبد خرید کناری و تسویه‌حساب "
+"مرحله‌ای در نظر گرفته شده است. حالت روشن و "
+"تیره، پشتیبانی کامل از زبان‌های "
+"راست‌به‌چپ و آمادهٔ ترجمه. هر صفحه فقط "
+"استایل‌ها و اسکریپت‌هایی را که استفاده "
+"می‌کند بارگذاری می‌کند. المنتور و "
+"ووکامرس اختیاری هستند."
 
 #: inc/Templates/Importer.php:449
 msgid "LoyalAxis product page"
@@ -4420,7 +4465,7 @@ msgstr ""
 "کنید. از عکس محل پیش از کار و پس از آن "
 "استفاده کنید."
 
-#: inc/Woo/Checkout.php:186
+#: inc/Woo/Checkout.php:216
 msgid "Move the pin to the delivery address."
 msgstr "نشانگر را روی محل تحویل بگذارید."
 
@@ -4445,7 +4490,7 @@ msgstr "موسیقی"
 msgid "My account"
 msgstr "حساب من"
 
-#: inc/Woo/Checkout.php:188
+#: inc/Woo/Checkout.php:218
 msgid "My location"
 msgstr "موقعیت من"
 
@@ -4524,7 +4569,7 @@ msgstr "نام یک پروژه صنعتی"
 msgid "Name of an office project"
 msgstr "نام یک پروژه اداری"
 
-#: inc/Woo/Checkout.php:171
+#: inc/Woo/Checkout.php:201
 msgid "Name of the address"
 msgstr "نام آدرس"
 
@@ -4601,7 +4646,7 @@ msgstr ""
 "آیکن اپلیکیشن در همان ماژول تنظیم می‌شود."
 
 #. %s: name of a saved address
-#: inc/Woo/Checkout.php:161
+#: inc/Woo/Checkout.php:190
 msgid "New address"
 msgstr "آدرس جدید"
 
@@ -4666,7 +4711,7 @@ msgstr "نوبت بعدی امروز: %s"
 msgid "Next round tomorrow: %s"
 msgstr "نوبت بعدی فردا: %s"
 
-#: inc/Woo/Checkout.php:83
+#: inc/Woo/Checkout.php:91
 msgid ""
 "No address was found here. You can still use this point and type the "
 "address."
@@ -5211,7 +5256,7 @@ msgid "Pay the way you prefer"
 msgstr "هر طور راحت‌ترید پرداخت کنید"
 
 #: inc/Templates/CommonPages.php:113 inc/Templates/CommonPages.php:85
-#: inc/Woo/Checkout.php:120 woocommerce/checkout/form-checkout.php:57
+#: inc/Woo/Checkout.php:128 woocommerce/checkout/form-checkout.php:57
 msgid "Payment"
 msgstr "پرداخت"
 
@@ -5758,7 +5803,7 @@ msgstr "خواندن و نوشتن"
 msgid "Reading lamp"
 msgstr "چراغ مطالعه"
 
-#: inc/Woo/Checkout.php:82
+#: inc/Woo/Checkout.php:90
 msgid "Reading the address…"
 msgstr "در حال خواندن آدرس…"
 
@@ -6151,7 +6196,7 @@ msgstr ""
 "شنبه تا چهارشنبه، ۹ تا ۱۸\n"
 "پنجشنبه، ۹ تا ۱۳"
 
-#: inc/Woo/Checkout.php:171
+#: inc/Woo/Checkout.php:201
 msgid "Save this address for my next orders"
 msgstr ""
 "این آدرس برای سفارش‌های بعدی ذخیره شود"
@@ -6210,7 +6255,7 @@ msgstr ""
 "با مدل خودرو، نام قطعه یا شماره فنی جستجو "
 "کنید."
 
-#: inc/Woo/Checkout.php:183
+#: inc/Woo/Checkout.php:213
 msgid "Search for a street or neighborhood"
 msgstr "جستجوی خیابان یا محله"
 
@@ -6240,7 +6285,7 @@ msgstr "جستجو با پیشنهاد"
 msgid "Search: %s"
 msgstr "جستجو: %s"
 
-#: inc/Assets.php:80 inc/Woo/Checkout.php:85
+#: inc/Assets.php:80 inc/Woo/Checkout.php:93
 msgid "Searching…"
 msgstr "در حال جستجو…"
 
@@ -7329,7 +7374,7 @@ msgstr ""
 "می‌دهند و جای مشاوره درباره شرایط شما را "
 "نمی‌گیرند."
 
-#: inc/Woo/Checkout.php:81
+#: inc/Woo/Checkout.php:89
 msgid "The browser did not share your location. Place the pin yourself."
 msgstr ""
 "مرورگر موقعیت شما را اعلام نکرد. نشانگر را "
@@ -7398,7 +7443,7 @@ msgstr ""
 "دارید. پیش از پیشنهاد نهایی از محل بازدید "
 "می‌کنیم."
 
-#: inc/Woo/Checkout.php:84
+#: inc/Woo/Checkout.php:92
 msgid "The map could not be loaded. Type the address instead."
 msgstr "نقشه بارگذاری نشد. آدرس را بنویسید."
 
@@ -7442,6 +7487,13 @@ msgstr ""
 #: inc/Admin/Plugins.php:177 inc/Admin/Plugins.php:182
 msgid "The plugin could not be installed."
 msgstr "افزونه نصب نشد."
+
+#: inc/Woo/Checkout.php:87
+msgid ""
+"The point is saved with your order. Type the address in the form below."
+msgstr ""
+"این نقطه همراه سفارش شما ثبت می‌شود. آدرس "
+"را در فرم زیر بنویسید."
 
 #: inc/Templates/CommonPages.php:85
 msgid "The price shown when you place the order applies."
@@ -7547,6 +7599,14 @@ msgstr "تنظیمات پوسته"
 msgid "There is no applied template to undo."
 msgstr "قالبی اعمال نشده که برگردانده شود."
 
+#: inc/Woo/Checkout.php:86
+msgid ""
+"There is no delivery method for this address. Check the address or contact "
+"us."
+msgstr ""
+"برای این آدرس روش ارسالی وجود ندارد. آدرس "
+"را بررسی کنید یا با ما تماس بگیرید."
+
 #: inc/Sections/Story.php:34
 msgid "Third photo"
 msgstr "عکس سوم"
@@ -7579,7 +7639,7 @@ msgstr "این عنوان اصلی صفحه است (H1)"
 msgid "This lesson is not free."
 msgstr "این درس رایگان نیست."
 
-#: inc/Woo/Checkout.php:215
+#: inc/Woo/Checkout.php:245
 msgid "This order does not need delivery."
 msgstr "این سفارش به ارسال نیاز ندارد."
 
@@ -7628,6 +7688,10 @@ msgstr "از درگاه بانکی"
 #: website-templates/auto-parts/template.php:106
 msgid "Tiba"
 msgstr "تیبا"
+
+#: inc/Woo/Checkout.php:81
+msgid "Tick this box to continue"
+msgstr "برای ادامه این گزینه را علامت بزنید"
 
 #: inc/Sections/Categories.php:30
 msgid "Tiles"
@@ -7910,7 +7974,7 @@ msgstr ""
 msgid "Use the footer logo"
 msgstr "استفاده از لوگوی پابرگ"
 
-#: inc/Woo/Checkout.php:189
+#: inc/Woo/Checkout.php:219
 msgid "Use this address"
 msgstr "استفاده از این آدرس"
 

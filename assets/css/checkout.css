@@ -108,8 +108,22 @@ table.shop_table.cart tr.cart_item td::before{content:none}
 .form-row label{display:block;margin-bottom:4px;font-size:.92rem}
 .form-row .required{color:var(--la-error);text-decoration:none}
 .form-row .optional{color:var(--la-muted);font-size:.85em}
-.form-row.la-invalid input,.form-row.la-invalid select,.form-row.la-invalid .select2-selection,.woocommerce-invalid-required-field input{border-color:var(--la-error)}
-.la-field-error{display:block;margin-top:4px;color:var(--la-error);font-size:.85rem}
+.form-row.la-invalid :is(input,select,textarea),.form-row.la-invalid .select2-selection{border-color:var(--la-error)!important;background-color:color-mix(in srgb,var(--la-error) 4%,var(--la-bg))!important}
+.form-row.la-invalid :is(input,select,textarea,.select2-selection):focus{outline:0;box-shadow:0 0 0 3px color-mix(in srgb,var(--la-error) 18%,transparent)}
+.la-field-error{display:flex;align-items:flex-start;gap:5px;margin-top:6px;color:var(--la-error);font-size:.85rem;line-height:1.6}
+.la-field-error .la-icon{flex:none;margin-top:.2em}
+.la-js .checkout-inline-error-message{display:none}
+.la-alert{display:flex;gap:12px;margin-bottom:20px;padding:14px 16px;border:1px solid color-mix(in srgb,var(--la-error) 30%,var(--la-line));border-radius:min(var(--la-radius),14px);background:color-mix(in srgb,var(--la-error) 6%,var(--la-bg));font-size:.94rem;line-height:1.7}
+.la-alert>.la-icon{flex:none;margin-top:.1em;color:var(--la-error)}
+.la-alert>div{min-width:0}
+.la-alert strong{display:block;font-weight:600}
+.la-alert ul{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 0;padding:0;list-style:none}
+.la-alert ul[hidden]{display:none}
+.la-alert button{min-height:34px;padding:4px 14px;border:1px solid color-mix(in srgb,var(--la-error) 35%,var(--la-line));border-radius:99px;background:var(--la-card);color:var(--la-error);font-size:.86rem;text-align:start;cursor:pointer}
+.la-alert button:hover{border-color:var(--la-error)}
+.la-checkout>.woocommerce-NoticeGroup{grid-column:1/-1;order:-2}
+.la-checkout>.woocommerce-NoticeGroup .woocommerce-error{margin:0;border:1px solid color-mix(in srgb,var(--la-error) 30%,var(--la-line));border-radius:min(var(--la-radius),14px)}
+.la-checkout>.woocommerce-NoticeGroup a{color:inherit;text-decoration:none}
 .select2-container--default .select2-selection--single{height:46px!important;border:1px solid var(--la-line)!important;border-radius:min(var(--la-radius),12px)!important;background:var(--la-bg)!important}
 .select2-container--default .select2-selection--single .select2-selection__rendered{line-height:44px!important;padding-inline:14px 34px!important;color:var(--la-text)!important}
 .select2-container--default .select2-selection--single .select2-selection__arrow{height:44px!important;inset-inline:auto 8px!important}
@@ -126,6 +140,17 @@ table.shop_table.cart tr.cart_item td::before{content:none}
 .la-address.is-new{border-style:dashed;align-items:center}
 .la-address.is-new input{margin-top:0}
 .la-map-open{margin-bottom:18px}
+.la-map-open[hidden],.la-map-done[hidden]{display:none}
+.la-map-done{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-bottom:20px;padding:14px 16px;border:1.5px solid color-mix(in srgb,var(--la-success) 45%,var(--la-line));border-radius:min(var(--la-radius),14px);background:color-mix(in srgb,var(--la-success) 7%,var(--la-bg))}
+.la-map-done-mark{flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--la-success);color:var(--la-bg)}
+.la-map-done>div{flex:1 1 180px;min-width:0;outline:0}
+.la-map-done strong{display:block;color:var(--la-success)}
+.la-map-done div span{display:block;color:var(--la-muted);font-size:.88rem;line-height:1.7;overflow-wrap:anywhere}
+.la-map-done .la-btn{min-height:42px;padding-block:6px}
+@media (prefers-reduced-motion:no-preference){
+	.la-map-done.is-new .la-map-done-mark{animation:la-map-done .4s ease-out}
+	@keyframes la-map-done{from{scale:.3;opacity:0}60%{scale:1.15}}
+}
 .la-using-saved :is(#billing_country_field,#billing_state_field,#billing_city_field,#billing_address_1_field,#billing_address_2_field,#billing_postcode_field){display:none!important}
 .la-save-address{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;margin-bottom:18px}
 .la-save-address input[type="text"]{width:auto;margin-inline-start:8px}
@@ -197,6 +222,7 @@ table.shop_table.cart tr.cart_item td::before{content:none}
 .la-map{flex:1;min-height:240px;border-radius:12px;background:var(--la-surface);z-index:0}
 .la-map-note{margin:0;font-size:.92rem;color:var(--la-muted);min-height:1.7em}
 .la-map-actions{display:flex;justify-content:space-between;gap:10px}
+.la-map-actions .la-btn:disabled{opacity:.5;cursor:default}
 .leaflet-container{font-family:inherit!important}
 
 /* Confirmation */

@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Checkout: every step is checked before the next one opens, also the delivery method and the terms. Missing fields are
+  listed above the step and marked in the form, and errors of the server appear at their field.
+- Checkout: a field that a plugin makes required, such as the phone, is no longer shown as optional.
+- Checkout: a location saved on the map is shown as done, with a button to change it, and stays after a reload.
 - New blog list: cards with category, short description, date, author, comments and "Read more". Settings for columns,
   articles per page, the parts of a card and a large first article.
 - Slogan above the footer with settings for alignment, font, size, weight, color and underline.

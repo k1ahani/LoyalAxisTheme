@@ -92,73 +92,190 @@
 		}
 	};
 
-	const visible = ( node ) => {
-		const row = node.closest( '.form-row' );
-		return node.type !== 'hidden' && row && row.offsetParent !== null;
-	};
-	const fail = ( row, message ) => {
-		row.classList.add( 'la-invalid' );
-		const control = row.querySelector( 'input, select, textarea' );
-		if ( ! row.querySelector( '.la-field-error' ) ) {
-			const id = `${ control.id }-error`;
-			row.append( el( 'span', { className: 'la-field-error', id, textContent: message } ) );
-			control.setAttribute( 'aria-describedby', id );
+	/* Required fields. WooCommerce's address script unmarks a field that only a plugin made required. */
+	const forced = ( form.dataset.laRequired || '' ).split( ',' ).filter( Boolean );
+	const mark = () => forced.forEach( ( name ) => {
+		const row = document.getElementById( `${ name }_field` );
+		if ( ! row || row.classList.contains( 'validate-required' ) ) {
+			return;
 		}
+		row.classList.add( 'validate-required' );
+		row.querySelector( 'label .optional' )?.remove();
+		if ( ! row.querySelector( 'label .required' ) ) {
+			row.querySelector( 'label' )?.append( ' ', el( 'span', { className: 'required', 'aria-hidden': 'true', textContent: '*' } ) );
+		}
+	} );
+	$( document.body ).on( 'country_to_state_changing', () => setTimeout( mark ) );
+	$( () => setTimeout( mark, 50 ) );
+
+	/* Every step is checked before the next one opens. */
+	const controlOf = ( row ) => ( row.id.endsWith( '_field' ) && document.getElementById( row.id.slice( 0, -6 ) ) ) || row.querySelector( 'input:not([type="hidden"]), select, textarea' );
+	const nameOf = ( row ) => {
+		const label = row.querySelector( 'label' )?.cloneNode( true );
+		label?.querySelectorAll( '.required, .optional, input' ).forEach( ( node ) => node.remove() );
+		return label?.textContent.replace( /\s+/g, ' ' ).trim() || controlOf( row )?.placeholder || '';
+	};
+	const parts = [ 'country', 'state', 'city', 'address_1', 'address_2', 'postcode' ];
+	const isAddress = ( row ) => parts.some( ( part ) => row.id === `billing_${ part }_field` );
+	const inUse = ( row ) => {
+		const control = controlOf( row );
+		return !! control && control.type !== 'hidden' && ( row.offsetParent !== null || ( form.classList.contains( 'la-using-saved' ) && isAddress( row ) ) );
+	};
+	// WooCommerce accepts only Latin digits in a phone number or postcode.
+	const latin = ( value ) => value.replace( /[۰-۹٠-٩]/g, ( digit ) => digit.charCodeAt( 0 ) & 15 );
+	const tidy = ( row ) => {
+		const control = row && controlOf( row );
+		if ( control && row.matches( '.validate-phone, .validate-postcode' ) && latin( control.value ) !== control.value ) {
+			control.value = latin( control.value );
+		}
+	};
+	const problem = ( row ) => {
+		const control = controlOf( row );
+		const is = ( rule ) => row.classList.contains( `validate-${ rule }` );
+		if ( control.type === 'checkbox' || control.type === 'radio' ) {
+			return is( 'required' ) && ! row.querySelector( ':checked' ) ? ( control.type === 'radio' ? text.choose : text.tick ) : '';
+		}
+		const value = latin( control.value.trim() );
+		if ( ! value ) {
+			return is( 'required' ) ? ( control.nodeName === 'SELECT' ? text.choose : text.required ) : '';
+		}
+		if ( ( control.type === 'email' || is( 'email' ) ) && ! /^\S+@\S+\.\S+$/.test( value ) ) {
+			return text.email;
+		}
+		if ( is( 'phone' ) && /[^\s#0-9_\-+/().]/.test( value ) ) {
+			return text.phone;
+		}
+		return is( 'postcode' ) && /[^\s\-A-Za-z0-9]/.test( value ) ? text.postcode : '';
+	};
+	const fail = ( row, message, server = false ) => {
+		const control = controlOf( row );
+		const id = `${ control.id || control.name }-error`;
+		clear( row );
+		row.classList.add( 'la-invalid' );
+		row.toggleAttribute( 'data-la-server', server );
+		row.append( el( 'span', { className: 'la-field-error', id, html: icon( '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5v5.5M12 16.2h.01"/>', 16 ) }, el( 'span', { textContent: message } ) ) );
+		control.setAttribute( 'aria-describedby', id );
 		control.setAttribute( 'aria-invalid', 'true' );
 	};
 	const clear = ( row ) => {
 		row.classList.remove( 'la-invalid' );
-		row.querySelector( '.la-field-error' )?.remove();
-		const control = row.querySelector( 'input, select, textarea' );
+		row.querySelectorAll( '.la-field-error, .checkout-inline-error-message' ).forEach( ( node ) => node.remove() );
+		const control = controlOf( row );
 		control?.removeAttribute( 'aria-invalid' );
 		control?.removeAttribute( 'aria-describedby' );
 	};
-	const parts = [ 'country', 'state', 'city', 'address_1', 'address_2', 'postcode' ];
-	const isAddress = ( row ) => parts.some( ( part ) => row.id === `billing_${ part }_field` );
-	const check = () => {
-		const rows = [];
-		panels.address.querySelectorAll( '.form-row' ).forEach( ( row ) => {
-			const control = row.querySelector( 'input, select, textarea' );
-			if ( ! control ) {
-				return;
+	const focusRow = ( row ) => {
+		row.scrollIntoView( { block: 'center' } );
+		( row.querySelector( '.select2-selection' ) || controlOf( row ) )?.focus( { preventScroll: true } );
+	};
+
+	/* One message above the step, with a shortcut to every field that needs attention. */
+	const alerts = {};
+	const unalert = ( name ) => {
+		alerts[ name ]?.remove();
+		delete alerts[ name ];
+	};
+	const shortcuts = ( rows ) => rows.map( ( row ) => {
+		const button = el( 'button', { type: 'button', textContent: nameOf( row ) } );
+		button.addEventListener( 'click', () => focusRow( row ) );
+		return el( 'li', {}, button );
+	} );
+	const alertIn = ( name, message, rows = [] ) => {
+		unalert( name );
+		const list = el( 'ul', {}, ...shortcuts( rows ) );
+		list.hidden = ! rows.length;
+		alerts[ name ] = el( 'div', { className: 'la-alert', role: 'alert', html: icon( '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5v5.5M12 16.2h.01"/>', 22 ) }, el( 'div', {}, el( 'strong', { textContent: message } ), list ) );
+		panels[ name ].prepend( alerts[ name ] );
+	};
+	const shippingProblem = () => {
+		const box = panels.delivery.querySelector( '.la-shipping[data-needs]' );
+		if ( ! box ) {
+			return '';
+		}
+		const methods = [ ...box.querySelectorAll( '[name^="shipping_method["]' ) ];
+		const names = [ ...new Set( methods.map( ( method ) => method.name ) ) ];
+		if ( ! names.length || names.length < box.querySelectorAll( '.woocommerce-shipping-totals' ).length ) {
+			return text.noShipping;
+		}
+		return names.every( ( name ) => methods.some( ( method ) => method.name === name && ( method.type !== 'radio' || method.checked ) ) ) ? '' : text.shipping;
+	};
+	// Takes back the messages about everything that is in order by now.
+	const recheck = () => {
+		form.querySelectorAll( '.form-row.la-invalid' ).forEach( ( row ) => {
+			const message = inUse( row ) ? ( row.hasAttribute( 'data-la-server' ) ? null : problem( row ) ) : '';
+			if ( message === '' ) {
+				clear( row );
+			} else if ( message ) {
+				row.querySelector( '.la-field-error > span' ).textContent = message;
 			}
+		} );
+		Object.keys( alerts ).forEach( ( name ) => {
+			const list = alerts[ name ].querySelector( 'ul' );
+			const rows = [ ...panels[ name ].querySelectorAll( '.form-row.la-invalid' ) ];
+			if ( rows.length ? false : ( ! list.hidden || ! shippingProblem() ) ) {
+				unalert( name );
+			} else if ( list.children.length !== rows.length ) {
+				list.replaceChildren( ...shortcuts( rows ) );
+			}
+		} );
+	};
+	const check = ( name ) => {
+		mark();
+		const rows = [ ...panels[ name ].querySelectorAll( '.form-row' ) ].filter( ( row ) => {
 			clear( row );
-			const saved = form.classList.contains( 'la-using-saved' ) && isAddress( row );
-			if ( ! saved && ! visible( control ) ) {
-				return;
+			if ( ! inUse( row ) ) {
+				return false;
 			}
-			const value = control.type === 'checkbox' ? ( control.checked ? '1' : '' ) : control.value.trim();
-			if ( row.classList.contains( 'validate-required' ) && ! value ) {
-				fail( row, text.required );
-				rows.push( row );
-			} else if ( value && ( control.type === 'email' || row.classList.contains( 'validate-email' ) ) && ! /^\S+@\S+\.\S+$/.test( value ) ) {
-				fail( row, text.email );
-				rows.push( row );
+			tidy( row );
+			const message = problem( row );
+			if ( message ) {
+				fail( row, message );
 			}
+			return !! message;
 		} );
 		// A saved address that lacks a required part has to be completed in the form.
 		if ( rows.some( isAddress ) ) {
 			form.classList.remove( 'la-using-saved' );
 		}
-		if ( rows[ 0 ] ) {
-			rows[ 0 ].scrollIntoView( { block: 'center' } );
-			rows[ 0 ].querySelector( 'input:not([type="hidden"]), select, textarea' )?.focus( { preventScroll: true } );
+		const delivery = name === 'delivery' ? shippingProblem() : '';
+		if ( rows.length ) {
+			alertIn( name, text.incomplete, rows );
+			focusRow( rows[ 0 ] );
+		} else if ( delivery ) {
+			alertIn( name, delivery );
+			alerts[ name ].scrollIntoView( { block: 'center' } );
+		} else {
+			unalert( name );
 		}
-		return ! rows.length;
+		return ! rows.length && ! delivery;
 	};
-	form.addEventListener( 'input', ( event ) => {
-		const row = event.target.closest( '.form-row.la-invalid' );
-		if ( row ) {
-			clear( row );
+	// jQuery, because select2 and WooCommerce do not send native events.
+	$( form ).on( 'input change', ( event ) => {
+		const row = event.target.closest( '.form-row' );
+		row?.removeAttribute( 'data-la-server' );
+		if ( event.type === 'change' ) {
+			tidy( row );
+		}
+		recheck();
+		if ( event.target.id === 'ship-to-different-address-checkbox' ) {
+			setTimeout( recheck, 600 );
 		}
 	} );
+	$( document.body ).on( 'updated_checkout', recheck );
 
 	form.addEventListener( 'click', ( event ) => {
 		const next = event.target.closest( '[data-la-next]' );
-		if ( next && ( current !== 'address' || check() ) ) {
+		if ( next && check( current ) ) {
 			go( next.dataset.laNext );
 		}
 	} );
+	// Before WooCommerce and the gateways see the order, for example for the terms.
+	document.addEventListener( 'submit', ( event ) => {
+		if ( event.target === form && ! check( current ) ) {
+			event.preventDefault();
+			event.stopImmediatePropagation();
+		}
+	}, true );
 	document.addEventListener( 'click', ( event ) => {
 		const target = event.target.closest( '[data-la-go]' );
 		if ( target && order.indexOf( target.dataset.laGo ) < order.indexOf( current ) ) {
@@ -171,11 +288,34 @@
 			panels[ current ].querySelector( '[data-la-next]' ).click();
 		}
 	} );
-	// An error WooCommerce reports about an address field can only be corrected on the first step.
+	// What only the server can find is shown at the field as well, on the step it belongs to.
 	$( document.body ).on( 'checkout_error', () => {
-		if ( document.querySelector( '.woocommerce-error [data-id^="billing_"], .woocommerce-error [data-id^="shipping_"], .woocommerce-error [data-id^="account_"]' ) ) {
+		const group = form.querySelector( '.woocommerce-NoticeGroup-checkout' );
+		const rows = [];
+		group?.querySelectorAll( 'li[data-id]' ).forEach( ( item ) => {
+			const row = document.getElementById( item.dataset.id )?.closest( '.form-row' );
+			if ( row && form.contains( row ) ) {
+				fail( row, item.textContent.trim(), true );
+				rows.push( row );
+				item.remove();
+			}
+		} );
+		if ( ! rows.length ) {
+			return;
+		}
+		if ( ! group.textContent.trim() ) {
+			group.remove();
+		}
+		if ( rows.some( isAddress ) ) {
 			form.classList.remove( 'la-using-saved' );
-			go( 'address', false );
+		}
+		const step = order.find( ( name ) => rows.some( ( row ) => panels[ name ].contains( row ) ) );
+		if ( step ) {
+			const here = rows.filter( ( row ) => panels[ step ].contains( row ) );
+			go( step, false );
+			alertIn( step, text.incomplete, here );
+			$( 'html, body' ).stop();
+			focusRow( here[ 0 ] );
 		}
 	} );
 
@@ -266,10 +406,44 @@
 		}
 		node.value = value;
 	};
-	const point = ( lat = '', lng = '' ) => {
+	/* The chosen point. Once there is one, its place on the page says so instead of asking for it again. */
+	const mapOpen = form.querySelector( '.la-map-open' );
+	const mapDone = form.querySelector( '[data-la-map-done]' );
+	let pointName = '';
+	const point = ( lat = '', lng = '', name = '' ) => {
 		field( 'la_lat' ).value = lat;
 		field( 'la_lng' ).value = lng;
+		pointName = name;
+		if ( mapDone ) {
+			const known = lat !== '' && lng !== '';
+			mapDone.hidden = ! known;
+			mapOpen.hidden = known;
+			mapDone.querySelector( '[data-la-map-place]' ).textContent = name || text.pointSaved;
+		}
 	};
+	// WooCommerce keeps the typed address when the page is loaded again; the point has to stay with it.
+	const memory = 'loyalaxis-map-point';
+	const typed = () => [ 'country', 'state', 'city', 'address_1' ].map( ( name ) => field( `billing_${ name }` )?.value || '' ).join( '|' );
+	const remember = () => {
+		try {
+			if ( field( 'la_lat' )?.value && ! field( 'la_address' ) ) {
+				sessionStorage.setItem( memory, JSON.stringify( { lat: field( 'la_lat' ).value, lng: field( 'la_lng' ).value, name: pointName, typed: typed() } ) );
+			}
+		} catch ( error ) {} // Storage can be switched off.
+	};
+	const recall = () => {
+		try {
+			const kept = JSON.parse( sessionStorage.getItem( memory ) );
+			if ( kept && field( 'la_lat' ) && ! field( 'la_lat' ).value && kept.typed === typed() ) {
+				point( kept.lat, kept.lng, kept.name );
+			}
+		} catch ( error ) {}
+	};
+	$( form ).on( 'change', remember ).on( 'checkout_place_order_success', () => {
+		try {
+			sessionStorage.removeItem( memory );
+		} catch ( error ) {}
+	} );
 	const apply = async ( address ) => {
 		// The country decides which states exist, and the state which cities do.
 		if ( address.country ) {
@@ -281,6 +455,7 @@
 		await cities( 'billing', address.city );
 		[ 'first_name', 'last_name', 'phone' ].forEach( ( name ) => address[ name ] && set( name, address[ name ] ) );
 		[ 'city', 'address_1', 'address_2', 'postcode' ].forEach( ( name ) => set( name, address[ name ] || '' ) );
+		recheck();
 		$( document.body ).trigger( 'update_checkout' );
 	};
 	const save = form.querySelector( '[data-la-save]' );
@@ -292,7 +467,7 @@
 			save.querySelector( '[type="checkbox"]' ).disabled = !! address;
 		}
 		if ( address ) {
-			point( address.lat ?? '', address.lng ?? '' );
+			point( address.lat ?? '', address.lng ?? '', [ address.city, address.address_1 ].filter( Boolean ).join( config.lang === 'fa' || config.lang === 'ar' ? '، ' : ', ' ) );
 			await apply( address );
 		} else {
 			point();
@@ -378,7 +553,9 @@
 	const note = ( message ) => {
 		dialog.querySelector( '[data-la-map-note]' ).textContent = message;
 	};
-	let leaflet, marker, found = null, lookups = 0, lookup = null;
+	const useButton = dialog?.querySelector( '[data-la-map-use]' );
+	const hint = dialog?.querySelector( '[data-la-map-note]' ).textContent;
+	let leaflet, marker, loading = false, found = null, lookups = 0, lookup = null;
 	const library = () => window.L ? Promise.resolve() : new Promise( ( resolve, reject ) => {
 		document.head.append( el( 'link', { rel: 'stylesheet', href: map.css } ) );
 		document.head.append( el( 'script', { src: map.js, onload: resolve, onerror: reject } ) );
@@ -397,6 +574,7 @@
 		marker.setLatLng( [ lat, lng ] );
 		leaflet.setView( [ lat, lng ], zoom || leaflet.getZoom() );
 		found = null;
+		useButton.disabled = false;
 		if ( ! map.geocodeUrl ) {
 			return;
 		}
@@ -414,33 +592,55 @@
 			}
 		}
 	};
-	form.querySelector( '[data-la-map]' )?.addEventListener( 'click', async () => {
-		dialog.showModal();
-		if ( leaflet ) {
+	const start = () => field( 'la_lat' ).value ? [ Number( field( 'la_lat' ).value ), Number( field( 'la_lng' ).value ), 16 ] : [ map.lat ?? 35.6997, map.lng ?? 51.338, map.zoom ?? 11 ];
+	// Opens at the saved point; a pin that was moved but not saved is forgotten.
+	const reset = () => {
+		const [ lat, lng, zoom ] = start();
+		lookups++;
+		lookup = found = null;
+		useButton.disabled = true;
+		leaflet.invalidateSize();
+		leaflet.setView( [ lat, lng ], zoom );
+		marker.setLatLng( [ lat, lng ] );
+		note( field( 'la_lat' ).value && pointName ? pointName : hint );
+	};
+	form.addEventListener( 'click', async ( event ) => {
+		if ( ! dialog || dialog.open || ! event.target.closest( '[data-la-map]' ) ) {
 			return;
 		}
-		const hint = dialog.querySelector( '[data-la-map-note]' ).textContent;
+		dialog.showModal();
+		if ( leaflet ) {
+			reset();
+			return;
+		}
+		if ( loading ) {
+			return;
+		}
+		loading = true;
+		useButton.disabled = true;
 		note( text.loadingMap );
 		try {
 			await library();
 		} catch ( error ) {
 			note( text.noMap );
 			return;
+		} finally {
+			loading = false;
 		}
-		note( hint );
 		const { L } = window;
-		const start = field( 'la_lat' ).value ? [ Number( field( 'la_lat' ).value ), Number( field( 'la_lng' ).value ), 16 ] : [ map.lat ?? 35.6997, map.lng ?? 51.338, map.zoom ?? 11 ];
-		leaflet = L.map( dialog.querySelector( '[data-la-map-canvas]' ) ).setView( start.slice( 0, 2 ), start[ 2 ] );
+		const [ lat, lng, zoom ] = start();
+		leaflet = L.map( dialog.querySelector( '[data-la-map-canvas]' ) ).setView( [ lat, lng ], zoom );
 		L.tileLayer( map.tileUrl, { attribution: map.attribution, maxZoom: 19 } ).addTo( leaflet );
 		if ( map.icons ) {
 			L.Icon.Default.imagePath = map.icons;
 		}
-		marker = L.marker( start.slice( 0, 2 ), { draggable: true, autoPan: true } ).addTo( leaflet );
+		marker = L.marker( [ lat, lng ], { draggable: true, autoPan: true } ).addTo( leaflet );
 		marker.on( 'dragend', () => {
 			const at = marker.getLatLng();
 			place( at.lat, at.lng );
 		} );
-		leaflet.on( 'click', ( event ) => place( event.latlng.lat, event.latlng.lng ) );
+		leaflet.on( 'click', ( click ) => place( click.latlng.lat, click.latlng.lng ) );
+		reset();
 	} );
 	dialog?.querySelector( '[data-la-map-search]' ).addEventListener( 'submit', async ( event ) => {
 		event.preventDefault();
@@ -463,28 +663,32 @@
 		}
 		navigator.geolocation.getCurrentPosition( ( position ) => place( position.coords.latitude, position.coords.longitude, 17 ), () => note( text.denied ), { enableHighAccuracy: true, timeout: 12000 } );
 	} );
-	dialog?.querySelector( '[data-la-map-use]' ).addEventListener( 'click', async ( event ) => {
-		if ( ! marker ) {
-			dialog.close();
+	useButton?.addEventListener( 'click', async () => {
+		// The address may still be on its way; a slow service must not hold up the checkout.
+		useButton.disabled = true;
+		useButton.setAttribute( 'aria-busy', 'true' );
+		await Promise.race( [ lookup, new Promise( ( resolve ) => setTimeout( resolve, 5000 ) ) ] );
+		useButton.removeAttribute( 'aria-busy' );
+		if ( ! dialog.open ) {
 			return;
 		}
-		// The address may still be on its way; a slow service must not hold up the checkout.
-		const button = event.currentTarget;
-		button.disabled = true;
-		await Promise.race( [ lookup, new Promise( ( resolve ) => setTimeout( resolve, 5000 ) ) ] );
-		button.disabled = false;
 		const at = marker.getLatLng();
+		const result = found;
 		const fresh = form.querySelector( '[name="la_address"][value="new"]' );
 		if ( fresh && ! fresh.checked ) {
 			fresh.checked = true;
 			await pick( 'new' );
 		}
-		point( at.lat.toFixed( 7 ), at.lng.toFixed( 7 ) );
+		point( at.lat.toFixed( 7 ), at.lng.toFixed( 7 ), result?.display_name );
 		dialog.close();
-		if ( ! found ) {
+		mapDone.classList.add( 'is-new' );
+		mapDone.scrollIntoView( { block: 'center' } );
+		mapDone.querySelector( '[tabindex]' ).focus( { preventScroll: true } );
+		if ( ! result ) {
+			remember();
 			return;
 		}
-		const a = found.address;
+		const a = result.address;
 		const select = field( 'billing_state' );
 		const plain = ( value ) => String( value || '' ).replace( /^استان\s+/, '' ).replace( /ي/g, 'ی' ).replace( /ك/g, 'ک' ).trim().toLowerCase();
 		const states = select?.nodeName === 'SELECT' ? [ ...select.options ] : [];
@@ -496,6 +700,7 @@
 			address_1: [ a.neighbourhood || a.suburb, a.road, a.house_number ].filter( Boolean ).join( config.lang === 'fa' ? '، ' : ' ' ),
 			postcode: ( a.postcode || '' ).replace( /\D/g, '' ),
 		} );
+		remember();
 	} );
 
 	go( 'address', false );
@@ -506,6 +711,6 @@
 		// WooCommerce fills its state list during its own start-up.
 		$( () => setTimeout( () => pick( checked.value ), 50 ) );
 	} else {
-		$( () => cities( 'billing' ) );
+		$( () => setTimeout( () => cities( 'billing' ).then( recall ), 50 ) );
 	}
 } )( window.jQuery );

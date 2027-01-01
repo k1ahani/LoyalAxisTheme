@@ -71,6 +71,10 @@ The steps are one WooCommerce form that shows a part at a time. Do not split it 
 Saved addresses, cities and the map come from la24core through the filters listed at the top of
 `Checkout.php`. Without la24core the form still works, without those extras.
 
+`checkout.js` checks each step before it opens the next one. The form carries `data-la-required`: fields a plugin
+makes required although the country settings say optional, which WooCommerce's address script would unmark.
+Errors of the server with a `data-id` move from the notice to their field and its step.
+
 The discount code field is outside WooCommerce's form logic: `checkout.js` sends the code to
 `apply_coupon` and then asks for new totals. Without JavaScript the original coupon form stays visible.
 Below 900px the order summary is above the form and folded.

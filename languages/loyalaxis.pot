@@ -2,8 +2,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: LoyalAxis 1.4.1\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-31 11:23+0100\n"
-"PO-Revision-Date: 2026-12-31 11:23+0100\n"
+"POT-Creation-Date: 2027-01-01 22:59+0100\n"
+"PO-Revision-Date: 2027-01-01 22:59+0100\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "Language: en\n"
@@ -434,7 +434,7 @@ msgstr ""
 
 #: inc/Sections/Contact.php:28 inc/Sections/Locations.php:30
 #: inc/Settings/Schema.php:234 inc/Templates/CommonPages.php:111
-#: inc/Woo/Checkout.php:118
+#: inc/Woo/Checkout.php:126
 msgid "Address"
 msgstr ""
 
@@ -648,7 +648,7 @@ msgstr ""
 msgid "Applies on desktop, when the whole gallery fits on the screen."
 msgstr ""
 
-#: inc/Woo/Checkout.php:198 inc/Woo/Filters.php:245
+#: inc/Woo/Checkout.php:228 inc/Woo/Filters.php:245
 msgid "Apply"
 msgstr ""
 
@@ -1224,7 +1224,7 @@ msgstr ""
 
 #: inc/Elements.php:157 inc/Elements.php:292 inc/Elements.php:341
 #: inc/Settings/Schema.php:191 inc/Settings/Schema.php:204
-#: inc/Woo/Checkout.php:117
+#: inc/Woo/Checkout.php:125
 msgid "Cart"
 msgstr ""
 
@@ -1314,8 +1314,12 @@ msgstr ""
 msgid "Certificate at the end of the course"
 msgstr ""
 
-#: inc/Woo/Checkout.php:86
+#: inc/Woo/Checkout.php:94
 msgid "Change address"
+msgstr ""
+
+#: inc/Woo/Checkout.php:194
+msgid "Change location"
 msgstr ""
 
 #: template-parts/account-menu.php:76
@@ -1385,8 +1389,16 @@ msgstr ""
 msgid "Choose a course"
 msgstr ""
 
+#: inc/Woo/Checkout.php:85
+msgid "Choose a delivery method to continue."
+msgstr ""
+
 #: inc/Woo/Integration.php:147
 msgid "Choose all options first"
+msgstr ""
+
+#: inc/Woo/Checkout.php:80
+msgid "Choose an option"
 msgstr ""
 
 #: website-templates/pet-food/template.php:41
@@ -1397,7 +1409,7 @@ msgstr ""
 msgid "Choose from saved addresses"
 msgstr ""
 
-#: inc/Woo/Checkout.php:164 inc/Woo/Checkout.php:179
+#: inc/Woo/Checkout.php:193 inc/Woo/Checkout.php:209
 msgid "Choose on the map"
 msgstr ""
 
@@ -1689,6 +1701,10 @@ msgstr ""
 
 #: inc/Sections/Corp/Quotes.php:17
 msgid "Company: what clients say"
+msgstr ""
+
+#: inc/Woo/Checkout.php:84
+msgid "Complete these fields to continue:"
 msgstr ""
 
 #: website-templates/agency/template.php:75
@@ -2009,20 +2025,20 @@ msgid "Date"
 msgstr ""
 
 #. %s: name of a saved address
-#: inc/Woo/Checkout.php:158
+#: inc/Woo/Checkout.php:187
 msgid "Delete %s"
 msgstr ""
 
-#: inc/Woo/Checkout.php:88
+#: inc/Woo/Checkout.php:96
 msgid "Delete this address?"
 msgstr ""
 
-#: inc/Woo/Checkout.php:149
+#: inc/Woo/Checkout.php:178
 msgid "Deliver to"
 msgstr ""
 
 #: inc/Templates/CommonPages.php:86 inc/Templates/CommonPages.php:91
-#: inc/Woo/Checkout.php:119 woocommerce/checkout/form-checkout.php:48
+#: inc/Woo/Checkout.php:127 woocommerce/checkout/form-checkout.php:48
 #: woocommerce/checkout/review-order.php:91
 msgid "Delivery"
 msgstr ""
@@ -2165,7 +2181,7 @@ msgstr ""
 msgid "Discount (%)"
 msgstr ""
 
-#: inc/Woo/Checkout.php:198
+#: inc/Woo/Checkout.php:228
 msgid "Discount code"
 msgstr ""
 
@@ -2493,8 +2509,16 @@ msgstr ""
 msgid "Enter a valid email address"
 msgstr ""
 
+#: inc/Woo/Checkout.php:82
+msgid "Enter a valid phone number"
+msgstr ""
+
 #: inc/AccountMenu.php:44
 msgid "Enter a valid phone number."
+msgstr ""
+
+#: inc/Woo/Checkout.php:83
+msgid "Enter a valid postcode"
 msgstr ""
 
 #: template-parts/course.php:194
@@ -2505,7 +2529,7 @@ msgstr ""
 msgid "Enter the code we sent you."
 msgstr ""
 
-#: inc/Woo/Checkout.php:213
+#: inc/Woo/Checkout.php:243
 msgid "Enter your address to see the delivery options."
 msgstr ""
 
@@ -2687,7 +2711,7 @@ msgstr ""
 msgid "Find the right part for your car"
 msgstr ""
 
-#: inc/Woo/Checkout.php:80
+#: inc/Woo/Checkout.php:88
 msgid "Finding your location…"
 msgstr ""
 
@@ -3286,7 +3310,7 @@ msgstr ""
 msgid "Home page"
 msgstr ""
 
-#: inc/Woo/Checkout.php:171
+#: inc/Woo/Checkout.php:201
 msgid "Home, office…"
 msgstr ""
 
@@ -3878,8 +3902,12 @@ msgstr ""
 msgid "Loading the lesson…"
 msgstr ""
 
-#: inc/Woo/Checkout.php:87
+#: inc/Woo/Checkout.php:95
 msgid "Loading the map…"
+msgstr ""
+
+#: inc/Woo/Checkout.php:194
+msgid "Location saved on the map"
 msgstr ""
 
 #: template-parts/account-menu.php:35 template-parts/account-menu.php:63
@@ -4169,7 +4197,7 @@ msgid ""
 "and after the work."
 msgstr ""
 
-#: inc/Woo/Checkout.php:186
+#: inc/Woo/Checkout.php:216
 msgid "Move the pin to the delivery address."
 msgstr ""
 
@@ -4194,7 +4222,7 @@ msgstr ""
 msgid "My account"
 msgstr ""
 
-#: inc/Woo/Checkout.php:188
+#: inc/Woo/Checkout.php:218
 msgid "My location"
 msgstr ""
 
@@ -4273,7 +4301,7 @@ msgstr ""
 msgid "Name of an office project"
 msgstr ""
 
-#: inc/Woo/Checkout.php:171
+#: inc/Woo/Checkout.php:201
 msgid "Name of the address"
 msgstr ""
 
@@ -4339,7 +4367,7 @@ msgid ""
 msgstr ""
 
 #. %s: name of a saved address
-#: inc/Woo/Checkout.php:161
+#: inc/Woo/Checkout.php:190
 msgid "New address"
 msgstr ""
 
@@ -4404,7 +4432,7 @@ msgstr ""
 msgid "Next round tomorrow: %s"
 msgstr ""
 
-#: inc/Woo/Checkout.php:83
+#: inc/Woo/Checkout.php:91
 msgid ""
 "No address was found here. You can still use this point and type the "
 "address."
@@ -4918,7 +4946,7 @@ msgid "Pay the way you prefer"
 msgstr ""
 
 #: inc/Templates/CommonPages.php:113 inc/Templates/CommonPages.php:85
-#: inc/Woo/Checkout.php:120 woocommerce/checkout/form-checkout.php:57
+#: inc/Woo/Checkout.php:128 woocommerce/checkout/form-checkout.php:57
 msgid "Payment"
 msgstr ""
 
@@ -5433,7 +5461,7 @@ msgstr ""
 msgid "Reading lamp"
 msgstr ""
 
-#: inc/Woo/Checkout.php:82
+#: inc/Woo/Checkout.php:90
 msgid "Reading the address…"
 msgstr ""
 
@@ -5772,7 +5800,7 @@ msgid ""
 "Thursday, 9 to 13"
 msgstr ""
 
-#: inc/Woo/Checkout.php:171
+#: inc/Woo/Checkout.php:201
 msgid "Save this address for my next orders"
 msgstr ""
 
@@ -5822,7 +5850,7 @@ msgstr ""
 msgid "Search by car model, part name or part number."
 msgstr ""
 
-#: inc/Woo/Checkout.php:183
+#: inc/Woo/Checkout.php:213
 msgid "Search for a street or neighborhood"
 msgstr ""
 
@@ -5852,7 +5880,7 @@ msgstr ""
 msgid "Search: %s"
 msgstr ""
 
-#: inc/Assets.php:80 inc/Woo/Checkout.php:85
+#: inc/Assets.php:80 inc/Woo/Checkout.php:93
 msgid "Searching…"
 msgstr ""
 
@@ -6864,7 +6892,7 @@ msgid ""
 "advice about your own case."
 msgstr ""
 
-#: inc/Woo/Checkout.php:81
+#: inc/Woo/Checkout.php:89
 msgid "The browser did not share your location. Place the pin yourself."
 msgstr ""
 
@@ -6919,7 +6947,7 @@ msgid ""
 "the site before the final offer."
 msgstr ""
 
-#: inc/Woo/Checkout.php:84
+#: inc/Woo/Checkout.php:92
 msgid "The map could not be loaded. Type the address instead."
 msgstr ""
 
@@ -6955,6 +6983,11 @@ msgstr ""
 
 #: inc/Admin/Plugins.php:177 inc/Admin/Plugins.php:182
 msgid "The plugin could not be installed."
+msgstr ""
+
+#: inc/Woo/Checkout.php:87
+msgid ""
+"The point is saved with your order. Type the address in the form below."
 msgstr ""
 
 #: inc/Templates/CommonPages.php:85
@@ -7037,6 +7070,12 @@ msgstr ""
 msgid "There is no applied template to undo."
 msgstr ""
 
+#: inc/Woo/Checkout.php:86
+msgid ""
+"There is no delivery method for this address. Check the address or contact "
+"us."
+msgstr ""
+
 #: inc/Sections/Story.php:34
 msgid "Third photo"
 msgstr ""
@@ -7067,7 +7106,7 @@ msgstr ""
 msgid "This lesson is not free."
 msgstr ""
 
-#: inc/Woo/Checkout.php:215
+#: inc/Woo/Checkout.php:245
 msgid "This order does not need delivery."
 msgstr ""
 
@@ -7112,6 +7151,10 @@ msgstr ""
 
 #: website-templates/auto-parts/template.php:106
 msgid "Tiba"
+msgstr ""
+
+#: inc/Woo/Checkout.php:81
+msgid "Tick this box to continue"
 msgstr ""
 
 #: inc/Sections/Categories.php:30
@@ -7379,7 +7422,7 @@ msgstr ""
 msgid "Use the footer logo"
 msgstr ""
 
-#: inc/Woo/Checkout.php:189
+#: inc/Woo/Checkout.php:219
 msgid "Use this address"
 msgstr ""
 

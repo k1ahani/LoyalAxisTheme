@@ -29,7 +29,7 @@ if ( ! $checkout->is_registration_enabled() && $checkout->is_registration_requir
 // Payment has a step of its own; anything else on this hook stays with the summary.
 remove_action( 'woocommerce_checkout_order_review', 'woocommerce_checkout_payment', 20 );
 ?>
-<form name="checkout" method="post" class="checkout woocommerce-checkout la-checkout" action="<?php echo esc_url( wc_get_checkout_url() ); ?>" enctype="multipart/form-data" aria-label="<?php esc_attr_e( 'Checkout', 'loyalaxis' ); ?>">
+<form name="checkout" method="post" class="checkout woocommerce-checkout la-checkout" action="<?php echo esc_url( wc_get_checkout_url() ); ?>" enctype="multipart/form-data" data-la-required="<?php echo esc_attr( Checkout::forced_fields() ); ?>" aria-label="<?php esc_attr_e( 'Checkout', 'loyalaxis' ); ?>">
 	<div class="la-checkout-main">
 		<section class="la-panel" data-la-panel="address">
 			<?php if ( $checkout->get_checkout_fields() ) : ?>
